@@ -697,6 +697,7 @@ button.ex:active{transform:scale(.995)}
 .vplay .ic{margin-left:3px}
 .vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vfora{display:block;text-align:center;font-size:12px;padding:8px 10px 2px;color:var(--ink-2);text-decoration:underline}
 .vtit{padding:9px 11px;font-size:13px;font-weight:600;line-height:1.35}
 .movcard{display:block;width:100%;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;
   background:var(--surface);text-align:left;transition:.14s}
@@ -1059,7 +1060,7 @@ F1B:{nome:'Treino B — Superior Leve',foco:'Costas e ombros',dur:40,tipo:'trein
   e('Tríceps no banco (mãos atrás, no sofá)','2','12','45s','Quanto mais perto os pés, mais fácil'),
   e('Rosca martelo com garrafas','2','12','45s','')]},
 
-F1C:{nome:'Treino C — Inferior e Core',foco:'Pernas, glúteos e abdômen',dur:40,tipo:'treino',cor:'p',
+F1C:{nome:'Treino C — Inferior e Core',foco:'Pernas, glúteos e abdômen',dur:45,tipo:'treino',cor:'p',
  nota:'Perna treinada sustenta o resto do corpo e acelera o gasto calórico do dia inteiro. Não pule.',
  aquec:AQ_INF,alonga:ALONGA,
  gym:[e('Agachamento livre (barra leve ou halter)','3','12','60s','Olhe pra frente, peito aberto'),
@@ -1096,59 +1097,59 @@ F2PUSH:{nome:'Empurrar — Peito, Ombro e Tríceps',foco:'Push · hipertrofia',d
   e('Tríceps francês com mochila','3','12','60s',''),
   e('Mergulho na cadeira','3','12','45s','')]},
 
-F2PULL:{nome:'Puxar — Costas e Bíceps',foco:'Pull · costas e bíceps',dur:55,tipo:'treino',cor:'a',
+F2PULL:{nome:'Puxar — Costas e Bíceps',foco:'Pull · costas e bíceps',dur:45,tipo:'treino',cor:'a',
  nota:'Puxada aberta e remada são os dois exercícios que mais entregam costas. Puxe com o cotovelo, não com a mão.',
  aquec:AQ_SUP,alonga:ALONGA,
  gym:[e('Barra fixa (ou puxada assistida)','4','6 a 8','90s','Não conseguiu? Faça a descida devagar em 5 segundos'),
-  e('Puxada alta pegada aberta','4','10','75s',''),
+  e('Puxada alta pegada aberta','3','10','75s',''),
   e('Remada curvada com barra','3','10','75s','Coluna neutra, puxe até o umbigo'),
-  e('Remada unilateral com halter','3','10 por lado','60s',''),
-  e('Pullover com halter','3','12','60s','Abre a caixa torácica'),
-  e('Rosca direta','3','10','60s',''),
-  e('Rosca martelo','3','12','45s','')],
+  e('Remada unilateral com halter','2','10 por lado','60s',''),
+  e('Pullover com halter','2','12','60s','Abre a caixa torácica'),
+  e('Rosca direta','2','10','60s',''),
+  e('Rosca martelo','2','12','45s','')],
  home:[e('Barra fixa na porta ou no parque','4','até faltar 1','90s','Sem barra: puxada com elástico pesado'),
-  e('Puxada com elástico preso no alto','4','12','75s',''),
-  e('Remada curvada com mochila pesada','4','12','75s',''),
-  e('Remada unilateral apoiado na cadeira','3','12 por lado','60s',''),
-  e('Pullover com garrafa deitado no chão','3','12','60s',''),
-  e('Rosca com mochila','3','12','60s',''),
-  e('Rosca martelo com garrafas','3','12','45s','')]},
+  e('Puxada com elástico preso no alto','3','12','75s',''),
+  e('Remada curvada com mochila pesada','3','12','75s',''),
+  e('Remada unilateral apoiado na cadeira','2','12 por lado','60s',''),
+  e('Pullover com garrafa deitado no chão','2','12','60s',''),
+  e('Rosca com mochila','2','12','60s',''),
+  e('Rosca martelo com garrafas','2','12','45s','')]},
 
-F2LEG:{nome:'Pernas e Glúteos',foco:'Inferior completo',dur:55,tipo:'treino',cor:'a',
+F2LEG:{nome:'Pernas e Glúteos',foco:'Inferior completo',dur:50,tipo:'treino',cor:'a',
  nota:'Dia mais pesado da semana. Coma bem antes e beba água durante.',
  aquec:AQ_INF,alonga:ALONGA,
  gym:[e('Agachamento livre','4','10','90s',''),
-  e('Leg press 45°','4','12','75s',''),
+  e('Leg press 45°','3','12','75s',''),
   e('Cadeira extensora','3','12','60s',''),
-  e('Mesa flexora','3','12','60s',''),
-  e('Stiff com barra','3','10','75s','Sinta o alongamento atrás da coxa'),
-  e('Elevação pélvica com barra','3','12','60s',''),
-  e('Panturrilha em pé','4','15','40s','')],
+  e('Mesa flexora','2','12','60s',''),
+  e('Stiff com barra','2','10','75s','Sinta o alongamento atrás da coxa'),
+  e('Elevação pélvica com barra','2','12','60s',''),
+  e('Panturrilha em pé','2','15','40s','')],
  home:[e('Agachamento búlgaro (pé de trás no sofá)','4','10 por perna','90s','O exercício de perna mais eficiente sem academia'),
-  e('Agachamento sumô com mochila','4','15','75s','Pés bem abertos, pontas pra fora'),
+  e('Agachamento sumô com mochila','3','15','75s','Pés bem abertos, pontas pra fora'),
   e('Afundo caminhando','3','12 por perna','60s',''),
-  e('Stiff com mochila','3','12','60s',''),
-  e('Elevação pélvica no chão com peso no quadril','3','15','60s',''),
-  e('Cadeirinha isométrica na parede','3','40 seg','60s',''),
-  e('Panturrilha no degrau','4','20','40s','')]},
+  e('Stiff com mochila','2','12','60s',''),
+  e('Elevação pélvica no chão com peso no quadril','2','15','60s',''),
+  e('Cadeirinha isométrica na parede','2','40 seg','60s',''),
+  e('Panturrilha no degrau','2','20','40s','')]},
 
-F2LEGB:{nome:'Pernas B — Posterior e Glúteo',foco:'Inferior · posterior de coxa',dur:50,tipo:'treino',cor:'a',
+F2LEGB:{nome:'Pernas B — Posterior e Glúteo',foco:'Inferior · posterior de coxa',dur:45,tipo:'treino',cor:'a',
  nota:'Segundo dia de perna da semana, e isso é de propósito: treinar o mesmo grupo duas vezes por semana rende mais do que uma só. Aqui o foco é o que o agachamento não alcança — posterior de coxa, glúteo e uma perna por vez.',
  aquec:AQ_INF,alonga:ALONGA,
  gym:[e('Levantamento terra romeno com barra','4','8','90s','Desça até sentir a coxa atrás esticar, sem curvar a lombar'),
-  e('Agachamento búlgaro','4','10 por perna','75s',''),
-  e('Mesa flexora','4','12','60s',''),
-  e('Cadeira abdutora','3','15','45s','Glúteo médio — é ele que arredonda a lateral'),
-  e('Elevação pélvica com barra','4','12','60s',''),
-  e('Panturrilha sentado','4','15','40s',''),
-  e('Circuito de core: prancha + abdominal bicicleta','3','40 seg + 20','60s','Um atrás do outro')],
+  e('Agachamento búlgaro','3','10 por perna','75s',''),
+  e('Mesa flexora','3','12','60s',''),
+  e('Cadeira abdutora','2','15','45s','Glúteo médio — é ele que arredonda a lateral'),
+  e('Elevação pélvica com barra','2','12','60s',''),
+  e('Panturrilha sentado','2','15','40s',''),
+  e('Circuito de core: prancha + abdominal bicicleta','2','40 seg + 20','60s','Um atrás do outro')],
  home:[e('Stiff unilateral com mochila','4','10 por perna','90s','Uma perna só: o equilíbrio já cobra do glúteo'),
-  e('Agachamento búlgaro com mochila','4','12 por perna','75s',''),
-  e('Elevação pélvica unilateral','4','12 por lado','60s',''),
-  e('Abdução deitado com elástico','3','20 por lado','45s',''),
-  e('Bom-dia com mochila nas costas','3','15','60s','Movimento curto e controlado'),
-  e('Panturrilha unilateral no degrau','4','20','40s',''),
-  e('Circuito de core: prancha + abdominal bicicleta','3','40 seg + 20','60s','')]},
+  e('Agachamento búlgaro com mochila','3','12 por perna','75s',''),
+  e('Elevação pélvica unilateral','3','12 por lado','60s',''),
+  e('Abdução deitado com elástico','2','20 por lado','45s',''),
+  e('Bom-dia com mochila nas costas','2','15','60s','Movimento curto e controlado'),
+  e('Panturrilha unilateral no degrau','2','20','40s',''),
+  e('Circuito de core: prancha + abdominal bicicleta','2','40 seg + 20','60s','')]},
 
 F2UPB:{nome:'Superior Completo B',foco:'Superior · variação de ângulo',dur:50,tipo:'treino',cor:'a',
  nota:'Os mesmos grupos do Superior Completo, com exercícios diferentes. A variação muda o ângulo e o estímulo sem repetir o treino idêntico duas vezes na semana.',
@@ -1203,7 +1204,7 @@ F2HIIT:{nome:'Cardio HIIT e Core',foco:'Condicionamento e abdômen',dur:35,tipo:
   e('Superman (lombar)','3','15','30s','')]},
 
 /* ---------------- FASE 3 — intensidade ---------------- */
-F3PUSH:{nome:'Empurrar Pesado',foco:'Push · força e volume',dur:65,tipo:'treino',cor:'a',
+F3PUSH:{nome:'Empurrar Pesado',foco:'Push · força e volume',dur:60,tipo:'treino',cor:'a',
  nota:'Agora entram técnicas: drop-set e séries até a falha controlada. Aqueça com 2 séries leves antes da primeira série valendo.',
  aquec:AQ_SUP,alonga:ALONGA,
  gym:[e('Supino reto com barra','4','8','2 min','Suba 2,5 kg sempre que fechar as 4 séries'),
@@ -1221,79 +1222,79 @@ F3PUSH:{nome:'Empurrar Pesado',foco:'Push · força e volume',dur:65,tipo:'trein
   e('Tríceps francês com mochila','3','12','60s',''),
   e('Mergulho na cadeira com pés elevados','3','12','45s','')]},
 
-F3PULL:{nome:'Puxar Pesado',foco:'Pull · largura máxima',dur:65,tipo:'treino',cor:'a',
+F3PULL:{nome:'Puxar Pesado',foco:'Pull · largura máxima',dur:55,tipo:'treino',cor:'a',
  nota:'Se a barra fixa já sai fácil, adicione peso numa mochila. É o melhor exercício de dorsal que existe.',
  aquec:AQ_SUP,alonga:ALONGA,
  gym:[e('Barra fixa (com peso se precisar)','4','6 a 8','2 min',''),
-  e('Puxada pegada neutra','4','10','90s',''),
-  e('Remada curvada com barra','4','8','90s',''),
-  e('Remada cavalinho','3','10','75s',''),
-  e('Pullover na polia alta','3','12','60s',''),
-  e('Face pull','3','15','45s',''),
-  e('Rosca scott','3','10','60s',''),
-  e('Rosca martelo','3','12','45s','')],
+  e('Puxada pegada neutra','3','10','90s',''),
+  e('Remada curvada com barra','3','8','90s',''),
+  e('Remada cavalinho','2','10','75s',''),
+  e('Pullover na polia alta','2','12','60s',''),
+  e('Face pull','2','15','45s',''),
+  e('Rosca scott','2','10','60s',''),
+  e('Rosca martelo','2','12','45s','')],
  home:[e('Barra fixa com mochila','4','até faltar 1','2 min',''),
-  e('Puxada com elástico pesado','4','12','90s',''),
-  e('Remada curvada com mochila bem carregada','4','10','90s',''),
-  e('Remada unilateral','3','12 por lado','75s',''),
-  e('Pullover com mochila','3','12','60s',''),
-  e('Face pull com elástico','3','15','45s',''),
-  e('Rosca concentrada','3','12','60s',''),
-  e('Rosca martelo','3','12','45s','')]},
+  e('Puxada com elástico pesado','3','12','90s',''),
+  e('Remada curvada com mochila bem carregada','3','10','90s',''),
+  e('Remada unilateral','2','12 por lado','75s',''),
+  e('Pullover com mochila','2','12','60s',''),
+  e('Face pull com elástico','2','15','45s',''),
+  e('Rosca concentrada','2','12','60s',''),
+  e('Rosca martelo','2','12','45s','')]},
 
-F3LEG:{nome:'Pernas Pesado',foco:'Força de membro inferior',dur:65,tipo:'treino',cor:'a',
+F3LEG:{nome:'Pernas Pesado',foco:'Força de membro inferior',dur:50,tipo:'treino',cor:'a',
  nota:'Hidrate bem. Se sentir tontura, sente e respire — é normal em séries pesadas de perna.',
  aquec:AQ_INF,alonga:ALONGA,
- gym:[e('Agachamento livre','5','6','2 min','Série principal do treino'),
-  e('Leg press 45°','4','10','90s',''),
+ gym:[e('Agachamento livre','4','6','2 min','Série principal do treino'),
+  e('Leg press 45°','3','10','90s',''),
   e('Agachamento búlgaro','3','10 por perna','75s',''),
-  e('Mesa flexora','4','12','60s',''),
-  e('Stiff com barra','4','8','90s',''),
-  e('Elevação pélvica com carga','4','10','60s',''),
-  e('Panturrilha em pé','5','15','40s','')],
- home:[e('Agachamento búlgaro com mochila','5','10 por perna','2 min',''),
-  e('Agachamento com salto','4','12','90s',''),
-  e('Afundo caminhando com carga','4','14 por perna','75s',''),
-  e('Stiff unilateral','4','12 por perna','60s',''),
-  e('Elevação pélvica unilateral','4','12 por lado','60s',''),
-  e('Cadeirinha na parede','3','60 seg','60s',''),
-  e('Panturrilha unilateral no degrau','5','20 por perna','40s','')]},
+  e('Mesa flexora','2','12','60s',''),
+  e('Stiff com barra','2','8','90s',''),
+  e('Elevação pélvica com carga','2','10','60s',''),
+  e('Panturrilha em pé','2','15','40s','')],
+ home:[e('Agachamento búlgaro com mochila','4','10 por perna','2 min',''),
+  e('Agachamento com salto','3','12','90s',''),
+  e('Afundo caminhando com carga','3','14 por perna','75s',''),
+  e('Stiff unilateral','2','12 por perna','60s',''),
+  e('Elevação pélvica unilateral','2','12 por lado','60s',''),
+  e('Cadeirinha na parede','2','60 seg','60s',''),
+  e('Panturrilha unilateral no degrau','2','20 por perna','40s','')]},
 
-F3LEGB:{nome:'Pernas B — Posterior Pesado',foco:'Posterior de coxa e glúteo',dur:60,tipo:'treino',cor:'a',
+F3LEGB:{nome:'Pernas B — Posterior Pesado',foco:'Posterior de coxa e glúteo',dur:50,tipo:'treino',cor:'a',
  nota:'O agachamento cobre a frente da coxa. Este treino cobre o resto: terra romeno e flexora para o posterior, pélvica e abdutora para o glúteo.',
  aquec:AQ_INF,alonga:ALONGA,
  gym:[e('Levantamento terra romeno','4','8','2 min','Série principal do treino'),
-  e('Agachamento na máquina ou hack','4','10','90s',''),
-  e('Mesa flexora unilateral','4','12 por lado','60s',''),
-  e('Afundo com barra','3','10 por perna','75s',''),
-  e('Elevação pélvica com carga','4','10','60s',''),
-  e('Cadeira abdutora com drop-set','3','15 + drop','45s','Última série: solte metade da carga e vá até falhar'),
-  e('Panturrilha sentado','5','15','40s','')],
+  e('Agachamento na máquina ou hack','3','10','90s',''),
+  e('Mesa flexora unilateral','3','12 por lado','60s',''),
+  e('Afundo com barra','2','10 por perna','75s',''),
+  e('Elevação pélvica com carga','2','10','60s',''),
+  e('Cadeira abdutora com drop-set','2','15 + drop','45s','Última série: solte metade da carga e vá até falhar'),
+  e('Panturrilha sentado','2','15','40s','')],
  home:[e('Stiff unilateral com mochila','4','10 por perna','2 min',''),
-  e('Agachamento búlgaro com salto','4','8 por perna','90s',''),
+  e('Agachamento búlgaro com salto','3','8 por perna','90s',''),
   e('Flexão nórdica assistida','3','6','75s','Joelhos presos, desça devagar e empurre o chão para voltar'),
-  e('Afundo caminhando com carga','4','12 por perna','60s',''),
-  e('Elevação pélvica unilateral','4','15 por lado','60s',''),
-  e('Abdução com elástico','3','20 por lado','45s',''),
-  e('Panturrilha unilateral no degrau','5','20','40s','')]},
+  e('Afundo caminhando com carga','2','12 por perna','60s',''),
+  e('Elevação pélvica unilateral','2','15 por lado','60s',''),
+  e('Abdução com elástico','2','20 por lado','45s',''),
+  e('Panturrilha unilateral no degrau','2','20','40s','')]},
 
-F3UP:{nome:'Superior — Ombro e Dorsal',foco:'Dorsal e deltoide lateral',dur:55,tipo:'treino',cor:'p',
+F3UP:{nome:'Superior — Ombro e Dorsal',foco:'Dorsal e deltoide lateral',dur:40,tipo:'treino',cor:'p',
  nota:'Repetições mais altas em puxada aberta e elevação lateral, os dois movimentos que mais recrutam dorsal e deltoide lateral.',
  aquec:AQ_SUP,alonga:ALONGA,
- gym:[e('Puxada alta bem aberta','5','10','75s',''),
-  e('Remada aberta (pegada pronada)','4','12','60s','Cotovelo aberto pega a parte alta das costas'),
-  e('Crucifixo invertido','4','15','45s',''),
-  e('Elevação lateral','5','15','45s','Série 5 em drop-set'),
-  e('Desenvolvimento com halteres','4','10','75s',''),
-  e('Supino inclinado com halteres','3','10','60s','Segunda vez do peito na semana'),
-  e('Abdominal infra na paralela','3','15','45s','')],
- home:[e('Puxada com elástico, pegada aberta','5','12','75s',''),
-  e('Remada aberta com elástico','4','15','60s',''),
-  e('Crucifixo invertido com garrafas','4','15','45s',''),
-  e('Elevação lateral','5','15','45s','Última em drop'),
-  e('Desenvolvimento com mochila','4','12','75s',''),
-  e('Flexão com os pés elevados','3','12','60s','Segunda vez do peito na semana'),
-  e('Elevação de pernas suspenso ou no chão','3','15','45s','')]},
+ gym:[e('Puxada alta bem aberta','4','10','75s',''),
+  e('Remada aberta (pegada pronada)','3','12','60s','Cotovelo aberto pega a parte alta das costas'),
+  e('Crucifixo invertido','3','15','45s',''),
+  e('Elevação lateral','2','15','45s','Série 5 em drop-set'),
+  e('Desenvolvimento com halteres','2','10','75s',''),
+  e('Supino inclinado com halteres','2','10','60s','Segunda vez do peito na semana'),
+  e('Abdominal infra na paralela','2','15','45s','')],
+ home:[e('Puxada com elástico, pegada aberta','4','12','75s',''),
+  e('Remada aberta com elástico','3','15','60s',''),
+  e('Crucifixo invertido com garrafas','3','15','45s',''),
+  e('Elevação lateral','2','15','45s','Última em drop'),
+  e('Desenvolvimento com mochila','2','12','75s',''),
+  e('Flexão com os pés elevados','2','12','60s','Segunda vez do peito na semana'),
+  e('Elevação de pernas suspenso ou no chão','2','15','45s','')]},
 
 F3ARMS:{nome:'Braços e Core',foco:'Bíceps, tríceps e abdômen',dur:45,tipo:'treino',cor:'b',
  nota:'Dia mais curto. Faça em formato de bi-set: um exercício de bíceps seguido de um de tríceps, sem descanso no meio.',
@@ -1314,7 +1315,7 @@ F3ARMS:{nome:'Braços e Core',foco:'Bíceps, tríceps e abdômen',dur:45,tipo:'t
   e('Caminhada na rua','1','15 min','—','')]},
 
 /* ---------------- FASE 4 — especialização ---------------- */
-F4A:{nome:'Força — Superior',foco:'5×5 nos básicos',dur:60,tipo:'treino',cor:'a',
+F4A:{nome:'Força — Superior',foco:'5×5 nos básicos',dur:75,tipo:'treino',cor:'a',
  nota:'Bloco de força: poucas repetições, carga alta, descanso longo. Qualidade de execução acima de tudo.',
  aquec:AQ_SUP,alonga:ALONGA,
  gym:[e('Supino reto com barra','5','5','3 min','Carga em que a 5ª repetição sai difícil, mas limpa'),
@@ -1330,39 +1331,39 @@ F4A:{nome:'Força — Superior',foco:'5×5 nos básicos',dur:60,tipo:'treino',co
   e('Elevação lateral','3','15','45s',''),
   e('Prancha com carga','3','45 seg','45s','')]},
 
-F4B:{nome:'Força — Inferior',foco:'Agachamento e levantamento terra',dur:60,tipo:'treino',cor:'a',
+F4B:{nome:'Força — Inferior',foco:'Agachamento e levantamento terra',dur:55,tipo:'treino',cor:'a',
  nota:'Dois movimentos grandes e poucos acessórios. Aqueça com 3 séries progressivas antes da primeira valendo.',
  aquec:AQ_INF,alonga:ALONGA,
- gym:[e('Agachamento livre','5','5','3 min',''),
-  e('Levantamento terra','4','5','3 min','Coluna neutra do começo ao fim'),
+ gym:[e('Agachamento livre','4','5','3 min',''),
+  e('Levantamento terra','3','5','3 min','Coluna neutra do começo ao fim'),
   e('Leg press','3','10','90s',''),
-  e('Mesa flexora','3','12','60s',''),
-  e('Panturrilha em pé','4','12','45s',''),
-  e('Abdominal infra','3','15','45s','')],
- home:[e('Agachamento búlgaro com carga máxima','5','6 por perna','3 min',''),
-  e('Levantamento terra romeno unilateral com mochila','4','8 por perna','2,5 min',''),
+  e('Mesa flexora','2','12','60s',''),
+  e('Panturrilha em pé','2','12','45s',''),
+  e('Abdominal infra','2','15','45s','')],
+ home:[e('Agachamento búlgaro com carga máxima','4','6 por perna','3 min',''),
+  e('Levantamento terra romeno unilateral com mochila','3','8 por perna','2,5 min',''),
   e('Agachamento com salto','3','12','90s',''),
-  e('Ponte de glúteo unilateral','3','15 por lado','60s',''),
-  e('Panturrilha unilateral','4','15','45s',''),
-  e('Abdominal infra','3','15','45s','')]},
+  e('Ponte de glúteo unilateral','2','15 por lado','60s',''),
+  e('Panturrilha unilateral','2','15','45s',''),
+  e('Abdominal infra','2','15','45s','')]},
 
-F4C:{nome:'Hipertrofia — Puxar',foco:'Volume alto de costas',dur:60,tipo:'treino',cor:'p',
+F4C:{nome:'Hipertrofia — Puxar',foco:'Volume alto de costas',dur:40,tipo:'treino',cor:'p',
  nota:'Depois do bloco de força, volume alto com cargas moderadas. Foque em sentir o músculo.',
  aquec:AQ_SUP,alonga:ALONGA,
  gym:[e('Puxada aberta','4','12','60s',''),
-  e('Remada baixa','4','12','60s',''),
+  e('Remada baixa','3','12','60s',''),
   e('Remada unilateral','3','12 por lado','60s',''),
-  e('Pullover','3','15','45s',''),
-  e('Crucifixo invertido','4','15','45s',''),
-  e('Rosca alternada','4','12','45s',''),
-  e('Rosca martelo com drop','3','12 + drop','45s','')],
+  e('Pullover','2','15','45s',''),
+  e('Crucifixo invertido','2','15','45s',''),
+  e('Rosca alternada','2','12','45s',''),
+  e('Rosca martelo com drop','2','12 + drop','45s','')],
  home:[e('Puxada com elástico','4','15','60s',''),
-  e('Remada com mochila','4','15','60s',''),
+  e('Remada com mochila','3','15','60s',''),
   e('Remada unilateral','3','15 por lado','60s',''),
-  e('Pullover','3','15','45s',''),
-  e('Crucifixo invertido','4','15','45s',''),
-  e('Rosca alternada','4','12','45s',''),
-  e('Rosca martelo com drop','3','12 + drop','45s','')]},
+  e('Pullover','2','15','45s',''),
+  e('Crucifixo invertido','2','15','45s',''),
+  e('Rosca alternada','2','12','45s',''),
+  e('Rosca martelo com drop','2','12 + drop','45s','')]},
 
 F4D:{nome:'Hipertrofia — Empurrar',foco:'Volume alto de peito e ombro',dur:60,tipo:'treino',cor:'p',
  nota:'Repetições mais altas, descanso curto. O peito e o ombro respondem bem a esse estímulo depois do bloco de força.',
@@ -1382,21 +1383,21 @@ F4D:{nome:'Hipertrofia — Empurrar',foco:'Volume alto de peito e ombro',dur:60,
   e('Tríceps banco','4','15','45s',''),
   e('Mergulho entre duas cadeiras','3','12','60s','')]},
 
-F4E:{nome:'Pernas e Core',foco:'Volume de perna e abdômen',dur:55,tipo:'treino',cor:'p',
+F4E:{nome:'Pernas e Core',foco:'Volume de perna e abdômen',dur:40,tipo:'treino',cor:'p',
  nota:'Fecha a semana. Cintura firme e perna forte sustentam todo o resto.',
  aquec:AQ_INF,alonga:ALONGA,
  gym:[e('Agachamento búlgaro','4','12 por perna','75s',''),
-  e('Cadeira extensora com drop','4','15 + drop','60s',''),
-  e('Stiff','4','12','75s',''),
-  e('Elevação pélvica com carga','4','15','60s',''),
-  e('Panturrilha sentado','5','20','40s',''),
-  e('Circuito de core: prancha + bicicleta + canivete','3','40s + 20 + 15','60s','Um atrás do outro')],
+  e('Cadeira extensora com drop','3','15 + drop','60s',''),
+  e('Stiff','3','12','75s',''),
+  e('Elevação pélvica com carga','2','15','60s',''),
+  e('Panturrilha sentado','2','20','40s',''),
+  e('Circuito de core: prancha + bicicleta + canivete','2','40s + 20 + 15','60s','Um atrás do outro')],
  home:[e('Agachamento búlgaro com mochila','4','12 por perna','75s',''),
-  e('Agachamento sumô lento','4','20','60s',''),
-  e('Stiff com mochila','4','15','75s',''),
-  e('Elevação pélvica com carga','4','15','60s',''),
-  e('Panturrilha no degrau','5','20','40s',''),
-  e('Circuito de core: prancha + bicicleta + canivete','3','40s + 20 + 15','60s','')]},
+  e('Agachamento sumô lento','3','20','60s',''),
+  e('Stiff com mochila','3','15','75s',''),
+  e('Elevação pélvica com carga','2','15','60s',''),
+  e('Panturrilha no degrau','2','20','40s',''),
+  e('Circuito de core: prancha + bicicleta + canivete','2','40s + 20 + 15','60s','')]},
 
 /* ---------------- dias sem treino ---------------- */
 ATIVO:{nome:'Descanso Ativo',foco:'Recuperação em movimento',dur:30,tipo:'ativo',cor:'o',
@@ -1428,7 +1429,7 @@ OFF:{nome:'Descanso Total',foco:'O músculo cresce hoje',dur:0,tipo:'off',cor:'w
    treinos, quantas vezes cada região aparece e quantos dias de descanso
    existem são diferentes em cada uma. */
 const PHASES=[
- {id:1,nome:'Fase 1 — Base e Adaptação',ini:1,fim:90,
+ {id:1,nome:'Fase 1 — Base e Adaptação',ini:1,fim:91,
   reg:'2 a 3 séries · 12 a 15 repetições · carga leve · 60s de descanso',
   obj:'Aprender a execução, criar o hábito e condicionar tendões e articulações. Carga propositalmente baixa: termine cada série sentindo que faria mais 3. Os três treinos se cruzam de propósito, para que superior e inferior apareçam duas vezes na semana.',
   ciclos:{
@@ -1436,7 +1437,7 @@ const PHASES=[
    fem:  ['F1A','ATIVO','F1C','OFF','F1B','ATIVO','OFF'],
    andro:['F1A','ATIVO','F1B','OFF','F1C','ATIVO','OFF'],
    bem:  ['ATIVO','F1A','OFF','ATIVO','F1B','OFF','F1C']}},
- {id:2,nome:'Fase 2 — Construção',ini:91,fim:180,
+ {id:2,nome:'Fase 2 — Construção',ini:92,fim:182,
   reg:'3 a 4 séries · 8 a 12 repetições · carga moderada · 60 a 90s',
   obj:'Agora o corpo aguenta volume. Cinco sessões montadas de um jeito só: peito, costas, ombro e perna aparecem duas vezes por semana cada, porque essa frequência rende mais que treinar o grupo uma vez só. Progrida a carga toda semana que fechar todas as séries.',
   ciclos:{
@@ -1446,7 +1447,7 @@ const PHASES=[
       corpo recebe mais volume que a outra */
    andro:['F2UP','F2LEG','ATIVO','F2UPB','F2LEGB','ATIVO','OFF'],
    bem:  ['F2UP','F2LEG','ATIVO','OFF','F2UPB','F2LEGB','OFF']}},
- {id:3,nome:'Fase 3 — Intensidade',ini:181,fim:365,
+ {id:3,nome:'Fase 3 — Intensidade',ini:183,fim:364,
   reg:'4 a 5 séries · 6 a 12 repetições · carga alta · 60s a 2 min',
   obj:'Cinco treinos por semana com técnicas avançadas: drop-set, bi-set e séries até a falha controlada. A frequência de duas vezes por grupo continua, agora com carga alta. O treino de Braços e Core fica disponível para trocar em qualquer dia que você quiser encurtar.',
   ciclos:{
@@ -1454,7 +1455,7 @@ const PHASES=[
    fem:  ['F3LEG','F3UP','ATIVO','F3LEGB','F3PULL','F3PUSH','OFF'],
    andro:['F3PUSH','F3LEG','ATIVO','F3PULL','F3LEGB','ATIVO','OFF'],
    bem:  ['F2UP','F2LEG','ATIVO','OFF','F2UPB','F2LEGB','OFF']}},
- {id:4,nome:'Fase 4 — Especialização',ini:366,fim:99999,
+ {id:4,nome:'Fase 4 — Especialização',ini:365,fim:99999,
   reg:'Blocos alternados de força (5×5) e hipertrofia (4×12)',
   obj:'Periodização: dois dias de força pura nos movimentos grandes e três de volume. Os dias de força e os de volume se complementam, então cada grupo segue aparecendo duas vezes na semana. É o modelo que você pode repetir por anos, só trocando as cargas.',
   ciclos:{
@@ -3353,7 +3354,7 @@ RECIPES.push(
   'Deixe 5 minutos para a aveia hidratar.',
   'Faça os discos numa frigideira antiaderente em fogo baixo, 2 minutos de cada lado.',
   'Recheie com o queijo e orégano, dobre e deixe derreter.'],
- dica:'Clara de ovo em caixinha sai mais caro que ovo. Separe você mesma e guarde as gemas pra um bolo.'},
+ dica:'Clara de ovo em caixinha sai mais caro que ovo. Separe em casa e guarde as gemas pra um bolo.'},
 
 {id:'r200',nome:'Suco de acerola com água de coco',ref:['cafe','lanche1'],t:5,kcal:119,p:1,c:29,g:0,rende:'1 copo grande',
  ing:[i('Acerola',120,'acerola'),i('Água de coco',250,'agua de coco'),i('Mel',8,'mel')],
@@ -6240,31 +6241,25 @@ function prTopicos(){
   c+=prSem(sem);
   return prCartao('face','Cabelo',c);
  }});
+ /* A maquiagem saiu daqui e foi para a area de maquiagem, em Pele e
+    maquiagem, que e onde ela responde a pergunta que a pessoa estava
+    fazendo. Fica o atalho, para quem veio atras do preco. */
  if(M||F)L.push({id:'maq',n:'Maquiagem',ic:'sparkle',html:function(){
-  let c='';
-  if(F)c+='<p class="tiny" style="line-height:1.7">Estreitar o alto do rosto e o canto do maxilar, '+
-   'levantar a maçã do rosto, iluminar o meio. O corretivo entra antes de tudo, porque é ele que cobre '+
-   'a sombra da barba.</p>'+
-   '<div style="margin:13px 0 2px;color:var(--ink-2)">'+desenhoContornoFem()+'</div>'+
-   legenda([['#b06a86','escurecer'],['#9c5a74','abaixo da maçã'],['#ffe9c9','iluminar'],['#5b4030','sobrancelha']]);
-  if(M)c+=(F?'<hr class="sep">':'')+
-   '<p class="tiny" style="line-height:1.7">'+(F?'No outro sentido: quadrar':'Quadrar')+' o alto da '+
-   'testa, alargar a linha do maxilar, sobrancelha mais cheia e mais reta. Uma sombra fosca '+
-   'marrom-acinzentada faz os três.</p>'+
-   '<div style="margin:13px 0 2px;color:var(--ink-2)">'+desenhoContornoMasc()+'</div>'+
-   legenda([['#c2763f','escurecer a borda'],['#8a5a33','lateral do nariz'],['#6f4a2e','buço e queixo'],['#3f2a1c','sobrancelha']])+
-   '<p class="xtiny muted" style="line-height:1.65;margin-top:10px">Sombra de barba se faz com traço '+
-   'curto e falha no meio, nunca com contorno fechado: contorno fechado lê como desenho, não como pelo.</p>';
-  c+=prSem([
-   ['O básico é três coisas','Corretivo, rímel e gloss. Sombra com várias cores substitui blush e contorno e economiza três produtos.'],
-   ['Dá para pedir emprestado','Maquiagem é o item mais fácil de testar na casa de alguém antes de gastar.']
-  ]);
-  return prCartao('sparkle','Maquiagem: onde escurece e onde ilumina',c);
+  return prCartao('sparkle','Maquiagem',
+   '<p class="tiny" style="line-height:1.7">O desenho de onde escurece e onde ilumina, a lista de '+
+   'passos na ordem e o kit com os preços ficam todos na área de maquiagem, logo abaixo da rotina '+
+   'de pele.</p>'+
+   '<button class="btn gh bl sm" style="margin-top:12px" data-a="cuid-ir" data-v="aparencia">'+
+   ic('sparkle')+' Abrir a área de maquiagem</button>'+
+   prSem([
+    ['O básico é três coisas','Corretivo, rímel e gloss. Sombra com várias cores substitui blush e contorno e economiza três produtos.'],
+    ['Dá para pedir emprestado','Maquiagem é o item mais fácil de testar na casa de alguém antes de gastar.']
+   ]));
  }});
  L.push({id:'doc',n:'Documento',ic:'book',html:function(){
   return prCartao('book','Nome social no CPF',
    prLista([
-    ['É de graça e não precisa dos pais','A partir dos 16 anos você mesma pede. Não é retificação de registro: é o nome social no cadastro da Receita.',''],
+    ['É de graça e não precisa dos pais','A partir dos 16 anos o pedido é seu. Não é retificação de registro: é o nome social no cadastro da Receita.',''],
     ['Onde se faz','No gov.br, no serviço de incluir ou alterar nome social no CPF. Precisa de conta gov.br e de um documento com foto.',''],
     ['Quanto demora','Costuma sair em poucos dias úteis, e dá para acompanhar pelo próprio portal.',''],
     ['O que muda','O nome passa a aparecer em serviço público, banco e cadastro que puxam da Receita. O registro de nascimento não muda.','']
@@ -6552,10 +6547,15 @@ const DEF={
    vozAlvo:'masc',pele:'oleosa',horaTreino:'18:00',acordar:'07:00',dormir:'23:00',
    lembretes:['09:00','11:00','14:00','16:30','19:00','21:00'],ocultar:[],alarmes:[],notifica:false,
    viuOcultar:false,disfarce:'',diaCheio:false,avisosOff:[],nivel:'zero',limites:[],higMin:[],
-   corpoMeta:'',rampa:false,contador:'mes',hormAndro:'',pronome:'',identidade:'',senha:'',
+   corpoMeta:'',rampa:false,contador:'mes',hormAndro:'',pronome:'',identidade:'',localQuer:'',senha:'',
    pergunta:'',resposta:'',
    restricoes:[],alergias:[],semIng:[],ta:{}},
  dias:{},pesos:[],medidas:[],cargas:{},despensa:[],fotos:[],compras:[],recentes:[],favs:[],vozLog:[],
+ /* O que foi comprado, por mes: {'2026-11':['Ovo de galinha',...]}.
+    Por mes e nao por dia porque compra de mercado e mensal na maior
+    parte das casas, e porque o que interessa aqui e o padrao, nao a
+    data. Chave nova: quem ja usava o app recebe {} do DEF. */
+ mes:{},
  salvos:[],trocas:{},ficha:{},externo:{ativo:false,fonte:'',treino:{},dieta:[]},th:{freq:14,hist:[]},
  ciclo:{regras:[],sintomas:{}},meds:[],notas:[],higMeus:[],exames:[],
  /* A semana fixa: o que já está ocupado, por dia da semana (0 = domingo).
@@ -6570,7 +6570,8 @@ const DEF={
  disf:{notas:[],lista:[],calc:''},
  ui:{tab:'inicio',sub:{treino:'hoje',nutri:'diario',prog:'peso',cuidados:'corpo',perfil:null},
    calMes:null,diaSel:null,tema:'auto',filtroRef:'todas',cardapio:null,skinTipo:null,
-   cienciaV:'fatos',fatoArea:'',prArea:'',exG:'',exEq:'',exQ:'',calSaude:null,guiaAberto:'',dobras:[],refTudo:false}
+   cienciaV:'fatos',fatoArea:'',prArea:'',exG:'',exEq:'',exQ:'',bebTudo:false,calSaude:null,guiaAberto:'',dobras:[],refTudo:false,
+   mesCh:null,mesG:null,mesQ:''}
 };
 /* Medidas caseiras dos alimentos mais registrados, para não depender da balança.
    [rótulo, gramas equivalentes] */
@@ -6772,10 +6773,47 @@ function agoraMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
 function hm2min(h){const[a,b]=String(h).split(':').map(Number);return a*60+(b||0)}
 function yt(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q)}
 /* limpa o nome do exercício para virar uma busca útil no YouTube */
+/* O equipamento que o catalogo guarda para cada exercicio, para a busca
+   de video saber em que cenario procurar. Fica numa funcao e nao numa
+   tabela montada no carregamento porque o CATALOGO e declarado depois.
+   O cache evita varrer 504 itens a cada toque. */
+let _eqCache=null;
+function eqDe(nome){
+ if(!_eqCache){_eqCache={};
+  try{CATALOGO.forEach(function(e){_eqCache[nrm(e[0])]=e[2]})}catch(e){}
+ }
+ return _eqCache[nrm(nome)]||'';
+}
+/* O cenario da busca. Antes a busca era igual para todo mundo, e quem
+   treina em casa recebia video de academia, com maquina que nao tem.
+   Manda o equipamento do exercicio quando o catalogo sabe; senao, o
+   lugar onde a pessoa treina. */
+function cenaDe(nome){
+ const eq=eqDe(nome);
+ if(eq==='corpo')return 'em casa sem equipamento';
+ if(eq==='elastico')return 'com elástico em casa';
+ if(eq==='halter')return 'com halteres';
+ if(eq==='kettle')return 'com kettlebell';
+ if(eq==='barra')return 'com barra';
+ if(eq==='maquina'||eq==='polia')return 'na academia';
+ if(eq==='banco')return 'em casa com banco ou sofá';
+ const L=S.perfil.local;
+ if(L==='cal')return 'calistenia';
+ if(L==='casa')return 'em casa';
+ if(L==='academia')return 'na academia';
+ return '';
+}
 function exQuery(n){
  const base=String(n).replace(/\s*\([^)]*\)/g,'').replace(/\s*—.*$/,'')
   .replace(/\s+ou\s+.*$/i,'').replace(/[:,].*$/,'').trim();
- return base+' execução correta técnica';
+ let cena=cenaDe(n);
+ /* Se o nome ja diz o equipamento, repetir sO polui a busca:
+    "Supino com barra com barra". */
+ const nb=nrm(base);
+ ['barra','halter','kettlebell','elástico','banco'].forEach(function(t){
+  if(cena&&nrm(cena).indexOf(nrm(t))>=0&&nb.indexOf(nrm(t))>=0)cena='';
+ });
+ return base+(cena?' '+cena:'')+' execução correta técnica';
 }
 
 function dia(d){d=d||hoje();
@@ -7081,6 +7119,11 @@ function sessaoDe(d){
    idx:parseYmd(d||hoje()).getDay(),semana:Math.max(1,Math.floor((Math.max(n,1)-1)/7)+1),externo:true};
  }
  if(n<1)return{n,fase:PHASES[0],key:null,s:null,idx:0,semana:0};
+ /* As fases terminam em multiplo de 7 (91, 182, 364) de proposito: o
+    indice do ciclo e (n - inicio da fase) % 7, entao fase que vira no
+    meio da semana reinicia o ciclo no meio da semana. Com 90 dias, a
+    virada da fase 2 para a 3 empilhava TRES dias de perna numa semana
+    so: 50 series, contra 32 da semana anterior e 34 da seguinte. */
  const fase=faseDe(n),idx=(n-fase.ini)%7,key=cicloDa(fase)[idx];
  const semana=Math.floor((n-1)/7)+1;
  /* Treino escolhido na mão para este dia ganha do ciclo. É o que permite
@@ -7252,7 +7295,19 @@ function metas(d){
  if(imcDe(peso)<18.5&&kcal<gasto)kcal=Math.round(gasto/10)*10;
  /* Proteína: meta-análises colocam o ponto de virada perto de 1,6 g/kg para
     quem treina. Em déficit calórico sobe, porque protege a massa magra. */
- let prot=Math.round(peso*(dir==='perder'?2.2:1.8));
+ /* Proteina nao sai do peso total quando o IMC e alto. Uma pessoa de
+    120 kg e 1,90 m recebia 264 g por dia, que nenhuma diretriz pede e
+    quase ninguem alcanca comendo — meta que se falha todo dia nao e
+    meta, e frustracao diaria. Tecido adiposo nao demanda proteina como
+    massa magra, entao a conta usa no maximo o peso que daria IMC 27
+    para a altura dela. Abaixo disso, nada muda.
+    O fator em si (1,8 normal, 2,2 em deficit) fica acima do ponto de
+    1,6 g/kg que a meta-analise de Morton achou para ganho de massa:
+    isso e proposital, porque em deficit a proteina mais alta protege a
+    massa magra, e esta e a situacao de quem usa bloqueador. */
+ const altM=(p.altura||170)/100;
+ const pesoProt=Math.min(peso,27*altM*altM);
+ let prot=Math.round(pesoProt*(dir==='perder'?2.2:1.8));
  let gord=Math.round(peso*.9);
  let carb=Math.max(40,Math.round((kcal-prot*4-gord*9)/4));
  const treinou=((sessaoDe(d||hoje()).s||{}).tipo==='treino');
@@ -7436,14 +7491,17 @@ function addItem(d,k,item,silencio){
  save('dia',d);save('base');
  if(!silencio){render();toast('Registrado em '+MEALS.find(m=>m.k===k).n)}
 }
-function pontuar(r){
- const des=S.despensa.map(nrm).filter(Boolean);
+/* A pontuacao agora aceita qualquer lista de ingredientes, nao so a
+   despensa: a lista do mes usa a mesma conta com outra lista. */
+function pontuarCom(r,lista){
+ const des=(lista||[]).map(nrm).filter(Boolean);
  if(!des.length)return null;
  let tem=0;const faltantes=[];
  r.ing.forEach(ing=>{const k=nrm(ing.k),nm=nrm(ing.n);
   if(des.some(d=>k.includes(d)||d.includes(k)||nm.includes(d)))tem++;else faltantes.push(ing.n)});
  return{tem,falta:r.ing.length-tem,pct:Math.round(tem/r.ing.length*100),faltantes};
 }
+function pontuar(r){return pontuarCom(r,S.despensa)}
 /* Qual refeição cai antes e qual cai depois do treino de hoje. Usa a hora
    de treino do perfil; sem ela, não dá para saber e o app não inventa. */
 function refeicoesDoTreino(d){
@@ -7671,6 +7729,71 @@ function sheet(titulo,html,sub){
   (primeiro||cx).focus({preventScroll:true});
  }
 }
+/* ---------------------------------------------------------------------
+   TROCAR UM PEDAÇO DA FOLHA, EM VEZ DA FOLHA INTEIRA
+   Vários controles de dentro das folhas chamavam de novo a função que
+   abriu a folha, só para mostrar o que mudou. Como sheet() reescreve o
+   #modalRoot inteiro, a folha renascia: a animação de entrada rodava
+   outra vez (.ovl fade, .sheet slide), a rolagem voltava ao topo e o
+   foco se perdia. Medido: em Meu mínimo, com 18 itens, marcar um item lá
+   embaixo jogava a folha 1338px para cima — e aí a pessoa tinha de rolar
+   tudo de novo para mexer no item seguinte.
+
+   Agora o corpo dessas folhas mora numa div com id, e o controle troca
+   só essa div. Isto guarda a rolagem da folha e quem estava focado, e
+   devolve os dois depois.
+
+   O foco é reencontrado pelo id, quando tem, e senão pelo par data-a +
+   data-*, que é como os botões da folha se identificam: o botão clicado
+   é jogado fora junto com o pedaço, e o que aparece no lugar é outro
+   elemento com os mesmos dados. */
+const FOLHA_DADOS=['id','v','k','d','w','m','n','pref'];
+function folhaChave(a){
+ if(!a)return null;
+ if(a.id)return{id:a.id};
+ if(!a.dataset||!a.dataset.a)return null;
+ const c={a:a.dataset.a,dd:{}};
+ FOLHA_DADOS.forEach(function(x){c.dd[x]=a.dataset[x]||''});
+ return c;
+}
+function folhaAchar(raiz,c){
+ if(!c)return null;
+ if(c.id)return document.getElementById(c.id);
+ /* os data-a do app são sempre palavras simples, então dá para montar o
+    seletor com ele sem risco de quebrar */
+ const l=raiz.querySelectorAll('[data-a="'+c.a+'"]');
+ for(let i=0;i<l.length;i++){
+  let bate=true;
+  FOLHA_DADOS.forEach(function(x){if((l[i].dataset[x]||'')!==c.dd[x])bate=false});
+  if(bate)return l[i];
+ }
+ return null;
+}
+function folhaTroca(idPedaco,html){
+ const no=document.getElementById(idPedaco);
+ if(!no)return false;
+ const cx=$('#sheetBox');
+ const rola=cx?cx.scrollTop:0;
+ const a=document.activeElement;
+ const c=(a&&no.contains(a))?folhaChave(a):null;
+ let ini=null,fim=null;
+ /* selectionStart não existe em todo tipo de campo: em number ele estoura */
+ if(c&&a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'))try{ini=a.selectionStart;fim=a.selectionEnd}catch(e){}
+ no.innerHTML=html;
+ const n2=folhaAchar(no,c);
+ if(n2){
+  try{n2.focus({preventScroll:true})}catch(e){n2.focus()}
+  if(ini!==null&&n2.setSelectionRange)try{n2.setSelectionRange(ini,fim)}catch(e){}
+ }
+ if(cx&&cx.scrollTop!==rola)cx.scrollTop=rola;
+ return true;
+}
+/* O subtítulo fica no cabeçalho da folha, fora do corpo: onde ele muda
+   junto com o conteúdo, é esta linha que o acompanha. */
+function folhaSub(txt){
+ const e=document.querySelector('#sheetBox .sh-h .xtiny');
+ if(e)e.textContent=txt;
+}
 function closeSheet(){
  if(typeof pararCamera==='function')pararCamera();
  if(typeof pararMedidor==='function')pararMedidor();
@@ -7725,7 +7848,21 @@ function vazio(icone,txt){return '<div class="empty">'+ic(icone)+esc(txt)+'</div
    guardada, então o que você abre continua aberto na próxima vez.
    ===================================================================== */
 function dobrado(id){return (S.ui.dobras||[]).indexOf(id)>=0}
+/* Blocos que NAO somem, por mais que a pessoa clique em "ja li":
+   alergia, seguranca vocal, o que fazer quando deu errado, alcool, os
+   ingredientes que ela nao come, o aviso do que exige receita, hormonio
+   e exame de osso. Limpar a tela escondendo esses seria tirar da frente
+   justamente o que protege alguem. O resto e informacao, e informacao
+   pode sair da frente depois de lida. */
+const SEM_SUMIR=['voz:seguranca','voz:cirurgia','ap:socorro','nutri:alergia','nutri:seming',
+ 'pele:antes','beb:alcool','ciclo:horm','exames:osso'];
+function podeSumir(id){return SEM_SUMIR.indexOf(id)<0}
+/* Texto de apoio some de vez quando a pessoa diz que leu. Usa a mesma
+   lista avisosOff dos avisos, entao o botao de trazer tudo de volta,
+   que ja existe no Perfil, vale para estes tambem. O app vai ficando
+   mais limpo conforme ela usa, e nada se perde. */
 function dobra(id,titulo,icone,resumo,html){
+ if(avisoOff(id)&&podeSumir(id))return '';
  const on=dobrado(id);
  return '<div class="dobra'+(on?' on':'')+'">'+
   '<button class="dh" data-a="dobra" data-id="'+esc(id)+'" aria-expanded="'+(on?'true':'false')+'">'+
@@ -7733,7 +7870,11 @@ function dobra(id,titulo,icone,resumo,html){
    '<span class="dt">'+esc(titulo)+'</span>'+
    (resumo?'<span class="dr">'+esc(resumo)+'</span>':'')+'</span>'+
    '<svg class="ic seta" aria-hidden="true"><use href="#i-right"/></svg></button>'+
-  (on?'<div class="db">'+html()+'</div>':'')+
+  (on?'<div class="db">'+html()+
+   (podeSumir(id)
+    ?'<button class="btn gh bl xs" style="margin-top:10px" data-a="aviso-off" '+
+     'data-id="'+esc(id)+'">'+ic('check')+' Já li, pode sumir</button>'
+    :'')+'</div>':'')+
  '</div>';
 }
 
@@ -8691,9 +8832,49 @@ const MOV_MAP=[
     'abdominal', e perdia a bicicleta junto. */
  ['cardio',['bicicleta ou caminhada','bicicleta ergométrica','bicicleta na rua']],
  ['ponte',['coice de glúteo']],
+ /* ------------------------------------------------------------------
+    Roteamento dos que caiam no balde 'geral'. Vem cedo na lista, antes
+    dos tokens genericos, e cada token foi escolhido para bater em um
+    nome so: o mapa inteiro dos 504 foi comparado antes e depois, e
+    nenhum exercicio que ja tinha movimento trocou de lugar.
+    ------------------------------------------------------------------ */
+ ['abdutora',['clamshell']],
+ ['adutora',['adutora','adução','copenhagen']],
+ ['lombar',['extensão lombar','hiperextensão','extensão de tronco','banco romano']],
+ /* Dobradica de quadril: bom dia, swing e clean sao o mesmo padrao do
+    stiff, e a tecnica do stiff e a que serve para os tres. */
+ ['stiff',['bom dia','swing','clean com kettlebell']],
+ /* Ponte e hip thrust sao o mesmo exercicio com nomes diferentes. */
+ /* 'elevacao de quadril' sozinho roubava "Prancha lateral com elevacao
+    de quadril" e "Abdominal infra com elevacao de quadril", que sao
+    core. O token segue ate onde os nomes se separam. */
+ ['ponte',['hip thrust','extensão de quadril','elevação de quadril com','frog pump']],
+ ['afundo',['subida no banco','subida lateral no banco','step-up']],
+ ['agachamento',['sissy']],
+ ['extensora',['extensão de joelho','elevação de perna estendida']],
+ ['panturrilha',['elevação de calcanhar']],
+ ['crucifixoinv',['elevação em y','elevação em t','elevação em w']],
+ ['desenvolvimento',['push press']],
+ ['prancha',['bird dog']],
+ /* Este vem antes do token de abdominal de propósito: 'Rotação de
+    tronco deitada' é Mobilidade no catálogo, e 'rotação de tronco' é
+    token de abdominal. O primeiro que bate ganha, então o mais
+    específico tem de vir primeiro. */
+ ['along',['com bastão','rotação de tronco deitada']],
+ ['cardio',['pular corda','joelho alto','chute no bumbum','shadow boxing','dança livre',
+  'natação','hidroginástica','subir escada','subir e descer escada','escada ou stepper',
+  'elíptico','remo ergômetro','tiros de','circuito de corpo inteiro','marcha no lugar']],
  ['stiff',['flexão nórdica','flexão de joelho','curl de perna']],
  ['prancha',['prancha']],
- ['abdominal',['abdominal','canivete','hollow','bicicleta','elevação de pernas','superman','l-sit','core','toque no ombro']],
+ /* Os nomes depois de 'toque no ombro' são os que caíam na orientação
+    geral por não bater com token nenhum. Todos são core, e a ficha do
+    abdominal — lombar no chão, enrolar a coluna, descer devagar — é a
+    técnica deles. Conferido um por um: cada token destes bate SÓ em
+    exercício que estava no balde, e o mapa dos 504 foi comparado antes
+    e depois para garantir que nenhum trocou de lugar. */
+ ['abdominal',['abdominal','canivete','hollow','bicicleta','elevação de pernas','superman','l-sit','core','toque no ombro',
+  'dead bug','rotação russa','wood chop','rotação de tronco','escalador','ab wheel',
+  'toque no calcanhar','sit-up','elevação de tronco','marcha deitada','toe tap']],
  ['mergulho',['mergulho','paralela','dips']],
  ['encolhimento',['encolhimento','shrug','trapézio']],
  ['crucifixoinv',['face pull','crucifixo invertido','crucifixo inverso','posterior de ombro']],
@@ -8702,7 +8883,11 @@ const MOV_MAP=[
  ['flexora',['flexora']],
  ['legpress',['leg press','leg-press']],
  ['pallof',['pallof','anti-rotação','antirrotação']],
- ['serratil',['serrátil','escapular push','push-up plus']],
+ /* 'flexão plus' é o nome que o app usa para o push-up plus, e era o
+    que faltava: sem ele o único exercício de serrátil do catálogo ia
+    para 'puxada', porque 'escapular' contém 'scapular'. Precisa ficar
+    antes de puxada e de flexão na lista, e fica. */
+ ['serratil',['serrátil','escapular push','push-up plus','flexão plus']],
  ['remada',['remada','australiana','pullover','cavalinho']],
  ['puxada',['puxada','barra fixa','chin-up','scapular','dead hang','front lever','pendurar']],
  ['supino',['supino','crucifixo','peck']],
@@ -8717,7 +8902,12 @@ const MOV_MAP=[
  ['panturrilha',['panturrilha']],
  ['agachamento',['agachamento','leg press','extensora','cadeirinha','pistol','sumô','goblet']],
  ['cardio',['caminhada','corrida','hiit','burpee','polichinelo','bike','esteira','skater','mountain','salto','explosiva']],
- ['along',['alongamento','mobilidade','gato','rotação','circundução','postura','respiração','elástico — rotação']]
+ /* Rotacao externa e interna com elastico sao FORTALECIMENTO do manguito
+    rotador, em repeticao — nao alongamento. Estavam na lista do 'along',
+    e com isso a ficha mandava "segure a posicao por 30 segundos", que e
+    instrucao de alongar. Vem antes para ganhar o desempate. */
+ ['rotador',['rotação externa','rotação interna','elástico — rotação','manguito']],
+ ['along',['alongamento','mobilidade','gato','circundução','postura','respiração']]
 ];
 /* ---------- movimentos acrescentados depois ----------
    Os oito que faltavam, escolhidos pelo que muda a leitura do corpo:
@@ -8747,6 +8937,47 @@ Object.assign(MOV,{
   erros:['Levantar o quadril para ganhar amplitude',
    'Amplitude curta, parando no meio do caminho',
    'Rolo na altura errada, pressionando a panturrilha']},
+ /* O que aparece quando a tabela de palavras nao conhece o exercicio.
+    Antes disso existir, o padrao era 'along', e o app mandava segurar
+    30 segundos num hip thrust. Aqui o texto e verdadeiro para qualquer
+    exercicio de forca, e a primeira linha avisa que e geral. */
+ /* Adutores e extensao lombar sao os dois unicos grupos que sobravam
+    sem movimento proprio, e nenhum outro movimento do app cobre a
+    tecnica deles: adutor nao e abdutor, e extensao lombar nao e stiff. */
+ adutora:{n:'Adutores, a parte interna da coxa',m:'Adutores da coxa',
+  passos:['Na cadeira adutora: coluna apoiada no encosto, joelhos por dentro dos apoios.',
+   'Ajuste a abertura inicial até sentir um alongamento leve, nunca até o limite — a máquina abre bem mais do que a virilha aguenta.',
+   'Feche as pernas em 1 ou 2 segundos apertando a parte interna da coxa, e deixe abrir de volta em 3 segundos.',
+   'Sem máquina: de lado no chão, a perna de baixo estendida à frente da de cima, levante ela alguns centímetros.'],
+  erros:['Abrir no máximo da máquina antes de aquecer','Jogar o tronco para a frente para ajudar a fechar',
+   'Soltar a volta de uma vez, que é onde a virilha costuma estirar']},
+ lombar:{n:'Extensão lombar',m:'Lombar, glúteo e posterior de coxa',
+  passos:['No banco romano o apoio fica logo abaixo do osso do quadril, não na barriga: alto demais e a coluna faz o movimento sozinha.',
+   'Braços cruzados no peito, desça em 3 segundos até sentir o posterior da coxa esticar.',
+   'Suba até o tronco ficar alinhado com as pernas, e pare ali.',
+   'No chão, sem banco: de barriga para baixo, levante peito e pernas alguns centímetros e segure 2 segundos.'],
+  erros:['Subir além da linha do corpo, jogando a lombar para trás','Pegar impulso para sair do fundo',
+   'Pôr carga no peito antes de fazer o movimento limpo sem peso nenhum']},
+ geral:{n:'Orientação geral',m:'Vale para qualquer exercício de força',
+  passos:['Esta é uma orientação geral: o app ainda não tem a técnica específica deste exercício.',
+   'Comece com carga leve e veja o movimento inteiro antes de pensar em peso.',
+   'Desça devagar, em uns 2 segundos. A fase de descida é onde o músculo mais trabalha.',
+   'Não trave a respiração: solte o ar na parte mais pesada.',
+   'Pare a série quando a técnica piorar, não quando doer.'],
+  erros:['Pôr carga antes de o movimento sair redondo',
+   'Soltar o peso na descida em vez de controlar',
+   'Prender a respiração até o fim da série',
+   'Continuar depois que a postura quebrou']},
+ rotador:{n:'Rotação externa e interna com elástico',m:'Manguito rotador — o que segura o ombro no lugar',
+  passos:['Cotovelo colado no tronco, dobrado a 90 graus, antebraço apontando para a frente.',
+   'Gire o antebraço PARA FORA mantendo o cotovelo grudado no corpo. Quem gira é o ombro, não o braço inteiro.',
+   'Amplitude curta: o ganho está no controle, não em ir longe.',
+   'Volte devagar, segurando a tração do elástico. A volta vale tanto quanto a ida.',
+   'De 12 a 15 repetições, com elástico leve. Isto é fortalecimento, não alongamento: não é para segurar parado.'],
+  erros:['Afastar o cotovelo do corpo — aí quem trabalha é o ombro todo, não o manguito',
+   'Elástico pesado demais: o corpo compensa girando o tronco',
+   'Soltar na volta em vez de controlar',
+   'Tratar como alongamento e segurar parado']},
  crucifixoinv:{n:'Crucifixo inverso e face pull',m:'Posterior do ombro e parte alta das costas — postura',
   passos:['Com halteres: tronco inclinado para a frente, braços soltos, cotovelo levemente dobrado.',
    'Abra os braços para o lado pensando em juntar as escápulas, não em levantar o peso.',
@@ -8792,7 +9023,10 @@ Object.keys(MOV).forEach(k=>{MOV[k].k=k});
 function movDe(nome){
  const n=nrm(nome);
  for(const[k,ks]of MOV_MAP)if(ks.some(x=>n.includes(nrm(x))))return k==='__none__'?null:MOV[k];
- return MOV.along;
+ /* Padrao: orientacao geral, nao alongamento. Chamar de alongamento o
+    que o app nao reconhece fazia a ficha mandar segurar 30 segundos em
+    exercicio de forca — 73 deles. */
+ return MOV.geral;
 }
 /* Vídeos de execução por movimento, tocados dentro da própria página. */
 const EXVID_NOVOS={
@@ -8804,6 +9038,16 @@ const EXVID_NOVOS={
   ['Face Pull: análise cinesiológica além da receita pronta','isFRYP0vk8Y']],
  encolhimento:[['COMO FAZER ENCOLHIMENTO POR TRÁS BARRA - EXERCÍCIO TRAPÉZIO','S5ZgwO21sw8']],
  pallof:[['Pallof Press','nFspBRHke4w']],
+ /* Conferidos um a um pelo oembed do YouTube: cada id respondeu 200 com
+    o titulo e o canal escritos aqui. Nenhum veio de memoria. */
+ rotador:[['Rotação externa e interna com elástico','f5pY5ab7Z5Q'],
+  ['MANGUITO ROTADOR - ROTAÇÃO EXTERNA OMBROS INCLINADO. COMO FAZER CERTO','ihuqIrqPM0U'],
+  ['ROTAÇÃO EXTERNA OMBROS UNILATERAL - MANGUITO ROTADOR - COMO FAZER CERTO','2-RjRmkZpKw']],
+ adutora:[['Cadeira Adutora na academia - Como ajustar o aparelho e fazer Certo?','FvWoJW4qZQ0'],
+  ['Cadeira Adutora - Como fazer e postura correta','goQVyEGMYMM']],
+ lombar:[['Como Fazer EXTENSÃO LOMBAR NO BANCO ROMANO - Passo a Passo na Academia','hfFVbXJ5UvQ'],
+  ['Hiperextensão Lombar no Banco Romano - Série Execução Perfeita','6Bg5woPBEA8'],
+  ['Hiperextensão no Banco Romano - Para Eliminar Dores no Lombar','84NwE5NSg2E']],
  serratil:[['A importante função do Serrátil Anterior','egJMgz7cTgY']],
  legpress:[['Leg. press - erros e acertos.','wvAefAG_XxI']]
 };
@@ -8824,7 +9068,8 @@ const EXVID={
   ['Sua primeira barra fixa: guia completo para iniciantes','AXvU8AIIWzc'],
   ['8 exercícios de barra fixa para iniciantes (progressão)','7TXkDmQin-M']],
  remada:[['Remada curvada com barra: execução técnica padrão','KLIZ0rPxKrM'],
-  ['Nunca mais erre a remada curvada','HpvaOR4H5Hg'],
+  /* o anterior virou privado (401 no oembed) */
+  ['REMADA CURVADA COM BARRA - APRENDA COMO FAZER CORRETAMENTE','s4jeKLRghTM'],
   ['Remada curvada: como fazer certo','7Vd-_N8ps30']],
  desenvolvimento:[['Como fazer o desenvolvimento com halteres','eufDL9MmF8A'],
   ['Desenvolvimento com halteres sentado: detalhes da execução','IDOZyXHq7aI'],
@@ -8833,7 +9078,8 @@ const EXVID={
   ['Pare de fazer elevação lateral assim','Q1uUndDSj8M'],
   ['Como fazer a elevação lateral com halteres','gURBTU9VSJg']],
  rosca:[['Como fazer rosca direta: evite esses erros','AdIAdYVZ4Nw'],
-  ['3 erros em uma rosca direta','OZ7cQ5NajKs'],
+  /* o anterior virou privado (401 no oembed) */
+  ['Corrija esse ERRO comum na ROSCA DIRETA','LZXzJSwiWBM'],
   ['Rosca direta sem erro: ative o bíceps de verdade','hXIDqCxgaaQ']],
  triceps:[['Tríceps na polia alta com corda: execução e postura','7le1JRUUagM'],
   ['Tríceps na polia alta (pulley): execução correta','gPJo1ZDGiS4']],
@@ -8928,16 +9174,39 @@ function sheetTrocarEx(nome){
    });
   });
  });
+ /* O catálogo tem 504 e o plano tem 105. Antes esta tela só olhava o
+    plano, então a variedade do catálogo servia para navegar e parava
+    aí. Agora entra também o resto, filtrado pelo que esta pessoa pode:
+    limitação marcada tira, e quem treina em casa não recebe máquina. */
+ const doCat=[];
+ try{
+  const L=S.perfil.local;
+  CATALOGO.forEach(function(e){
+   const n2=e[0],eq=e[2];
+   if(n2===nome||vistos[n2])return;
+   if(grupoDe(n2)!==g)return;
+   if(exBloqueado(n2))return;
+   if(L==='casa'&&EX_CASA.indexOf(eq)<0)return;
+   if(L==='cal'&&eq!=='corpo')return;
+   vistos[n2]=1;doCat.push(n2);
+  });
+ }catch(e){}
+ const bt=function(o){return '<button class="ex" data-a="trocar-ok" data-n="'+esc(nome)+'" '+
+  'data-v="'+esc(o)+'"><div class="nm" style="font-size:13.5px">'+esc(o)+'</div></button>'};
  const atual=S.trocas[nome];
  sheet('Trocar exercício',
   '<p class="tiny muted" style="margin-bottom:12px">No lugar de <b>'+esc(nome)+'</b>, escolha outro de '+
   esc(g.toLowerCase())+'. As séries e repetições continuam as mesmas, e a troca vale para os próximos treinos também.</p>'+
   (atual?'<p class="tiny" style="margin-bottom:11px">Hoje está trocado por <b>'+esc(atual)+'</b>. '+
    '<button class="btn gh xs" data-a="destrocar" data-n="'+esc(nome)+'">desfazer troca</button></p>':'')+
-  '<div class="stack" style="gap:7px">'+(opcoes.length?opcoes.sort().map(o=>
-   '<button class="ex" data-a="trocar-ok" data-n="'+esc(nome)+'" data-v="'+esc(o)+'">'+
-   '<div class="nm" style="font-size:13.5px">'+esc(o)+'</div></button>').join('')
-   :vazio('dumb','Não encontrei outro exercício do mesmo grupo.'))+'</div>',
+  (opcoes.length?'<div class="lbl" style="margin-bottom:7px">Do seu plano</div>'+
+   '<div class="stack" style="gap:7px">'+opcoes.sort().map(bt).join('')+'</div>':'')+
+  (doCat.length?'<div class="lbl" style="margin:14px 0 7px">Do catálogo '+
+   '<span class="tag n">'+doCat.length+'</span></div>'+
+   '<p class="xtiny muted" style="line-height:1.6;margin-bottom:8px">Mesmo grupo, já sem o que '+
+   'sua limitação tira e sem o que você não tem onde treina.</p>'+
+   '<div class="stack" style="gap:7px">'+doCat.sort().map(bt).join('')+'</div>':'')+
+  (!opcoes.length&&!doCat.length?vazio('dumb','Não encontrei outro exercício do mesmo grupo que caiba no seu caso.'):''),
   g);
 }
 function sheetMov(k){
@@ -9790,6 +10059,51 @@ function exCabe(eq,lugar){
  if(lugar==='casa')return EX_CASA.indexOf(eq)>=0;
  return true;
 }
+/* ---------------------------------------------------------------------
+   DIGITAR SEM A TELA PULAR
+   As buscas redesenham a seção inteira a cada tecla, e a seção inclui o
+   próprio campo onde a pessoa está escrevendo. O campo novo não é o
+   mesmo elemento, então o foco tem de ser devolvido na mão — e devolver
+   foco a um elemento faz o navegador rolar a página até ele. Era isso
+   que tirava a tela de baixo do dedo no meio de uma palavra: medindo
+   aqui, a busca de exercícios pulava de 600 para 228, e a de receitas
+   de 500 para 1202.
+
+   E cada busca repunha o cursor do seu jeito. Duas mandavam para o FIM
+   do texto, o que faz quem volta para corrigir um erro no meio da
+   palavra ver a letra seguinte aparecer na ponta.
+
+   Isto guarda o campo, o cursor e a rolagem de tudo que rola, deixa o
+   redesenho acontecer, e devolve os três. preventScroll é o que impede
+   o pulo; onde o navegador não souber dele, a rolagem guardada conserta
+   depois.
+   --------------------------------------------------------------------- */
+function semPular(redesenha){
+ const a=document.activeElement;
+ const id=(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.id)?a.id:null;
+ let ini=null,fim=null;
+ /* selectionStart não existe em todo tipo de campo: em number ele estoura. */
+ if(id)try{ini=a.selectionStart;fim=a.selectionEnd}catch(e){}
+ /* Tudo que rola entre o campo e a raiz, mais a página. Dentro de uma
+    folha quem rola é a folha, e não a página. */
+ const rolas=[];
+ for(let n=a;n&&n!==document.body;n=n.parentElement)
+  if(n.scrollHeight>n.clientHeight+1)rolas.push([n,n.scrollTop]);
+ const raiz=document.scrollingElement||document.documentElement;
+ if(raiz)rolas.push([raiz,raiz.scrollTop]);
+ redesenha();
+ if(id){
+  const n2=document.getElementById(id);
+  if(n2){
+   try{n2.focus({preventScroll:true})}catch(e){n2.focus()}
+   if(ini!==null)try{n2.setSelectionRange(ini,fim)}catch(e){}
+  }
+ }
+ /* Os de dentro podem ter sido jogados fora junto com o redesenho. */
+ rolas.forEach(function(p){
+  if(document.contains(p[0])&&p[0].scrollTop!==p[1])p[0].scrollTop=p[1];
+ });
+}
 function stExercicios(){
  const t=S.perfil.trilha;
  const letra={masc:'m',fem:'f',andro:'a',bem:'b'}[t]||'';
@@ -9873,16 +10187,13 @@ function stExercicios(){
  $('#st-exercicios').innerHTML=h;
  const campo=$('#exQ');
  if(campo){
-  /* O valor volta do estado a cada desenho, então o cursor precisa ser
-     reposto no fim — senão ele pula para o começo a cada letra. */
+  /* O redesenho joga fora este campo e faz outro no lugar. semPular
+     devolve foco, cursor e rolagem; antes daqui o cursor ia para o fim
+     do texto e a página pulava. */
   campo.addEventListener('input',function(){
    S.ui.exQ=campo.value;
    clearTimeout(stExercicios._t);
-   stExercicios._t=setTimeout(function(){
-    stExercicios();
-    const c2=$('#exQ');
-    if(c2){c2.focus();c2.setSelectionRange(c2.value.length,c2.value.length)}
-   },220);
+   stExercicios._t=setTimeout(function(){semPular(stExercicios)},220);
   });
  }
 }
@@ -10135,7 +10446,7 @@ function avisoComida(){
  return '<div class="card" style="border-color:var(--warn)">'+
   chTtl('info','Isto é sugestão de comida, não é dieta')+
   '<p class="tiny" style="line-height:1.7">Tudo nesta aba — a meta de caloria, o cardápio, a ordem das receitas — '+
-  'é <b>sugestão montada a partir dos números que você mesma digitou</b>: peso, altura, idade e nível de atividade. '+
+  'é <b>sugestão montada a partir dos números que você digitou</b>: peso, altura, idade e nível de atividade. '+
   'É um ponto de partida razoável para a maioria das pessoas, e pode estar errado para você.</p>'+
   '<p class="tiny muted" style="line-height:1.7;margin-top:10px">O app não sabe do seu exame de sangue, da sua medicação, '+
   'de como está o seu intestino, de condição de saúde nem do seu histórico com comida. '+
@@ -10817,6 +11128,55 @@ function blocoLote(){
  });
 }
 
+/* ---------------------------------------------------------------------
+   RECEITA DE NUTRICIONISTA
+   Coleção institucional, gratuita e com autoria conferida: baixei cada
+   PDF e li os créditos antes de pôr aqui. As receitas delas NÃO foram
+   copiadas para dentro do app — são obras com autoria, e o app já tem
+   as suas, com macro calculado. O que entra é o caminho.
+   --------------------------------------------------------------------- */
+const REC_NUTRI=[
+ {t:'Na cozinha com as frutas, legumes e verduras',
+  q:'Ministério da Saúde com a UFMG, 116 páginas',
+  d:'Receitas organizadas por alimento, com a época de safra, como escolher e como guardar cada um. Os créditos trazem a Coordenação-Geral de Alimentação e Nutrição do Ministério e pesquisadoras de nutrição da UFMG.',
+  u:'https://repositorio.ufmg.br/server/api/core/bitstreams/0aff4271-d5d9-4216-b27c-0784d3385727/content'},
+ {t:'Melhores Receitas da Alimentação Escolar',
+  q:'FNDE, resultado de concurso nacional',
+  d:'Receitas de merenda que já rodam em escola pública. Para concorrer, a escola precisava ter nutricionista responsável técnico cadastrado no FNDE — então vêm de cozinha com nutricionista atrás. Rendem 10 porções: bom para quem cozinha para a casa toda.',
+  u:'https://www.fnde.gov.br/phocadownload/programas/alimentacao_escolar/2017/Manuais/Melhores%20Receitas%20da%20Alimentao%20Escolar.pdf'},
+ {t:'Receitas Mesa Brasil 2018',
+  q:'Sesc São Paulo',
+  d:'Programa de banco de alimentos, com foco em aproveitamento integral: casca, talo e folha que costumam ir para o lixo. O Sesc do Rio Grande do Sul diz que as receitas do programa são desenvolvidas pelas nutricionistas dele; o PDF em si não traz essa linha, então fica dito assim.',
+  u:'https://cdnsesc.azureedge.net/assets/2023/11/livro_receitas_2018.pdf'},
+ {t:'Pensando dentro e fora da casca',
+  q:'Sesc Rio de Janeiro, 2023',
+  d:'Salgados, doces e bebidas usando a parte do alimento que quase todo mundo descarta. É o mais recente dos quatro.',
+  u:'https://www.sescrio.org.br/wp-content/uploads/2024/06/MESA-BRASIL-PENSANDO-DENTRO-E-FORA-DA-CASCA-2023.pdf'},
+ {t:'Alimentos Regionais Brasileiros',
+  q:'Ministério da Saúde, 2ª edição',
+  d:'Não é livro de receita: é o catálogo do que existe em cada região, com nome local, foto e composição. Serve para achar o que é barato e da estação onde você mora.',
+  u:'https://bvsms.saude.gov.br/bvs/publicacoes/alimentos_regionais_brasileiros_2ed.pdf'}
+];
+function blocoRecNutri(){
+ return dobra('nutri:nutri','Receitas feitas por nutricionista','book',
+  REC_NUTRI.length+' coleções gratuitas, com autoria conferida',function(){
+  return '<div class="card">'+chTtl('book','Coleções de nutricionista')+
+   '<p class="tiny muted" style="line-height:1.7;margin-bottom:12px">Material institucional, de graça e '+
+   'para baixar inteiro. Abri cada PDF e li os créditos antes de pôr aqui — uma busca tinha me devolvido '+
+   'uma tese de outra área com nome parecido.</p>'+
+   '<div class="stack" style="gap:9px">'+REC_NUTRI.map(function(x){
+    return '<a class="fonte" href="'+esc(x.u)+'" target="_blank" rel="noopener" style="align-items:flex-start">'+
+     '<span class="grow"><span style="display:block;font-weight:700;font-size:13.5px;color:var(--ink)">'+
+     esc(x.t)+'</span>'+
+     '<span style="display:block;font-size:11.5px;color:var(--accent);margin:2px 0 3px">'+esc(x.q)+'</span>'+
+     '<span style="display:block;font-size:12px;line-height:1.5;color:var(--ink-2)">'+esc(x.d)+'</span></span>'+
+     ic('right','color:var(--ink-3);flex:none;margin-top:3px')+'</a>';
+   }).join('')+'</div>'+
+   '<p class="xtiny muted" style="margin-top:12px;line-height:1.6">As receitas delas não foram copiadas '+
+   'para dentro do app, de propósito: são obras com autoria. As '+RECIPES.length+' daqui são próprias, '+
+   'com o macro calculado grama a grama. Estas servem para quando você quiser um livro inteiro na mão.</p></div>';
+ });
+}
 function stReceitas(){
  const f=S.ui.filtroRef||'todas',q=nrm(S.ui.buscaRef||'');
  /* Tudo nesta tela parte das receitas que você come. */
@@ -10854,23 +11214,10 @@ function stReceitas(){
   blocoRestricoes()+
   blocoTrocas()+
   blocoLote()+
-  blocoRotulo()+
-  blocoSuplementos()+
-  blocoAcucar()+
-  blocoCurtos()+
-  dobra('nutri:prato','Como montar o prato com o que tem','check',
-   MONTAR_PRATO.length+' regras, sem balança',
-   function(){return lista2('Como montar o prato com o que tem','check',MONTAR_PRATO)})+
-  dobra('nutri:fora','Bandejão, marmita e casa da família','pot',
-   COMER_FORA.length+' situações em que você não escolhe o que vem',
-   function(){return lista2('Bandejão, marmita e casa da família','pot',COMER_FORA)})+
-  dobra('nutri:barato','Comida barata que vale o dinheiro','cart',
-   COMIDA_BARATA.length+' itens, e o que não vale o gasto',
-   function(){return lista2('Comida barata que vale o dinheiro','cart',COMIDA_BARATA)})+
-  dobra('nutri:cardapio','Cardápio sugerido para hoje','cal',
-   'montado a partir das suas metas e do que você tem em casa',stCardapio)+
-  dobra('nutri:despensa','O que você tem em casa','cart',
-   'marque o que tem e as receitas possíveis sobem na lista',stDespensa)+
+  /* A lista de receitas era a ultima coisa da tela, abaixo de oito
+     blocos de apoio. Quem abria Comida para achar o que cozinhar tinha
+     de rolar tudo antes. Agora ela vem primeiro, e o material de apoio
+     continua logo abaixo para quem quiser. */
   '<div class="card">'+chTtl('book','Receitas','<span class="tag n">'+RECIPES.length+'</span>')+
   '<p class="tiny muted">Todas com gramagem, modo de preparo e valores por porção. Toque para abrir e registrar no diário.</p>'+
   '<div class="srch" style="margin-top:11px">'+ic('search')+
@@ -10898,10 +11245,34 @@ function stReceitas(){
       ?'<button class="btn gh bl sm" style="margin-top:3px" data-a="ref-tudo">'+
        'Ver as outras '+(lista.length-8)+'</button>':'')
     :vazio('search','Nenhuma receita encontrada.'))+
-  '</div></div>';
+  '</div></div>'+
+  blocoRotulo()+
+  blocoRecNutri()+
+  blocoSuplementos()+
+  blocoAcucar()+
+  blocoCurtos()+
+  dobra('nutri:prato','Como montar o prato com o que tem','check',
+   MONTAR_PRATO.length+' regras, sem balança',
+   function(){return lista2('Como montar o prato com o que tem','check',MONTAR_PRATO)})+
+  dobra('nutri:fora','Bandejão, marmita e casa da família','pot',
+   COMER_FORA.length+' situações em que você não escolhe o que vem',
+   function(){return lista2('Bandejão, marmita e casa da família','pot',COMER_FORA)})+
+  dobra('nutri:barato','Comida barata que vale o dinheiro','cart',
+   COMIDA_BARATA.length+' itens, e o que não vale o gasto',
+   function(){return lista2('Comida barata que vale o dinheiro','cart',COMIDA_BARATA)})+
+  dobra('nutri:cardapio','Cardápio sugerido para hoje','cal',
+   'montado a partir das suas metas e do que você tem em casa',stCardapio)+
+  dobra('nutri:despensa','O que você tem em casa','cart',
+   'marque o que tem e as receitas possíveis sobem na lista',stDespensa);
+
+ /* Esta era a única sem espera nenhuma: refazia os 495 cartões de
+    receita a cada tecla. Agora espera a pessoa parar, como as outras. */
  const b=$('#buscaRef');
- if(b)b.addEventListener('input',ev=>{S.ui.buscaRef=ev.target.value;S.ui.refTudo=false;const p=ev.target.selectionStart;
-  stReceitas();const n2=$('#buscaRef');if(n2){n2.focus();n2.setSelectionRange(p,p)}});
+ if(b)b.addEventListener('input',function(){
+  S.ui.buscaRef=b.value;S.ui.refTudo=false;
+  clearTimeout(stReceitas._t);
+  stReceitas._t=setTimeout(function(){semPular(stReceitas)},160);
+ });
 }
 /* Um vídeo por receita: [id do YouTube, título real, canal].
    Cada id passou pelo oEmbed do YouTube antes de entrar aqui, então nenhum
@@ -11030,7 +11401,15 @@ function sheetReceita(id){
    ', que você marcou que não come. As trocas estão logo abaixo — mas se for alergia, '+
    'trocar o ingrediente não basta: o rótulo do que você usar manda mais que esta tela.</p>')+
   '<div class="lbl" style="margin-bottom:7px">Ingredientes</div><div class="stack" style="gap:0;margin-bottom:15px">'+
-   r.ing.map(x=>'<div class="li" style="padding:7px 0"><div class="grow"><div class="ttl" style="font-size:13.5px">'+esc(x.n)+'</div></div>'+
+   /* Tocar no ingrediente responde "nao tenho isso": abre a troca dele
+      ali mesmo. Antes a pessoa tinha de sair da receita, achar a lista
+      geral de trocas e procurar. Sem estado novo: e so revelar o que o
+      app ja sabe. */
+   r.ing.map(x=>'<div class="li" style="padding:7px 0"><div class="grow">'+
+    '<button data-a="ing-troca" data-k="'+esc(x.k)+'" data-n="'+esc(x.n)+'" '+
+    'style="text-align:left;width:100%" aria-label="Não tenho '+esc(x.n)+'">'+
+    '<span class="ttl" style="font-size:13.5px">'+esc(x.n)+'</span>'+
+    (SUBST.some(z=>tokenBate(x.k,z.k))?'<span class="xtiny" style="display:block;color:var(--accent)">não tenho — ver troca</span>':'')+'</button></div>'+
    '<div class="num tiny" style="font-weight:600">'+x.g+' g</div></div>').join('')+'</div>'+
   '<div class="lbl" style="margin-bottom:8px">Modo de preparo</div><div class="stack" style="gap:10px;margin-bottom:15px">'+
    r.modo.map((p,i2)=>'<div class="row top" style="gap:10px"><div class="idx">'+(i2+1)+'</div>'+
@@ -11055,7 +11434,10 @@ function sheetReceita(id){
   })()+
   blocoVideoReceita(r)+
   '<div class="row" style="gap:6px;margin-bottom:13px">'+
-   '<button class="btn gh sm grow" data-a="fav" data-id="'+r.id+'">'+ic('star')+(fav?' Remover dos favoritos':' Favoritar')+'</button>'+
+   /* O id é para o clique trocar só o rótulo deste botão. Refazer a
+      folha inteira jogava a receita — a folha mais comprida do app, com
+      1685px — de volta ao topo, e reanimava a entrada. */
+   '<button class="btn gh sm grow" id="favBt" data-a="fav" data-id="'+r.id+'">'+ic('star')+(fav?' Remover dos favoritos':' Favoritar')+'</button>'+
    (s&&s.falta?'<button class="btn gh sm" data-a="add-compras" data-v="'+esc(s.faltantes.join('|'))+'">'+ic('cart')+'</button>':'')+'</div>'+
   '<div class="lbl" style="margin-bottom:7px">Já comi — registrar em</div>'+
   '<div class="row wrap" style="gap:5px">'+MEALS.map(m=>
@@ -11065,8 +11447,10 @@ function sheetReceita(id){
 
 /* ---------- adicionar alimento ---------- */
 let addMeal='cafe',addMode='receitas',addBusca='';
-function sheetAdd(meal){
- addMeal=meal;
+/* O corpo da folha de adicionar, separado da folha. É a única parte que
+   muda quando a pessoa digita na busca — e separá-lo é o que permite
+   trocar só ele, em vez de refazer a folha inteira a cada letra. */
+function addCorpo(meal){
  const nome=(MEALS.find(m=>m.k===meal)||MEALS[0]).n;
  const q=nrm(addBusca);
  let corpo='';
@@ -11123,16 +11507,57 @@ function sheetAdd(meal){
    '<button class="btn acc bl" data-a="add-manual">Registrar</button>'+
    '<p class="xtiny muted">Se não souber os valores, procure no rótulo da embalagem — a tabela nutricional traz tudo por 100 g.</p></div>';
  }
- sheet('Adicionar em '+nome,
-  '<div class="seg" style="margin-bottom:12px">'+
+ return corpo;
+}
+/* As abas e o campo de busca, que muda de aba para aba: só Receitas e
+   Alimentos têm busca. Isto e a lista moram dentro do #addBody, e é
+   trocar só o #addBody que permite mudar de aba sem refazer a folha. */
+function addCabeca(meal){
+ return '<div class="seg" style="margin-bottom:12px">'+
    [['receitas','Receitas'],['alimentos','Alimentos'],['salvas','Salvas'],['manual','Manual']].map(([k,n])=>
    '<button class="'+(addMode===k?'on':'')+'" data-a="add-mode" data-v="'+k+'">'+n+'</button>').join('')+'</div>'+
   (addMode==='receitas'||addMode==='alimentos'?'<div class="srch" style="margin-bottom:12px">'+ic('search')+
    '<input type="text" id="addBusca" placeholder="Buscar…" value="'+esc(addBusca)+'"></div>':'')+
-  corpo);
+  '<div id="addLista">'+addCorpo(meal)+'</div>';
+}
+/* Digitar troca SÓ a lista. A folha inteira era refeita a cada tecla, e
+   como .ovl e .sheet têm animação de entrada, ela sumia e subia de novo
+   a cada letra — era o que mais aparecia na tela. Com o campo vivo não
+   há foco para devolver, animação para repetir nem rolagem a perder.
+   O foco no campo é o que sheet() fazia sozinha, por ser o primeiro
+   campo da folha; depois de uma troca de aba ninguém mais faz, então
+   fica aqui. */
+function addLiga(foca){
  const b=$('#addBusca');
- if(b)b.addEventListener('input',ev=>{addBusca=ev.target.value;const p=ev.target.selectionStart;
-  sheetAdd(addMeal);const n2=$('#addBusca');if(n2){n2.focus();n2.setSelectionRange(p,p)}});
+ if(!b)return;
+ if(foca)try{b.focus({preventScroll:true})}catch(e){b.focus()}
+ b.addEventListener('input',function(){
+  addBusca=b.value;
+  clearTimeout(sheetAdd._t);
+  sheetAdd._t=setTimeout(function(){
+   const lista=$('#addLista');
+   if(lista)lista.innerHTML=addCorpo(addMeal);
+  },140);
+ });
+}
+/* Trocar de aba refazia a folha inteira pela sheet(), e com ela a
+   animação de entrada: a folha sumia e subia de novo a cada toque numa
+   aba. Agora troca só o corpo. A rolagem volta ao topo na mão, porque
+   antes ela voltava por acidente — o #sheetBox era outro elemento. */
+function addTroca(modo){
+ addMode=modo;
+ const corpo=$('#addBody');
+ if(!corpo){sheetAdd(addMeal);return}
+ corpo.innerHTML=addCabeca(addMeal);
+ const cx=$('#sheetBox');
+ if(cx)cx.scrollTop=0;
+ addLiga(true);
+}
+function sheetAdd(meal){
+ addMeal=meal;
+ const nome=(MEALS.find(m=>m.k===meal)||MEALS[0]).n;
+ sheet('Adicionar em '+nome,'<div id="addBody">'+addCabeca(meal)+'</div>');
+ addLiga(false);
 }
 
 /* =====================================================================
@@ -11402,6 +11827,11 @@ const NOTA_TRILHA={
   fem:'Com estrogênio a massa magra tende a cair, e quem segura isso é proteína e treino de força — não o açúcar. Cortar açúcar aqui é saúde, e não é a alavanca da composição corporal.',
   andro:'Cortar açúcar não muda proporção nenhuma, nem para um lado nem para o outro. É saúde, e só isso já é motivo suficiente.',
   bem:'Se cortar açúcar virar mais uma regra que te deixa mal quando quebra, não vale a pena. Comece pela bebida e pare por aí se for o que dá no seu dia.'},
+ mes:{
+  masc:'A testosterona aumenta a produção de glóbulos vermelhos, e por isso ferritina e hematócrito entram no seu acompanhamento — o que é motivo para NÃO sair tomando ferro por conta. Ferro de comida, na lista do mês, é outra conversa: ele não empurra o hematócrito como cápsula empurra. O que mais pesa aqui é a proteína, porque a massa que você está construindo é feita do que entrou no carrinho.',
+  fem:'O tempo de bloqueador antes do estrogênio é justamente quando o osso fica mais exposto, e é por isso que cálcio e vitamina D deixam de ser detalhe nesta trilha. Os dois estão na conta acima, e a folha verde-escura cobre parte do cálcio sem depender de leite. Proteína em dia é o que protege a massa magra enquanto o corpo muda de forma.',
+  andro:'Nenhum item desta lista puxa a silhueta para um lado ou para o outro: comida não faz isso, em nenhuma direção. O que a lista do mês decide é outra coisa, e vale igual em qualquer trilha — se vai ter o que comer em casa na terça à noite.',
+  bem:'Nada aqui é tarefa. Se a sua lista tem dez itens e três deles são o que você gosta de comer, ela já está fazendo o que tinha para fazer. O app conta nutriente porque é o que ele sabe contar, não porque seja isso o que importa no seu mês.'},
  curtos:{
   masc:'Vídeo curto de treino e comida costuma empurrar bulking agressivo e suplemento caro. O que vale levar de lá é técnica de cozinha, não meta de corpo.',
   fem:'Boa parte do conteúdo curto de comida é dieta restritiva com outro nome, e isso pesa mais em quem já convive com disforia. Se um vídeo te deixa pior, ele não é informação: é gatilho com boa edição.',
@@ -11734,21 +12164,26 @@ function stBebidas(){
     'no exame de rotina.</p></div>';
   })+
 
-  dobra('beb:receitas','Bebida que alimenta','pot',
-   'vitamina, smoothie, café gelado e água saborizada',function(){
-   const R=[
-    ['Vitamina de banana, aveia e whey','1 banana, 30 g de aveia, 1 scoop de whey, 250 ml de leite. Bate e bebe. Vira café da manhã quando não dá para sentar e comer.'],
-    ['Smoothie verde','1 fatia de abacaxi, 1 punhado de couve, 200 ml de água, gelo. Verdura que entra sem você perceber.'],
-    ['Café gelado proteico','Café frio, leite e meia dose de whey no liquidificador. Resolve o lanche da tarde e a vontade de doce.'],
-    ['Chá gelado de verdade','Faça o chá, deixe esfriar, gele com limão. Nada do pó de caixinha, que é açúcar com sabor de chá.'],
-    ['Água com fruta','Água, rodelas de limão ou laranja, hortelã, uma noite na geladeira. Para quem não consegue beber água pura.']
-   ];
-   return '<div class="card"><div class="stack" style="gap:0">'+R.map(function(r){
-    return '<div class="li"><div class="grow"><div class="ttl">'+esc(r[0])+'</div>'+
-     '<div class="sub" style="line-height:1.55">'+esc(r[1])+'</div></div></div>';
-   }).join('')+'</div>'+
-   '<button class="btn gh bl sm" style="margin-top:11px" data-a="go-sub" data-tab="nutri" data-st="receitas">'+
-   ic('book')+' As receitas completas, com gramagem</button></div>';
+  /* Eram cinco bebidas escritas a mao, de quando o app nao tinha receita
+     de bebida. Hoje sao 102, com gramagem e macro, e elas ficavam so na
+     aba de Comida. Agora aparecem aqui, filtradas pelo que esta pessoa
+     come, com a ficha abrindo no mesmo lugar. */
+  dobra('beb:receitas','Receitas de bebida','pot',
+   (function(){var n=filtraRestr(RECIPES).filter(function(r){return r.ref.indexOf('bebida')>=0}).length;
+    return n+' com gramagem, macro e modo de preparo'})(),function(){
+   var lista=filtraRestr(RECIPES).filter(function(r){return r.ref.indexOf('bebida')>=0});
+   var mostra=S.ui.bebTudo?lista.length:8;
+   return '<div class="card">'+chTtl('pot','Receitas de bebida',
+    '<span class="tag n">'+lista.length+'</span>')+
+    '<p class="tiny muted" style="line-height:1.65;margin-bottom:11px">Vitamina, suco, chá, café e '+
+    'água saborizada. Toque para abrir com os ingredientes em grama e o modo de preparo.</p>'+
+    (lista.length
+     ?'<div class="stack" style="gap:8px">'+lista.slice(0,mostra).map(function(r){
+       return cardReceita(r,pontuar(r))}).join('')+'</div>'+
+      (lista.length>mostra
+       ?'<button class="btn gh bl sm" style="margin-top:9px" data-a="beb-tudo">'+
+        'Ver as outras '+(lista.length-mostra)+'</button>':'')
+     :vazio('search','Suas restrições escondem todas as bebidas por enquanto.'))+'</div>';
   })+
 
   blocoVideosTocam('Ver as bebidas sendo feitas',[
@@ -11759,6 +12194,1031 @@ function stBebidas(){
  ['o6L1NEDtAdc','ÁGUA SABORIZADA | LIMÃO, LARANJA E HORTELÃ | por Cami Moura','As dicas da Cami','Para quem não consegue beber água pura'],
  ['h8SeUXKU5ww','Quantidade de açúcar e gordura de alguns alimentos industrializados','Taís Miranda - Nutricionista Personal Diet','O açúcar da bebida, em colheres, que é como dá para enxergar']
   ],'As duas primeiras também estão escritas acima, com as quantidades.');
+}
+/* ---------------------------------------------------------------------
+   OS ALIMENTOS DO MERCADO
+   606 alimentos, para a lista do mes. Nao e tabela nutricional: e a
+   lista do que se compra, com o bastante para o app apontar um buraco.
+
+   [nome, grupo, nutrientes, restricoes, alergenos]
+
+   'restricoes' e 'alergenos' estao escritos a mao em cada item, e nao
+   deduzidos do nome. Deduzir erra nos dois sentidos: 'leite de coco'
+   nao e laticinio e seria barrado, 'melado de cana' e acucar de adicao
+   e passaria. O primeiro esconde comida de quem pode comer; o segundo
+   e pior, porque mostra o que a pessoa pediu para nao ver.
+
+   Nutrientes: P proteina | Fe ferro | Fe2 ferro heme | Ca calcio
+   C vitamina C | Fb fibra | B12 | W3 omega-3 | Fol folato | Zn zinco
+   A vitamina A | K potassio | D vitamina D | I iodo | Carb carboidrato
+   Ultra ultraprocessado | Ad acucar de adicao
+   --------------------------------------------------------------------- */
+const ALIM_GRUPOS=[
+ 'Carnes e ovos',
+ 'Peixes e frutos do mar',
+ 'Leite e derivados',
+ 'Bebidas vegetais e substitutos',
+ 'Arroz, grãos e massas',
+ 'Feijões e leguminosas',
+ 'Pães, farinhas e biscoitos',
+ 'Legumes',
+ 'Verduras e folhas',
+ 'Raízes e tubérculos',
+ 'Frutas',
+ 'Castanhas e sementes',
+ 'Óleos e gorduras',
+ 'Temperos, molhos e condimentos',
+ 'Enlatados e conservas',
+ 'Congelados e prontos',
+ 'Bebidas',
+ 'Doces e açúcares',
+ 'Suplementos e outros'
+];
+const ALIMENTOS=[
+ ['Ovo de galinha',0,'P Fe B12 A D Zn','ovo','al3'],
+ ['Ovo de codorna',0,'P Fe B12 A','ovo','al3'],
+ ['Clara de ovo pasteurizada',0,'P','ovo','al3'],
+ ['Peito de frango',0,'P Fe2 B12 Zn','carne',''],
+ ['Coxa de frango',0,'P Fe2 B12 Zn','carne',''],
+ ['Sobrecoxa de frango',0,'P Fe2 B12 Zn','carne',''],
+ ['Asa de frango',0,'P Fe2 B12','carne',''],
+ ['Frango inteiro',0,'P Fe2 B12 Zn','carne',''],
+ ['Filé de peito de frango congelado',0,'P Fe2 B12','carne',''],
+ ['Coração de frango',0,'P Fe2 B12 Zn','carne',''],
+ ['Fígado de frango',0,'P Fe2 B12 A Zn Fol','carne',''],
+ ['Fígado de boi',0,'P Fe2 B12 A Zn Fol','carne',''],
+ ['Patinho',0,'P Fe2 B12 Zn','carne',''],
+ ['Alcatra',0,'P Fe2 B12 Zn','carne',''],
+ ['Coxão mole',0,'P Fe2 B12 Zn','carne',''],
+ ['Coxão duro',0,'P Fe2 B12 Zn','carne',''],
+ ['Músculo',0,'P Fe2 B12 Zn','carne',''],
+ ['Acém',0,'P Fe2 B12 Zn','carne',''],
+ ['Carne moída de patinho',0,'P Fe2 B12 Zn','carne',''],
+ ['Carne moída de segunda',0,'P Fe2 B12 Zn','carne',''],
+ ['Costela bovina',0,'P Fe2 B12','carne',''],
+ ['Picanha',0,'P Fe2 B12 Zn','carne',''],
+ ['Contrafilé',0,'P Fe2 B12 Zn','carne',''],
+ ['Filé mignon',0,'P Fe2 B12 Zn','carne',''],
+ ['Fraldinha',0,'P Fe2 B12 Zn','carne',''],
+ ['Maminha',0,'P Fe2 B12 Zn','carne',''],
+ ['Carne seca',0,'P Fe2 B12','carne',''],
+ ['Lombo de porco',0,'P Fe2 B12 Zn','carne',''],
+ ['Pernil de porco',0,'P Fe2 B12 Zn','carne',''],
+ ['Costelinha de porco',0,'P Fe2 B12','carne',''],
+ ['Bisteca de porco',0,'P Fe2 B12','carne',''],
+ ['Bacon',0,'P Ultra','carne',''],
+ ['Linguiça toscana',0,'P Ultra','carne',''],
+ ['Linguiça calabresa',0,'P Ultra','carne',''],
+ ['Paio',0,'P Ultra','carne',''],
+ ['Salsicha',0,'P Ultra','carne',''],
+ ['Presunto',0,'P Ultra','carne',''],
+ ['Peito de peru fatiado',0,'P Ultra','carne',''],
+ ['Mortadela',0,'P Ultra','carne',''],
+ ['Salame',0,'P Ultra','carne',''],
+ ['Hambúrguer bovino congelado',0,'P Fe2 Ultra','carne',''],
+ ['Nuggets de frango',0,'P Ultra','carne','al1'],
+ ['Almôndega congelada',0,'P Fe2 Ultra','carne','al1'],
+ ['Carne de sol',0,'P Fe2 B12','carne',''],
+ ['Peru inteiro',0,'P Fe2 B12 Zn','carne',''],
+ ['Chester',0,'P Fe2 B12','carne',''],
+ ['Coelho',0,'P Fe2 B12','carne',''],
+ ['Língua bovina',0,'P Fe2 B12 Zn','carne',''],
+ ['Rim bovino',0,'P Fe2 B12 A','carne',''],
+ ['Dobradinha',0,'P Fe2 B12','carne',''],
+ ['Tilápia',1,'P Fe2 B12 I W3','carne','al4'],
+ ['Merluza',1,'P B12 I','carne','al4'],
+ ['Pescada',1,'P B12 I','carne','al4'],
+ ['Sardinha fresca',1,'P Fe2 B12 Ca W3 D','carne','al4'],
+ ['Sardinha em lata',1,'P Fe2 B12 Ca W3 D','carne','al4'],
+ ['Atum em lata',1,'P B12 W3 D I','carne','al4'],
+ ['Atum fresco',1,'P Fe2 B12 W3 D','carne','al4'],
+ ['Salmão',1,'P B12 W3 D','carne','al4'],
+ ['Salmão congelado',1,'P B12 W3 D','carne','al4'],
+ ['Cação',1,'P B12 I','carne','al4'],
+ ['Corvina',1,'P B12 I','carne','al4'],
+ ['Pintado',1,'P B12 W3','carne','al4'],
+ ['Tambaqui',1,'P B12 W3','carne','al4'],
+ ['Pacu',1,'P B12 W3','carne','al4'],
+ ['Traíra',1,'P B12','carne','al4'],
+ ['Bacalhau dessalgado',1,'P B12 I','carne','al4'],
+ ['Anchova',1,'P B12 W3','carne','al4'],
+ ['Cavalinha',1,'P Fe2 B12 W3 D','carne','al4'],
+ ['Arenque',1,'P B12 W3 D','carne','al4'],
+ ['Truta',1,'P B12 W3 D','carne','al4'],
+ ['Camarão',1,'P B12 I Zn','carne','al2'],
+ ['Camarão congelado',1,'P B12 I Zn','carne','al2'],
+ ['Lula',1,'P B12 Zn','carne','al2'],
+ ['Polvo',1,'P Fe2 B12','carne','al2'],
+ ['Mexilhão',1,'P Fe2 B12 I','carne','al2'],
+ ['Ostra',1,'P Fe2 B12 Zn I','carne','al2'],
+ ['Marisco',1,'P Fe2 B12 I','carne','al2'],
+ ['Caranguejo',1,'P B12 Zn I','carne','al2'],
+ ['Siri',1,'P B12 Zn I','carne','al2'],
+ ['Filé de peixe congelado empanado',1,'P Ultra','carne','al4 al1'],
+ ['Pescada branca congelada',1,'P B12 I','carne','al4'],
+ ['Salmão defumado',1,'P W3 B12 Ultra','carne','al4'],
+ ['Leite integral',2,'P Ca B12 A D','leite','al7'],
+ ['Leite desnatado',2,'P Ca B12 D','leite','al7'],
+ ['Leite semidesnatado',2,'P Ca B12 D','leite','al7'],
+ ['Leite em pó integral',2,'P Ca B12 A','leite','al7'],
+ ['Leite em pó desnatado',2,'P Ca B12','leite','al7'],
+ ['Leite sem lactose',2,'P Ca B12 D','leite','al7'],
+ ['Leite condensado',2,'Ca Ad Ultra','leite acucar','al7'],
+ ['Creme de leite',2,'Ca A','leite','al7'],
+ ['Iogurte natural integral',2,'P Ca B12','leite','al7'],
+ ['Iogurte natural desnatado',2,'P Ca B12','leite','al7'],
+ ['Iogurte grego natural',2,'P Ca B12','leite','al7'],
+ ['Iogurte de frutas',2,'P Ca Ad Ultra','leite acucar','al7'],
+ ['Iogurte proteico',2,'P Ca B12','leite','al7'],
+ ['Coalhada',2,'P Ca B12','leite','al7'],
+ ['Kefir de leite',2,'P Ca B12','leite','al7'],
+ ['Queijo minas frescal',2,'P Ca B12','leite','al7'],
+ ['Queijo minas padrão',2,'P Ca B12','leite','al7'],
+ ['Queijo mussarela',2,'P Ca B12','leite','al7'],
+ ['Queijo prato',2,'P Ca B12','leite','al7'],
+ ['Queijo coalho',2,'P Ca B12','leite','al7'],
+ ['Queijo parmesão',2,'P Ca B12','leite','al7'],
+ ['Queijo provolone',2,'P Ca B12','leite','al7'],
+ ['Queijo cottage',2,'P Ca B12','leite','al7'],
+ ['Ricota',2,'P Ca B12','leite','al7'],
+ ['Requeijão',2,'P Ca','leite','al7'],
+ ['Requeijão light',2,'P Ca','leite','al7'],
+ ['Cream cheese',2,'P Ca','leite','al7'],
+ ['Queijo cheddar fatiado',2,'P Ca Ultra','leite','al7'],
+ ['Queijo processado em fatias',2,'P Ca Ultra','leite','al7'],
+ ['Manteiga com sal',2,'','leite','al7'],
+ ['Manteiga sem sal',2,'','leite','al7'],
+ ['Manteiga ghee',2,'','leite','al7'],
+ ['Nata',2,'Ca','leite','al7'],
+ ['Doce de leite',2,'Ca Ad Ultra','leite acucar','al7'],
+ ['Queijo gorgonzola',2,'P Ca B12','leite','al7'],
+ ['Queijo brie',2,'P Ca B12','leite','al7'],
+ ['Bebida de soja sem açúcar',3,'P Ca','','al6'],
+ ['Bebida de soja com açúcar',3,'P Ca Ad Ultra','acucar','al6'],
+ ['Bebida de amêndoas',3,'Ca','','al8'],
+ ['Bebida de castanha-de-caju',3,'Ca','','al10'],
+ ['Bebida de aveia',3,'Carb Ca','','al1'],
+ ['Bebida de arroz',3,'Carb Ca','',''],
+ ['Bebida de coco',3,'','',''],
+ ['Leite de coco',3,'','',''],
+ ['Tofu firme',3,'P Ca Fe','','al6'],
+ ['Tofu macio',3,'P Ca Fe','','al6'],
+ ['Tofu defumado',3,'P Ca Fe','','al6'],
+ ['Proteína de soja texturizada',3,'P Fe Fb Zn','','al6'],
+ ['Tempeh',3,'P Fe Fb B12','','al6'],
+ ['Iogurte de coco sem açúcar',3,'','',''],
+ ['Iogurte de soja',3,'P Ca','','al6'],
+ ['Queijo vegetal de castanha',3,'P','','al10'],
+ ['Creme vegetal de soja',3,'','','al6'],
+ ['Hambúrguer vegetal de grão-de-bico',3,'P Fb Fe','',''],
+ ['Hambúrguer vegetal de soja',3,'P Fb Fe Ultra','','al6'],
+ ['Levedura nutricional',3,'P B12 Fol Zn','',''],
+ ['Arroz branco',4,'Carb','',''],
+ ['Arroz integral',4,'Carb Fb Fe','',''],
+ ['Arroz parboilizado',4,'Carb Fb','',''],
+ ['Arroz cateto',4,'Carb Fb','',''],
+ ['Arroz negro',4,'Carb Fb Fe','',''],
+ ['Arroz vermelho',4,'Carb Fb Fe','',''],
+ ['Arroz arbóreo',4,'Carb','',''],
+ ['Arroz de sete grãos',4,'Carb Fb Fe','','al1'],
+ ['Quinoa em grãos',4,'Carb P Fb Fe Fol','',''],
+ ['Amaranto',4,'Carb P Fb Fe Ca','',''],
+ ['Trigo para quibe',4,'Carb Fb','trigo','al1'],
+ ['Cuscuz marroquino',4,'Carb Fb','trigo','al1'],
+ ['Cevadinha',4,'Carb Fb','trigo','al1'],
+ ['Centeio em grãos',4,'Carb Fb Fe','trigo','al1'],
+ ['Aveia em flocos',4,'Carb P Fb Fe Zn','','al1'],
+ ['Aveia em flocos finos',4,'Carb P Fb Fe','','al1'],
+ ['Farelo de aveia',4,'Carb P Fb Fe','','al1'],
+ ['Granola',4,'Carb Fb Ad','trigo acucar','al1'],
+ ['Granola sem açúcar',4,'Carb Fb Fe','trigo','al1'],
+ ['Macarrão de sêmola',4,'Carb','trigo','al1'],
+ ['Macarrão integral',4,'Carb Fb Fe','trigo','al1'],
+ ['Macarrão de arroz',4,'Carb','',''],
+ ['Macarrão de grão-de-bico',4,'Carb P Fb Fe','',''],
+ ['Macarrão de lentilha',4,'Carb P Fb Fe','',''],
+ ['Macarrão instantâneo',4,'Carb Ultra','trigo','al1'],
+ ['Espaguete',4,'Carb','trigo','al1'],
+ ['Penne',4,'Carb','trigo','al1'],
+ ['Parafuso',4,'Carb','trigo','al1'],
+ ['Talharim',4,'Carb','trigo','al1'],
+ ['Lasanha em folhas',4,'Carb','trigo','al1'],
+ ['Nhoque',4,'Carb','trigo','al1'],
+ ['Milho de pipoca',4,'Carb Fb','',''],
+ ['Milho para canjica',4,'Carb Fb','',''],
+ ['Canjiquinha',4,'Carb Fb','',''],
+ ['Cuscuz de milho (flocão)',4,'Carb Fb','',''],
+ ['Mungunzá',4,'Carb Fb','',''],
+ ['Sagu',4,'Carb','',''],
+ ['Tapioca em goma',4,'Carb','',''],
+ ['Feijão carioca',5,'P Carb Fe Fb Fol K','',''],
+ ['Feijão preto',5,'P Carb Fe Fb Fol K','',''],
+ ['Feijão branco',5,'P Carb Fe Fb Fol Ca','',''],
+ ['Feijão fradinho',5,'P Carb Fe Fb Fol','',''],
+ ['Feijão vermelho',5,'P Carb Fe Fb Fol','',''],
+ ['Feijão roxinho',5,'P Carb Fe Fb Fol','',''],
+ ['Feijão jalo',5,'P Carb Fe Fb Fol','',''],
+ ['Feijão rosinha',5,'P Carb Fe Fb Fol','',''],
+ ['Feijão de corda',5,'P Carb Fe Fb Fol','',''],
+ ['Feijão azuki',5,'P Carb Fe Fb Fol','',''],
+ ['Grão-de-bico',5,'P Carb Fe Fb Fol Zn','',''],
+ ['Lentilha',5,'P Carb Fe Fb Fol Zn','',''],
+ ['Lentilha vermelha',5,'P Carb Fe Fb Fol','',''],
+ ['Ervilha seca',5,'P Carb Fe Fb Fol','',''],
+ ['Ervilha partida',5,'P Carb Fe Fb Fol','',''],
+ ['Soja em grãos',5,'P Fe Fb Ca Fol','','al6'],
+ ['Edamame',5,'P Fe Fb Fol C','','al6'],
+ ['Tremoço',5,'P Fe Fb','',''],
+ ['Fava',5,'P Carb Fe Fb Fol','',''],
+ ['Guandu',5,'P Carb Fe Fb Fol','',''],
+ ['Feijão verde',5,'P Fe Fb Fol C','',''],
+ ['Pasta de grão-de-bico (homus)',5,'P Fe Fb','',''],
+ ['Pão francês',6,'Carb','trigo','al1'],
+ ['Pão de forma branco',6,'Carb','trigo','al1'],
+ ['Pão de forma integral',6,'Carb Fb Fe','trigo','al1'],
+ ['Pão integral com sementes',6,'Carb Fb Fe','trigo','al1'],
+ ['Pão de centeio',6,'Carb Fb Fe','trigo','al1'],
+ ['Pão australiano',6,'Carb Fb','trigo','al1'],
+ ['Pão sírio',6,'Carb','trigo','al1'],
+ ['Pão de hambúrguer',6,'Carb Ultra','trigo','al1'],
+ ['Pão de hot dog',6,'Carb Ultra','trigo','al1'],
+ ['Pão de queijo congelado',6,'Carb Ca','leite','al7'],
+ ['Pão doce',6,'Carb Ad Ultra','trigo acucar','al1'],
+ ['Broa de milho',6,'Carb Fb','',''],
+ ['Bisnaguinha',6,'Carb Ad Ultra','trigo acucar','al1'],
+ ['Torrada integral',6,'Carb Fb','trigo','al1'],
+ ['Biscoito cream cracker',6,'Carb Ultra','trigo','al1'],
+ ['Biscoito de água e sal',6,'Carb Ultra','trigo','al1'],
+ ['Biscoito maisena',6,'Carb Ad Ultra','trigo acucar','al1'],
+ ['Biscoito recheado',6,'Carb Ad Ultra','trigo acucar','al1'],
+ ['Biscoito de arroz',6,'Carb','',''],
+ ['Biscoito de polvilho',6,'Carb','',''],
+ ['Farinha de trigo',6,'Carb','trigo','al1'],
+ ['Farinha de trigo integral',6,'Carb Fb Fe','trigo','al1'],
+ ['Farinha de rosca',6,'Carb','trigo','al1'],
+ ['Farinha de mandioca',6,'Carb Fb','',''],
+ ['Farinha de milho',6,'Carb Fb','',''],
+ ['Fubá',6,'Carb','',''],
+ ['Farinha de arroz',6,'Carb','',''],
+ ['Farinha de aveia',6,'Carb P Fb','','al1'],
+ ['Farinha de amêndoa',6,'P Fb Ca','','al8'],
+ ['Farinha de coco',6,'Fb','',''],
+ ['Farinha de linhaça',6,'Fb W3 P','',''],
+ ['Farinha de grão-de-bico',6,'P Fb Fe','',''],
+ ['Polvilho doce',6,'Carb','',''],
+ ['Polvilho azedo',6,'Carb','',''],
+ ['Amido de milho',6,'Carb','',''],
+ ['Fermento químico',6,'','',''],
+ ['Fermento biológico seco',6,'','',''],
+ ['Massa de pastel',6,'Carb','trigo','al1'],
+ ['Massa folhada congelada',6,'Carb Ultra','trigo','al1'],
+ ['Tortilha de trigo',6,'Carb','trigo','al1'],
+ ['Tapioca pronta em disco',6,'Carb','',''],
+ ['Rap10 integral',6,'Carb Fb Ultra','trigo','al1'],
+ ['Tomate',7,'C A K Fb','',''],
+ ['Tomate cereja',7,'C A K Fb','',''],
+ ['Cebola',7,'C Fb','',''],
+ ['Cebola roxa',7,'C Fb','',''],
+ ['Alho',7,'C','',''],
+ ['Alho-poró',7,'C Fb Fol','',''],
+ ['Cenoura',7,'A Fb K','',''],
+ ['Abobrinha',7,'C Fb K','',''],
+ ['Berinjela',7,'Fb K','',''],
+ ['Chuchu',7,'Fb C','',''],
+ ['Pepino',7,'C K','',''],
+ ['Pimentão verde',7,'C A Fb','',''],
+ ['Pimentão vermelho',7,'C A Fb','',''],
+ ['Pimentão amarelo',7,'C A Fb','',''],
+ ['Brócolis',7,'C Fol Ca Fb A K','',''],
+ ['Couve-flor',7,'C Fol Fb','',''],
+ ['Repolho',7,'C Fol Fb','',''],
+ ['Repolho roxo',7,'C Fol Fb','',''],
+ ['Vagem',7,'C Fb Fol K','',''],
+ ['Quiabo',7,'C Fb Ca Fol','',''],
+ ['Jiló',7,'Fb C','',''],
+ ['Abóbora cabotiá',7,'A Fb K C','',''],
+ ['Abóbora paulista',7,'A Fb K','',''],
+ ['Maxixe',7,'Fb C','',''],
+ ['Pimenta dedo-de-moça',7,'C A','',''],
+ ['Pimenta biquinho',7,'C A','',''],
+ ['Milho verde em espiga',7,'Carb Fb','',''],
+ ['Ervilha fresca',7,'P Fb C Fol','',''],
+ ['Palmito pupunha',7,'Fb K','',''],
+ ['Cogumelo champignon',7,'P Fb D Zn','',''],
+ ['Cogumelo shimeji',7,'P Fb D','',''],
+ ['Cogumelo shiitake',7,'P Fb D Zn','',''],
+ ['Cogumelo paris fresco',7,'P Fb D','',''],
+ ['Tomate italiano',7,'C A K','',''],
+ ['Beterraba',7,'Fol Fb K','',''],
+ ['Nabo',7,'C Fb','',''],
+ ['Rabanete',7,'C Fb','',''],
+ ['Aipo (salsão)',7,'K Fb','',''],
+ ['Funcho',7,'C Fb K','',''],
+ ['Broto de feijão',7,'C Fol Fb','',''],
+ ['Broto de alfafa',7,'C Fol','',''],
+ ['Pepino japonês',7,'C K','',''],
+ ['Abóbora menina',7,'A Fb K','',''],
+ ['Alface crespa',8,'Fol A Fb','',''],
+ ['Alface americana',8,'Fol A Fb','',''],
+ ['Alface roxa',8,'Fol A Fb','',''],
+ ['Rúcula',8,'Fol Ca Fe A C','',''],
+ ['Agrião',8,'C Fol Ca A Fe','',''],
+ ['Espinafre',8,'Fe Fol Ca A C K','',''],
+ ['Couve manteiga',8,'Ca Fe Fol A C','',''],
+ ['Couve-de-bruxelas',8,'C Fol Fb K','',''],
+ ['Acelga',8,'A Fe Fol K','',''],
+ ['Escarola',8,'Fol A Fb','',''],
+ ['Chicória',8,'Fol A Fb','',''],
+ ['Almeirão',8,'Fol A Fe','',''],
+ ['Mostarda em folha',8,'C Fol Ca A','',''],
+ ['Taioba',8,'Fe Ca A Fol','',''],
+ ['Ora-pro-nobis',8,'P Fe Ca Fb','',''],
+ ['Serralha',8,'Fe Ca A','',''],
+ ['Bertalha',8,'Fe Ca A C','',''],
+ ['Radite',8,'Fol A Fe','',''],
+ ['Salsinha',8,'C Fe Fol A','',''],
+ ['Cebolinha',8,'C Fol A','',''],
+ ['Coentro',8,'C Fol A','',''],
+ ['Manjericão',8,'C A Fol','',''],
+ ['Hortelã',8,'C A Fe','',''],
+ ['Alecrim fresco',8,'C Fe','',''],
+ ['Tomilho fresco',8,'C Fe','',''],
+ ['Sálvia fresca',8,'C Fe','',''],
+ ['Repolho crespo',8,'C Fol Fb','',''],
+ ['Mix de folhas lavadas',8,'Fol A Fb C','',''],
+ ['Batata inglesa',9,'Carb C K Fb','',''],
+ ['Batata-doce',9,'Carb A Fb K C','',''],
+ ['Batata-doce roxa',9,'Carb A Fb K','',''],
+ ['Mandioca',9,'Carb Fb C K','',''],
+ ['Mandioquinha (batata-baroa)',9,'Carb A Fb K','',''],
+ ['Inhame',9,'Carb Fb K C','',''],
+ ['Cará',9,'Carb Fb K','',''],
+ ['Batata asterix',9,'Carb C K','',''],
+ ['Gengibre',9,'C','',''],
+ ['Cúrcuma fresca',9,'C Fe','',''],
+ ['Beterraba crua',9,'Fol Fb K','',''],
+ ['Cenoura baby',9,'A Fb','',''],
+ ['Rabanete vermelho',9,'C Fb','',''],
+ ['Batata bolinha',9,'Carb C K','',''],
+ ['Mandioca congelada',9,'Carb Fb','',''],
+ ['Purê de batata em flocos',9,'Carb Ultra','','al7'],
+ ['Banana prata',10,'Carb K Fb C','',''],
+ ['Banana nanica',10,'Carb K Fb C','',''],
+ ['Banana da terra',10,'Carb K Fb A','',''],
+ ['Banana maçã',10,'Carb K Fb','',''],
+ ['Maçã',10,'Fb C K','',''],
+ ['Maçã verde',10,'Fb C','',''],
+ ['Pera',10,'Fb C K','',''],
+ ['Mamão papaia',10,'C A Fb K Fol','',''],
+ ['Mamão formosa',10,'C A Fb K','',''],
+ ['Laranja pera',10,'C Fol Fb K','',''],
+ ['Laranja lima',10,'C Fol Fb','',''],
+ ['Laranja bahia',10,'C Fol Fb','',''],
+ ['Tangerina',10,'C A Fb','',''],
+ ['Mexerica',10,'C A Fb','',''],
+ ['Limão taiti',10,'C','',''],
+ ['Limão siciliano',10,'C','',''],
+ ['Lima da Pérsia',10,'C','',''],
+ ['Abacaxi',10,'C Fb K','',''],
+ ['Manga tommy',10,'C A Fb K','',''],
+ ['Manga palmer',10,'C A Fb','',''],
+ ['Melancia',10,'C A K','',''],
+ ['Melão',10,'C A K','',''],
+ ['Uva itália',10,'C K Fb','',''],
+ ['Uva thompson',10,'C K','',''],
+ ['Uva Niágara',10,'C K','',''],
+ ['Morango',10,'C Fol Fb K','',''],
+ ['Abacate',10,'Fb K Fol','',''],
+ ['Kiwi',10,'C Fb K Fol','',''],
+ ['Goiaba vermelha',10,'C Fb A K','',''],
+ ['Goiaba branca',10,'C Fb A','',''],
+ ['Maracujá',10,'C Fb A','',''],
+ ['Caju',10,'C Fb','',''],
+ ['Acerola',10,'C A Fol','',''],
+ ['Caqui',10,'A C Fb K','',''],
+ ['Figo',10,'Fb Ca K','',''],
+ ['Ameixa fresca',10,'Fb C K','',''],
+ ['Pêssego',10,'C A Fb','',''],
+ ['Nectarina',10,'C A Fb','',''],
+ ['Cereja',10,'C K Fb','',''],
+ ['Amora',10,'C Fb K Fol','',''],
+ ['Framboesa',10,'C Fb Fol','',''],
+ ['Mirtilo',10,'C Fb K','',''],
+ ['Jabuticaba',10,'C Fb','',''],
+ ['Pitanga',10,'C A','',''],
+ ['Graviola',10,'C Fb K','',''],
+ ['Fruta-do-conde',10,'C Fb K','',''],
+ ['Cupuaçu',10,'C Fb','',''],
+ ['Açaí polpa sem açúcar',10,'Fb Fe K','',''],
+ ['Coco seco',10,'Fb K','',''],
+ ['Coco verde',10,'K','',''],
+ ['Romã',10,'C Fb K Fol','',''],
+ ['Pitaya',10,'C Fb Fe','',''],
+ ['Carambola',10,'C Fb','',''],
+ ['Jaca',10,'C Fb K','',''],
+ ['Tamarindo',10,'Fe Fb K','',''],
+ ['Uva-passa',10,'Fe Fb K','',''],
+ ['Ameixa seca',10,'Fe Fb K A','',''],
+ ['Damasco seco',10,'Fe Fb A K','',''],
+ ['Tâmara',10,'Fe Fb K','',''],
+ ['Banana-passa',10,'Fb K','',''],
+ ['Cranberry desidratado',10,'Fb Ad','acucar',''],
+ ['Polpa de fruta congelada',10,'C A','',''],
+ ['Amendoim cru',11,'P Fe Fb Fol Zn','','al5'],
+ ['Amendoim torrado',11,'P Fe Fb Fol','','al5'],
+ ['Pasta de amendoim integral',11,'P Fe Fb','','al5'],
+ ['Pasta de amendoim com açúcar',11,'P Fe Ad Ultra','acucar','al5'],
+ ['Castanha-de-caju',11,'P Fe Zn Fb','','al10'],
+ ['Castanha-do-para',11,'P Fe Zn Fb','','al11'],
+ ['Amêndoa',11,'P Ca Fe Fb','','al8'],
+ ['Amêndoa laminada',11,'P Ca Fe Fb','','al8'],
+ ['Noz',11,'P W3 Fe Fb','','al13'],
+ ['Noz-pecã',11,'P Fe Fb','','al14'],
+ ['Avelã',11,'P Fe Fb Ca','','al9'],
+ ['Pistache',11,'P Fe Fb K','','al15'],
+ ['Macadâmia',11,'P Fe Fb','','al12'],
+ ['Pinhão',11,'Carb Fb Fe K','',''],
+ ['Semente de chia',11,'P W3 Ca Fe Fb','',''],
+ ['Semente de linhaça dourada',11,'P W3 Fb Fe','',''],
+ ['Semente de linhaça marrom',11,'P W3 Fb Fe','',''],
+ ['Semente de girassol',11,'P Fe Zn Fb','',''],
+ ['Semente de abóbora',11,'P Fe Zn Fb','',''],
+ ['Gergelim',11,'Ca Fe P Fb','',''],
+ ['Tahine (pasta de gergelim)',11,'Ca Fe P','',''],
+ ['Coco ralado sem açúcar',11,'Fb','',''],
+ ['Coco ralado adoçado',11,'Fb Ad','acucar',''],
+ ['Mix de castanhas',11,'P Fe Zn Fb','','al8 al10 al11 al13'],
+ ['Granola de castanhas sem açúcar',11,'P Fb Fe','','al1 al8'],
+ ['Azeite de oliva extravirgem',12,'','',''],
+ ['Azeite de oliva comum',12,'','',''],
+ ['Óleo de soja',12,'','','al6'],
+ ['Óleo de girassol',12,'','',''],
+ ['Óleo de milho',12,'','',''],
+ ['Óleo de canola',12,'W3','',''],
+ ['Óleo de coco',12,'','',''],
+ ['Óleo de algodão',12,'','',''],
+ ['Banha de porco',12,'','carne',''],
+ ['Margarina',12,'Ultra','','al6'],
+ ['Margarina light',12,'Ultra','','al6'],
+ ['Creme vegetal',12,'Ultra','','al6'],
+ ['Óleo de abacate',12,'','',''],
+ ['Óleo de gergelim',12,'','',''],
+ ['Azeite de dendê',12,'A','',''],
+ ['Spray de óleo',12,'','',''],
+ ['Sal refinado',13,'','',''],
+ ['Sal grosso',13,'','',''],
+ ['Sal rosa',13,'','',''],
+ ['Pimenta-do-reino',13,'','',''],
+ ['Pimenta calabresa',13,'','',''],
+ ['Páprica doce',13,'A','',''],
+ ['Páprica picante',13,'A','',''],
+ ['Páprica defumada',13,'A','',''],
+ ['Cominho',13,'Fe','',''],
+ ['Orégano seco',13,'Fe Ca','',''],
+ ['Manjericão seco',13,'Fe Ca','',''],
+ ['Alecrim seco',13,'Fe','',''],
+ ['Louro em folha',13,'','',''],
+ ['Cúrcuma em pó',13,'Fe','',''],
+ ['Curry em pó',13,'Fe','',''],
+ ['Canela em pó',13,'Ca Fe','',''],
+ ['Canela em pau',13,'Ca Fe','',''],
+ ['Cravo-da-índia',13,'Fe Ca','',''],
+ ['Noz-moscada',13,'','',''],
+ ['Gengibre em pó',13,'','',''],
+ ['Açafrão',13,'','',''],
+ ['Colorau',13,'A','',''],
+ ['Tempero pronto para carne',13,'Ultra','',''],
+ ['Caldo de galinha em cubo',13,'Ultra','carne','al6'],
+ ['Caldo de legumes em cubo',13,'Ultra','','al6'],
+ ['Shoyu',13,'Ultra','trigo','al1 al6'],
+ ['Shoyu sem glúten (tamari)',13,'Ultra','','al6'],
+ ['Molho de tomate',13,'C A K','',''],
+ ['Molho de tomate sem açúcar',13,'C A K','',''],
+ ['Extrato de tomate',13,'C A K','',''],
+ ['Polpa de tomate',13,'C A K','',''],
+ ['Ketchup',13,'Ad Ultra','acucar',''],
+ ['Mostarda',13,'','',''],
+ ['Maionese',13,'Ultra','ovo','al3'],
+ ['Maionese vegana',13,'Ultra','','al6'],
+ ['Molho barbecue',13,'Ad Ultra','acucar',''],
+ ['Molho de pimenta',13,'C','',''],
+ ['Molho inglês',13,'Ultra','','al4'],
+ ['Vinagre de álcool',13,'','',''],
+ ['Vinagre de maçã',13,'','',''],
+ ['Vinagre balsâmico',13,'Ad','acucar',''],
+ ['Vinagre de vinho tinto',13,'','',''],
+ ['Alho em pasta',13,'','',''],
+ ['Tempero baiano',13,'','',''],
+ ['Ervas finas',13,'Fe','',''],
+ ['Chimichurri',13,'Fe','',''],
+ ['Missô',13,'P Ultra','','al6'],
+ ['Azeitona verde',13,'Fe','',''],
+ ['Azeitona preta',13,'Fe','',''],
+ ['Alcaparra',13,'','',''],
+ ['Milho em conserva',14,'Carb Fb','',''],
+ ['Ervilha em conserva',14,'P Fb','',''],
+ ['Seleta de legumes em conserva',14,'Fb A','',''],
+ ['Palmito em conserva',14,'Fb','',''],
+ ['Champignon em conserva',14,'P Fb','',''],
+ ['Grão-de-bico em conserva',14,'P Fe Fb Fol','',''],
+ ['Feijão em conserva',14,'P Fe Fb Fol','',''],
+ ['Lentilha em conserva',14,'P Fe Fb Fol','',''],
+ ['Tomate pelado em lata',14,'C A K','',''],
+ ['Pepino em conserva',14,'','',''],
+ ['Beterraba em conserva',14,'Fol Fb','',''],
+ ['Atum em conserva em água',14,'P B12 W3 D','carne','al4'],
+ ['Atum em conserva em óleo',14,'P B12 W3','carne','al4'],
+ ['Sardinha em conserva em óleo',14,'P Ca Fe2 B12 W3 D','carne','al4'],
+ ['Sardinha em conserva em molho',14,'P Ca Fe2 B12 W3','carne','al4'],
+ ['Salsicha em conserva',14,'P Ultra','carne',''],
+ ['Leite de coco em lata',14,'','',''],
+ ['Pêssego em calda',14,'C Ad Ultra','acucar',''],
+ ['Abacaxi em calda',14,'C Ad Ultra','acucar',''],
+ ['Creme de leite em lata',14,'Ca','leite','al7'],
+ ['Leite condensado em lata',14,'Ca Ad Ultra','leite acucar','al7'],
+ ['Pasta de tomate em sachê',14,'C A','',''],
+ ['Brócolis congelado',15,'C Fol Ca Fb','',''],
+ ['Couve-flor congelada',15,'C Fol Fb','',''],
+ ['Seleta de legumes congelada',15,'A Fb C','',''],
+ ['Espinafre congelado',15,'Fe Fol Ca A','',''],
+ ['Batata pré-frita congelada',15,'Carb Ultra','',''],
+ ['Mandioca pré-cozida congelada',15,'Carb Fb','',''],
+ ['Polpa de açaí congelada',15,'Fb Fe','',''],
+ ['Polpa de morango congelada',15,'C','',''],
+ ['Polpa de manga congelada',15,'C A','',''],
+ ['Polpa de maracujá congelada',15,'C','',''],
+ ['Pizza congelada',15,'Carb Ultra','trigo leite','al1 al7'],
+ ['Lasanha congelada',15,'Carb P Ultra','trigo leite carne','al1 al7'],
+ ['Escondidinho congelado',15,'Carb P Ultra','carne leite','al7'],
+ ['Pão de queijo congelado em bolinha',15,'Carb Ca','leite','al7'],
+ ['Coxinha congelada',15,'Carb P Ultra','trigo carne','al1'],
+ ['Empanado de frango congelado',15,'P Ultra','carne trigo','al1'],
+ ['Hambúrguer de frango congelado',15,'P Ultra','carne',''],
+ ['Peixe empanado congelado',15,'P Ultra','carne trigo','al4 al1'],
+ ['Ervilha congelada',15,'P Fb C Fol','',''],
+ ['Mix de frutas vermelhas congelado',15,'C Fb Fol','',''],
+ ['Sorvete de massa',15,'Ca Ad Ultra','leite acucar','al7'],
+ ['Açaí batido pronto',15,'Fb Ad Ultra','acucar',''],
+ ['Água mineral',16,'','',''],
+ ['Água com gás',16,'','',''],
+ ['Água de coco',16,'K','',''],
+ ['Café em pó',16,'','',''],
+ ['Café em grãos',16,'','',''],
+ ['Café solúvel',16,'','',''],
+ ['Cápsula de café',16,'','',''],
+ ['Chá preto',16,'','',''],
+ ['Chá verde',16,'','',''],
+ ['Chá de hibisco',16,'','',''],
+ ['Chá de camomila',16,'','',''],
+ ['Chá de erva-doce',16,'','',''],
+ ['Chá de boldo',16,'','',''],
+ ['Chá de capim-limão',16,'','',''],
+ ['Chá de gengibre',16,'','',''],
+ ['Chá mate',16,'','',''],
+ ['Erva-mate para chimarrão',16,'','',''],
+ ['Suco de laranja integral',16,'C Fol K','',''],
+ ['Suco de uva integral',16,'K C','',''],
+ ['Suco de maracujá concentrado',16,'C Ad','acucar',''],
+ ['Suco em pó',16,'Ad Ultra','acucar',''],
+ ['Néctar de fruta em caixa',16,'C Ad Ultra','acucar',''],
+ ['Refrigerante',16,'Ad Ultra','acucar',''],
+ ['Refrigerante zero',16,'Ultra','',''],
+ ['Energético',16,'Ad Ultra','acucar',''],
+ ['Isotônico',16,'Ad Ultra K','acucar',''],
+ ['Cerveja',16,'Ultra','trigo','al1'],
+ ['Cerveja sem álcool',16,'Ultra','trigo','al1'],
+ ['Vinho tinto',16,'','',''],
+ ['Vinho branco',16,'','',''],
+ ['Achocolatado em pó',16,'Ad Ultra Ca','acucar','al7'],
+ ['Achocolatado pronto',16,'Ad Ultra Ca','leite acucar','al7'],
+ ['Café com leite pronto',16,'Ca Ad Ultra','leite acucar','al7'],
+ ['Kombucha',16,'','',''],
+ ['Açúcar refinado',17,'Ad','acucar',''],
+ ['Açúcar cristal',17,'Ad','acucar',''],
+ ['Açúcar mascavo',17,'Ad Fe','acucar',''],
+ ['Açúcar demerara',17,'Ad','acucar',''],
+ ['Açúcar de coco',17,'Ad','acucar',''],
+ ['Rapadura',17,'Ad Fe Ca','acucar',''],
+ ['Melado de cana',17,'Ad Fe Ca','acucar',''],
+ ['Mel de abelha',17,'Ad','mel acucar',''],
+ ['Adoçante de sucralose',17,'','',''],
+ ['Adoçante de stevia',17,'','',''],
+ ['Adoçante de eritritol',17,'','',''],
+ ['Adoçante de xilitol',17,'','',''],
+ ['Chocolate ao leite',17,'Ad Ultra Ca','leite acucar','al7'],
+ ['Chocolate meio amargo',17,'Ad Fe','acucar','al7'],
+ ['Chocolate 70 por cento',17,'Fe Ad','acucar','al7'],
+ ['Cacau em pó sem açúcar',17,'Fe Fb Zn','',''],
+ ['Chocolate em pó',17,'Fe Ad','acucar',''],
+ ['Doce de leite em pote',17,'Ca Ad Ultra','leite acucar','al7'],
+ ['Goiabada',17,'Ad','acucar',''],
+ ['Bananada',17,'Ad K','acucar',''],
+ ['Geleia de fruta',17,'Ad','acucar',''],
+ ['Geleia sem açúcar',17,'C','',''],
+ ['Bala de goma',17,'Ad Ultra','acucar',''],
+ ['Bolo pronto em caixa',17,'Carb Ad Ultra','trigo acucar','al1 al3'],
+ ['Biscoito wafer',17,'Carb Ad Ultra','trigo acucar','al1'],
+ ['Paçoca',17,'P Ad Fe','acucar','al5'],
+ ['Pé de moleque',17,'P Ad Fe','acucar','al5'],
+ ['Leite em pó achocolatado',17,'Ad Ultra Ca','leite acucar','al7'],
+ ['Whey protein concentrado',18,'P Ca','leite','al7'],
+ ['Whey protein isolado',18,'P Ca','leite','al7'],
+ ['Proteína vegetal em pó',18,'P Fe','','al6'],
+ ['Albumina',18,'P','ovo','al3'],
+ ['Caseína',18,'P Ca','leite','al7'],
+ ['Creatina monoidratada',18,'','',''],
+ ['Cafeína em cápsula',18,'','',''],
+ ['Vitamina D em cápsula',18,'D','',''],
+ ['Vitamina B12 em comprimido',18,'B12','',''],
+ ['Complexo B',18,'B12 Fol','',''],
+ ['Ferro em comprimido',18,'Fe','',''],
+ ['Cálcio em comprimido',18,'Ca','',''],
+ ['Ômega-3 em cápsula',18,'W3 D','','al4'],
+ ['Ômega-3 vegetal de algas',18,'W3','',''],
+ ['Zinco em comprimido',18,'Zn','',''],
+ ['Multivitamínico',18,'B12 Fol Fe Zn D A C','',''],
+ ['Colágeno em pó',18,'P','',''],
+ ['Psyllium',18,'Fb','',''],
+ ['Levedo de cerveja',18,'P B12 Fol Fe','','al1'],
+ ['Spirulina',18,'P Fe','','']
+];
+/* ---------------------------------------------------------------------
+   A LISTA DO MÊS
+   A tela de compras dizia o que falta comprar e esquecia tudo depois.
+   Isso serve para a ida ao mercado e para nada além dela: no fim do mês
+   não sobrava nenhuma informação sobre o que esta pessoa de fato come.
+
+   Aqui a pessoa registra o que comprou no mês, e é dessa lista que saem
+   as recomendações. A diferença em relação à despensa é o tempo: a
+   despensa é o que tem AGORA e serve para achar receita hoje; o mês é o
+   retrato do que entra em casa, e serve para apontar o que nunca entra.
+
+   O que o app NÃO sabe, e diz na tela: quanto foi comprado. A conta é de
+   itens DIFERENTES, não de quantidade. Dez quilos de arroz contam como
+   um arroz. Fingir precisão que não existe seria pior que não contar.
+   --------------------------------------------------------------------- */
+const MESES_NOME=['janeiro','fevereiro','março','abril','maio','junho','julho',
+ 'agosto','setembro','outubro','novembro','dezembro'];
+function mesChave(d){return String(d||hoje()).slice(0,7)}
+function mesNome(ch){
+ const p=String(ch||'').split('-');
+ const m=Number(p[1])-1;
+ return (MESES_NOME[m]||'')+' de '+p[0];
+}
+function mesVisto(){
+ const ch=S.ui.mesCh||mesChave();
+ return ch;
+}
+function mesLista(ch){return ((S.mes||{})[ch||mesVisto()])||[]}
+function mesesComDado(){
+ const ks=Object.keys(S.mes||{}).filter(function(k){return mesLista(k).length});
+ const atual=mesChave();
+ if(ks.indexOf(atual)<0)ks.push(atual);
+ return ks.sort().reverse();
+}
+function mesGrava(ch,lista){
+ if(!S.mes)S.mes={};
+ if(lista.length)S.mes[ch]=lista; else delete S.mes[ch];
+}
+function mesTem(nome,ch){
+ const n=nrm(nome);
+ return mesLista(ch).some(function(x){return nrm(x)===n});
+}
+function mesToggle(nome,ch){
+ ch=ch||mesVisto();
+ const l=mesLista(ch).slice(),n=nrm(nome);
+ const i=l.findIndex(function(x){return nrm(x)===n});
+ if(i<0)l.push(nome); else l.splice(i,1);
+ mesGrava(ch,l);
+}
+
+const ALIM_NUT={P:'proteína',Fe:'ferro',Fe2:'ferro de carne',Ca:'cálcio',C:'vitamina C',
+ Fb:'fibra',B12:'vitamina B12',W3:'ômega-3',Fol:'folato',Zn:'zinco',A:'vitamina A',
+ K:'potássio',D:'vitamina D',I:'iodo',Carb:'carboidrato',Ultra:'ultraprocessado',
+ Ad:'açúcar de adição'};
+
+/* Os eixos são estruturais: o que uma lista de mês precisa ter para
+   virar comida de verdade na semana. Vêm antes dos nutrientes na tela
+   porque são o que a pessoa resolve empurrando o carrinho, e porque
+   "faltou folha" se entende na hora e "faltou folato" não. */
+const ALIM_EIXOS=[
+ {n:'Proteína',gr:[0,1,2,3,18],min:3,ic:'flame',
+  q:'Com uma ou duas fontes só, a meta de proteína do app vira o mesmo prato todo dia — e é aí que ela é abandonada na terceira semana.'},
+ {n:'Feijão ou leguminosa',gr:[5],min:1,ic:'pot',
+  q:'É a fonte de ferro, fibra e folato que rende mais por real no mercado brasileiro. Nenhum suplemento entrega os três juntos tão barato.'},
+ {n:'Base de carboidrato',gr:[4,6,9],min:2,ic:'pot',
+  q:'Arroz, pão, massa, batata, mandioca. Sem isto na lista a comida do mês não fecha, e o que entra no lugar é o lanche comprado na rua.'},
+ {n:'Legume',gr:[7,14,15],min:3,ic:'leaf',
+  q:'Três legumes diferentes no mês já mudam a fibra e o potássio da semana inteira. Congelado e em conserva contam: a diferença nutricional é pequena e a de preço não é.'},
+ {n:'Folha',gr:[8],min:1,ic:'leaf',
+  q:'Folha verde-escura é onde moram o cálcio e o folato vegetais, e é o item que mais falta nas listas — ela estraga rápido e por isso nunca sobra do mês anterior.'},
+ {n:'Fruta',gr:[10],min:3,ic:'leaf',
+  q:'Fruta inteira é o doce que já vem com fibra. O açúcar dela não é de adição, e é por isso que ela continua na lista de quem cortou açúcar.'},
+ {n:'Gordura e castanha',gr:[11,12],min:1,ic:'drop',
+  q:'Azeite, castanha e semente. É pouca quantidade com muita diferença: sem gordura na refeição o corpo absorve menos das vitaminas A, D, E e K que vêm no resto do prato.'}
+];
+
+/* Os nutrientes vêm depois, e só os que uma lista de compras de fato
+   decide. Não é avaliação de dieta: é "isto não aparece no seu mês". */
+const ALIM_METAS=[
+ {k:'Fe',min:3,q:'Ferro vem de dois lugares com absorção bem diferente: o da carne entra fácil, o do feijão e da folha depende de vitamina C na mesma refeição.'},
+ {k:'C',min:3,q:'Vitamina C faz dois trabalhos aqui: o dela mesma, e multiplicar a absorção do ferro vegetal na mesma refeição. Laranja no almoço do feijão rende mais que suplemento de ferro à noite.'},
+ {k:'Ca',min:2,q:'Cálcio não é só leite: folha verde-escura, gergelim, sardinha com espinha e tofu entram na conta, e são a saída de quem não toma leite.'},
+ {k:'Fb',min:5,q:'Fibra é o que faz a comida segurar, e é também o que decide ir ao banheiro sem sofrer. Ela só existe em comida de planta — nenhuma carne tem fibra.'},
+ {k:'A',min:2,q:'Vitamina A está no que é laranja e no que é verde-escuro: cenoura, abóbora, mamão, couve. É das mais fáceis de cobrir e das mais esquecidas.'},
+ {k:'Fol',min:3,q:'Folato vem de folha e de feijão. É o nutriente que mais depende de ter planta na lista, e o cozimento longo derruba parte dele.'},
+ {k:'K',min:3,q:'Potássio aparece em fruta, raiz e feijão, e é o contrapeso do sal no que o corpo faz com a pressão.'},
+ {k:'Zn',min:2,q:'Zinco está em carne, castanha, semente e leguminosa. Em dieta sem carne ele precisa aparecer de propósito.'},
+ {k:'W3',min:1,q:'Ômega-3 vem de peixe gordo, linhaça, chia e nozes. Uma fonte no mês já é diferente de nenhuma.'},
+ {k:'B12',min:1,q:'B12 só existe em comida de origem animal e em produto fortificado. Em dieta vegana ela não é opcional: é suplemento, e quem te acompanha pede exame.'},
+ {k:'D',min:1,q:'Vitamina D quase não vem da comida: vem do sol. Peixe gordo, ovo e produto fortificado ajudam, mas nenhum resolve sozinho.'}
+];
+
+function alimGrupoNome(i){return ALIM_GRUPOS[i]||''}
+let _alimIdx=null;
+function alimIdx(){
+ if(_alimIdx)return _alimIdx;
+ _alimIdx=new Map();
+ ALIMENTOS.forEach(function(a){_alimIdx.set(nrm(a[0]),a)});
+ return _alimIdx;
+}
+function alimDe(nome){return alimIdx().get(nrm(nome))||null}
+function alimNut(a){return String(a[2]||'').split(' ').filter(Boolean)}
+
+/* A mesma regra das receitas, aplicada a um alimento só. As chaves de
+   restrição e de alérgeno vêm escritas no próprio item, então aqui não
+   se adivinha nada a partir do nome. */
+function alimPassa(a){
+ const fora=gruposFora();
+ const rs=String(a[3]||'').split(' ').filter(Boolean);
+ if(fora.some(function(gk){return rs.indexOf(gk)>=0}))return false;
+ const ids=alergiasAtivas().map(function(x){return x.id});
+ const az=String(a[4]||'').split(' ').filter(Boolean);
+ if(ids.some(function(id){return az.indexOf(id)>=0}))return false;
+ const li=semIngAtivos();
+ if(li.length&&li.some(function(t){return palavraEm(a[0],t)}))return false;
+ return true;
+}
+function alimentosPermitidos(){
+ return temFiltro()?ALIMENTOS.filter(alimPassa):ALIMENTOS;
+}
+
+/* O diagnóstico do mês. Conta itens diferentes, nunca quantidade. */
+function mesDiag(ch){
+ const itens=mesLista(ch);
+ const conhecidos=[],livres=[];
+ itens.forEach(function(t){
+  const a=alimDe(t);
+  if(a)conhecidos.push(a); else livres.push(t);
+ });
+ const nut={},grupos={};
+ conhecidos.forEach(function(a){
+  grupos[a[1]]=(grupos[a[1]]||0)+1;
+  alimNut(a).forEach(function(k){nut[k]=(nut[k]||0)+1});
+ });
+ const eixos=ALIM_EIXOS.map(function(e){
+  let n=0;
+  e.gr.forEach(function(gi){n+=grupos[gi]||0});
+  return {e:e,tem:n,falta:Math.max(0,e.min-n)};
+ });
+ const metas=ALIM_METAS.map(function(m){
+  const n=(nut[m.k]||0)+(m.k==='Fe'?(nut.Fe2||0):0);
+  return {m:m,tem:n,falta:Math.max(0,m.min-n)};
+ });
+ return {itens:itens,conhecidos:conhecidos,livres:livres,nut:nut,grupos:grupos,
+  eixos:eixos,metas:metas,ultra:nut.Ultra||0,ad:nut.Ad||0};
+}
+
+/* O que sugerir para fechar um buraco: alimentos que entregam aquilo,
+   que a pessoa pode comer, e que não estão já na lista do mês. Ordenado
+   por quantos OUTROS buracos o mesmo item fecha de uma vez — porque uma
+   lista de compras curta vale mais que uma completa. */
+function mesSugere(cods,ch,quantos){
+ const faltando={};
+ cods.forEach(function(c){faltando[c]=1});
+ const dentro=mesLista(ch).map(nrm);
+ return alimentosPermitidos().filter(function(a){
+  if(dentro.indexOf(nrm(a[0]))>=0)return false;
+  if(alimNut(a).indexOf('Ultra')>=0)return false;
+  return alimNut(a).some(function(k){return faltando[k]});
+ }).map(function(a){
+  let p=0;
+  alimNut(a).forEach(function(k){if(faltando[k])p++});
+  return {a:a,p:p};
+ }).sort(function(x,y){return y.p-x.p||x.a[0].localeCompare(y.a[0])})
+ .slice(0,quantos||8).map(function(x){return x.a});
+}
+function mesSugereGrupo(grs,ch,quantos){
+ const dentro=mesLista(ch).map(nrm);
+ return alimentosPermitidos().filter(function(a){
+  if(dentro.indexOf(nrm(a[0]))>=0)return false;
+  if(alimNut(a).indexOf('Ultra')>=0)return false;
+  return grs.indexOf(a[1])>=0;
+ }).slice(0,quantos||8);
+}
+
+/* Quantas receitas a lista do mês já cobre. Usa a mesma pontuação da
+   despensa, com a lista do mês no lugar do que tem em casa. */
+function mesReceitas(ch){
+ const l=mesLista(ch);
+ if(!l.length)return [];
+ return filtraRestr(RECIPES).map(function(r){return {r:r,s:pontuarCom(r,l)}})
+  .filter(function(x){return x.s&&x.s.falta===0})
+  .sort(function(a,b){return a.r.t-b.r.t});
+}
+
+function notaMesObjetivo(){
+ const o=S.perfil.obj;
+ const t=o==='perder'
+  ?'Como o seu objetivo é perder, a lista do mês é onde a fome da semana é decidida. Fibra e proteína no carrinho resolvem mais que força de vontade às dez da noite, porque o que não está em casa não é uma decisão que você precisa tomar.'
+  :o==='ganhar'
+  ?'Como o seu objetivo é ganhar, a lista do mês costuma ser o gargalo de verdade: não se come o que não foi comprado. Se o mês não tem azeite, castanha, aveia e leite, a conta de caloria não fecha por mais que você tente no prato.'
+  :'Como o seu objetivo é manter, a lista do mês é o lugar mais barato de ajustar: trocar um item por outro no carrinho não exige disciplina nenhuma depois.';
+ return '<p class="tiny" style="line-height:1.7;background:var(--ok-soft);padding:11px 12px;'+
+  'border-radius:12px;margin-top:9px">'+esc(t)+'</p>';
+}
+
+function chipAlim(a,ch){
+ const on=mesTem(a[0],ch);
+ return '<button class="chip xs '+(on?'on':'')+'" data-a="mes-tog" data-v="'+esc(a[0])+'">'+
+  esc(a[0])+'</button>';
+}
+
+function blocoMesCatalogo(ch){
+ const q=nrm(S.ui.mesQ||'');
+ const perm=alimentosPermitidos();
+ const escondidos=ALIMENTOS.length-perm.length;
+ let corpo;
+ if(q){
+  const achou=perm.filter(function(a){return nrm(a[0]).indexOf(q)>=0});
+  corpo=achou.length
+   ?'<div class="row wrap" style="gap:5px">'+achou.slice(0,70).map(function(a){
+     return chipAlim(a,ch)}).join('')+'</div>'+
+    (achou.length>70?'<p class="xtiny muted" style="margin-top:9px">E mais '+(achou.length-70)+
+      '. Escreva mais letras para chegar neles.</p>':'')
+   :'<div class="empty">'+ic('search')+esc('Nenhum alimento com essas letras. O campo de cima aceita qualquer coisa escrita à mão.')+'</div>';
+ }else{
+  const aberto=S.ui.mesG;
+  corpo=ALIM_GRUPOS.map(function(gn,gi){
+   const itens=perm.filter(function(a){return a[1]===gi});
+   if(!itens.length)return '';
+   const on=aberto===gi;
+   const marcados=itens.filter(function(a){return mesTem(a[0],ch)}).length;
+   return '<button class="li" data-a="mes-grupo" data-v="'+gi+'" style="width:100%;text-align:left">'+
+    '<div class="grow"><div class="ttl">'+esc(gn)+'</div>'+
+    '<div class="sub">'+itens.length+' itens'+(marcados?' · '+marcados+' na sua lista':'')+'</div></div>'+
+    ic(on?'left':'right')+'</button>'+
+    (on?'<div class="row wrap" style="gap:5px;padding:4px 2px 12px">'+itens.map(function(a){
+      return chipAlim(a,ch)}).join('')+'</div>':'');
+  }).join('');
+ }
+ return '<div class="card">'+chTtl('cart','Os '+ALIMENTOS.length+' alimentos',
+  '<span class="tag n">'+ALIM_GRUPOS.length+' grupos</span>')+
+  '<label class="fld">Procurar<input type="text" id="mesQ" autocomplete="off" '+
+  'placeholder="feijão, couve, sardinha..." value="'+esc(S.ui.mesQ||'')+'"></label>'+
+  (escondidos?'<p class="xtiny muted" style="margin:9px 0 0;line-height:1.6">'+escondidos+
+   ' alimentos não aparecem por causa das suas restrições e alergias. '+
+   'Dá para mudar isso no Perfil.</p>':'')+
+  '<div class="stack" style="gap:0;margin-top:11px">'+corpo+'</div></div>';
+}
+
+function blocoMesDiag(ch){
+ const d=mesDiag(ch);
+ if(!d.itens.length)return '';
+ const faltaEixo=d.eixos.filter(function(x){return x.falta});
+ const temEixo=d.eixos.filter(function(x){return !x.falta});
+ const faltaMeta=d.metas.filter(function(x){return x.falta});
+ const temMeta=d.metas.filter(function(x){return !x.falta});
+
+ /* O que já está coberto vem primeiro, de propósito. Uma tela que abre
+    pela lista do que falta ensina a pessoa a não abrir a tela. */
+ let h='<div class="card">'+chTtl('check','O que a sua lista já cobre',
+  '<span class="tag o">'+(temEixo.length+temMeta.length)+'</span>')+
+  (temEixo.length||temMeta.length
+   ?'<div class="row wrap" style="gap:5px">'+
+    temEixo.map(function(x){return '<span class="tag o">'+esc(x.e.n)+'</span>'}).join('')+
+    temMeta.map(function(x){return '<span class="tag o">'+esc(ALIM_NUT[x.m.k]||x.m.k)+'</span>'}).join('')+
+    '</div>'
+   :'<p class="tiny muted">Com '+d.itens.length+(d.itens.length===1?' item':' itens')+
+    ' ainda não dá para dizer que algo está coberto. Vá marcando: a tela muda conforme a lista cresce.</p>')+
+  '<p class="xtiny muted" style="margin-top:11px;line-height:1.6">Esta conta é de itens '+
+  '<b>diferentes</b>, não de quantidade: o app não sabe quanto você comprou, e não vai fingir que sabe. '+
+  'Dez quilos de arroz contam como um arroz.</p></div>';
+
+ /* Os três maiores buracos, com sugestão que a pessoa pode tocar. Três
+    porque uma lista de onze coisas faltando não é um conselho: é um
+    boletim, e boletim ninguém usa. */
+ const buracos=faltaEixo.sort(function(a,b){return b.falta-a.falta}).slice(0,3);
+ if(buracos.length){
+  h+='<div class="card">'+chTtl('cart','O que mais falta no seu mês')+
+   '<div class="stack" style="gap:13px">'+buracos.map(function(x){
+    const sug=mesSugereGrupo(x.e.gr,ch,8);
+    return '<div><div class="row spread"><div class="ttl">'+ic(x.e.ic)+' '+esc(x.e.n)+'</div>'+
+     '<span class="tag w">'+x.tem+' de '+x.e.min+'</span></div>'+
+     '<p class="tiny muted" style="line-height:1.6;margin:5px 0 8px">'+esc(x.e.q)+'</p>'+
+     (sug.length
+      ?'<div class="row wrap" style="gap:5px">'+sug.map(function(a){
+        return '<span class="chip xs">'+esc(a[0])+'</span>'}).join('')+'</div>'+
+       '<button class="btn gh bl sm" style="margin-top:8px" data-a="add-compras" data-v="'+
+       esc(sug.slice(0,5).map(function(a){return a[0]}).join('|'))+'">'+ic('plus')+
+       ' Jogar os 5 primeiros na lista de compras</button>'
+      :'<p class="tiny muted">Suas restrições tiram tudo deste grupo. Ele não é obrigatório: '+
+       'o que importa é o nutriente, e ele aparece abaixo por outro caminho.</p>')+'</div>';
+   }).join('')+'</div></div>';
+ }
+
+ if(faltaMeta.length){
+  h+=dobra('mes:nut','O que não aparece no mês','info',
+   faltaMeta.length+(faltaMeta.length===1?' nutriente sem fonte na lista':' nutrientes sem fonte na lista'),
+   function(){
+   return '<div class="card"><div class="stack" style="gap:13px">'+faltaMeta.map(function(x){
+    const sug=mesSugere([x.m.k],ch,6);
+    return '<div><div class="row spread"><div class="ttl">'+esc(ALIM_NUT[x.m.k]||x.m.k)+'</div>'+
+     '<span class="tag w">'+x.tem+' de '+x.m.min+'</span></div>'+
+     '<p class="tiny muted" style="line-height:1.6;margin:5px 0 8px">'+esc(x.m.q)+'</p>'+
+     (sug.length
+      ?'<div class="row wrap" style="gap:5px">'+sug.map(function(a){
+        return '<span class="chip xs">'+esc(a[0])+'</span>'}).join('')+'</div>'
+      :'<p class="tiny muted">Nenhuma fonte deste nutriente passa pelas suas restrições. '+
+       'Isto é exatamente o tipo de coisa que vale levar para quem te acompanha, '+
+       'porque a saída costuma ser suplemento e não comida.</p>')+'</div>';
+   }).join('')+'</div>'+
+   '<p class="xtiny muted" style="margin-top:12px;line-height:1.6">Nada aqui é diagnóstico. '+
+   'O app olha a sua lista de compras, não o seu sangue: só exame diz se falta algo em você.</p></div>';
+  });
+ }
+
+ const rec=mesReceitas(ch);
+ if(rec.length){
+  h+='<div class="card">'+chTtl('pot','Receitas que o seu mês fecha',
+   '<span class="tag o">'+rec.length+'</span>')+
+   '<p class="tiny muted" style="line-height:1.65;margin-bottom:11px">Dá para fazer sem comprar '+
+   'mais nada, contando só o que você marcou neste mês.</p>'+
+   '<div class="stack" style="gap:8px">'+rec.slice(0,8).map(function(x){
+    return cardReceita(x.r,null)}).join('')+'</div>'+
+   (rec.length>8?'<p class="xtiny muted" style="margin-top:9px">E mais '+(rec.length-8)+
+    ' na aba de Receitas.</p>':'')+'</div>';
+ }
+
+ if(d.ultra||d.livres.length){
+  h+=dobra('mes:ultra','Como o app leu a sua lista','info',
+   'ultraprocessados, açúcar de adição e o que ele não reconheceu',function(){
+   const pct=d.conhecidos.length?Math.round(d.ultra/d.conhecidos.length*100):0;
+   return '<div class="card">'+
+    (d.ultra
+     ?'<div class="li"><div class="grow"><div class="ttl">'+d.ultra+' de '+d.conhecidos.length+
+      ' itens são ultraprocessados <span class="tag n">'+pct+'%</span></div>'+
+      '<div class="sub" style="line-height:1.55">É uma contagem, não uma repreensão, e ela não sabe '+
+      'quanto de cada coisa você comprou. Serve para uma pergunta só: se este número incomoda você, '+
+      'qual item da lista sairia mais fácil?</div></div></div>'
+     :'')+
+    (d.ad
+     ?'<div class="li"><div class="grow"><div class="ttl">'+d.ad+
+      (d.ad===1?' item com açúcar de adição':' itens com açúcar de adição')+'</div>'+
+      '<div class="sub" style="line-height:1.55">Conta açúcar, mel, rapadura e doce em massa. '+
+      'Fruta inteira e leite não entram: o açúcar deles não é de adição.</div></div></div>'
+     :'')+
+    (d.livres.length
+     ?'<div class="li"><div class="grow"><div class="ttl">'+d.livres.length+
+      (d.livres.length===1?' item que o app não reconheceu':' itens que o app não reconheceu')+'</div>'+
+      '<div class="sub" style="line-height:1.55">'+esc(d.livres.slice(0,12).join(', '))+
+      (d.livres.length>12?'…':'')+'. Eles ficam na sua lista, mas não entram nas contas acima, '+
+      'porque o app não sabe o que tem dentro. Se algum deles for comida comum do seu mercado, '+
+      'vale procurar pelo nome na busca de alimentos: ele pode estar lá com outro nome.</div></div></div>'
+     :'')+'</div>';
+  });
+ }
+
+ h+='<div class="card">'+chTtl('info','Por que isto está aqui')+
+  notaTrilha('mes')+notaMesObjetivo()+notaFerroCha()+'</div>';
+ return h;
+}
+
+function blocoMesLista(){
+ const ch=mesVisto();
+ const l=mesLista(ch);
+ const chs=mesesComDado();
+ return '<div class="card hero">'+chTtl('cal','O que você comprou',
+  l.length?'<span class="tag o">'+l.length+'</span>':'')+
+  (chs.length>1
+   ?'<div class="row wrap" style="gap:5px;margin-bottom:11px">'+chs.slice(0,12).map(function(k){
+     return '<button class="chip xs '+(k===ch?'on':'')+'" data-a="mes-ir" data-v="'+esc(k)+'">'+
+      esc(mesNome(k))+'</button>'}).join('')+'</div>'
+   :'<div class="lbl" style="margin-bottom:9px">'+esc(mesNome(ch))+'</div>')+
+  '<div class="row" style="gap:7px;margin-bottom:11px">'+
+   '<input type="text" id="mesIn" aria-label="Item comprado no mês" '+
+   'placeholder="ex.: farinha de castanha" class="grow">'+
+   '<button class="btn sm" data-a="mes-add" aria-label="Adicionar ao mês">'+ic('plus')+'</button></div>'+
+  (l.length
+   ?'<div class="row wrap" style="gap:5px">'+l.map(function(t,i){
+     return '<button class="chip on" data-a="mes-rm" data-i="'+i+'">'+esc(t)+' '+ic('x')+'</button>';
+    }).join('')+'</div>'+
+    '<div class="row spread" style="margin-top:12px">'+
+    '<button class="btn gh xs" data-a="mes-copiar">'+ic('redo')+' copiar</button>'+
+    '<button class="btn gh xs" data-a="mes-repete">'+ic('plus')+' repetir na lista de compras</button>'+
+    '</div>'
+   :vazio('cal','Marque abaixo o que entrou em casa neste mês. A partir de uns dez itens o app já tem o que dizer.'))+
+  '</div>';
 }
 function stCompras(){
  const l=S.compras||[];
@@ -11777,7 +13237,34 @@ function stCompras(){
     '<div class="row spread" style="margin-top:11px"><span class="tiny muted">'+pend+' itens pendentes</span>'+
     '<button class="btn gh xs" data-a="copiar-compras">'+ic('redo')+' copiar lista</button></div>'
     :vazio('cart','Lista vazia. Adicione itens aqui ou use o botão de carrinho dentro de uma receita para jogar o que falta direto na lista.'))+
-  '</div>';
+  '</div>'+
+  /* A lista de ir ao mercado fica em cima porque e a que se usa com o
+     carrinho na mao. O mes vem embaixo: ele e consulta, nao pressa. */
+  blocoMesLista()+
+  blocoMesDiag(mesVisto())+
+  blocoMesCatalogo(mesVisto())+
+  dobra('mes:por','Por que anotar o mês','info',
+   'o carrinho decide mais que o prato, e o que o app não sabe',function(){
+   return '<div class="card"><div class="stack" style="gap:0">'+[
+    ['O carrinho decide mais que o prato','Quase tudo que dá para resolver sozinho em alimentação se resolve no mercado, não na hora de comer. O que não está em casa não é uma decisão que você precisa tomar com fome às dez da noite — já foi tomada, com calma, no corredor do mercado.'],
+    ['Por que o mês e não o dia','Anotar tudo que se come todo dia funciona por uma semana e depois para. A compra do mês acontece uma ou duas vezes, você já está com a nota na mão, e o retrato que ela dá do que entra em casa é quase o mesmo — com uma fração do trabalho.'],
+    ['O que o app faz com isto','Cruza a sua lista com os '+ALIMENTOS.length+' alimentos que ele conhece, vê quais grupos e nutrientes não aparecem, e sugere itens que fecham vários buracos de uma vez. Também mostra quais receitas o seu mês já fecha sem comprar mais nada.'],
+    ['O que ele não faz','Não sabe a quantidade, não sabe se você comeu, e não diagnostica nada. Lista de compras não é exame de sangue: se a conta aqui aponta algo, isso é uma pergunta para levar a quem te acompanha, não uma conclusão.'],
+    ['Nada disto sai do aparelho','A lista fica neste navegador, junto com o resto do app. Ninguém vê o que você compra.']
+   ].map(function(x){
+    return '<div class="li"><div class="grow"><div class="ttl">'+esc(x[0])+'</div>'+
+     '<div class="sub" style="line-height:1.55">'+esc(x[1])+'</div></div></div>';
+   }).join('')+'</div></div>';
+  });
+ /* Mesmo cuidado da busca de exercícios, e pelo mesmo motivo. */
+ const campo=$('#mesQ');
+ if(campo){
+  campo.addEventListener('input',function(){
+   S.ui.mesQ=campo.value;
+   clearTimeout(stCompras._t);
+   stCompras._t=setTimeout(function(){semPular(stCompras)},220);
+  });
+ }
 }
 
 function renderNutri(){
@@ -11919,6 +13406,32 @@ function blocoAtivos(){
  ],'Rotina curta que você faz todo dia vale mais que rotina longa que você faz três vezes por mês.');
 }
 
+/* ---------------------------------------------------------------------
+   CIRURGIA DE VOZ
+   O app falava de fonoaudiologia em catorze lugares e de cirurgia em
+   nenhum. Quem treina meses sem chegar onde queria pode concluir que
+   acabaram as opcoes — e nao acabaram. Isto nao recomenda cirurgia:
+   diz que ela existe, que nao substitui a fonoterapia e que a decisao
+   nao e do app. Entra na lista dos que nao somem. */
+const VOZ_CIRURGIA=[
+ ['Existe, e não é o primeiro passo','As cirurgias de voz mais feitas elevam a frequência da fala encurtando ou tensionando a prega vocal. A indicação habitual é para quem já fez fonoterapia e não chegou onde queria — não para quem está começando.'],
+ ['Ela não substitui o treino','Fonoterapia continua antes e depois: a cirurgia muda a altura, e altura é só um dos elementos. Ressonância, entonação e articulação seguem sendo treino, e são o que mais pesa em como a voz é ouvida.'],
+ ['Tem risco próprio','Como toda cirurgia na via aérea: perda de volume, rouquidão, dificuldade de projetar, e resultado abaixo do esperado. Parte é irreversível. Quem opera precisa conhecer a sua voz antes e explicar isso.'],
+ ['Para voz mais grave o caminho é outro','Testosterona costuma engrossar a voz sozinha, e esse efeito não volta atrás. Por isso cirurgia para agravar é bem menos comum — em geral o que resolve é tempo e treino.'],
+ ['Quem decide isso','Otorrinolaringologista com experiência em voz, junto de quem faz a sua fonoterapia. O app não indica profissional nem serviço para isto, e não tem como avaliar a sua voz.']
+];
+function blocoVozCirurgia(){
+ return dobra('voz:cirurgia','Cirurgia de voz','info',
+  'existe, não é o primeiro passo, e não dispensa fonoterapia',function(){
+  return '<div class="card"><div class="stack" style="gap:0">'+VOZ_CIRURGIA.map(function(x){
+   return '<div class="li"><div class="grow"><div class="ttl">'+esc(x[0])+'</div>'+
+    '<div class="sub" style="line-height:1.55">'+esc(x[1])+'</div></div></div>';
+  }).join('')+'</div>'+
+  '<p class="xtiny muted" style="margin-top:11px;line-height:1.6">Isto está aqui porque faltava: '+
+  'o app falava de fonoaudiologia em vários lugares e de cirurgia em nenhum, e quem treina há meses '+
+  'merece saber que a conversa existe. Não é recomendação — é a informação que faltava para você decidir.</p></div>';
+ });
+}
 function stVoz(){
  const d=hoje(),x=dia(d),v=vozDoDia(d),pr=progVoz(d),alvo=vozAlvo();
  const log=S.vozLog.slice().sort((a,b)=>a.d<b.d?-1:1);
@@ -12005,6 +13518,7 @@ function stVoz(){
      '<div class="li"><div class="grow"><div class="ttl">'+t+'</div><div class="sub">'+esc(dd)+'</div></div></div>').join('')+
     '</div></div>';
   })+
+  blocoVozCirurgia()+
   dobra('voz:seguranca','Segurança vocal','bell',
    'o que fazer se doer, e o que nunca fazer',function(){
    return '<div class="card">'+chTtl('bell','Segurança vocal')+
@@ -12627,7 +14141,7 @@ function blocoTH(){
     return '<div class="li"><div class="grow"><div class="ttl">'+fmtData(d)+'</div>'+
      (gap?'<div class="sub">'+gap+' dias depois da anterior</div>':'')+'</div>'+
      '<button class="chip rm" data-a="th-rm" data-d="'+d+'">'+ic('x')+'</button></div>';}).join('')+'</div>':'')+
-  '<p class="xtiny muted" style="margin-top:10px">Só um contador de dias e um histórico, com o intervalo que você mesmo definiu. '+
+  '<p class="xtiny muted" style="margin-top:10px">Só um contador de dias e um histórico, com o intervalo que você definiu. '+
   'Qualquer dúvida sobre intervalo, dose ou exames é com quem acompanha você.</p></div>';
 }
 /* Conteúdo de corpo da trilha feminilizar. Nada aqui serve para a trilha
@@ -12827,7 +14341,7 @@ function sequenciaHig(){
 function higTodos(){
  const meus=(S.higMeus||[]).map(m=>({id:m.id,n:m.n,ic:'check',freq:1,per:m.per||'qualquer',meu:true,
   niveis:(m.niveis&&m.niveis.length?m.niveis:['Feito']),
-  porque:'Item que você mesmo criou. Ele funciona igual aos outros: qualquer nível conta como feito.'}));
+  porque:'Item criado por você. Ele funciona igual aos outros: qualquer nível conta como feito.'}));
  return HIG.concat(meus);
 }
 function minimoDoDia(){
@@ -12851,10 +14365,15 @@ function sheetHigNovo(){
   '<button class="btn acc bl" style="margin-top:15px;width:100%" data-a="hig-salvar">Pôr na lista</button>',
   'Fica só no seu aparelho');
 }
-function sheetMeuMinimo(){
+function higMinSub(){
  const sel=S.perfil.higMin||[];
- sheet('Meu mínimo',
-  '<p class="tiny muted" style="line-height:1.65;margin-bottom:13px">Escolha o que precisa acontecer mesmo no pior dia. '+
+ return sel.length?sel.length+' no seu mínimo':'usando a sugestão do app';
+}
+/* O corpo da folha, separado dela. São 18 itens e a folha rola 1651px:
+   marcar um item lá embaixo refazia a folha e voltava para o topo. */
+function higMinCorpo(){
+ const sel=S.perfil.higMin||[];
+ return '<p class="tiny muted" style="line-height:1.65;margin-bottom:13px">Escolha o que precisa acontecer mesmo no pior dia. '+
   'Essa lista é a que aparece quando você liga o modo <b>Hoje está difícil</b>. '+
   'Se você não escolher nada, o app usa a sugestão dele — mas a sua vale mais, porque ele não sabe o que pesa para você.</p>'+
   '<div class="stack" style="gap:7px">'+higTodos().map(t=>{
@@ -12864,8 +14383,10 @@ function sheetMeuMinimo(){
     '<span class="grow"><span class="nm" style="display:block">'+esc(t.n)+'</span>'+
     '<span class="meta" style="display:block">'+esc(t.niveis[0])+'</span></span></div></button>';
   }).join('')+'</div>'+
-  (sel.length?'<button class="btn gh sm" style="margin-top:13px;width:100%" data-a="hig-min-limpar">Voltar para a sugestão do app</button>':''),
-  sel.length?sel.length+' no seu mínimo':'usando a sugestão do app');
+  (sel.length?'<button class="btn gh sm" style="margin-top:13px;width:100%" data-a="hig-min-limpar">Voltar para a sugestão do app</button>':'');
+}
+function sheetMeuMinimo(){
+ sheet('Meu mínimo','<div id="higMinBody">'+higMinCorpo()+'</div>',higMinSub());
 }
 
 /* =====================================================================
@@ -13405,8 +14926,17 @@ function aplicaIdentidade(){
    const escuro=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches;
    const tm=S.ui.tema;
    const fundoNorte=(tm==='dark'||(tm!=='light'&&escuro))?'#0e0b16':'#f6f3f8';
+   /* ABSOLUTO, e não relativo. Este manifesto não é um arquivo: ele vira
+      uma URL blob:, e caminho relativo dentro de um manifesto é resolvido
+      contra a URL DELE. URL blob: é um caminho opaco — não dá para
+      resolver nada contra ela, o próprio new URL() recusa. Com caminho
+      relativo aqui, quem instalava o app instalava com start_url, scope e
+      ícones que não apontavam para lugar nenhum. No arquivo
+      manifest.webmanifest eles continuam relativos, que é o certo lá:
+      aquele é um arquivo de verdade, na raiz do app. */
+   const abs=function(p){try{return new URL(p,location.href).href}catch(e){return p}};
    const j={name:nome,short_name:nome,description:d.desc,categories:d.cat,
-    lang:'pt-BR',dir:'ltr',start_url:'./index.html',scope:'./',
+    lang:'pt-BR',dir:'ltr',start_url:abs('./index.html'),scope:abs('./'),
     display:'standalone',orientation:'portrait',
     background_color:d.id?d.fundo:fundoNorte,theme_color:d.barra,
     /* Sem 'maskable': o ícone é um objeto recortado sobre
@@ -13415,15 +14945,15 @@ function aplicaIdentidade(){
        cortados e o fundo transparente mostraria o que o lançador
        pusesse atrás. Sem a promessa, o Android põe o ícone inteiro
        sobre o fundo dele, que é como ícone recortado deve ser usado. */
-    icons:[{src:d.ic,sizes:'192x192',type:'image/png',purpose:'any'},
-     {src:d.ic2,sizes:d.gr,type:'image/png',purpose:'any'}]};
+    icons:[{src:abs(d.ic),sizes:'192x192',type:'image/png',purpose:'any'},
+     {src:abs(d.ic2),sizes:d.gr,type:'image/png',purpose:'any'}]};
    /* Os atalhos do Norte só existem sem disfarce. Segurar o dedo no
       ícone de uma calculadora e o celular oferecer "Treino de hoje" e
       "Diário de comida" derruba o disfarce inteiro — e é o que o
       arquivo de manifesto fixo oferece, porque ele não sabe de nada. */
    if(!d.id)j.shortcuts=[
-    {name:'Treino de hoje',short_name:'Treino',url:'./index.html#treino'},
-    {name:'Diário de comida',short_name:'Comida',url:'./index.html#nutri'}];
+    {name:'Treino de hoje',short_name:'Treino',url:abs('./index.html')+'#treino'},
+    {name:'Diário de comida',short_name:'Comida',url:abs('./index.html')+'#nutri'}];
    /* Guardado para poder ser conferido. O manifesto vira uma URL blob,
       e a politica de seguranca desta pagina nao deixa buscar blob —
       entao, sem isto, nao existe jeito de ver o que o app esta
@@ -13722,10 +15252,30 @@ function precisaPrimeira(){return !S.perfil.viuOcultar}
    nome ia junto: quem escrevia o nome e TOCAVA NO PRONOME em seguida
    perdia o que tinha escrito, sem aviso. O nome é lido antes de
    qualquer redesenho. */
-function guardaNomePrimeira(){
+/* O mesmo valia, pior, para idade, altura, peso e objetivo. Eles so
+   eram lidos no Terminar, que mora no passo 7 — e o cartao do passo 4
+   ja tinha sido jogado fora. Quem preenchia o corpo e tocava em Seguir
+   perdia os quatro calado, e terminava o cadastro com 28 anos, 172 cm
+   e 70 kg: os padroes do app, com cara de confirmados. Agora tudo o
+   que a pessoa escreveu e lido aqui, antes de qualquer redesenho, e os
+   treze lugares que ja chamavam esta funcao ganham isso de graca. */
+function guardaPrimeira(){
  const el=$('#pv_nome');
- if(!el)return;
- S.perfil.nome=String(el.value||'').trim().slice(0,40);
+ if(el)S.perfil.nome=String(el.value||'').trim().slice(0,40);
+ const p=S.perfil,vv=function(k){const e=$('#pv_'+k);return e?String(e.value||'').trim():''};
+ if(vv('idade'))p.idade=dentro('idade',vv('idade'),p.idade);
+ if(vv('altura'))p.altura=dentro('altura',vv('altura'),p.altura);
+ if(vv('obj'))p.obj=vv('obj');
+ const pz=Number(vv('peso')||0);
+ if(pz){
+  const np=dentro('peso',pz,pesoAtual());
+  if(np&&np!==pesoAtual()){
+   S.pesos=(S.pesos||[]).filter(function(z){return z.d!==hoje()});
+   S.pesos.push({d:hoje(),v:np});
+   S.pesos.sort(function(a,b){return a.d<b.d?-1:1});
+   p.peso=np;
+  }
+ }
 }
 function fechaPrimeira(){
  const box=$('#primeira');
@@ -13748,7 +15298,7 @@ function telaPrimeira(){
   if(el){el.setAttribute('inert','');el.setAttribute('aria-hidden','true')}
  });
  const p=S.perfil;
- const pontos='<div class="passos" aria-hidden="true">'+[0,1,2,3,4].map(function(i){
+ const pontos='<div class="passos" aria-hidden="true">'+[0,1,2,3,4,5,6,7].map(function(i){
   return '<span class="'+(i<=passoPrimeira?'on':'')+'"></span>';}).join('')+'</div>';
  const segue=function(rot,extra){
   return '<button class="btn acc bl" style="margin-top:14px" data-a="pv-seguir">'+esc(rot)+'</button>'+
@@ -13818,7 +15368,7 @@ function telaPrimeira(){
    '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">Aceso é o que você vai ver. '+
    'Dá para mudar quando quiser, no Perfil.</p>'+
    segue('Seguir')+'</div>';
- }else{
+ }else if(passoPrimeira===4){
   c='<div class="card">'+chTtl('target','Seu corpo','<span class="tag n">opcional</span>')+
    '<p class="tiny muted" style="line-height:1.65">Com isto o app calcula caloria, proteína e água. '+
    'Sem isto ele funciona igual, só sem esses números.</p>'+
@@ -13835,12 +15385,65 @@ function telaPrimeira(){
     [['perder','Perder gordura'],['manter','Manter'],['ganhar','Ganhar massa']].map(function(x){
      return '<option value="'+x[0]+'"'+(p.obj===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+
     '</select></label></div>'+
+   '<button class="btn acc bl" style="margin-top:14px" data-a="pv-seguir">Seguir</button>'+
+   '<button class="btn gh bl sm" style="margin-top:8px" data-a="pv-pular">Agora não</button>'+
+   '</div>';
+ }else if(passoPrimeira===5){
+  /* Onde treina decide o plano inteiro: cada sessao tem versao de casa,
+     de academia e de calistenia. Perguntar depois significa a pessoa
+     abrir o app e ver halter que ela nao tem. */
+  c='<div class="card">'+chTtl('dumb','Onde você treina')+
+   '<p class="tiny" style="line-height:1.7">O plano inteiro muda com isto: cada treino tem versão '+
+   'de casa, de academia e de calistenia. O plano de casa é completo, não é a versão reduzida.</p>'+
+   '<div class="stack" style="gap:7px;margin-top:12px">'+LOCAIS.map(function(l){
+    return '<button class="chip bl '+(S.perfil.local===l[0]?'on':'')+'" data-a="pv-local" '+
+     'data-v="'+l[0]+'">'+ic(l[2])+' '+esc(l[1])+'</button>';
+   }).join('')+'</div>'+
+   '<div class="lbl" style="margin-top:14px">Pretende mudar de lugar?</div>'+
+   '<div class="row wrap" style="gap:6px;margin-top:7px">'+[['','Por enquanto não'],['academia','Quero ir para a academia'],['casa','Quero passar a treinar em casa']].map(function(x){
+    return '<button class="chip xs '+((S.perfil.localQuer||'')===x[0]?'on':'')+'" data-a="pv-quer" data-v="'+x[0]+'">'+esc(x[1])+'</button>';
+   }).join('')+'</div>'+
+   '<p class="xtiny muted" style="margin-top:9px;line-height:1.6">Dá para trocar a qualquer momento, '+
+   'no topo da tela de Treino — inclusive em dia que você foi para outro lugar.</p>'+
+   segue('Seguir')+'</div>';
+ }else if(passoPrimeira===6){
+  /* Restricao e alergia filtram as 495 receitas. Perguntadas aqui, a
+     primeira lista que a pessoa ve ja e a dela. */
+  c='<div class="card">'+chTtl('leaf','O que você não come')+
+   '<p class="tiny" style="line-height:1.7">Isto filtra as receitas, o cardápio e a lista de compras. '+
+   'Sem marcar nada, você vê tudo.</p>'+
+   '<div class="lbl" style="margin-top:13px">Por escolha</div>'+
+   '<div class="row wrap" style="gap:6px;margin-top:7px">'+RESTRICOES.map(function(x){
+    return '<button class="chip xs '+((S.perfil.restricoes||[]).indexOf(x.id)>=0?'on':'')+'" '+
+     'data-a="pv-restr" data-v="'+x.id+'">'+esc(x.n)+'</button>';
+   }).join('')+'</div>'+
+   '<div class="lbl" style="margin-top:14px">Alergia ou intolerância</div>'+
+   '<p class="xtiny muted" style="line-height:1.6;margin-top:4px">São os 18 da norma da Anvisa. '+
+   'Alergia esconde a receita inteira, não só avisa.</p>'+
+   '<div class="row wrap" style="gap:5px;margin-top:8px">'+ALERGIAS.map(function(a){
+    return '<button class="chip xs '+((S.perfil.alergias||[]).indexOf(a.id)>=0?'on':'')+'" '+
+     'data-a="pv-alerg" data-v="'+a.id+'">'+esc(a.n)+'</button>';
+   }).join('')+'</div>'+
+   segue('Seguir')+'</div>';
+ }else if(passoPrimeira===7){
+  /* Limitacao tira o exercicio do plano, do aquecimento e do
+     alongamento. E a pergunta que evita a pessoa abrir o app e ver
+     logo de cara o movimento que machuca ela. */
+  c='<div class="card">'+chTtl('info','Algo que seu corpo não faz')+
+   '<p class="tiny" style="line-height:1.7">O que você marcar some do plano, do aquecimento e do '+
+   'alongamento, e o app põe outro exercício no lugar. Não é desistir de nada: é treinar o que dá hoje.</p>'+
+   '<div class="stack" style="gap:6px;margin-top:12px">'+LIMITES.map(function(l){
+    return '<button class="chip bl '+((S.perfil.limites||[]).indexOf(l.id)>=0?'on':'')+'" '+
+     'data-a="pv-limite" data-v="'+l.id+'" style="text-align:left">'+esc(l.n)+'</button>';
+   }).join('')+'</div>'+
+   '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">Dor que não passa é consulta, '+
+   'não é ajuste de treino. Isto aqui só evita que o app insista no que te machuca.</p>'+
    '<button class="btn acc bl" style="margin-top:14px" data-a="pv-fim">Terminar</button>'+
    '<button class="btn gh bl sm" style="margin-top:8px" data-a="pv-pular">Agora não</button>'+
    '</div>';
  }
  box.innerHTML='<div class="pv">'+pontos+c+
-  (passoPrimeira>0&&passoPrimeira<4
+  (passoPrimeira>0&&passoPrimeira<7
    ?'<div style="text-align:center;margin-top:11px">'+
     '<button class="btn gh xs" data-a="pv-voltar">Voltar</button> '+
     '<button class="btn gh xs" data-a="pv-pular">Pular</button></div>'
@@ -14360,7 +15963,7 @@ function sheetExameNovo(){
 
 function cardIdentidade(){
  const p=S.perfil;
- return '<div class="card">'+chTtl('user','Como você quer ser tratada aqui',
+ return '<div class="card">'+chTtl('user','Como você quer ser '+g('tratad')+' aqui',
    '<span class="tag n">não entra em conta nenhuma</span>')+
   '<p class="tiny muted" style="line-height:1.7">Isto serve só para o app te reconhecer. '+
   'Nenhum cálculo usa estes dois campos — a pergunta que entra na conta de caloria é outra, '+
@@ -14537,7 +16140,11 @@ const GUIAS=[
    ['Se o cartório criar exigência que não existe','Acontece. Procure a Defensoria Pública ou a Corregedoria de Justiça do seu estado. Exigência de cirurgia ou de laudo é ilegal desde 2018.'],
    ['Menor de 18 anos','Aqui a situação não é uniforme e as fontes divergem. Procure a Defensoria antes de ir ao cartório.']],
   base:'A regra foi regulamentada pelo Provimento 73/2018 do CNJ e atualizada pelos Provimentos 152 e 153, de 2023. Confirme o texto em vigor no site do CNJ antes de ir, porque esta parte muda.',
-  links:[['CNJ: pessoa trans pode alterar nome e gênero em cartório','https://www.cnj.jus.br/cnj-servico-pessoa-trans-pode-alterar-nome-e-genero-em-cartorios/'],
+  /* O endereço anterior desta notícia do CNJ saiu do ar (404, conferido
+     com GET e seguindo redirecionamento). Este responde 200 e é a mesma
+     coisa, do mesmo lugar: "CNJ Serviço: Como fazer a troca de nome e
+     gênero em cartórios". */
+  links:[['CNJ: como fazer a troca de nome e gênero em cartório','https://www.cnj.jus.br/cnj-servico-como-fazer-a-troca-de-nome-e-genero-em-cartorios/'],
    ['Cartilha de retificação — Ministério Público do Ceará','https://www.mpce.mp.br/wp-content/uploads/2024/02/Cartilha-Retificacao-de-Nome-e-Genero-de-Pessoas-Trans.pdf'],
    ['Cartilha de alteração de nome e gênero — ANTRA','https://antrabrasil.org/wp-content/uploads/2020/03/cartilha-alterac3a7c3a3o-nome-e-genero.pdf']]},
  {id:'cirurgia',t:'Cirurgias: por onde a fila começa',ic:'heart',
@@ -14662,7 +16269,10 @@ function stGuias(){
   blocoVideos('Ver alguém explicando o caminho',[
  ['M_yBJMUULkc','RETIFICAÇÃO DE NOME/GÊNERO - Como fazer? (Passo a Passo)','Vinícius Zangari','Relato de quem já fez, com a lista de documentos'],
  ['ZcuaoAQqD_4','“O Processo Transexualizador do SUS da Portaria n. 2.803/13 descreve e orienta uma série de providên','Excellence Educacional','Como foi a fila e o encaminhamento na prática'],
- ['LLhrxtwnMPg','COMO CONSEGUIR ENDOCRINOLOGISTA E PRIMEIRA CONSULTA','Jhonny Yann','O que levar e o que perguntar']
+ /* O vídeo que estava aqui saiu do ar: o oembed devolve 403 e a página
+    do YouTube diz indisponível. Este foi conferido pelo oembed — 200,
+    com este título e este canal. */
+ ['7A0WxEMNLVo','Consulta com o endócrino do SUS para transição TH - Mulher trans','Amanda Darling','Como foi a consulta, do encaminhamento ao que ela levou']
   ],'Relato ajuda a saber o que esperar. A regra que vale é a do link oficial, não a do vídeo.');
 }
 
@@ -14738,7 +16348,7 @@ function cardDesligar(){
  const linhas=[
   ['Números do corpo',(p.ocultar||[]).length?(p.ocultar||[]).length+' escondidos':'nada escondido'],
   ['Itens da lista de higiene',(p.higOff||[]).length?(p.higOff||[]).length+' desligados':'todos ligados'],
-  ['Avisos já lidos',(p.avisosOff||[]).length?(p.avisosOff||[]).length+' escondidos':'todos aparecendo'],
+  ['Textos já lidos',(p.avisosOff||[]).length?(p.avisosOff||[]).length+' escondidos':'todos aparecendo'],
   ['Treino de voz',p.vozAlvo==='off'?'desligado':'ligado'],
   ['Exercícios tirados por limitação',(p.limites||[]).length?(p.limites||[]).length+' limitações':'nenhuma'],
   ['Contador do topo',modoContador()==='off'?'desligado':(modoContador()==='mes'?'dias no mês':'dias seguidos')],
@@ -15053,11 +16663,16 @@ function calendarioSaude(){
    'Se o intervalo mudar, mude no cartão de aplicação e estas datas se refazem sozinhas.</p>':'')+
   '</div>';
 }
-function sheetDiaSaude(ds){
+/* O corpo da folha do dia, separado dela: marcar um remédio refazia a
+   folha inteira, e com doze remédios a lista rola 1010px numa janela de
+   312px — marcar o último mandava a pessoa de volta para o primeiro. */
+function diaSaudeCorpo(ds){
  const x=diaRO(ds),th=S.th||{hist:[]};
  const dose=(th.hist||[]).indexOf(ds)>=0, regra=(S.ciclo.regras||[]).indexOf(ds)>=0;
  const lista=(S.meds||[]).map(m=>Object.assign({},m,{tomado:!!(x.meds||{})[m.id]}));
- sheet(fmtData(ds),
+ /* o ''+ é para o return não ficar sozinho na linha: o JavaScript põe um
+    ponto e vírgula no fim de um return solto, e a função devolveria nada */
+ return ''+
   '<div class="stack" style="gap:9px">'+
    '<button class="ex'+(dose?' done':'')+'" data-a="dose-dia" data-d="'+ds+'" style="width:100%;text-align:left">'+
     '<div class="row" style="gap:10px"><span class="chk '+(dose?'on':'')+'" style="flex:none">'+ic('check')+'</span>'+
@@ -15073,8 +16688,10 @@ function sheetDiaSaude(ds){
     '<span class="grow"><span class="nm" style="display:block">'+esc(m.n)+'</span></span></div></button>').join('')+
   '</div>'+
   '<p class="xtiny muted" style="margin-top:13px;line-height:1.6">Dá para marcar dia passado sem problema. '+
-  'Esquecer e lembrar depois é o uso normal disto, não exceção.</p>',
-  'Marcar neste dia');
+  'Esquecer e lembrar depois é o uso normal disto, não exceção.</p>';
+}
+function sheetDiaSaude(ds){
+ sheet(fmtData(ds),'<div id="diaSaudeBody">'+diaSaudeCorpo(ds)+'</div>','Marcar neste dia');
 }
 
 function cicloMenstrual(){
@@ -15480,6 +17097,39 @@ function listaModa(itens,titulo){
   'O que tem estudo por trás é a parte do rosto, logo acima.</p></div>';
 }
 
+/* ---------------------------------------------------------------------
+   ONDE ESCURECE E ONDE ILUMINA
+   Este desenho — a unica imagem de rosto do app — morava em 'Na
+   pratica', que e a tela de quanto custa e de como fazer sem poder
+   comprar. Quem abria a area de maquiagem para aprender maquiagem nao
+   chegava nele. Agora ele esta aqui, logo depois da lista de passos,
+   que e onde a pergunta que ele responde e feita.
+
+   Ele vem DEPOIS dos passos de proposito: a ordem dos passos e o que
+   funciona sem entender nada de contorno, e o contorno e o passo que
+   mais da errado quando se comeca por ele. */
+function blocoMaqContorno(){
+ const t=S.perfil.trilha, M=t==='masc'||t==='andro', F=t==='fem'||t==='andro';
+ if(!M&&!F)return '';
+ return dobra('ap:contorno','Onde escurece e onde ilumina','face',
+  'o mapa do rosto, com a cor de cada area',function(){
+  let c='';
+  if(F)c+='<p class="tiny" style="line-height:1.7">Estreitar o alto do rosto e o canto do maxilar, '+
+   'levantar a maçã do rosto, iluminar o meio. O corretivo entra antes de tudo, porque é ele que cobre '+
+   'a sombra da barba.</p>'+
+   '<div style="margin:13px 0 2px;color:var(--ink-2)">'+desenhoContornoFem()+'</div>'+
+   legenda([['#b06a86','escurecer'],['#9c5a74','abaixo da maçã'],['#ffe9c9','iluminar'],['#5b4030','sobrancelha']]);
+  if(M)c+=(F?'<hr class="sep">':'')+
+   '<p class="tiny" style="line-height:1.7">'+(F?'No outro sentido: quadrar':'Quadrar')+' o alto da '+
+   'testa, alargar a linha do maxilar, sobrancelha mais cheia e mais reta. Uma sombra fosca '+
+   'marrom-acinzentada faz os três.</p>'+
+   '<div style="margin:13px 0 2px;color:var(--ink-2)">'+desenhoContornoMasc()+'</div>'+
+   legenda([['#c2763f','escurecer a borda'],['#8a5a33','lateral do nariz'],['#6f4a2e','buço e queixo'],['#3f2a1c','sobrancelha']])+
+   '<p class="xtiny muted" style="line-height:1.65;margin-top:10px">Sombra de barba se faz com traço '+
+   'curto e falha no meio, nunca com contorno fechado: contorno fechado lê como desenho, não como pelo.</p>';
+  return '<div class="card">'+c+'</div>';
+ });
+}
 function stAparencia(){
  const t=S.perfil.trilha;
  let h=blocoAvisos('aparencia')+introAparencia();
@@ -15512,6 +17162,8 @@ function stAparencia(){
   h+=dobra('ap:moda-m','Roupa: silhueta mais masculina','ruler',
    MODA_MASC.length+' peças e o efeito de cada uma',()=>listaModa(MODA_MASC,'Roupa: silhueta mais masculina'));
  }
+ /* o desenho do rosto, que veio de 'Na pratica' */
+ h+=blocoMaqContorno();
  h+=blocoPeleTom();
  /* Quando dá errado. A lista de passos ensina o caminho certo; isto aqui é
     para o dia em que não saiu como devia, que é quando a pessoa desiste. */
@@ -15608,7 +17260,7 @@ const AVISOS=[
  {id:'profissionais',onde:'profissionais',fixo:true,ev:null,trilhas:['masc','fem','bem','andro'],
   t:'Teve problema? Denuncie aqui',
   d:'Cada pessoa listada teve o registro no conselho conferido antes de entrar. Mas conferir registro não garante bom atendimento: '+
-    'se você for desrespeitada, desrespeitado, ou atendida por alguém despreparado, avise pelo e-mail desta tela. '+
+    'se alguém te desrespeitar, ou se quem te atender for despreparado, avise pelo e-mail desta tela. '+
     'Toda denúncia é apurada, e quem não deveria estar aqui sai.'},
  {id:'externo',onde:'perfil',fixo:true,ev:null,trilhas:['masc','fem','bem','andro'],
   t:'Plano de fora o app não discute',
@@ -16071,14 +17723,18 @@ const BASE_PRATO={
  veg:{n:'Vegetal',kcal:60,p:3,c:10,g:1},
  gord:{n:'Gordura visível',kcal:90,p:0,c:0,g:10}
 };
-function sheetPratoPronto(meal){
+/* O corpo da folha do prato, separado dela: cada toque num chip mudava a
+   estimativa e refazia a folha inteira, e são 16 chips — a folha sumia e
+   subia de novo a cada toque, e a rolagem voltava ao topo. */
+function pratoCorpo(meal){
  S.ui.prato=S.ui.prato||{prot:1,carb:1,veg:1,gord:0};
  const P=S.ui.prato;
  const est=Object.keys(BASE_PRATO).reduce(function(a,k){
   const f=P[k]||0,b=BASE_PRATO[k];
   return{kcal:a.kcal+b.kcal*f,p:a.p+b.p*f,c:a.c+b.c*f,g:a.g+b.g*f};
  },{kcal:0,p:0,c:0,g:0});
- sheet('Comi o que serviram',
+ /* o ''+ é para o return não ficar sozinho na linha: ver diaSaudeCorpo */
+ return ''+
   '<p class="tiny muted" style="line-height:1.65;margin-bottom:13px">Para quando o prato já veio pronto e você não pesou nada. '+
   'Diga mais ou menos o tamanho de cada parte e o app estima. É estimativa mesmo — serve para não deixar o dia em branco, '+
   'não para fechar conta exata.</p>'+
@@ -16095,7 +17751,15 @@ function sheetPratoPronto(meal){
     tile('Estimativa',Math.round(est.kcal),'kcal')+
     tile('Proteína',Math.round(est.p)+'g','')+
     tile('Carboidrato',Math.round(est.c)+'g','')+'</div>')+
-  '<button class="btn acc bl" data-a="prato-ok" data-m="'+esc(meal)+'">Registrar no diário</button>',
+  '<button class="btn acc bl" data-a="prato-ok" data-m="'+esc(meal)+'">Registrar no diário</button>';
+}
+function sheetPratoPronto(meal){
+ /* A refeição viaja na própria div do corpo. Antes cada toque num chip
+    reescrevia o destino com addMeal, que não é necessariamente a refeição
+    com que a folha foi aberta: o 'Registrar no diário' podia trocar de
+    destino por baixo. */
+ sheet('Comi o que serviram',
+  '<div id="pratoBody" data-meal="'+esc(meal)+'">'+pratoCorpo(meal)+'</div>',
   'Sem balança, sem culpa');
 }
 
@@ -17043,14 +18707,20 @@ function sheetExterno(){
   (E.ativo?'<button class="btn gh bl sm" style="margin-top:8px" data-a="ext-off">Voltar para o plano do app</button>':''),
   'O que te passaram vale mais que o plano do app');
 }
-function sheetOnboard(){
- sheet('Configurar o app',
-  '<p class="tiny muted" style="margin-bottom:13px">Com esses dados o app calcula as metas de caloria, proteína e água para ganhar massa, '+
+/* O corpo da folha de configurar, separado dela: escolher a trilha muda
+   os campos (objetivo, pronome, faixa de voz), e a folha era refeita para
+   mostrar isso — 1607px de rolagem de volta ao topo, mais a animação de
+   entrada outra vez. */
+function onboardCorpo(){
+ return '<p class="tiny muted" style="margin-bottom:13px">Com esses dados o app calcula as metas de caloria, proteína e água para ganhar massa, '+
   'escolhe a versão certa do treino, define a faixa alvo da voz masculina, a rotina de pele e os horários do seu dia. '+
   'Tudo já vem configurado para masculinização — é só ajustar os números.</p>'+
   camposPerfil('ob_')+
   '<button class="btn acc bl" style="margin-top:14px" data-a="salvar-perfil" data-pref="ob_" data-close="1">Começar</button>'+
-  '<p class="xtiny muted" style="margin-top:10px">Pode mudar tudo depois no Perfil, a qualquer momento.</p>',
+  '<p class="xtiny muted" style="margin-top:10px">Pode mudar tudo depois no Perfil, a qualquer momento.</p>';
+}
+function sheetOnboard(){
+ sheet('Configurar o app','<div id="onboardBody">'+onboardCorpo()+'</div>',
   'Leva menos de um minuto');
 }
 function pf_dados(){
@@ -17174,7 +18844,7 @@ function pf_avisosDano(){
    'e isso é diferente de esconder um número que te incomoda.</p>'+
    ((p.avisosOff||[]).length
     ?'<button class="btn gh bl sm" style="margin-top:12px" data-a="avisos-todos">'+
-      ic('redo')+' Mostrar os '+p.avisosOff.length+' avisos escondidos</button>'
+      ic('redo')+' Mostrar os '+p.avisosOff.length+' textos escondidos</button>'
     :'<p class="xtiny muted" style="margin-top:10px">Nenhum escondido agora.</p>')+'</div>';
 }
 function pf_notifica(){
@@ -17624,8 +19294,12 @@ const FONTES={
   u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/'},
  nih_peso:{r:'Ficha técnica do Office of Dietary Supplements do NIH sobre suplementos para perda de peso',
   u:'https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/'},
- biotina_fda:{r:'Comunicado de segurança da FDA: biotina pode interferir em exames de laboratório, com atualização de 2019',
-  u:'https://www.fda.gov/medical-devices/safety-communications/update-fda-warns-biotin-may-interfere-lab-tests-fda-safety-communication'},
+ /* O comunicado de segurança saiu do ar (404). A FDA mantém o assunto
+    nesta página, que responde 200 e lista os ensaios sujeitos à
+    interferência — o detalhe sobre estradiol e testosterona está na
+    referência seguinte, que é do mesmo assunto e continua viva. */
+ biotina_fda:{r:'Página da FDA sobre interferência da biotina em exames de laboratório, com a lista de ensaios afetados',
+  u:'https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference'},
  biotina_ensaio:{r:'Caracterização do alcance e da magnitude da interferência da biotina em imunoensaios Roche Elecsys, incluindo estradiol e testosterona',
   u:'https://pubmed.ncbi.nlm.nih.gov/28325073/'},
  hiperico_aco:{r:'Interação entre erva de São João e anticoncepcional oral: aumento do metabolismo do etinilestradiol por indução da CYP3A. Clinical Pharmacology and Therapeutics, 2003',
@@ -18101,7 +19775,7 @@ function sheetEvid(id){const v=evidDe(id);if(!v)return;
 const FATOS=[
  {id:'fat_mental',area:'Hormonização',forca:'media',ev:'raiva',
   t:'Hormonização aparece ligada a menos depressão; para ansiedade a evidência é mais fraca',
-  d:'Uma revisão sistemática de 46 artigos, de 2023, encontrou queda de sintomas depressivos e de sofrimento psíquico depois do início da hormonização. Os próprios autores dizem que não dá para separar o efeito do hormônio do efeito de tudo o que vem junto: ser acompanhada, ser reconhecida, ter acesso. Para ansiedade o quadro é mais misturado: uma revisão de 29 estudos prospectivos achou resultado inconsistente, e uma revisão de 2021 classificou a qualidade da evidência como baixa, sem nenhum estudo mostrando piora. Existe contraexemplo honesto: numa coorte de clínica em Hong Kong, o efeito sobre depressão e ansiedade sumiu quando os autores descontaram apoio social e estratégias de enfrentamento. Quase tudo é observacional, sem grupo de comparação sorteado.',
+  d:'Uma revisão sistemática de 46 artigos, de 2023, encontrou queda de sintomas depressivos e de sofrimento psíquico depois do início da hormonização. Os próprios autores dizem que não dá para separar o efeito do hormônio do efeito de tudo o que vem junto: ter acompanhamento, ter reconhecimento, ter acesso. Para ansiedade o quadro é mais misturado: uma revisão de 29 estudos prospectivos achou resultado inconsistente, e uma revisão de 2021 classificou a qualidade da evidência como baixa, sem nenhum estudo mostrando piora. Existe contraexemplo honesto: numa coorte de clínica em Hong Kong, o efeito sobre depressão e ansiedade sumiu quando os autores descontaram apoio social e estratégias de enfrentamento. Quase tudo é observacional, sem grupo de comparação sorteado.',
   pra:'Duas coisas. A primeira: se você começou e o humor não melhorou como esperava, isso não quer dizer que a transição não é sua — quer dizer que hormônio não é antidepressivo, e que apoio e acompanhamento pesam tanto quanto a dose. A segunda: se o humor piorou, isso não é preço a pagar. É motivo de consulta.',
   fontes:['nature23','afirm24','jes21','hkcoorte']},
 
@@ -18469,6 +20143,18 @@ document.addEventListener('click',ev=>{
    const w=(($('#apIn')||{}).value||'').trim().toUpperCase();
    if(w!=='APAGAR')return;
    apagarTudoAgora();break}
+  /* "Nao tenho esse": mostra a troca do ingrediente sem sair da receita. */
+  case 'ing-troca':{
+   const alvo=SUBST.filter(function(z){return tokenBate(d.k,z.k)});
+   if(!alvo.length){toast('Sem troca registrada para '+(d.n||'esse ingrediente'));break}
+   sheet('Acabou ' + (d.n||'o ingrediente'),
+    '<p class="tiny muted" style="line-height:1.65;margin-bottom:12px">O que dá para usar no '+
+    'lugar, e o que isso faz com a proteína e com o preço.</p>'+
+    '<div class="stack" style="gap:0">'+alvo.map(function(z){return linhaSubst(z,true)}).join('')+'</div>'+
+    '<p class="xtiny muted" style="margin-top:11px;line-height:1.6">A conta da receita não muda '+
+    'sozinha com a troca: ela é calculada em cima dos ingredientes escritos.</p>',
+    'Troca de ingrediente');
+   break}
   case 'aviso-off':{const A=S.perfil.avisosOff||[];
    if(A.indexOf(d.id)<0)A.push(d.id);
    S.perfil.avisosOff=A;save('base');render();
@@ -18511,7 +20197,12 @@ document.addEventListener('click',ev=>{
    toast(d.v?'O app agora aparece como '+d.v:'Nome normal de volta');break;
   case 'prato-abrir':sheetPratoPronto(d.m||'almoco');break;
   case 'prato-set':{S.ui.prato=S.ui.prato||{prot:1,carb:1,veg:1,gord:0};
-   S.ui.prato[d.k]=Number(d.v);sheetPratoPronto(addMeal||'almoco');break}
+   S.ui.prato[d.k]=Number(d.v);
+   /* Só os chips e a estimativa mudam, e a refeição é a que está guardada
+      no corpo da folha — não addMeal, que podia ser outra. */
+   const nb=$('#pratoBody'), ml=(nb&&nb.dataset.meal)||addMeal||'almoco';
+   if(!folhaTroca('pratoBody',pratoCorpo(ml)))sheetPratoPronto(ml);
+   break}
   case 'prato-ok':{const P=S.ui.prato||{prot:1,carb:1,veg:1,gord:0};
    const e2=Object.keys(BASE_PRATO).reduce(function(a,k){
     const f=P[k]||0,b=BASE_PRATO[k];
@@ -18625,7 +20316,12 @@ document.addEventListener('click',ev=>{
   case 'meu-minimo':sheetMeuMinimo();break;
   case 'hig-min':{const L=S.perfil.higMin||[],i=L.indexOf(d.id);
    if(i>=0)L.splice(i,1);else L.push(d.id);
-   S.perfil.higMin=L;save('base');sheetMeuMinimo();render();break}
+   S.perfil.higMin=L;save('base');
+   /* Só a lista e o subtítulo mudam. sheetMeuMinimo() aqui refazia a
+      folha e jogava os 18 itens de volta ao topo. */
+   if(folhaTroca('higMinBody',higMinCorpo()))folhaSub(higMinSub());
+   else sheetMeuMinimo();
+   render();break}
   case 'hig-min-limpar':{S.perfil.higMin=[];save('base');closeSheet();render();
    toast('Voltou para a sugestão do app');break}
   case 'hig-porque':{const t=higTodos().find(z=>z.id===d.id);if(!t)return;
@@ -18650,19 +20346,38 @@ document.addEventListener('click',ev=>{
    if(!mud)return;
    const naFolha=!!$('#sheetBox');
    save();render();
-   if(naFolha)sheetOnboard();
+   /* Dentro da folha de configurar, troca só os campos: sheetOnboard()
+      aqui refazia a folha e voltava para o topo. */
+   if(naFolha&&!folhaTroca('onboardBody',onboardCorpo()))sheetOnboard();
    toast(TRILHAS[d.v].n+': '+mud.join(', '));break}
   /* ---- primeiro uso ---- */
   case 'pv-seguir':{
-   guardaNomePrimeira();save('base');
-   passoPrimeira=Math.min(4,passoPrimeira+1);telaPrimeira();break}
+   guardaPrimeira();save('base');
+   passoPrimeira=Math.min(7,passoPrimeira+1);telaPrimeira();break}
   case 'pv-voltar':{
-   guardaNomePrimeira();save('base');
+   guardaPrimeira();save('base');
    passoPrimeira=Math.max(0,passoPrimeira-1);telaPrimeira();break}
-  case 'pv-trilha':{guardaNomePrimeira();defineTrilha(d.v);save('base');telaPrimeira();break}
-  case 'pv-pron':{guardaNomePrimeira();
+  case 'pv-trilha':{guardaPrimeira();defineTrilha(d.v);save('base');telaPrimeira();break}
+  case 'pv-pron':{guardaPrimeira();
    S.perfil.pronome=(S.perfil.pronome===d.v?'':d.v);save('base');telaPrimeira();break}
-  case 'pv-ocultar':{guardaNomePrimeira();
+  /* Cada resposta grava na hora: quem fecha o app no meio do cadastro
+     nao perde o que ja respondeu. */
+  case 'pv-local':{guardaPrimeira();S.perfil.local=d.v;save('base');telaPrimeira();break}
+  case 'pv-quer':{guardaPrimeira();
+   S.perfil.localQuer=((S.perfil.localQuer||'')===d.v?'':d.v);save('base');telaPrimeira();break}
+  case 'pv-restr':{guardaPrimeira();
+   const rr=S.perfil.restricoes||[],ir=rr.indexOf(d.v);
+   if(ir<0)rr.push(d.v);else rr.splice(ir,1);
+   S.perfil.restricoes=rr;save('base');telaPrimeira();break}
+  case 'pv-alerg':{guardaPrimeira();
+   const aa=S.perfil.alergias||[],ia=aa.indexOf(d.v);
+   if(ia<0)aa.push(d.v);else aa.splice(ia,1);
+   S.perfil.alergias=aa;save('base');telaPrimeira();break}
+  case 'pv-limite':{guardaPrimeira();
+   const ll=S.perfil.limites||[],il=ll.indexOf(d.v);
+   if(il<0)ll.push(d.v);else ll.splice(il,1);
+   S.perfil.limites=ll;save('base');telaPrimeira();break}
+  case 'pv-ocultar':{guardaPrimeira();
    const o=S.perfil.ocultar||[],iq=o.indexOf(d.k);
    if(iq<0)o.push(d.k);else o.splice(iq,1);
    S.perfil.ocultar=o;save('base');telaPrimeira();break}
@@ -18670,25 +20385,15 @@ document.addEventListener('click',ev=>{
      esperando na tela de Início, que é a segunda chance de quem passou
      batido por aqui. */
   case 'pv-pular':{
-   guardaNomePrimeira();
+   guardaPrimeira();
    S.perfil.viuOcultar=true;S.ui.tab='inicio';
    normalizaTudo();save('base');fechaPrimeira();render();break}
   case 'pv-fim':{
-   guardaNomePrimeira();
-   const pp=S.perfil,vv=function(k){const e=$('#pv_'+k);return e?String(e.value||'').trim():''};
-   if(vv('idade'))pp.idade=dentro('idade',vv('idade'),pp.idade);
-   if(vv('altura'))pp.altura=dentro('altura',vv('altura'),pp.altura);
-   if(vv('obj'))pp.obj=vv('obj');
-   const pz=Number(vv('peso')||0);
-   if(pz){
-    const np3=dentro('peso',pz,pesoAtual());
-    if(np3&&np3!==pesoAtual()){
-     S.pesos=(S.pesos||[]).filter(function(z){return z.d!==hoje()});
-     S.pesos.push({d:hoje(),v:np3});
-     S.pesos.sort(function(a2,b2){return a2.d<b2.d?-1:1});
-     pp.peso=np3;
-    }
-   }
+   /* guardaPrimeira ja le idade, altura, peso e objetivo — aqui e em
+      todo Seguir, Voltar e Pular. O Terminar nao os le de novo porque
+      neste ponto os campos do passo 4 nao existem mais na tela. */
+   guardaPrimeira();
+   const pp=S.perfil;
    pp.viuOcultar=true;pp.onboard=true;
    S.ui.tab='inicio';S.ui.cardapio=null;
    const fora2=normalizaTudo();
@@ -18722,7 +20427,12 @@ document.addEventListener('click',ev=>{
   case 'usar-salva':{const s=(S.salvos||[])[Number(d.i)];if(!s)return;
    s.itens.forEach(z=>addItem(df,addMeal,Object.assign({},z),true));
    closeSheet();render();toast(s.itens.length+' itens registrados');break}
-  case 'rm-salva':{(S.salvos||[]).splice(Number(d.i),1);save();sheetAdd(addMeal);break}
+  /* Só a lista muda ao apagar: trocar o #addLista deixa a rolagem onde
+     estava e não reanima a folha, que era o que sheetAdd fazia aqui. */
+  case 'rm-salva':{(S.salvos||[]).splice(Number(d.i),1);save();
+   const l=$('#addLista');
+   if(l)l.innerHTML=addCorpo(addMeal);else sheetAdd(addMeal);
+   break}
   case 'plano-semana':sheetSemana();break;
 
   /* trocar exercício */
@@ -18859,6 +20569,7 @@ document.addEventListener('click',ev=>{
   case 'mes-saude':{const b=S.ui.calSaude||hj.slice(0,7)+'-01',dt=parseYmd(b);
    dt.setMonth(dt.getMonth()+Number(d.v));S.ui.calSaude=ymd(dt).slice(0,7)+'-01';render();break}
   case 'dia-saude':sheetDiaSaude(d.d);break;
+  case 'beb-tudo':S.ui.bebTudo=true;render();break;
   case 'ref-tudo':{S.ui.refTudo=true;render();break}
   case 'perfil-ir':{S.ui.tab='perfil';S.ui.sub.perfil=d.v;window.scrollTo(0,0);render();break}
   case 'perfil-hub':{S.ui.sub.perfil=null;window.scrollTo(0,0);render();break}
@@ -18880,13 +20591,22 @@ document.addEventListener('click',ev=>{
    save();closeSheet();render();toast('Na lista');break}
   case 'med-rm':{S.meds=(S.meds||[]).filter(m=>m.id!==d.id);save();render();toast('Tirado da lista');break}
   case 'med-ok':{marcarMed(hj,d.id);render();break}
-  case 'med-dia':{marcarMed(d.d,d.id);sheetDiaSaude(d.d);render();break}
+  /* Estes três marcam uma coisa do dia e só precisam redesenhar a lista
+     de marcações. sheetDiaSaude() aqui refazia a folha: a rolagem voltava
+     ao topo e o foco saía do item que acabou de ser marcado. */
+  case 'med-dia':{marcarMed(d.d,d.id);
+   if(!folhaTroca('diaSaudeBody',diaSaudeCorpo(d.d)))sheetDiaSaude(d.d);
+   render();break}
   case 'dose-dia':{const th=S.th=S.th||{freq:14,hist:[]};th.hist=th.hist||[];
    const i=th.hist.indexOf(d.d); if(i>=0)th.hist.splice(i,1); else th.hist.push(d.d);
-   save();sheetDiaSaude(d.d);render();break}
+   save();
+   if(!folhaTroca('diaSaudeBody',diaSaudeCorpo(d.d)))sheetDiaSaude(d.d);
+   render();break}
   case 'regra-dia':{const r=S.ciclo.regras=S.ciclo.regras||[];
    const i=r.indexOf(d.d); if(i>=0)r.splice(i,1); else r.push(d.d);
-   save();sheetDiaSaude(d.d);render();break}
+   save();
+   if(!folhaTroca('diaSaudeBody',diaSaudeCorpo(d.d)))sheetDiaSaude(d.d);
+   render();break}
   case 'th-apliquei':{S.th=S.th||{freq:14,hist:[]};S.th.hist=S.th.hist||[];
    if(S.th.hist.indexOf(hj)<0)S.th.hist.push(hj);
    S.th.hist.sort();save();render();toast('Aplicação registrada');break}
@@ -18906,11 +20626,33 @@ document.addEventListener('click',ev=>{
   case 'baixar-csv':baixarCSV();break;
   case 'play-video':{const c=el.closest('.vcard'),th=c&&c.querySelector('.vthumb');
    if(!th)return;
+   /* O app manda no-referrer no documento inteiro, de proposito. Só que
+      o player do YouTube confere QUEM está embutindo pelo Referer, e sem
+      Referer nenhum ele recusa tocar — é o erro 153 que aparecia aqui.
+      Duas coisas resolvem, e as duas são precisas:
+      - origin= na URL, que é o parâmetro documentado para este caso;
+      - referrerpolicy SÓ neste iframe, que libera a origem e nada mais:
+        nem caminho, nem query, nem nada seu, e só quando você toca em
+        play. O documento segue com no-referrer para todo o resto. */
+   const org=(location.origin&&location.origin!=='null')?location.origin:'';
+   const src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.id)+
+    '?autoplay=1&rel=0&modestbranding=1&playsinline=1'+
+    (org?'&origin='+encodeURIComponent(org):'');
    const w=document.createElement('div');w.className='vframe';
-   w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.id)+
-    '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="'+esc(d.t||'')+'" '+
+   w.innerHTML='<iframe src="'+esc(src)+'" title="'+esc(d.t||'')+'" '+
+    'referrerpolicy="strict-origin-when-cross-origin" '+
     'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-   th.replaceWith(w);break}
+   th.replaceWith(w);
+   /* Alguns donos de vídeo desligam o embed, e aí nem origin resolve.
+      Sem isto, o cartão de erro do YouTube virava o fim da linha. */
+   if(c&&!c.querySelector('.vfora')){
+    const a2=document.createElement('a');a2.className='vfora';
+    a2.href='https://www.youtube.com/watch?v='+encodeURIComponent(d.id);
+    a2.target='_blank';a2.rel='noopener';
+    a2.textContent='Não tocou? Abrir no YouTube';
+    c.appendChild(a2);
+   }
+   break}
   case 'open-dia':S.ui.diaSel=(d.d===hoje()?null:d.d);S.ui.sub.treino='hoje';S.ui.tab='treino';
    window.scrollTo(0,0);render();break;
   case 'dia-hoje':S.ui.diaSel=null;render();break;
@@ -19073,7 +20815,7 @@ document.addEventListener('click',ev=>{
 
   /* nutrição */
   case 'add-food':addMode='receitas';addBusca='';sheetAdd(d.m);break;
-  case 'add-mode':addMode=d.v;sheetAdd(addMeal);break;
+  case 'add-mode':addTroca(d.v);break;
   case 'ver-receita':sheetReceita(d.id);break;
   case 'comi':{const r=RECIPES.find(z=>z.id===d.id);
    addItem(df,d.m,{n:r.nome,q:r.rende,kcal:r.kcal,p:r.p,c:r.c,g:r.g});closeSheet();break}
@@ -19090,7 +20832,14 @@ document.addEventListener('click',ev=>{
    save();closeSheet();render();toast('Item atualizado');break}
   case 'fav':{const i2=S.favs.indexOf(d.id);
    if(i2>=0)S.favs.splice(i2,1);else S.favs.push(d.id);
-   save('base');if($('#sheetBox'))sheetReceita(d.id);else render();break}
+   save('base');
+   /* Dentro da ficha da receita só o rótulo deste botão muda: trocar o
+      rótulo deixa a receita onde está. Fora dela o coração está na lista,
+      e aí é a tela que precisa ser redesenhada. */
+   const bf=$('#favBt');
+   if(bf)bf.innerHTML=ic('star')+(S.favs.indexOf(d.id)>=0?' Remover dos favoritos':' Favoritar');
+   else render();
+   break}
   case 'add-alimento':{const f=FOODS[Number(d.i)],inp=$('#fg'+d.i);
    const g=Math.max(1,Number(inp&&inp.value)||f.d);
    {const mi=microDe(f.n);
@@ -19192,6 +20941,19 @@ document.addEventListener('click',ev=>{
   case 'add-compras':{const itens=String(d.v).split('|').filter(Boolean);let n=0;
    itens.forEach(t=>{if(!S.compras.some(c=>nrm(c.t)===nrm(t))){S.compras.push({t,ok:false});n++}});
    save('base');closeSheet();toast(n+' itens na lista de compras');render();break}
+  /* a lista do mes */
+  case 'mes-ir':S.ui.mesCh=d.v;S.ui.mesG=null;save('base');render();break;
+  case 'mes-grupo':{const gi=Number(d.v);S.ui.mesG=(S.ui.mesG===gi?null:gi);render();break}
+  case 'mes-tog':mesToggle(d.v);save('base');render();break;
+  case 'mes-add':{const mi=$('#mesIn'),mv=(mi?mi.value:'').trim();
+   if(mv){if(!mesTem(mv))mesToggle(mv);if(mi)mi.value='';save('base');render()}break}
+  case 'mes-rm':{const mch=mesVisto(),ml=mesLista(mch).slice();
+   ml.splice(Number(d.i),1);mesGrava(mch,ml);save('base');render();break}
+  case 'mes-copiar':copiar(mesLista().map(function(t){return '- '+t}).join('\n'),'Lista do mês copiada');break;
+  case 'mes-repete':{let mn=0;
+   mesLista().forEach(function(t){
+    if(!S.compras.some(function(c){return nrm(c.t)===nrm(t)})){S.compras.push({t:t,ok:false});mn++}});
+   save('base');render();toast(mn+' itens na lista de compras');break}
   case 'comp-add':{const inp=$('#compIn'),v=inp.value.trim();
    if(v){S.compras.push({t:v,ok:false});inp.value='';save('base');render()}break}
   case 'comp-tog':S.compras[Number(d.i)].ok=!S.compras[Number(d.i)].ok;save('base');render();break;
@@ -19333,6 +21095,36 @@ telaSenha();
    gravado no navegador estiver torto, ele é consertado aqui. */
 const foraDaFaixa=normalizaTudo();
 aplicaIdentidade();
+/* ---------------------------------------------------------------------
+   OS ATALHOS DO ÍCONE
+   O manifesto oferece "Treino de hoje" e "Diário de comida", que abrem
+   ./index.html#treino e ./index.html#nutri. Não havia uma linha lendo o
+   endereço: segurar o dedo no ícone, escolher o atalho e cair no Início
+   era o que acontecia desde que os atalhos existem.
+
+   O endereço é limpo depois de usado: assim o atalho é o destino desta
+   abertura, e não apaga para sempre a memória de onde a pessoa estava.
+
+   A trava e o disfarce não mudam de comportamento: eles cobrem o app
+   inteiro, com inert e aria-hidden, e trocar a aba por baixo não mostra
+   nada que eles já não cubram.
+   --------------------------------------------------------------------- */
+const ABAS_URL=['inicio','treino','nutri','cuidados','prog','perfil','ciencia','privacidade'];
+function abaDoEndereco(){
+ const h=String(location.hash||'').replace(/^#/,'').toLowerCase();
+ return ABAS_URL.indexOf(h)>=0?h:'';
+}
+function limpaEndereco(){
+ try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+}
+(function(){const a=abaDoEndereco();if(a){S.ui.tab=a;limpaEndereco()}})();
+/* O app já aberto também: num app instalado, o atalho pode cair na janela
+   que já está de pé em vez de abrir outra. */
+window.addEventListener('hashchange',function(){
+ const a=abaDoEndereco();
+ if(!a)return;
+ S.ui.tab=a;limpaEndereco();window.scrollTo(0,0);render();
+});
 render();
 telaDisfarce();
 /* Depois do primeiro desenho, para a camada já nascer por cima de uma

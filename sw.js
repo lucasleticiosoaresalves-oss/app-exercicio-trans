@@ -29,7 +29,11 @@
    fundo branco. Sem subir, quem já abriu o app uma vez continuaria
    vendo o antigo para sempre — arquivo do app é servido do cache
    primeiro, e cache velho só sai quando o nome muda. */
-const VERSAO = 'norte-v3';
+/* v4: a v3 pode ter um erro do servidor gravado como a cópia offline do
+   app (o ramo da página guardava sem conferir se a resposta deu certo).
+   Cache velho só sai quando o nome muda, então quem já abriu o app
+   continuaria com a página de erro lá dentro para sempre. */
+const VERSAO = 'norte-v4';
 const CASCA = VERSAO + '-casca';
 /* As miniaturas NÃO levam a versão no nome, de propósito. Elas não têm
    nada a ver com a versão do app, e amarrar as duas jogaria fora até 220
@@ -109,8 +113,17 @@ self.addEventListener('fetch', function (ev) {
   if (req.mode === 'navigate') {
     ev.respondWith(
       fetch(req).then(function (r) {
-        const copia = r.clone();
-        caches.open(CASCA).then(function (c) { c.put('./index.html', copia); });
+        /* Só guarda resposta que deu certo. Sem esta conferência, um 404
+           ou um 502 da hospedagem — e hospedagem compartilhada soluça —
+           era gravado como './index.html', e dali em diante abrir sem
+           rede mostrava a página de erro em vez do app, sem sair de lá
+           sozinho: é esta entrada que o ramo offline logo abaixo lê.
+           O ramo dos outros arquivos já conferia; era só a página que
+           não. */
+        if (r && r.ok) {
+          const copia = r.clone();
+          caches.open(CASCA).then(function (c) { c.put('./index.html', copia); });
+        }
         return r;
       }).catch(function () {
         return caches.match('./index.html').then(function (r) {
