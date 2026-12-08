@@ -109,6 +109,11 @@ img{max-width:100%}
 #primeira .passos span.on{background:var(--area)}
 #primeira .btn{min-height:46px}
 #primeira .card{animation:pvEnt .3s cubic-bezier(.2,.8,.25,1) both}
+#quebrado{position:fixed;inset:0;z-index:95;display:flex;overflow:auto;
+  -webkit-overflow-scrolling:touch;background:var(--bg);
+  padding:calc(var(--gl) + 10px) var(--gl)}
+#quebrado .pv{max-width:380px;width:100%;margin:auto}
+#quebrado .btn{min-height:46px}
 @keyframes pvEnt{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#primeira .card{animation:none}}
 </style>
@@ -888,7 +893,7 @@ button.cday:active{transform:scale(.94)}
    <button class="grow" data-a="go" data-tab="inicio" aria-label="Voltar para o início"
     style="background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;
     font:inherit;min-width:0;cursor:pointer">
-    <div class="eyebrow">Norte</div>
+    <div class="eyebrow" id="hdrEyebrow">Norte</div>
     <h1 id="hdrTitle">Sua jornada</h1>
     <div class="sub" id="hdrSub">Carregando…</div>
    </button>
@@ -6571,7 +6576,7 @@ const DEF={
  ui:{tab:'inicio',sub:{treino:'hoje',nutri:'diario',prog:'peso',cuidados:'corpo',perfil:null},
    calMes:null,diaSel:null,tema:'auto',filtroRef:'todas',cardapio:null,skinTipo:null,
    cienciaV:'fatos',fatoArea:'',prArea:'',exG:'',exEq:'',exQ:'',bebTudo:false,calSaude:null,guiaAberto:'',dobras:[],refTudo:false,
-   mesCh:null,mesG:null,mesQ:''}
+   mesCh:null,mesG:null,mesQ:'',cardOntem:null}
 };
 /* Medidas caseiras dos alimentos mais registrados, para não depender da balança.
    [rótulo, gramas equivalentes] */
@@ -6631,9 +6636,34 @@ function parseYmd(s){const[a,b,c]=String(s).split('-').map(Number);return new Da
 function hoje(){return ymd(new Date())}
 function diffDias(a,b){return Math.round((parseYmd(b)-parseYmd(a))/864e5)}
 function addDias(s,n){const d=parseYmd(s);d.setDate(d.getDate()+n);return ymd(d)}
-function fmtData(s){return parseYmd(s).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'})}
-function fmtCurto(s){return parseYmd(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
-function fmtLonga(s){const t=parseYmd(s).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+/* toLocaleDateString monta um formatador novo a cada chamada: 0,195 ms
+   cada. A tela de Peso chamava estas três 783 vezes com três anos de
+   histórico — 153 dos 182 ms dela eram só formatar data, e a conta
+   piorava com o tempo: 30 pesagens davam 26 ms, 366 davam 172. Um
+   formatador por formato, e a resposta lembrada por data, deixam as
+   mesmas 366 datas em 2,5 ms. */
+const _fmtData={};
+function _dataFmt(chave,opc,s){
+ const c=_fmtData[chave]||(_fmtData[chave]={f:new Intl.DateTimeFormat('pt-BR',opc),v:new Map()});
+ const pronto=c.v.get(s);
+ if(pronto!==undefined)return pronto;
+ /* toLocaleDateString devolvia "Invalid Date" diante de data ilegível;
+    Intl.DateTimeFormat.format LANÇA. Trocar um pelo outro para ganhar
+    velocidade transformou uma feiura em exceção — e exceção aqui para o
+    desenho da tela inteira no meio. Data que não dá para ler volta a ser
+    só um traço. */
+ const dt=parseYmd(s);
+ if(!(dt instanceof Date)||!isFinite(dt.getTime())){c.v.set(s,'—');return '—'}
+ const t=c.f.format(dt);
+ /* O teto existe porque o app fica aberto meses e a memória é do
+    aparelho. Mil e quinhentas datas cobrem quatro anos de uso. */
+ if(c.v.size>1500)c.v.clear();
+ c.v.set(s,t);
+ return t;
+}
+function fmtData(s){return _dataFmt('data',{weekday:'short',day:'2-digit',month:'short'},s)}
+function fmtCurto(s){return _dataFmt('curto',{day:'2-digit',month:'2-digit'},s)}
+function fmtLonga(s){const t=_dataFmt('longa',{weekday:'long',day:'2-digit',month:'long'},s);
  return t.charAt(0).toUpperCase()+t.slice(1)}
 /* =====================================================================
    LIMITES DO QUE É UM CORPO HUMANO
@@ -6651,15 +6681,34 @@ const LIMITES_NUM={
  passos:[0,200000,'passos'],
  agua:[0,20000,'água em mililitros']
 };
+/* Lê número SÓ quando há número. Number() devolve 0 para null, para
+   string vazia, para false e para [], e isFinite(0) é true — então
+   `isFinite(Number(v))` dizia "isto é um número" sobre um campo vazio
+   vindo de um backup. O zero resultante era então arredondado para
+   cima, até o piso da tabela, e um campo em branco virava 25 quilos. */
+function numLido(v){
+ if(v===null||v===undefined||typeof v==='boolean')return null;
+ if(typeof v==='object')return null;
+ if(typeof v==='string'&&!v.trim())return null;
+ const n=Number(v);
+ return isFinite(n)?n:null;
+}
 function dentro(campo,valor,padrao){
  const L=LIMITES_NUM[campo];
- const v=Number(valor);
- if(!L)return isFinite(v)?v:padrao;
- if(!isFinite(v))return padrao;
+ const v=numLido(valor);
+ /* Sem número, devolve o padrão. Arredondar o nada para o piso é
+    inventar um dado: era assim que peso em branco virava 25 kg. */
+ if(v===null)return padrao;
+ if(!L)return v;
  if(v<L[0])return L[0];
  if(v>L[1])return L[1];
  return v;
 }
+/* O que não deu para aproveitar, contado à parte do que foi corrigido.
+   Corrigir é mudar um número para o possível mais perto; jogar fora é
+   perder o registro. São coisas diferentes e a pessoa merece saber qual
+   das duas aconteceu com o dado dela. */
+let _jogado={pesos:0,dias:0,itens:0,medidas:0,datas:0};
 /* Devolve a lista do que teve de ser corrigido, para poder dizer à pessoa
    em vez de mudar o número dela em silêncio. */
 function sanearPerfil(){
@@ -6670,16 +6719,25 @@ function sanearPerfil(){
  });
  const ap=Number(p.peso),dp=dentro('peso',p.peso,DEF.perfil.peso);
  if(ap!==dp){mudou.push('peso');p.peso=dp}
- /* o histórico de peso também: um registro absurdo estraga todo o gráfico
-    e todas as contas que saem do peso atual */
+ /* O histórico de peso também: um registro absurdo estraga todo o
+    gráfico e todas as contas que saem do peso atual.
+
+    Aqui a pesagem é DESCARTADA, não arredondada. Arredondar servia para
+    o perfil, que precisa de algum peso para o app funcionar; no
+    histórico é diferente — uma pesagem de 500 kg é erro de digitação e
+    uma vazia não é pesagem nenhuma, e as duas viravam um ponto no
+    gráfico que a pessoa nunca mediu. Uma delas virava 25 kg, e como o
+    peso atual é o que alimenta a conta de caloria inteira, um campo em
+    branco num backup reprogramava a comida do dia dela. */
  if(Array.isArray(S.pesos)){
+  const L=LIMITES_NUM.peso;
+  const antes=S.pesos.length;
   S.pesos=S.pesos.filter(function(z){
-   return z&&/^\d{4}-\d{2}-\d{2}$/.test(z.d)&&isFinite(Number(z.v));
-  }).map(function(z){
-   const v=dentro('peso',z.v,null);
-   if(v!==Number(z.v)&&mudou.indexOf('peso registrado')<0)mudou.push('peso registrado');
-   return{d:z.d,v:v};
-  });
+   if(!z||!/^\d{4}-\d{2}-\d{2}$/.test(z.d))return false;
+   const v=numLido(z.v);
+   return v!==null&&v>=L[0]&&v<=L[1];
+  }).map(function(z){return{d:z.d,v:numLido(z.v)}});
+  _jogado.pesos+=antes-S.pesos.length;
  }else S.pesos=[];
  if(!REFS_CALC.some(r=>r.id===p.sexo))p.sexo='naosei';
  if(typeof p.nome!=='string')p.nome='';
@@ -6689,6 +6747,9 @@ function sanearPerfil(){
 /* Tudo que só rodava uma vez na abertura, junto, para poder rodar também
    depois de importar dados de fora. */
 function normalizaTudo(){
+ /* A conta do que nao deu para aproveitar zera aqui, no comeco, porque
+    agora ha conferencia acontecendo antes do fim desta funcao. */
+ _jogado={pesos:0,dias:0,itens:0,medidas:0,datas:0};
  const p=S.perfil;
  p.ocultar=Array.isArray(p.ocultar)?p.ocultar.filter(x=>OCULTAVEIS.some(o=>o[0]===x)):[];
  p.higOff=Array.isArray(p.higOff)?p.higOff:[];
@@ -6712,6 +6773,22 @@ function normalizaTudo(){
  S.notas=Array.isArray(S.notas)?S.notas.filter(n=>n&&n.id&&typeof n.t==='string'):[];
  S.ui.dobras=Array.isArray(S.ui.dobras)?S.ui.dobras:[];
  S.exames=Array.isArray(S.exames)?S.exames.filter(x=>x&&x.id&&x.n&&x.v):[];
+ /* As medidas vêm do mesmo lugar que todo o resto, e alimentam gráfico e
+    diferença entre datas. Fita métrica não mede menos de 10 cm nem mais
+    de 300; fora disso a medida não existe e vira ausente, que o gráfico
+    já sabe pular. */
+ S.medidas=Array.isArray(S.medidas)?S.medidas.filter(function(z){
+  return z&&/^\d{4}-\d{2}-\d{2}$/.test(z.d);
+ }).map(function(z){
+  const o={d:z.d};
+  Object.keys(z).forEach(function(c){
+   if(c==='d')return;
+   const v=numLido(z[c]);
+   if(v!==null&&v>=10&&v<=300)o[c]=v;
+   else if(z[c]!==undefined&&z[c]!==null&&z[c]!=='')_jogado.medidas++;
+  });
+  return o;
+ }):[];
  if(typeof p.senha!=='string')p.senha='';
  /* A pergunta de recuperação vem do mesmo lugar que todo o resto —
     arquivo de backup, versão antiga, navegador — então chega conferida.
@@ -6741,14 +6818,127 @@ function normalizaTudo(){
    fixa:hhmmOk(h.fixa)?h.fixa:'',
    feito:(h.feito&&typeof h.feito==='object'&&!Array.isArray(h.feito))?h.feito:{}};
  }):[];
+ /* Hormonização e ciclo são listas de DATA EM TEXTO, e eram conferidas
+    só com Array.isArray — e só no arranque, não aqui, então o import
+    passava direto. Uma forma diferente lá dentro chegava em blocoTH,
+    que formata cada item, e derrubava a tela de Cuidados inteira. */
+ const soDatas=function(v){
+  if(!Array.isArray(v))return [];
+  const vistas={},fora=[];
+  v.forEach(function(x){
+   if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x)||vistas[x])return;
+   vistas[x]=1;fora.push(x);
+  });
+  return fora.sort();
+ };
+ S.th=(S.th&&typeof S.th==='object'&&!Array.isArray(S.th))?S.th:{};
+ S.th.freq=Math.max(1,Math.min(180,Math.round(numLido(S.th.freq)||14)));
+ const thAntes=Array.isArray(S.th.hist)?S.th.hist.length:0;
+ S.th.hist=soDatas(S.th.hist);
+ _jogado.datas=(_jogado.datas||0)+Math.max(0,thAntes-S.th.hist.length);
+ S.ciclo=(S.ciclo&&typeof S.ciclo==='object'&&!Array.isArray(S.ciclo))?S.ciclo:{};
+ const ciAntes=Array.isArray(S.ciclo.regras)?S.ciclo.regras.length:0;
+ S.ciclo.regras=soDatas(S.ciclo.regras);
+ _jogado.datas=(_jogado.datas||0)+Math.max(0,ciAntes-S.ciclo.regras.length);
+ S.ciclo.sintomas=(S.ciclo.sintomas&&typeof S.ciclo.sintomas==='object'&&!Array.isArray(S.ciclo.sintomas))?S.ciclo.sintomas:{};
+ S.vozLog=Array.isArray(S.vozLog)?S.vozLog.filter(function(z){
+  return z&&/^\d{4}-\d{2}-\d{2}$/.test(z.d);
+ }):[];
  S.trocas=(S.trocas&&typeof S.trocas==='object'&&!Array.isArray(S.trocas))?S.trocas:{};
  S.cargas=(S.cargas&&typeof S.cargas==='object'&&!Array.isArray(S.cargas))?S.cargas:{};
- S.dias=(S.dias&&typeof S.dias==='object'&&!Array.isArray(S.dias))?S.dias:{};
- /* dia com chave que não é data vira lixo que quebra o calendário */
+ const valoresTortos=sanearDias();
+ const m=sanearPerfil();
+ if(valoresTortos)m.push('números do diário');
+ normalizaTudo.jogado=_jogado;
+ return m;
+}
+
+/* ---------------------------------------------------------------------
+   O CONTEÚDO DE CADA DIA
+   Antes daqui a conferência parava na CHAVE de S.dias: bastava ter cara
+   de data e o dia inteiro entrava como viesse. Num backup que passou por
+   um editor, ou veio de uma versão antiga, isso dava:
+
+     agua:'750'   -> um copo depois somava para 750250 ml
+     kcal:'200'   -> o diário mostrava "20000000 / 2440 kcal"
+     sono:'oito', hab:'sim', treino:'feito' -> ficavam ali, intactos
+
+   Número em texto não soma, concatena, e é por isso que o erro aparece
+   grande em vez de aparecer errado por pouco.
+
+   O que vem aqui é conferido campo a campo, e o que não dá para ler vira
+   zero em vez de contaminar a soma. Os campos que eu não conheço ficam
+   onde estão: é dado da pessoa, e uma versão futura pode usá-los.
+   --------------------------------------------------------------------- */
+function sanearDias(){
+ /* Conta só o que foi REJEITADO. Antes isto comparava o dia inteiro
+    antes e depois, e então todo dia a que o app só ACRESCENTOU uma caixa
+    que faltava — hig, pele, voz — entrava na conta: com três anos de
+    dados perfeitos ele anunciava "1096 dias com valores estranhos". */
+ let tortos=0;
+ const obj=function(v){return (v&&typeof v==='object'&&!Array.isArray(v))?v:null};
+ const num=function(v,teto){
+  const n=numLido(v);
+  if(n===null){if(v!==undefined&&v!==null&&v!=='')tortos++;return 0}
+  if(n<0){tortos++;return 0}
+  if(n>teto){tortos++;return teto}
+  return n;
+ };
+ /* Caixa de marcação que veio como outra coisa ('sim' no lugar de {}):
+    o conteúdo se perdeu, então conta. */
+ const caixa=function(v){
+  if(v===undefined||v===null)return {};
+  const o=obj(v);
+  if(!o){tortos++;return {}}
+  return o;
+ };
+ S.dias=obj(S.dias)||{};
  Object.keys(S.dias).forEach(function(k){
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!S.dias[k]||typeof S.dias[k]!=='object')delete S.dias[k];
+  const x=S.dias[k];
+  /* dia com chave que não é data vira lixo que quebra o calendário */
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!obj(x)){delete S.dias[k];_jogado.dias++;return}
+  const ref=obj(x.ref)||{};
+  x.ref={};
+  Object.keys(ref).forEach(function(mk){
+   if(!MEALS.some(function(z){return z.k===mk}))return;
+   const crus=Array.isArray(ref[mk])?ref[mk]:[];
+   const lista=crus.filter(obj).map(function(it){
+    const o=Object.assign({},it);
+    o.n=String(it.n==null?'':it.n).slice(0,90);
+    o.kcal=num(it.kcal,20000);
+    o.p=num(it.p,2000);o.c=num(it.c,2000);o.g=num(it.g,2000);
+    if('q' in o)o.q=String(it.q==null?'':it.q).slice(0,40);
+    return o;
+   }).filter(function(o){return o.n||o.kcal}).slice(0,80);
+   _jogado.itens+=crus.length-lista.length;
+   if(lista.length)x.ref[mk]=lista;
+  });
+  x.agua=num(x.agua,20000);
+  x.sono=num(x.sono,24);
+  x.passos=num(x.passos,200000);
+  x.humor=Math.round(num(x.humor,5));
+  /* Estes são caixas de marcação; o que importa é serem objetos, e o que
+     está dentro deles é do próprio app. */
+  x.hab=caixa(x.hab);
+  x.hig=caixa(x.hig);
+  const pl=caixa(x.pele);
+  x.pele={manha:!!pl.manha,noite:!!pl.noite};
+  const tr=caixa(x.treino);
+  tr.feito=!!tr.feito; tr.sets=caixa(tr.sets);
+  /* Cinco, não dez: a escala do app vai de 1 a 5 e a lista de palavras
+     tem esse tamanho. Eu tinha posto dez aqui porque RPE na literatura é
+     de 1 a 10, e um backup com RPE 7 fazia o histórico de treino listar
+     "· undefined". */
+  if('rpe' in tr)tr.rpe=Math.round(num(tr.rpe,5));
+  if('nota' in tr)tr.nota=String(tr.nota==null?'':tr.nota).slice(0,2000);
+  x.treino=tr;
+  const vz=caixa(x.voz);
+  vz.feito=!!vz.feito; vz.ex=caixa(vz.ex); vz.min=num(vz.min,600);
+  x.voz=vz;
+  x.nota=typeof x.nota==='string'?x.nota.slice(0,4000):'';
+  x.d=k;
  });
- return sanearPerfil();
+ return tortos;
 }
 
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
@@ -6838,10 +7028,68 @@ function diaFoco(){return S.ui.diaDiario||hoje()}
    Antes isso era engolido e a pessoa perdia o registro sem saber. Num app
    cuja promessa é "fica no seu aparelho", avisar é parte da promessa. */
 let gravacaoFalhou=false;
+/* ---------------------------------------------------------------------
+   O GUARDADO QUE NÃO ABRE
+   Se o texto gravado não volta a virar objeto — gravação interrompida,
+   disco cheio no meio, navegador que cortou a string —, o app abria como
+   se fosse a primeira vez e a PRIMEIRA gravação escrevia por cima.
+   Medido: um arquivo cortado em 80% ainda tinha uns 290 dias legíveis, e
+   viravam 1721 bytes de estado novo. A pessoa perdia o ano inteiro sem
+   nunca saber que havia o que salvar.
+
+   Agora a gravação fica TRANCADA. O texto original continua exatamente
+   onde está, intocado, e a tela conta o que aconteceu com um botão de
+   baixar o arquivo cru — de onde um humano, ou outro programa, ainda
+   consegue tirar quase tudo. Nada é escrito até a pessoa decidir. */
+let dadoQuebrado=null,gravacaoTrancada=false;
+/* =====================================================================
+   DUAS ABAS DO MESMO APP
+   O estado inteiro é um texto só, regravado por cima a cada toque. Com
+   duas abas abertas, a que estava parada gravava a cópia velha dela em
+   cima do que a outra tinha acabado de registrar. Num teste, um toque em
+   "bebi um copo" numa aba parada apagou uma pesagem, uma nota e o dia
+   inteiro de ontem — sem erro e sem aviso.
+
+   O carimbo é um número que sobe a cada gravação, guardado ao lado do
+   estado. Cada aba lembra o último que viu. Antes de gravar ela confere:
+   se o carimbo no disco não é o dela, outra aba escreveu desde então, e
+   aí ela NÃO grava por cima. Lê o que está lá e avisa.
+
+   Perde-se o último toque da aba velha, que a pessoa refaz em um
+   segundo. Não se perde o dia da outra.
+   ===================================================================== */
+const SELO=LS+'.selo';
+let meuSelo=0;
+function leSelo(){try{return Number(localStorage.getItem(SELO))||0}catch(e){return 0}}
 function lsGravaAgora(){
  lsPendente=false;
+ /* não escrever é o conserto: o que está lá pode ser a única cópia */
+ if(gravacaoTrancada)return;
+ const noDisco=leSelo();
+ if(noDisco>meuSelo){
+  /* outra aba gravou depois desta: adota o que está guardado */
+  meuSelo=noDisco;
+  lsLoad();
+  normalizaTudo();
+  /* Durante o fechamento da aba (pagehide) não há tela para desenhar nem
+     para ler aviso, e desenhar ali atrasa o fechamento. */
+  if(!document.hidden){
+   try{render()}catch(e){}
+   /* Com o disfarce ou a trava na frente, o aviso não sai: ele fala de
+      "o app" e de abas, numa tela que está fingindo ser um bloco de
+      notas, e sobraria no texto da página que a camada existe para
+      deixar limpo. A pessoa também não teria o que fazer com ele ali —
+      o conflito já foi resolvido sem perder nada do outro lado. */
+   if(!emDisfarce()&&!precisaDestravar()){
+    try{toast('Outra aba do app gravou depois desta. Recarreguei o que está guardado para não apagar o que você fez lá — refaça o último toque daqui.')}catch(e){}
+   }
+  }
+  return;
+ }
  try{
   localStorage.setItem(LS,JSON.stringify(S));
+  meuSelo=noDisco+1;
+  try{localStorage.setItem(SELO,String(meuSelo))}catch(e2){}
   if(gravacaoFalhou){gravacaoFalhou=false}
  }catch(e){
   if(!gravacaoFalhou){
@@ -6866,10 +7114,83 @@ function lsFlush(){if(lsPendente){clearTimeout(lsTimer);lsGravaAgora()}}
 window.addEventListener('visibilitychange',function(){if(document.hidden)lsFlush()});
 window.addEventListener('pagehide',lsFlush);
 window.addEventListener('beforeunload',lsFlush);
-function lsLoad(){try{const r=localStorage.getItem(LS)||localStorage.getItem('rotaforte.v2');if(!r)return;
- const o=JSON.parse(r);
+/* A aba que está parada adota na hora o que a outra gravou, em vez de
+   esperar o próximo toque para descobrir que estava velha. Com isto, o
+   caso do carimbo acima vira raro: só acontece quando as duas abas
+   escrevem no mesmo instante. */
+window.addEventListener('storage',function(ev){
+ if(!ev||ev.key!==SELO)return;
+ const novo=leSelo();
+ if(novo<=meuSelo)return;
+ /* Esta aba tem toque ainda não gravado: grava ANTES de adotar. Assim o
+    toque dela passa pela conferência do carimbo, que avisa em vez de o
+    perder em silêncio — adotar direto trocaria o S inteiro e levaria a
+    marcação dela junto, sem uma palavra. */
+ if(lsPendente){lsFlush();return}
+ meuSelo=novo;
+ /* Se há uma folha aberta, a pessoa está no meio de escrever alguma
+    coisa; redesenhar agora apagaria o que ela digitou. Fica para quando
+    ela fechar — o carimbo já está anotado, então a gravação dela vai
+    passar pelo caminho de cima. */
+ if(document.querySelector('#sheetBox'))return;
+ lsLoad();
+ normalizaTudo();
+ try{render()}catch(e){}
+});
+function lsLoad(){
+ /* Adota o carimbo que esta no disco: sem isto a primeira gravacao
+    desta aba acharia que outra escreveu e se recusaria a gravar. */
+ meuSelo=leSelo();
+ let r=null;
+ try{r=localStorage.getItem(LS)||localStorage.getItem('rotaforte.v2')}catch(e){return}
+ if(!r)return;
+ let o=null;
+ try{o=JSON.parse(r)}catch(e){o=null}
+ if(!o||typeof o!=='object'||Array.isArray(o)){
+  /* não abriu: guarda o texto cru na memória, tranca a gravação e deixa
+     o original no lugar. Quem decide o que fazer com ele é a pessoa. */
+  dadoQuebrado=r;gravacaoTrancada=true;
+  return;
+ }
  S={...DEF,...o,perfil:{...DEF.perfil,...(o.perfil||{})},
-  ui:{...DEF.ui,...(o.ui||{}),sub:{...DEF.ui.sub,...((o.ui||{}).sub||{})}}}}catch(e){}}
+  ui:{...DEF.ui,...(o.ui||{}),sub:{...DEF.ui.sub,...((o.ui||{}).sub||{})}}};
+}
+/* A tela que conta. Cobre o app inteiro e não fecha sozinha: por baixo
+   dela está um app vazio que parece novo, e deixar a pessoa usar isso
+   sem saber é como ela perde o que ainda dá para salvar. */
+function telaDadoQuebrado(){
+ if(!dadoQuebrado)return;
+ const kb=Math.max(1,Math.round(dadoQuebrado.length/1024));
+ ['#main','#tabbar','.hdr'].forEach(function(sel){
+  const el=document.querySelector(sel);
+  if(el){el.setAttribute('inert','');el.setAttribute('aria-hidden','true')}
+ });
+ document.body.style.overflow='hidden';
+ const box=document.createElement('div');
+ box.id='quebrado';
+ box.setAttribute('role','dialog');
+ box.setAttribute('aria-modal','true');
+ box.innerHTML='<div class="pv">'+
+  '<div class="card" style="border-color:var(--warn)">'+
+  chTtl('bell','Não consegui abrir os seus dados')+
+  '<p class="tiny" style="line-height:1.7">O arquivo que guarda tudo neste aparelho está lá, com '+
+  '<b>'+kb+' KB</b>, mas não abre inteiro. Isso acontece quando a gravação é interrompida no meio — '+
+  'o celular desliga, a aba morre, o espaço acaba na hora errada.</p>'+
+  '<p class="tiny" style="line-height:1.7;margin-top:10px"><b>Não apaguei nada.</b> O app está '+
+  'com a gravação desligada neste momento, de propósito: enquanto ela estiver assim, nada escreve '+
+  'por cima do que sobrou. Por baixo desta tela o app está vazio, e qualquer coisa que você marque '+
+  'ali seria gravada no lugar do que ainda dá para salvar.</p>'+
+  '<p class="tiny" style="line-height:1.7;margin-top:10px">Baixe o arquivo cru primeiro. Ele é texto: '+
+  'quase tudo que estava lá continua legível dentro dele, e dá para recuperar à mão ou com ajuda.</p>'+
+  '<button class="btn acc bl" style="margin-top:14px" data-a="baixar-quebrado">Baixar o arquivo cru</button>'+
+  '<button class="btn gh bl sm" style="margin-top:8px" data-a="quebrado-zerar">Começar do zero</button>'+
+  '<p class="xtiny muted" style="margin-top:11px;line-height:1.6">Tem um backup antigo? Escolha começar '+
+  'do zero e importe em seguida, no Perfil — o arquivo que não abriu fica guardado de lado de qualquer jeito. '+
+  'E se preferir pensar, feche o app: nada é escrito enquanto esta tela estiver aqui, e ele volta assim '+
+  'na próxima vez.</p>'+
+  '</div></div>';
+ document.body.appendChild(box);
+}
 /* Tudo é gravado no próprio navegador. Os parâmetros ficam por compatibilidade
    com as chamadas espalhadas pelo app. */
 function save(){lsSave()}
@@ -6903,12 +7224,28 @@ function fotoLer(id){return fotoStore('readonly').then(s=>new Promise((res,rej)=
  const q=s.get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}))}
 function fotoApagar(id){return fotoStore('readwrite').then(s=>new Promise(res=>{
  const q=s.delete(id);q.onsuccess=()=>res();q.onerror=()=>res()})).catch(()=>{})}
-/* troca os espaços reservados da galeria pelas imagens guardadas */
+/* Troca os espaços reservados da galeria pelas imagens guardadas.
+
+   A URL de objeto fica numa caixa por id, e não é criada de novo a cada
+   render. Antes era: o render reescreve o HTML, o data-pronto se perdia
+   junto, e nascia uma URL nova por foto — contei 180 para 10 fotos em 15
+   renders, nenhuma revogada. Cada URL viva segura o arquivo inteiro na
+   memória do navegador até a aba fechar.
+
+   Agora é uma por foto, e ela morre junto com a foto. */
+const fotoUrls={};
+function esqueceFoto(id){
+ if(fotoUrls[id]){try{URL.revokeObjectURL(fotoUrls[id])}catch(e){}delete fotoUrls[id]}
+}
 function hidratarFotos(){
  document.querySelectorAll('img[data-foto]').forEach(img=>{
-  if(img.dataset.pronto)return;
-  fotoLer(img.dataset.foto).then(b=>{
-   if(b){img.src=URL.createObjectURL(b);img.dataset.pronto='1'}
+  const id=img.dataset.foto;
+  if(!id)return;
+  if(fotoUrls[id]){if(img.src!==fotoUrls[id])img.src=fotoUrls[id];return}
+  fotoLer(id).then(b=>{
+   if(!b)return;
+   if(!fotoUrls[id])fotoUrls[id]=URL.createObjectURL(b);
+   img.src=fotoUrls[id];
   }).catch(()=>{});
  });
 }
@@ -6970,6 +7307,16 @@ function montaBackup(){
   return o;
  });
 }
+/* O nome do arquivo também é parte do disfarce. Ela esconde o app atrás
+   de um bloco de notas, exporta o backup, e ficava um "norte-2026-12-08
+   .json" na pasta de Downloads — à vista de qualquer um que abrisse a
+   pasta, sem precisar abrir o app. O arquivo sobrevivia à fantasia. */
+function nomeDeArquivo(ext){
+ const base=disfarceLigado()
+  ?(nrm(nomeDoApp()).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'notas')
+  :'norte';
+ return base+'-'+hoje()+'.'+ext;
+}
 function baixarArquivo(nome,texto,tipo){
  try{
   const blob=new Blob([texto],{type:tipo||'application/json;charset=utf-8'});
@@ -6984,7 +7331,7 @@ function exportarTudo(){
   const txt=JSON.stringify(o,null,1);
   const kb=Math.max(1,Math.round(txt.length/1024));
   const nf=Object.keys(o.fotosImg||{}).length;
-  const nome='norte-'+hoje()+'.json';
+  const nome=nomeDeArquivo('json');
   if(baixarArquivo(nome,txt))
    toast('Baixado: '+nome+' · '+kb+' KB'+(nf?' · '+nf+(nf===1?' foto':' fotos'):''));
   else copiar(txt,'Dados copiados · '+kb+' KB');
@@ -6993,7 +7340,7 @@ function exportarTudo(){
   const o={v:4,app:'Norte',em:new Date().toISOString()};
   CHAVES_BACKUP.forEach(function(k){o[k]=S[k]});
   const txt=JSON.stringify(o,null,1);
-  if(!baixarArquivo('norte-'+hoje()+'.json',txt))copiar(txt,'Dados copiados');
+  if(!baixarArquivo(nomeDeArquivo('json'),txt))copiar(txt,'Dados copiados');
   toast('Baixado sem as fotos: não consegui ler as imagens deste navegador');
  });
 }
@@ -7043,8 +7390,24 @@ function importarTexto(txt){
  const corrigidos=normalizaTudo();
  save('base');closeSheet();render();
  setTimeout(function(){if(typeof hidratarFotos==='function')hidratarFotos()},400);
- toast('Importado: '+r.dias+' dias'+(r.fotos?' e '+r.fotos+(r.fotos===1?' foto':' fotos'):'')+
-  (corrigidos.length?'. Ajustei '+corrigidos.join(', ')+' para valores possíveis.':''));
+ /* Corrigir e perder são coisas diferentes, e cada uma tem a sua frase.
+    O que foi jogado fora é o que a pessoa pode querer conferir no
+    aparelho antigo antes de apagar nada de lá. */
+ const j=normalizaTudo.jogado||{};
+ const perdas=[];
+ if(j.pesos)perdas.push(j.pesos+(j.pesos===1?' pesagem':' pesagens'));
+ if(j.dias)perdas.push(j.dias+(j.dias===1?' dia':' dias'));
+ if(j.itens)perdas.push(j.itens+(j.itens===1?' item de comida':' itens de comida'));
+ if(j.medidas)perdas.push(j.medidas+(j.medidas===1?' medida':' medidas'));
+ if(j.datas)perdas.push(j.datas+(j.datas===1?' data de hormônio ou ciclo':' datas de hormônio ou ciclo'));
+ /* Frases inteiras numa lista, juntadas no fim. Grudar pedaço com ponto
+    na frente de cada um dava dois pontos finais seguidos quando os dois
+    pedaços apareciam juntos. */
+ const frases=['Importado: '+r.dias+(r.dias===1?' dia':' dias')+
+  (r.fotos?' e '+r.fotos+(r.fotos===1?' foto':' fotos'):'')+'.'];
+ if(corrigidos.length)frases.push('Ajustei '+corrigidos.join(', ')+' para valores possíveis.');
+ if(perdas.length)frases.push('Não consegui ler '+perdas.join(', ')+' — esse pedaço ficou de fora.');
+ toast(frases.join(' '));
 }
 
 /* =====================================================================
@@ -7075,16 +7438,133 @@ const DIAS_SEM=[['0','Domingo'],['1','Segunda'],['2','Terça'],['3','Quarta'],
 /* Treino que veio de profissional: uma sessão montada na hora a partir do que
    a pessoa digitou. Entra no lugar do plano do app, sem apagar nada — desligar
    devolve o plano próprio exatamente de onde estava. */
-/* "Supino reto - 4x10" vira {n:'Supino reto', s:'4', r:'10'}.
-   Linha sem o padrão vira exercício com 3x10, para nada se perder. */
+/* ---------------------------------------------------------------------
+   O LEITOR DAS LINHAS DO PLANO DE FORA
+   O leitor antigo era uma linha só, e nele a repetição só podia ser
+   letra ou número (`[\w\s]+`). Hífen, barra e parêntese derrubavam a
+   linha para o padrão 3x10, e os números iam para dentro do nome:
+
+     Agachamento livre 4x8-10           -> nome com os números, 3x10
+     Puxada frente 4x10/12              -> idem
+     Remada curvada 4x10 (descanso 90s) -> idem
+     Stiff 3x12 - carga 20kg            -> idem
+     Supino reto 4 séries de 10 reps    -> idem
+     3x10 Supino reto                   -> idem
+     TREINO A - SEGUNDA (PEITO)         -> virava exercício de 3x10
+
+   O app mostrava MENOS séries do que a profissional pediu, na mesma
+   folha que promete não discutir com ela.
+
+   Agora lê faixa (8-10, 10/12, 8 a 10), "4 séries de 10 repetições",
+   prescrição no começo da linha, isometria em segundos, até a falha, e o
+   descanso escrito na linha. Título de treino e recado não viram
+   exercício: grudam como observação no exercício seguinte, para que
+   nada do que ela escreveu desapareça.
+   --------------------------------------------------------------------- */
+const T_SER='(\\d{1,2})\\s*(?:[x×*]|s[ée]ries?\\s+(?:de\\s+)?)\\s*';
+const T_TEMPO='(?:\\s*(s|seg|segs|segundos|min|minutos)\\b)?';
+const T_REPS='(?:\\s*(?:reps?|repeti[çc][õo]es|repeti[çc][ãa]o)\\b)?';
+/* Faixa colada — 8-10, 10/12. O que vem depois pode ser unidade de tempo
+   ("3x20-30s" é isometria), mas nunca peso nem por cento. */
+const T_FAIXA_A=new RegExp(T_SER+'(\\d{1,3})[-–—\\/](\\d{1,3})(?!\\s*(?:kg|%|lbs?))'+T_TEMPO+T_REPS,'i');
+/* Faixa com espaço — "8 - 10", "8 a 10". Aqui a unidade de tempo no fim
+   derruba a leitura DE PROPÓSITO: em "4x10 - 60s de descanso" o 60 é
+   descanso, e ler "10 a 60 repetições" seria pior que não ler nada. */
+const T_FAIXA_B=new RegExp(T_SER+'(\\d{1,3})(?:\\s*[-–—\\/]\\s*|\\s+(?:a|at[ée])\\s+)(\\d{1,3})(?!\\s*(?:kg|%|lbs?|s\\b|seg|segs|segundos|min|minutos))'+T_REPS,'i');
+const T_FALHA=new RegExp(T_SER+'(at[ée]\\s+a\\s+falha|falha|m[áa]xim[oa]|isometria|amrap)','i');
+const T_UM=new RegExp(T_SER+'(\\d{1,3})'+T_TEMPO+T_REPS,'i');
+/* Linha que não é exercício: título de treino ou recado. Só conta como
+   título quando NÃO tem prescrição nenhuma — "Semana 1: 3x10" continua
+   sendo lido como exercício, porque tem série e repetição. */
+const T_TITULO=/^(?:treinos?|dia|semana|parte|divis[ãa]o|ficha|plano|sess[ãa]o|grupo|segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo)\b/i;
+const T_RECADO=/^(?:obs|observa[çc][ãa]o|observa[çc][õo]es|nota|notas|importante|aten[çc][ãa]o|intervalo|descanso|descansar|carga|lembr)/i;
+function tempoColado(u){
+ if(!u)return '';
+ return /^(s|seg|segs)$/i.test(u)?u:' '+u;
+}
+function limpaPedaco(s){
+ return String(s||'').replace(/^[\s\-–—:·,;|•*▪]+/,'')
+  .replace(/[\s\-–—:·,;|]+$/,'').replace(/\s{2,}/g,' ').trim();
+}
+/* O descanso escrito na linha vale mais que o padrão de 60s. Sai do
+   texto da observação quando é lido, senão voltaria dobrado ao editar. */
+function descansoDaNota(nota){
+ const t=String(nota||'');
+ /* Recado que é só um tempo — "90s", "2 min" — é descanso. É assim que
+    a maioria escreve: "Agachamento 4x10 - 90s". Sem isto o cronômetro
+    ficava nos 60s padrão e o número dela virava enfeite. */
+ let m=t.match(/^(\d{1,3})\s*(?:s|seg|segs|segundos)$/i);
+ if(m)return{d:Math.max(5,Math.min(600,Number(m[1])))+'s',txt:''};
+ m=t.match(/^(\d{1,2})\s*min\w*$/i);
+ if(m)return{d:Math.max(1,Math.min(15,Number(m[1])))+' min',txt:''};
+ m=t.match(/(?:descanso|intervalo|pausa|rest)\D{0,8}(\d{1,3})\s*(?:s|seg|segs|segundos)\b/i)
+  ||t.match(/(\d{1,3})\s*(?:s|seg|segs|segundos)\b\s*(?:de\s+)?(?:descanso|intervalo|pausa)/i);
+ if(m)return{d:Math.max(5,Math.min(600,Number(m[1])))+'s',txt:limpaPedaco(t.replace(m[0],''))};
+ m=t.match(/(?:descanso|intervalo|pausa|rest)\D{0,8}(\d{1,2})\s*min\w*/i)
+  ||t.match(/(\d{1,2})\s*min\w*\s*(?:de\s+)?(?:descanso|intervalo|pausa)/i);
+ if(m)return{d:Math.max(1,Math.min(15,Number(m[1])))+' min',txt:limpaPedaco(t.replace(m[0],''))};
+ return{d:'',txt:t};
+}
+/* Onde estão a série e a repetição na linha, e o que elas dizem. */
+function prescLinha(t){
+ let m=T_FAIXA_A.exec(t);
+ /* o segundo número tem que ser maior: em "3x12 - 20" o 20 é carga, não
+    o fim de uma faixa de repetição */
+ if(!(m&&Number(m[3])>Number(m[2])))m=T_FAIXA_B.exec(t);
+ if(m&&Number(m[3])>Number(m[2]))
+  return{s:m[1],r:m[2]+' a '+m[3]+tempoColado(m[4]),ini:m.index,fim:m.index+m[0].length};
+ m=T_FALHA.exec(t);
+ if(m)return{s:m[1],r:m[2],ini:m.index,fim:m.index+m[0].length};
+ m=T_UM.exec(t);
+ if(m)return{s:m[1],r:m[2]+tempoColado(m[3]),ini:m.index,fim:m.index+m[0].length};
+ return null;
+}
 function lerLinhaTreino(linha){
- const t=linha.trim();if(!t)return null;
- const m=t.match(/^(.*?)[\s\-–—]*(\d+)\s*[xX×]\s*([\w\s]+?)$/);
- if(m&&m[1].trim())return e(m[1].trim(),m[2],m[3].trim(),'60s','');
- return e(t,'3','10','60s','');
+ const orig=String(linha||'').replace(/\s+/g,' ').trim();
+ if(!orig)return null;
+ let t=orig.replace(/^[•*▪‣>]+\s*/,'').replace(/^\d{1,2}\s*[.)]\s+/,'').trim();
+ if(!t||/^[-–—=_*.~#]+$/.test(t))return null;
+ /* parêntese no fim é observação, não parte do nome do exercício */
+ let nota='';
+ t=t.replace(/\s*[\(\[]([^)\]]{1,120})[\)\]]\s*$/,function(_,g){nota=g.trim();return ''}).trim();
+ const p=prescLinha(t);
+ if(!p){
+  if(T_TITULO.test(t))return{titulo:orig.slice(0,140)};
+  if(T_RECADO.test(t))return{recado:orig.slice(0,140)};
+  /* sem prescrição e sem cara de título: continua virando 3x10, que é o
+     que nunca perde um exercício */
+  return e(orig.slice(0,80),'3','10','60s','');
+ }
+ /* o que vem ANTES da prescrição é o nome; o que vem depois é recado.
+    É o que faz "3x10 Supino reto" e "Stiff 3x12 - carga 20kg" caírem
+    certos nos dois sentidos. */
+ const antes=limpaPedaco(t.slice(0,p.ini)),depois=limpaPedaco(t.slice(p.fim));
+ const dd=descansoDaNota([antes?depois:'',nota].filter(Boolean).join(' · '));
+ return e((antes||depois||nota||orig).slice(0,80),
+  String(Math.max(1,Math.min(9,Number(p.s)||3))),String(p.r).slice(0,24),
+  dd.d||'60s',dd.txt.slice(0,140));
 }
 function lerTreinoExterno(texto){
- return String(texto||'').split(/\r?\n/).map(lerLinhaTreino).filter(Boolean);
+ const fora=[];let pend=[];
+ function noUltimo(txt){
+  const u=fora[fora.length-1];
+  u.o=((u.o?u.o+' · ':'')+txt).slice(0,140);
+ }
+ String(texto||'').split(/\r?\n/).forEach(function(l){
+  const r=lerLinhaTreino(l);
+  if(!r)return;
+  /* Título de treino fala do que vem DEPOIS dele; recado ("Obs: ...")
+     fala do que veio ANTES. Com uma fila só, o recado do fim do treino A
+     colava no primeiro exercício do treino B. */
+  if(r.titulo){pend.push(r.titulo);return}
+  if(r.recado){if(fora.length)noUltimo(r.recado);else pend.push(r.recado);return}
+  if(pend.length){r.o=pend.concat(r.o?[r.o]:[]).join(' · ').slice(0,140);pend=[]}
+  fora.push(r);
+ });
+ /* título sem exercício depois gruda no último: nada do que ela escreveu
+    desaparece da tela em silêncio */
+ if(pend.length&&fora.length)noUltimo(pend.join(' · '));
+ return fora;
 }
 /* "Café da manhã | 08:00 | 2 ovos, 1 pão" — a barra separa, e o que faltar
    simplesmente não aparece. */
@@ -7151,7 +7631,11 @@ function listaBase(key){const s=W[key];if(!s)return[];
 function localInfo(){return LOCAIS.find(l=>l[0]===S.perfil.local)||LOCAIS[0]}
 function corTipo(t){return t==='treino'?'var(--pink)':t==='ativo'?'var(--ok)':'var(--warn)'}
 /* A cada 8 semanas entra uma semana mais leve, para o corpo recuperar. */
-function ehDeload(semana){return semana>0&&semana%8===0}
+/* Semana leve é periodização do app. Tirar uma série de cada exercício e
+   pedir 40% menos carga em cima do plano de uma profissional é mudar a
+   prescrição dela sem avisar — e a cada oito semanas. Com plano de fora
+   não existe semana leve aqui. */
+function ehDeload(semana){return !(S.externo||{}).ativo&&semana>0&&semana%8===0}
 function nSeries(ex,semana){
  const v=parseInt(ex.s);let n=isNaN(v)?1:Math.min(v,6);
  if(semana&&ehDeload(semana)&&n>2)n--;
@@ -7272,13 +7756,56 @@ function avisoOculto(texto){
  return '<p class="xtiny muted" style="margin-top:9px;line-height:1.6">'+texto+
   ' <button class="btn gh xs" data-a="go-sub" data-tab="perfil" data-st="ver">mostrar de novo</button></p>';
 }
+/* ---------------------------------------------------------------------
+   A META DE PESO ENTRA NA CONTA DA CALORIA
+   Antes não entrava. A direção saía do objetivo escrito e o tamanho do
+   corte saía do peso de hoje; o peso que a pessoa pediu não era
+   consultado em lugar nenhum, então chegar nele não mudava nada e o app
+   seguia pedindo déficit para sempre. Numa simulação de um ano de treino
+   diário em 100 perfis, COM A FÓRMULA PERFEITA, 40 das 55 pessoas que
+   chegaram na meta continuaram passando dela — 8 kg além em média, 28 kg
+   no pior caso, sem um aviso. O aviso de rumo não pegava isso por
+   desenho: ele compara a direção do peso com a pedida, e quem passou da
+   meta está indo na direção certa.
+
+   Agora a força do corte é proporcional ao que falta, nos últimos quilos:
+   cheia enquanto está longe, diminuindo dentro da faixa final, zero ao
+   chegar. Chegar nos últimos quilos com o mesmo déficit do primeiro dia é
+   o que mais cobra do humor, do sono e do treino — e passar da meta sem
+   ninguém avisar é pior ainda.
+
+   Ao chegar o app vai para manutenção e PARA. Ele não pede o contrário
+   para trazer de volta quem passou: isso é decisão da pessoa e de quem a
+   acompanha, não de uma fórmula.
+
+   Sem meta de peso escrita, ou com "nenhuma meta de peso" escolhida,
+   nada disto vale e a conta é a de antes.
+   --------------------------------------------------------------------- */
+function rumoDaCaloria(peso){
+ const p=S.perfil;
+ const mc=metaCorpo();
+ const dir=mc?(mc.kcal==='nenhuma'?'manter':mc.kcal):p.obj;
+ const temAlvo=!semMetaDePeso()&&Number(p.meta)>0&&dir!=='manter';
+ const alvo=temAlvo?metaSegura().v:0;
+ /* quanto falta NA DIREÇÃO pedida; negativo quer dizer que já passou */
+ const resta=temAlvo?(dir==='perder'?peso-alvo:alvo-peso):Infinity;
+ /* a faixa em que o corte começa a afrouxar: 3% do alvo, nunca menos de
+    2 kg, que é mais ou menos a oscilação normal de água e intestino */
+ const faixa=temAlvo?Math.max(2,alvo*0.03):0;
+ const forca=!temAlvo?1:(resta<=0?0:(resta<faixa?resta/faixa:1));
+ const fator=dir==='perder'?1-0.20*forca:dir==='ganhar'?1+0.15*forca:1;
+ return{dir:dir,temAlvo:temAlvo,alvo:alvo,resta:resta,faixa:faixa,
+  forca:forca,fator:fator,chegou:temAlvo&&resta<=0};
+}
 function metas(d){
  const p=S.perfil,peso=pesoAtual();
  const tmb=10*peso+6.25*p.altura-5*p.idade+constanteSexo();
  const gasto=tmb*p.ativ;
- /* A meta de corpo manda na direção da caloria quando existe uma escolhida. */
- const mc=metaCorpo(), dir=mc?(mc.kcal==='nenhuma'?'manter':mc.kcal):p.obj;
- let kcal=Math.round((dir==='perder'?gasto*.8:dir==='ganhar'?gasto*1.15:gasto)/10)*10;
+ /* A meta de corpo manda na direção da caloria quando existe uma
+    escolhida, e a meta de PESO manda no tamanho do corte: ele afrouxa nos
+    últimos quilos e vira manutenção ao chegar. Ver rumoDaCaloria. */
+ const r=rumoDaCaloria(peso), dir=r.dir;
+ let kcal=Math.round(gasto*r.fator/10)*10;
  /* Três travas, nesta ordem. A pessoa pode ajustar na mão, mas o app
     nunca sugere sozinho um número que sustente restrição perigosa. */
  /* arredondar para baixo furava o próprio piso: com gasto em repouso de
@@ -7307,7 +7834,9 @@ function metas(d){
     massa magra, e esta e a situacao de quem usa bloqueador. */
  const altM=(p.altura||170)/100;
  const pesoProt=Math.min(peso,27*altM*altM);
- let prot=Math.round(pesoProt*(dir==='perder'?2.2:1.8));
+ /* 2,2 só enquanto existe déficit de verdade. Depois de chegar na meta a
+    pessoa está em manutenção, e manutenção pede 1,8. */
+ let prot=Math.round(pesoProt*(dir==='perder'&&r.forca>0?2.2:1.8));
  let gord=Math.round(peso*.9);
  let carb=Math.max(40,Math.round((kcal-prot*4-gord*9)/4));
  const treinou=((sessaoDe(d||hoje()).s||{}).tipo==='treino');
@@ -7349,7 +7878,11 @@ function rumoPeso(){
  const a=jan[0],b=jan[jan.length-1],dias=diffDias(a.d,b.d);
  if(dias<21)return null;
  const delta=b.v-a.v, porSem=delta/(dias/7), imc=imcDe(b.v);
- const mc=metaCorpo(), obj=mc?(mc.kcal==='nenhuma'?'manter':mc.kcal):S.perfil.obj;
+ /* Depois de chegar na meta o app está em manutenção, então é com a
+    régua de manutenção que o rumo tem de ser lido — senão ele diria
+    "você pediu para perder e o peso está subindo" a quem chegou e está
+    só oscilando, por uma meta que o próprio app já desligou. */
+ const rc=rumoDaCaloria(b.v), obj=rc.chegou?'manter':rc.dir;
  let tipo=null;
  if(imc<18.5&&delta<=-0.5)tipo='magro';
  else if(obj==='ganhar'&&porSem<=-0.15)tipo='ganhar';
@@ -7430,6 +7963,47 @@ function cardRumo(){
   'Peso oscila com água, sal, intestino e, para quem menstrua, com o ciclo — '+
   'por isso ele só aparece quando a direção se manteve por semanas.</p></div>';
 }
+/* ---------------------------------------------------------------------
+   CHEGOU NA META DE PESO
+   A meta de caloria agora enxerga o peso pedido, mas ela mudaria em
+   silêncio: a pessoa veria o número do dia subir sem saber por quê. Este
+   cartão aparece na reta final e na chegada, no diário de comida e na
+   tela de peso — os dois lugares onde ela está quando isso importa.
+   --------------------------------------------------------------------- */
+function cardChegou(){
+ const peso=pesoAtual(),r=rumoDaCaloria(peso);
+ if(!r.temAlvo||r.resta>=r.faixa)return '';
+ /* Quem escondeu os números continua sendo avisado: esconder o peso
+    nunca quis dizer "não me conte que o app parou de pedir déficit". */
+ const semN=oculto('peso'),semK=oculto('kcal');
+ const alem=Math.round(Math.abs(r.resta)*10)/10;
+ const perder=r.dir==='perder';
+ if(r.chegou){
+  const passou=alem>=1;
+  return '<div class="card" style="border-color:var(--ok)">'+
+   chTtl('check',passou?'Você passou da meta de peso':'Você chegou na meta de peso')+
+   '<p class="tiny" style="line-height:1.7">'+
+   (passou
+    ?'Você está'+(semN?'':' '+alem+' kg')+' '+(perder?'abaixo':'acima')+' do que tinha pedido'+
+     (semN?'':' ('+r.alvo+' kg')+(semN?'':')')+'. '
+    :'O peso chegou'+(semN?' onde você pediu':' nos '+r.alvo+' kg que você pediu')+'. ')+
+   'A meta de calorias passou a ser de <b>manutenção</b>'+(semK?'':' — '+metas().kcal+' kcal por dia')+
+   ': o app parou de pedir '+(perder?'déficit':'superávit')+'.</p>'+
+   '<p class="tiny muted" style="line-height:1.7;margin-top:10px">Ele também não vai pedir o contrário para te '+
+   'trazer de volta. Isso é decisão sua, e de quem te acompanha — o que um app pode fazer aqui é parar de empurrar. '+
+   'Se quiser seguir '+(perder?'perdendo':'ganhando')+', mude a meta de peso no Perfil: ele não continua sozinho.</p>'+
+   '<button class="btn gh bl sm" style="margin-top:11px" data-a="go-sub" data-tab="perfil" data-st="voce">'+
+   'mudar a meta de peso</button></div>';
+ }
+ return '<div class="card" style="border-color:var(--line-2)">'+
+  chTtl('target','Falta pouco'+(semN?'':' — '+alem+' kg'))+
+  '<p class="tiny" style="line-height:1.7">O '+(perder?'corte':'acréscimo')+' de calorias já está mais leve que no '+
+  'começo'+(semK?'':', em '+metas().kcal+' kcal')+', e vai diminuindo até zero conforme você se aproxima. '+
+  'Chegar nos últimos quilos com o mesmo '+(perder?'déficit':'superávit')+' do primeiro dia é o que mais costuma '+
+  'cobrar do humor, do sono e do treino.</p>'+
+  '<p class="xtiny muted" style="margin-top:9px;line-height:1.6">Quando o peso chegar, a meta vira manutenção '+
+  'sozinha — você não precisa mexer em nada.</p></div>';
+}
 function tdeeReal(){
  const d0=addDias(hoje(),-34);
  const dias=Object.keys(S.dias).filter(d=>d>=d0&&d<=hoje()).sort();
@@ -7450,8 +8024,10 @@ function tdeeReal(){
  const deltaKg=ps[ps.length-1].v-ps[0].v;
  const tdee=mediaKcal-(deltaKg*7700/span);
  if(!isFinite(tdee)||tdee<800||tdee>6000)return{faltam:'os números ainda estão inconsistentes demais'};
- const o=S.perfil.obj;
- const alvo=o==='perder'?tdee*0.8:o==='ganhar'?tdee*1.15:tdee;
+ /* o mesmo rumo que a meta do app usa. Sem isto, o botão "passar a meta
+    para X kcal" devolveria ao déficit cheio quem já chegou no peso que
+    pediu — e esta conta também ignorava a meta de corpo. */
+ const alvo=tdee*rumoDaCaloria(pesoAtual()).fator;
  return{dias:comReg.length,span,mediaKcal:Math.round(mediaKcal),deltaKg:n1(deltaKg),
   tdee:Math.round(tdee/10)*10,sugerido:Math.round(alvo/10)*10,atual:metas().kcal};
 }
@@ -7531,14 +8107,25 @@ function comidoHoje(){
  });
  return{por,kcal:Math.round(kcal),p:Math.round(p)};
 }
-function gerarCardapio(semente){
+/* Sorteio com semente: a mesma semente devolve sempre o mesmo dia, que é
+   o que faz o cardápio não trocar sozinho a cada desenho da tela. */
+function ruidoCard(sem,i){
+ const x=Math.sin(sem*97.13+i*131.7)*10000;
+ return x-Math.floor(x);
+}
+function gerarCardapio(semente,evitar){
  const m=metas(),out={};
  const sem=semente||Math.floor(Math.random()*9999);
  const tr=refeicoesDoTreino();
  const ja=comidoHoje();
+ /* Receitas que este cardápio deve evitar: as de ontem, as que estão na
+    tela quando ela pede "outro", as que já entraram nos outros dias da
+    semana planejada. Não é proibição — é um empurrão para baixo, porque
+    com filtro apertado proibir deixaria a refeição sem nada. */
+ const evite={};
+ (evitar||[]).forEach(function(id){if(id)evite[id]=1});
  /* Só as refeições ainda em branco entram na sugestão. */
  const faltam=MEALS.filter(function(ref){return ja.por[ref.k].kcal<=0});
- const somaPct=faltam.reduce(function(a,r){return a+r.pct},0)||1;
  const restam=Math.max(0,m.kcal-ja.kcal);
  /* ISSN: 0,25 g de proteína por quilo por refeição, ou 20 a 40 g. */
  const pisoProt=Math.max(20,Math.min(40,Math.round(pesoAtual()*0.25)));
@@ -7547,20 +8134,56 @@ function gerarCardapio(semente){
     o app ensinando a ignorar saciedade. */
  if(restam<150)return{sem,itens:{},treino:tr,comido:ja.kcal,dia:hoje(),restam:Math.round(restam),cheio:true};
  const escolhas={};
- faltam.forEach((ref,ri)=>{
-  /* O alvo da refeição não é mais a fatia dela do dia inteiro: é a fatia
-     dela do que AINDA FALTA, redistribuída entre as que sobraram. */
-  const alvo=Math.max(80,restam*(ref.pct/somaPct));
-  let cand=filtraRestr(RECIPES).filter(r=>r.ref.includes(ref.k));
+ /* O universo de cada refeição, uma vez só. Antes filtraRestr(RECIPES)
+    rodava sobre as 495 receitas seis vezes por cardápio. */
+ const universo=filtraRestr(RECIPES);
+ const pools=faltam.map(function(ref){
   /* Se as restrições deixarem a refeição sem nenhuma opção, o app abre a
      mão do horário antes de abrir a mão da restrição: sugerir frango para
      quem marcou "sem carne" é pior do que sugerir jantar no café. */
-  if(!cand.length)cand=filtraRestr(RECIPES);
+  let cand=universo.filter(function(r){return r.ref.includes(ref.k)});
+  if(!cand.length)cand=universo;
   if(!cand.length)cand=RECIPES;
+  return cand;
+ });
+ /* O teto do que estas receitas conseguem, refeição por refeição. Serve
+    para a tela poder dizer "a sua meta é maior do que cabe em seis
+    refeições daqui" em vez de mostrar 2875 de 3520 e mais nada. É um
+    teto frouxo — ignora a regra de não repetir —, então só vale como
+    limite superior, que é exatamente o uso. */
+ const teto={kcal:0,prot:0};
+ pools.forEach(function(cand){
+  teto.kcal+=Math.max.apply(null,cand.map(function(r){return r.kcal}));
+  teto.prot+=Math.max.apply(null,cand.map(function(r){return r.p}));
+ });
+ /* Fugir do que apareceu ontem só vale em dia com folga. Num dia cuja
+    meta já é maior do que o teto das receitas, tirar da lista a receita
+    de ontem é tirar justamente a MAIOR da refeição: num teste isso custou
+    444 kcal num dia que já estava 530 abaixo. Aí a variedade cede. */
+ const folgado=ja.kcal+teto.kcal>=m.kcal*1.02;
+ /* A fatia de cada refeição balança com o dia, em vez de ser sempre a
+    mesma. Café fixo em 25% dava um alvo de 530 kcal todo santo dia, e só
+    duas das 115 receitas de café caem dentro de 15% disso — por isso a
+    mesma aparecia em 10 dos 14 dias. Balançando ±25% o alvo passeia entre
+    400 e 660, e dezenas de receitas entram em jogo.
+    A soma é refeita com as fatias já balançadas, então o dia continua
+    mirando a meta inteira: o que muda é o tamanho relativo das refeições,
+    que na vida real também muda. */
+ const fatias=faltam.map(function(ref,ri){
+  return ref.pct*(0.75+0.5*ruidoCard(sem,ri));
+ });
+ const somaPct=fatias.reduce(function(a,x){return a+x},0)||1;
+ faltam.forEach((ref,ri)=>{
+  /* O alvo da refeição não é mais a fatia dela do dia inteiro: é a fatia
+     dela do que AINDA FALTA, redistribuída entre as que sobraram. */
+  const alvo=Math.max(80,restam*(fatias[ri]/somaPct));
+  const cand=pools[ri];
   const principal=ref.pct>=.20;
   const perto=tr.treino&&(ref.k===tr.antes||ref.k===tr.depois);
   const scored=cand.map(r=>{const p=pontuar(r);
    let s=Math.abs(r.kcal-alvo)/alvo-(p?p.pct/260:0)-(S.favs.includes(r.id)?.15:0);
+   /* o que já apareceu ontem, ou nos outros dias da semana, desce */
+   if(folgado&&evite[r.id])s+=.5;
    /* refeição principal que bate o piso de proteína sobe na lista */
    if(principal&&r.p>=pisoProt)s-=.12;
    /* em volta do treino, carboidrato junto da proteína */
@@ -7570,14 +8193,24 @@ function gerarCardapio(semente){
    }
    return{r,s};})
    .sort((a,b)=>a.s-b.s);
-  const janela=scored.slice(0,Math.min(4,scored.length));
+  /* A janela era 'as quatro melhores'. Quatro por refeição é um teto de
+     24 receitas no app inteiro, por mais dias que passem — e o app tem
+     495. Agora a janela é por MÉRITO: entra toda receita cujo desvio
+     fique dentro de uma margem da melhor. Onde há muita opção isso dá
+     dezenas de candidatas; onde o filtro aperta continua dando poucas,
+     que é o certo. O limite de 24 existe só para a ponta da fila não
+     virar escolha de qualquer coisa. */
+  const melhorS=scored[0].s;
+  let janela=scored.filter(function(z){return z.s<=melhorS+0.30});
+  if(janela.length<6)janela=scored.slice(0,Math.min(6,scored.length));
+  if(janela.length>24)janela=janela.slice(0,24);
   /* Não repetir a mesma receita no mesmo dia. Com o app inteiro
-     disponível isto nunca faz falta — cada refeição tem quatro
+     disponível isto nunca faz falta — cada refeição tem muitas
      candidatas e elas raramente colidem. Com filtro apertado faz toda a
      falta: no caso extremo, sobrando uma receita só, o cardápio sugeria
      a mesma coisa seis vezes. */
   const usados=Object.keys(out).map(k=>out[k]);
-  let pick=janela[(sem+ri*3)%janela.length].r.id;
+  let pick=janela[Math.floor(ruidoCard(sem,ri+37)*janela.length)%janela.length].r.id;
   if(usados.indexOf(pick)>=0){
    const livre=janela.find(z=>usados.indexOf(z.r.id)<0)
      ||scored.find(z=>usados.indexOf(z.r.id)<0);
@@ -7589,8 +8222,30 @@ function gerarCardapio(semente){
   out[ref.k]=pick;
   /* Guardo as melhores candidatas desta refeição para a segunda passada.
      Doze é o bastante para fechar a conta sem abrir mão da qualidade: a
-     segunda passada só escolhe entre receitas que a primeira já aprovou. */
-  escolhas[ref.k]=scored.slice(0,Math.min(12,scored.length)).map(z=>z.r);
+     segunda passada só escolhe entre receitas que a primeira já aprovou.
+
+     Só as doze mais próximas da fatia, porém, deixavam meio dia na mesa
+     em meta alta. A fatia da ceia é 5% — num dia de 3410 kcal isso dá um
+     alvo de 171, e as doze candidatas dela eram todas de 170 kcal: a
+     sopa de 510 que o app tem nunca chegava a ser considerada, e o dia
+     fechava 515 kcal abaixo com as três refeições grandes já no máximo.
+     Agora entram também as mais calóricas e as mais proteicas da
+     refeição, que é o que as duas passadas seguintes precisam ter à mão
+     quando a conta não fecha por cima nem a proteína por baixo. */
+  const maisK=cand.slice().sort(function(a,b){return b.kcal-a.kcal}).slice(0,6);
+  const maisP=cand.slice().sort(function(a,b){return b.p-a.p}).slice(0,6);
+  const vistos={};
+  const lista=scored.slice(0,Math.min(12,scored.length)).map(z=>z.r)
+   .concat(maisK,maisP).filter(function(r){
+    if(vistos[r.id])return false;vistos[r.id]=1;return true;
+   });
+  /* As passadas que fecham a conta também fogem do que já apareceu —
+     mas só em dia folgado, e só enquanto sobrar com que trabalhar. Sem
+     esta linha elas desfaziam a variedade da primeira passada, porque a
+     receita de ontem costuma ser justamente a que melhor fecha a caloria
+     de hoje. */
+  const semRepetir=lista.filter(function(r){return !evite[r.id]});
+  escolhas[ref.k]=(folgado&&semRepetir.length>=4)?semRepetir:lista;
  });
 
  /* -------------------------------------------------------------------
@@ -7646,15 +8301,104 @@ function gerarCardapio(semente){
   if(!pior)break;
   delete out[pior.k];
  }
+
+ /* -------------------------------------------------------------------
+    QUARTA PASSADA: levantar a proteína.
+    As passadas acima só olham caloria, e podiam trocar um prato de 48 g
+    de proteína por um suco da mesma caloria sem que nada registrasse a
+    perda. Num teste de cem perfis isso dava, para quem quer emagrecer,
+    77% da proteína e 145% do carboidrato que o app imprime como meta —
+    e numa tela real três das seis refeições do dia somavam 9 g de
+    proteína contra uma meta de 158.
+
+    Aqui a caloria não é refeita: ela já está fechada e é o número que
+    estava funcionando. A troca só vale se a caloria continuar tão perto
+    quanto está agora. Em dia que já fecha a proteína esta passada não
+    faz nada.
+    ------------------------------------------------------------------- */
+ const protDe=id=>{const r=RECIPES.find(z=>z.id===id);return r?r.p:0};
+ const protCom=o=>ja.p+faltam.reduce((a,ref)=>a+protDe(o[ref.k]),0);
+ const tolK=Math.max(perto,Math.abs(totalCom(out)-m.kcal));
+ for(let passo=0;passo<12;passo++){
+  const pAgora=protCom(out);
+  if(pAgora>=m.prot)break;
+  let melhor=null;
+  faltam.forEach(function(ref){
+   /* refeição que a terceira passada tirou fica fora: ela foi tirada
+      porque o dia não comporta mais comida, e proteína não é motivo
+      para devolver uma refeição inteira */
+   if(!out[ref.k])return;
+   (escolhas[ref.k]||[]).forEach(function(r){
+    if(r.id===out[ref.k])return;
+    if(faltam.some(o=>o.k!==ref.k&&out[o.k]===r.id))return;
+    const tent=Object.assign({},out);tent[ref.k]=r.id;
+    if(Math.abs(totalCom(tent)-m.kcal)>tolK)return;
+    const p2=protCom(tent);
+    if(p2>pAgora+1&&(!melhor||p2>melhor.p))melhor={k:ref.k,id:r.id,p:p2};
+   });
+  });
+  if(!melhor)break;
+  out[melhor.k]=melhor.id;
+ }
+
  /* 'comido' é a assinatura do dia no momento em que este cardápio foi
     montado. A tela compara com o valor atual e remonta quando muda, para
     o cardápio não ficar falando de um dia que já passou. */
- return{sem,itens:out,treino:tr,comido:ja.kcal,dia:hoje(),restam:Math.round(restam)};
+ return{sem,itens:out,treino:tr,comido:ja.kcal,dia:hoje(),restam:Math.round(restam),teto:teto};
 }
 
 /* =====================================================================
    ROTINA DO DIA — monta a linha do tempo completa
    ===================================================================== */
+/* ---------------------------------------------------------------------
+   AS REFEIÇÕES DELA NO LUGAR DAS DO APP
+   A folha do plano promete organizar o dia em volta do que te passaram.
+   Com o treino cumpria; com a comida não: a rotina mostrava o nome e o
+   horário do app. O jantar das 20:00 dela aparecia às 19:30, e o
+   "Pré-treino" virava "Lanche da tarde" — justo o horário que é o ponto
+   de um plano assim.
+
+   O que foi comido continua guardado nos seis espaços do app (café,
+   lanche, almoço, lanche, jantar, ceia), porque é onde o histórico
+   inteiro já está e é o que o resto da tela de comida soma. Cada
+   refeição dela fica com o espaço LIVRE mais próximo no horário: é o
+   que faz "Pré-treino 17:00" guardar no lanche da tarde e não no
+   jantar, sem que duas refeições dela gravem uma por cima da outra.
+   --------------------------------------------------------------------- */
+function horaValida(h){return /^\d{1,2}:\d{2}$/.test(String(h||''))}
+function refsExternas(){
+ if(!(S.externo||{}).ativo)return null;
+ const ds=(S.externo.dieta||[]).filter(function(r){
+  return r&&(String(r.n||'').trim()||String(r.itens||'').trim());
+ });
+ if(!ds.length)return null;
+ /* sem horário escrito, vale o horário do espaço da vez */
+ const fila=ds.map(function(r,i){
+  const base=MEALS[Math.min(i,MEALS.length-1)];
+  return{r:r,min:horaValida(r.h)?hm2min(r.h):hm2min(base.h)};
+ }).sort(function(a,b){return a.min-b.min});
+ /* O encaixe mantém a ORDEM dela: a refeição de depois nunca cai num
+    espaço anterior ao da refeição de antes, e sempre sobra espaço para
+    as que ainda vêm. Só pegar o espaço mais próximo embaralhava — com
+    três refeições, o almoço do meio-dia caía no lanche da manhã. */
+ const ult=MEALS.length-1,n=fila.length,usados={};
+ let prox=0;
+ return fila.map(function(f,i){
+  const de=Math.min(prox,ult),ate=Math.max(de,Math.min(ult,ult-(n-1-i)));
+  let j=de,melhor=1e9;
+  for(let z=de;z<=ate;z++){
+   const dif=Math.abs(hm2min(MEALS[z].h)-f.min);
+   if(dif<melhor){melhor=dif;j=z}
+  }
+  prox=j+1;
+  const alvo=MEALS[j],dup=!!usados[alvo.k];
+  usados[alvo.k]=1;
+  /* passando de seis refeições as que sobram dividem o último espaço:
+     'dup' existe para que só a primeira delas diga "registrado" */
+  return{k:alvo.k,dup:dup,n:String(f.r.n||'').trim()||alvo.n,
+   h:horaValida(f.r.h)?f.r.h:alvo.h,itens:String(f.r.itens||'').trim()};
+ });
+}
 function rotinaDoDia(d){
  d=d||hoje();
  const p=S.perfil,x=dia(d),m=metas(d),se=sessaoDe(d),vz=vozDoDia(d);
@@ -7668,17 +8412,27 @@ function rotinaDoDia(d){
  if(S.perfil.trilha!=='bem')
  it.push({h:somaMin(p.acordar||'07:00',12),n:'Skincare da manhã',ic:'sparkle',tipo:'pele',
   ok:!!x.pele.manha,act:'pele',v:'manha',sub:passosPele('manha').length+' passos · termina sempre no protetor solar'});
- MEALS.forEach(r=>{
+ /* Com dieta de fora, o que aparece embaixo do nome é o que ela mandou
+    comer — e não a fatia de caloria que o app calculou, que seria o app
+    prescrevendo por cima dela outra vez. */
+ const refs=refsExternas();
+ (refs||MEALS).forEach(r=>{
   const t=totalRef(d,r.k);
-  it.push({h:r.h,n:r.n,ic:'leaf',tipo:'ref',ok:t.kcal>0,act:'add-food',v:r.k,
-   sub:oculto('kcal')
+  const marcado=t.kcal>0&&!r.dup;
+  it.push({h:r.h,n:r.n,ic:'leaf',tipo:'ref',ok:refs?marcado:t.kcal>0,act:'add-food',v:r.k,
+   sub:refs
+    ?((r.itens||'do seu plano').slice(0,110)+(marcado?' · registrado':''))
+    :oculto('kcal')
     ?(t.kcal?'registrado':'ainda não registrado')
     :Math.round(m.kcal*r.pct/10)*10+' kcal · '+Math.round(m.prot*r.pct)+' g de proteína'+
      (t.kcal?' · registrado '+Math.round(t.kcal):'')});
  });
  if(se.s)it.push({h:p.horaTreino||'18:00',n:se.s.nome,ic:'dumb',tipo:'treino',
   ok:!!x.treino.feito,act:'go',v:'treino',
-  sub:(se.s.tipo==='off'?'Dia de descanso — checklist curto':se.s.foco+' · '+localInfo()[1].toLowerCase())});
+  /* com plano de fora o lugar não muda nada: "academia" ali seria o app
+     falando de uma escolha que não existe mais */
+  sub:(se.s.tipo==='off'?'Dia de descanso — checklist curto'
+   :se.s.foco+((S.externo||{}).ativo?'':' · '+localInfo()[1].toLowerCase()))});
  if(p.vozAlvo!=='off')it.push({h:somaMin(p.horaTreino||'18:00',150),n:'Treino de voz — '+vz.bloco.t,ic:'mic',tipo:'voz',
   ok:!!x.voz.feito,act:'go-sub',v:'cuidados|voz',sub:vz.min+' minutos · '+vz.exs.length+' exercícios'});
  if(S.perfil.trilha!=='bem')
@@ -7941,12 +8695,29 @@ function hBars(pts,cor){
 /* =====================================================================
    CABEÇALHO
    ===================================================================== */
+/* Até onde vale a pena olhar para trás. O teto era 400 voltas escritas
+   na mão, e quem passava de 400 dias seguidos via 400 para sempre — um
+   ano e pouco de constância é justamente o que alguém ia querer ver
+   inteiro. O limite agora sai do próprio dado: a sequência não tem como
+   ser maior que o intervalo entre o dia mais antigo guardado e hoje. */
+function fundoDoHistorico(){
+ const ks=Object.keys(S.dias);
+ if(!ks.length)return 1;
+ let min=ks[0];
+ for(let i=1;i<ks.length;i++)if(ks[i]<min)min=ks[i];
+ return Math.max(1,diffDias(min,hoje())+2);
+}
 function streak(){
  const vivo=z=>{const x=S.dias[z];return !!(x&&(((x.treino||{}).feito)||(x.agua||0)>0||((x.voz||{}).feito)||
   ((x.pele||{}).manha)||MEALS.some(m=>((x.ref||{})[m.k]||[]).length)))};
- let n=0,d=hoje();
- if(!vivo(d))d=addDias(d,-1);
- for(let i=0;i<400;i++){if(vivo(d))n++;else break;d=addDias(d,-1)}
+ /* Anda com um Date na mão em vez de refazer addDias a cada volta:
+    addDias desmonta e remonta a data em texto, e com três anos de
+    histórico isso punha 6,6 ms em TODO desenho de tela, porque o
+    cabeçalho pede a sequência sempre. */
+ let n=0;
+ const teto=fundoDoHistorico(),dt=parseYmd(hoje());
+ if(!vivo(ymd(dt)))dt.setDate(dt.getDate()-1);
+ for(let i=0;i<teto;i++){if(!vivo(ymd(dt)))break;n++;dt.setDate(dt.getDate()-1)}
  return n;
 }
 /* Disfarce: troca só o nome visível e o título da aba. Não é senha e não
@@ -8033,7 +8804,10 @@ function renderHeader(){
     cabeçalho mostraria 'notas' em minúscula. */
  $('#hdrTitle').textContent=disf?nomeDoApp():(p.nome?'Olá, '+p.nome:'Sua jornada');
  $('#hdrSub').textContent=fmtLonga(hoje())+(!disf&&se.s?' · '+se.s.nome:'');
- $('#hdrDay').innerHTML=(disf||semDia)?'':(n>0?'Dia <b>'+n+'</b> · '+esc(se.fase.nome.split('—')[0].trim()):'Começa em <b>'+Math.abs(n-1)+'</b>d');
+ /* A fase do app não manda em nada quando o treino veio de fora: pôr
+    "Fase 1" ao lado do plano dela é o app se colocando na frente de quem
+    passou o treino. O dia continua, que é a jornada dela. */
+ $('#hdrDay').innerHTML=(disf||semDia)?'':(n>0?'Dia <b>'+n+'</b> · '+esc(se.externo?'seu plano':se.fase.nome.split('—')[0].trim()):'Começa em <b>'+Math.abs(n-1)+'</b>d');
  const mct=modoContador();
  $('#hdrStreak').innerHTML=(disf||semDia||mct==='off')?''
   :(mct==='mes'?ic('check')+'<b>'+diasAtivosMes()+'</b><span class="xtiny" style="opacity:.7">/30</span>'
@@ -8068,20 +8842,22 @@ function cardHero(){
   '<button class="btn gh bl sm" style="margin-top:10px" data-a="go" data-tab="perfil">Abrir Perfil</button></div>';
  const pct=pr.t?pr.f/pr.t:0,L=localInfo();
  return '<div class="card hero lift">'+
-  '<div class="ch"><div class="grow"><div class="lbl">Treino de hoje · '+esc(L[1].toLowerCase())+'</div>'+
+  '<div class="ch"><div class="grow"><div class="lbl">Treino de hoje'+
+   (se.externo?'':' · '+esc(L[1].toLowerCase()))+'</div>'+
    '<h2 style="margin-top:3px;font-size:19px">'+esc(se.s.nome)+'</h2>'+
    '<p class="tiny muted" style="margin-top:3px">'+esc(se.s.foco)+'</p></div>'+
    ring(x.treino.feito?1:pct,corTipo(se.s.tipo),74,x.treino.feito?ic('check','font-size:18px'):Math.round(pct*100)+'%',
     se.s.tipo==='off'?'descanso':se.s.dur+' min')+'</div>'+
   '<div class="row wrap" style="gap:5px;margin-bottom:11px">'+
    '<span class="tag '+se.s.cor+'">Semana '+se.semana+'</span>'+
-   '<span class="tag n">'+esc(se.fase.nome.split('—')[1].trim())+'</span>'+
+   '<span class="tag n">'+esc(se.externo?'plano de fora':se.fase.nome.split('—')[1].trim())+'</span>'+
    (pr.t?'<span class="tag n">'+pr.f+' de '+pr.t+' feitos</span>':'')+'</div>'+
   '<div class="row" style="gap:7px">'+
    '<button class="btn acc grow" data-a="go" data-tab="treino">'+
     (x.treino.feito?'Ver treino':se.s.tipo==='off'?'Ver o checklist':'Começar treino')+'</button>'+
-   '<button class="btn gh" data-a="toggle-local" title="Trocar onde treina" aria-label="Trocar onde treina">'+
-    ic(L[2])+'</button></div></div>';
+   (se.externo?''
+    :'<button class="btn gh" data-a="toggle-local" title="Trocar onde treina" aria-label="Trocar onde treina">'+
+     ic(L[2])+'</button>')+'</div></div>';
 }
 function cardRotina(){
  const d=hoje(),it=rotinaDoDia(d),ag=agoraMin();
@@ -8569,14 +9345,18 @@ function exCard(d,key,ex,i,semana,checklist){
  const reg=S.cargas[ex.n]||[],ult=reg.length?reg[reg.length-1]:null;
  const rec=reg.length?Math.max.apply(null,reg.map(r=>r.kg)):0;
  const seg=checklist?0:(parseInt(ex.d)||0)*(String(ex.d).includes('min')?60:1);
- const peso=S.perfil.local!=='cal'&&!checklist;
+ /* Calistenia some com o campo de carga porque o plano de calistenia do
+    app é sem peso. Com plano de fora os três lugares mostram a MESMA
+    lista — a dela —, então tocar em Calistenia só tirava o lugar de
+    anotar o peso do leg press que a profissional prescreveu. */
+ const peso=((S.externo||{}).ativo||S.perfil.local!=='cal')&&!checklist;
  return '<div class="ex '+(ok?'done':'')+'">'+
   /* linha 1: o nome, com a largura inteira do cartão */
   '<div class="row top" style="gap:10px">'+
    '<div class="idx'+(ok?'':' pk')+'">'+(i+1)+'</div>'+
    '<div class="grow"><div class="nm">'+esc(ex.n)+'</div>'+
    '<div class="meta">'+tot+' × '+esc(ex.r)+(ex.d&&ex.d!=='—'?' · '+esc(ex.d)+' de descanso':'')+
-    (rec?' · recorde '+rec+' kg':'')+'</div>'+
+    (rec?' · recorde '+n1(rec)+' kg':'')+'</div>'+
    ((ex.noLugarDe||ex.trocado||ex.editado)
     ?'<div class="row wrap" style="gap:4px;margin-top:6px">'+
       (ex.noLugarDe?'<span class="tag o">no lugar de '+esc(ex.noLugarDe)+'</span>':'')+
@@ -8652,21 +9432,38 @@ function stHoje(){
    '<button class="btn gh xs" style="margin-top:9px" data-a="go-sub" data-tab="treino" data-st="plano">como a trilha funciona</button>'+
    '</div></div></div>':'')+
   '<div class="card hero">'+
-   '<div class="ch"><div class="grow"><div class="lbl">Dia '+se.n+' · semana '+se.semana+'</div>'+
+   '<div class="ch"><div class="grow"><div class="lbl">'+
+    (se.externo?'Seu plano · '+esc(((DIAS_SEM[se.idx]||['','hoje'])[1]).toLowerCase())
+     :'Dia '+se.n+' · semana '+se.semana)+'</div>'+
     '<h2 style="margin-top:3px;font-size:19px">'+esc(se.s.nome)+'</h2>'+
     '<p class="tiny muted" style="margin-top:2px">'+esc(se.s.foco)+'</p></div>'+
     ring(pr.t?pr.f/pr.t:0,corTipo(se.s.tipo),70,pr.f+'/'+pr.t,'feitos')+'</div>'+
    (d!==hoje()?'<div class="tiny" style="color:var(--pink);font-weight:600;margin-bottom:9px">Vendo '+fmtData(d)+
     ' <button class="btn gh xs" data-a="dia-hoje">voltar para hoje</button></div>':'')+
-   (S.perfil.local==='casa'||S.perfil.local==='cal'
+   /* Este parágrafo fala do plano do app. Com treino de fora não há
+      plano de casa nem de academia: é a mesma lista escrita por ela. */
+   (!se.externo&&(S.perfil.local==='casa'||S.perfil.local==='cal')
     ?'<p class="xtiny muted" style="margin-bottom:8px;line-height:1.6">O plano de casa é completo, não é a versão reduzida da academia. '+
      'Se a academia não é um lugar seguro para você, não está faltando nada aqui.</p>':'')+
-   '<div class="seg" style="margin-bottom:10px">'+LOCAIS.map(([v,t,e3])=>
-    '<button class="'+(S.perfil.local===v?'on':'')+'" data-a="set-local" data-v="'+v+'">'+
-    ic(e3,'font-size:14px;margin-right:5px')+t+'</button>').join('')+'</div>'+
+   /* O seletor de lugar sai de cena com plano de fora: os três mostram a
+      mesma lista, a dela. Ficava um botão que não muda nada — e um deles
+      ainda apagava os campos de carga. A escolha fica guardada e volta
+      inteira quando ela desligar o plano. */
+   (se.externo?''
+    :'<div class="seg" style="margin-bottom:10px">'+LOCAIS.map(([v,t,e3])=>
+     '<button class="'+(S.perfil.local===v?'on':'')+'" data-a="set-local" data-v="'+v+'">'+
+     ic(e3,'font-size:14px;margin-right:5px')+t+'</button>').join('')+'</div>')+
    '<p class="tiny" style="background:var(--surface-2);border-radius:11px;padding:10px;line-height:1.5">'+esc(se.s.nota)+'</p>'+
    '<div class="row wrap" style="gap:6px;margin-top:11px">'+
-    '<span class="tag solta '+se.s.cor+'">'+esc(se.fase.reg)+'</span>'+
+    /* A prescrição da fase do app ia aqui, debaixo de um plano de 4x10:
+       "2 a 3 séries · 12 a 15 repetições · carga leve". Era o app
+       discutindo com a profissional na mesma tela, e a folha do plano
+       promete o contrário. Com plano de fora, quem prescreve é ela — as
+       séries e as repetições estão em cada exercício abaixo. */
+    (se.externo
+     ?(exs.length?'<span class="tag solta '+se.s.cor+'">'+exs.length+' exercício'+(exs.length>1?'s':'')+
+       ' · séries e repetições como ela passou</span>':'')
+     :'<span class="tag solta '+se.s.cor+'">'+esc(se.fase.reg)+'</span>')+
     '<button class="tag p" data-a="go-sub" data-tab="treino" data-st="plano">'+
      ic(trilha().ic)+' trilha '+esc(trilha().n.toLowerCase())+'</button>'+
     '<button class="tag n" data-a="trocar-sessao" data-d="'+d+'">'+ic('redo')+' trocar o treino de hoje</button>'+
@@ -8679,7 +9476,7 @@ function stHoje(){
    '</div>'+
   lista('Aquecimento',se.s.aquec,'flame')+
   '<div class="card">'+chTtl(se.s.tipo==='off'?'moon':'dumb',se.s.tipo==='off'?'Checklist do descanso':'Treino',
-    '<span class="tag p">'+esc(L[1])+'</span>')+
+    se.externo?'':'<span class="tag p">'+esc(L[1])+'</span>')+
    '<p class="tiny" style="margin:-4px 0 11px;background:var(--blue-soft);color:var(--blue);border-radius:11px;'+
    'padding:10px;line-height:1.55;font-weight:600">'+ic('play')+' Não sabe como faz um exercício? '+
    'Toque no botão de play do lado dele: o vídeo roda aqui dentro, com passo a passo, erros comuns e seu histórico de carga.</p>'+
@@ -8692,7 +9489,8 @@ function stHoje(){
    '<button class="btn '+(x.treino.feito?'gh':'acc')+' bl" style="margin-top:12px" data-a="fim-treino">'+
     (x.treino.feito?'Treino concluído — tocar para desfazer':'Concluir treino')+'</button>'+
    (x.treino.rpe?'<p class="xtiny muted" style="margin-top:8px;text-align:center">Esforço: '+
-    ['','muito leve','leve','moderado','puxado','máximo'][x.treino.rpe]+(x.treino.nota?' · "'+esc(x.treino.nota)+'"':'')+'</p>':'')+
+    (['','muito leve','leve','moderado','puxado','máximo'][x.treino.rpe]||'esforço anotado')+
+    (x.treino.nota?' · "'+esc(x.treino.nota)+'"':'')+'</p>':'')+
   '</div>'+
   lista('Alongamento final',se.s.alonga,'heart');
 }
@@ -9225,8 +10023,8 @@ function sheetEx(nome){
   (mov?blocoTecnica(mov)+'<hr class="sep">':'')+
   (oculto('graficos')?''
    :'<div class="g3" style="margin-bottom:12px">'+
-   tile('Último',reg.length?reg[reg.length-1].kg+' kg':'—','registro')+
-   tile('Recorde',best?best+' kg':'—','na carga')+
+   tile('Último',reg.length?n1(reg[reg.length-1].kg)+' kg':'—','registro')+
+   tile('Recorde',best?n1(best)+' kg':'—','na carga')+
    tile('1RM estimado',rm?rm+' kg':'—','fórmula de Epley')+'</div>')+
   (oculto('graficos')?''
    :reg.length>1?lineChart(reg.map(r=>({x:fmtCurto(r.d),y:r.kg})),'kg','var(--blue)')
@@ -9237,7 +10035,7 @@ function sheetEx(nome){
   'suba 2,5 kg nos exercícios de braço, peito e ombro, ou 5 kg nos de perna e costas. Em calistenia, o equivalente é '+
   'passar para a progressão mais difícil do mesmo movimento. '+selo('progressao','Por que subir')+'</p>'+
   (reg.length?'<div class="lbl" style="margin:13px 0 7px">Histórico</div><div class="stack" style="gap:0">'+
-   reg.slice().reverse().slice(0,12).map(r=>'<div class="li"><div class="grow"><div class="ttl num">'+r.kg+' kg</div>'+
+   reg.slice().reverse().slice(0,12).map(r=>'<div class="li"><div class="grow"><div class="ttl num">'+n1(r.kg)+' kg</div>'+
    '<div class="sub">'+fmtData(r.d)+(r.reps?' · '+r.reps+' reps':'')+'</div></div>'+
    '<span class="tag n">1RM '+e1rm(r.kg,r.reps||10)+'</span></div>').join('')+'</div>':'')+
   '<hr class="sep"><a class="btn gh bl sm" href="'+esc(yt(exQuery(nome)))+'" target="_blank" rel="noopener">'+
@@ -9293,8 +10091,8 @@ function stCargas(){
     const r=S.cargas[n],best=Math.max(...r.map(z=>z.kg)),ult=r[r.length-1];
     const prev=r.length>1?r[r.length-2].kg:null,delta=prev!=null?ult.kg-prev:0;
     return '<button class="li" data-a="ex-info" data-n="'+esc(n)+'"><div class="grow">'+
-     '<div class="ttl">'+esc(n)+'</div><div class="sub">'+r.length+' registros · recorde '+best+' kg · 1RM '+e1rm(best,10)+' kg</div></div>'+
-     '<div style="text-align:right"><div class="num" style="font-weight:600">'+ult.kg+' kg</div>'+
+     '<div class="ttl">'+esc(n)+'</div><div class="sub">'+r.length+' registros · recorde '+n1(best)+' kg · 1RM '+e1rm(best,10)+' kg</div></div>'+
+     '<div style="text-align:right"><div class="num" style="font-weight:600">'+n1(ult.kg)+' kg</div>'+
      '<div class="xtiny" style="color:'+(delta>0?'var(--ok)':delta<0?'var(--bad)':'var(--ink-3)')+'">'+
      (delta>0?'+':'')+n1(delta)+' kg</div></div></button>';}).join('')+'</div></div>').join('')
    :'<div class="card">'+vazio('dumb','Nenhuma carga anotada ainda. Durante o treino, digite o peso no campo ao lado de cada exercício. '+
@@ -9490,7 +10288,10 @@ function blocoRecordes(){
    ic('trophy',(r.novo?'color:var(--ok)':'color:var(--ink-3)')+';font-size:15px')+
    '<div class="grow"><div class="ttl">'+esc(r.n)+'</div>'+
    '<div class="sub">'+r.grupo+' · '+fmtData(r.d)+(r.novo?' · novo':'')+'</div></div>'+
-   '<div style="text-align:right"><div class="num" style="font-weight:600">'+r.kg+' kg</div>'+
+   /* O 1RM ao lado sempre saiu redondo porque passa por Math.round; o
+      quilo não passava por nada, e um valor vindo de backup aparecia
+      como "63.519999999999996 kg". */
+   '<div style="text-align:right"><div class="num" style="font-weight:600">'+n1(r.kg)+' kg</div>'+
    '<div class="xtiny muted num">1RM '+e1rm(r.kg,r.reps)+'</div></div></button>').join('')+'</div></div>';
 }
 /* O que você de fato fez, sessão por sessão. */
@@ -9507,7 +10308,7 @@ function blocoHistorico(){
     '<span style="width:9px;height:9px;border-radius:50%;background:'+(se.s?corTipo(se.s.tipo):'var(--line)')+';flex:none"></span>'+
     '<div class="grow"><div class="ttl">'+(se.s?esc(se.s.nome):'Treino')+'</div>'+
     '<div class="sub">'+fmtData(d)+' · dia '+se.n+(sets?' · '+sets+' séries':'')+
-    (x.treino.rpe?' · '+esforco[x.treino.rpe]:'')+'</div>'+
+    (esforco[x.treino.rpe]?' · '+esforco[x.treino.rpe]:'')+'</div>'+
     (x.treino.nota?'<div class="xtiny muted" style="margin-top:2px">"'+esc(x.treino.nota)+'"</div>':'')+
     '</div>'+ic('right','color:var(--ink-3)')+'</button>';}).join('')+'</div></div>';
 }
@@ -10475,7 +11276,7 @@ function stDiario(){
    '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">Este é o plano que te passaram. '+
    'O app não recalcula nem discute com ele — registre abaixo o que você realmente comeu.</p></div>'
   :'';
- $('#st-diario').innerHTML=avisoComida()+cardRumo()+blocoMicro(d)+
+ $('#st-diario').innerHTML=avisoComida()+cardChegou()+cardRumo()+blocoMicro(d)+
   (oculto('kcal')?'':dobra('nutri:porque','Por que estes números','info',
    'de onde sai cada meta da sua conta',blocoPorqueComida))+
   dietaFora+
@@ -10521,7 +11322,8 @@ function stDiario(){
       '<div class="sub num">'+esc(z.q)+
        (oculto('kcal')?'':' · '+Math.round(z.kcal)+' kcal · P '+n1(z.p)+' C '+n1(z.c)+' G '+n1(z.g))+
        '</div></button>'+
-      '<button class="chip rm" data-a="rm-item" data-m="'+r.k+'" data-i="'+i+'">'+ic('trash')+'</button></div>').join('')+'</div>'
+      '<button class="chip rm" data-a="rm-item" data-m="'+r.k+'" data-i="'+i+'" '+
+      'aria-label="Remover '+esc(z.n)+' de '+esc(r.n)+'">'+ic('trash')+'</button></div>').join('')+'</div>'
      :'<p class="tiny muted" style="margin:2px 0 9px">'+esc(r.dica)+'</p>')+
     '<div class="row" style="gap:6px;margin-top:9px">'+
      '<button class="btn gh sm grow" data-a="add-food" data-m="'+r.k+'">'+ic('plus')+' Adicionar</button>'+
@@ -10538,8 +11340,13 @@ function stCardapio(){
     montagem. Sem isto o cardápio continuaria falando de um dia que já
     passou, ou de um almoço que você já comeu. */
  const c0=S.ui.cardapio;
+ /* Virou o dia: guardo o que foi sugerido ontem para o cardápio de hoje
+    não ser o mesmo. É o que a pessoa nota primeiro — dois dias seguidos
+    com o mesmo café não parecem um app que tem 495 receitas. */
+ if(c0&&c0.dia&&c0.dia!==d)
+  S.ui.cardOntem=MEALS.map(function(r){return c0.itens[r.k]}).filter(Boolean);
  if(!c0||c0.dia!==d||c0.comido!==ja.kcal)
-  S.ui.cardapio=gerarCardapio(c0&&c0.dia===d?c0.sem:undefined);
+  S.ui.cardapio=gerarCardapio(c0&&c0.dia===d?c0.sem:undefined,S.ui.cardOntem);
  const c=S.ui.cardapio;
 
  let sug={kcal:0,p:0,c:0,g:0};
@@ -10587,7 +11394,11 @@ function stCardapio(){
    (oculto('kcal')?''
     :'<div class="gauto" style="margin-top:11px">'+
      tile('Total',Math.round(tot.kcal),'de '+m.kcal+' kcal',Math.abs(tot.kcal-m.kcal)<m.kcal*.12?'var(--ok)':'var(--warn)')+
-     tile('Proteína',Math.round(tot.p)+'g','meta '+m.prot+' g','var(--primary)')+
+     /* A proteína era o único mostrador que nunca ficava amarelo, mesmo
+        a 118 de 158. Dois números lado a lado em cor de "tudo certo" não
+        avisam ninguém. */
+     tile('Proteína',Math.round(tot.p)+'g','meta '+m.prot+' g',
+      tot.p>=m.prot*0.85?'var(--primary)':'var(--warn)')+
      tile('Carboidrato',Math.round(totC)+'g','meta '+m.carb+' g','var(--water)')+
      tile('Gordura',Math.round(totG)+'g','meta '+m.gord+' g','var(--warn)')+'</div>'+
      (nJa?'<p class="xtiny muted" style="margin-top:8px;line-height:1.55">Este total soma as <b>'+
@@ -10604,6 +11415,39 @@ function stCardapio(){
      (temFiltro()
       ?'com as suas marcações sobram '+n+(n===1?' receita':' receitas')+', e repetir a mesma coisa várias vezes no dia não é cardápio.'
       :'não sobrou receita diferente para encaixar sem repetir.')+'</p>';
+   })()+
+   (function(){
+    /* ANTES: o app mostrava "2875 de 3520 kcal" e seguia em frente. O
+       aviso de que a soma ficou abaixo só existia em dois casos — com
+       filtro marcado, ou com refeição já registrada no dia. Meta alta e
+       dia em branco, que é o caso mais comum de quem quer ganhar peso,
+       era justamente o que ficava mudo. E sobre a proteína o app nunca
+       dizia nada.
+
+       Aqui ele diz, e diz o motivo certo: se nem as receitas mais
+       calóricas (ou mais proteicas) que passam no filtro dela alcançam a
+       meta, o problema é o tamanho da biblioteca e não a escolha do
+       dia — e repetir uma refeição ou aumentar a porção é o que resolve,
+       coisa que o app não vai fazer sozinho. */
+    if(oculto('kcal')||bateu||c.cheio)return '';
+    const faltaK=m.kcal-tot.kcal, faltaP=m.prot-tot.p, t=c.teto;
+    const linhas=[];
+    if(faltaK>m.kcal*0.07)linhas.push(
+     '<b>'+Math.round(faltaK)+' kcal abaixo da sua meta.</b> '+
+     (t&&t.kcal&&ja.kcal+t.kcal<m.kcal
+      ?'Somando a receita mais calórica de cada refeição que passa no que você marcou, o dia daria perto de '+
+       Math.round(ja.kcal+t.kcal)+' kcal: a sua meta é maior do que cabe em seis refeições daqui. '+
+       'Uma porção maior ou uma refeição repetida fecha — o app não faz isso sozinho.'
+      :'O app não achou combinação que fechasse. Toque em "outro" para ele tentar de novo.'));
+    if(faltaP>m.prot*0.15)linhas.push(
+     '<b>'+Math.round(faltaP)+' g de proteína abaixo da meta.</b> '+
+     (t&&t.prot&&ja.p+t.prot<m.prot
+      ?'Nem juntando a receita mais proteica de cada refeição dá para chegar aos '+m.prot+
+       ' g: o teto, com as suas marcações, é perto de '+Math.round(ja.p+t.prot)+' g.'
+      :'Trocar um lanche por algo com ovo, frango, peixe, iogurte ou leguminosa cobre a diferença.'));
+    if(!linhas.length)return '';
+    return '<p class="xtiny" style="margin-top:8px;line-height:1.6;color:var(--warn)">'+
+     linhas.join('<br><br>')+'</p>';
    })()+
    (temFiltro()?'<p class="xtiny muted" style="margin-top:8px;line-height:1.55">'+
      'Só entram receitas que passam no que você marcou em <b>"O que você não come"</b>.'+
@@ -11664,9 +12508,16 @@ function buscarCodigo(cod){
    ===================================================================== */
 function sheetSemana(){
  const dias=[];
+ /* Sete dias montados um de cada vez, cada um evitando tudo que os
+    anteriores já usaram. Antes os sete eram montados independentes e a
+    semana inteira cabia em vinte e poucas receitas — numa tela que
+    existe justamente para mostrar sete dias diferentes. */
+ const jaUsadas=[];
  for(let i=0;i<7;i++){
   const d=addDias(hoje(),i);
-  dias.push({d,c:gerarCardapio(1000+i*37)});
+  const c=gerarCardapio(1000+i*37,jaUsadas);
+  MEALS.forEach(function(r){if(c.itens[r.k])jaUsadas.push(c.itens[r.k])});
+  dias.push({d,c:c});
  }
  S.ui.semana=dias;
  const falta={};
@@ -11752,7 +12603,19 @@ function stAgua(){
   '<p class="tiny muted" style="margin-top:8px"><b class="num">'+cheios+'</b> de '+copos+' copos de 250 ml. '+
    'A meta vem da referência europeia de ingestão adequada, já descontando a água que vem da comida'+
    (treino?', mais 500 ml porque hoje é dia de treino.':'.')+' Sede e urina clara dizem mais que o número. '+
-   selo('agua','De onde vem a meta')+'</p></div>'+
+   selo('agua','De onde vem a meta')+'</p>'+
+   /* O app não tinha nada a dizer sobre beber demais: 41 copos marcavam
+      10,25 L e 446% sem um comentário. Destoa do resto — na caloria ele
+      para de sugerir e explica por quê. Aqui não cabe parar, porque pode
+      ser dia de calor ou de treino longo; cabe dizer o que importa, que
+      não é o total e sim a pressa. */
+   (a>Math.max(4000,m.agua*2)
+    ?'<p class="tiny" style="margin-top:9px;line-height:1.6;color:var(--warn)">'+
+     '<b>'+(a/1000).toFixed(1)+' L é bastante acima da sua meta.</b> Em dia de calor ou treino longo o corpo pede '+
+     'mais mesmo, e passar da meta não é problema por si. O que pesa é a pressa: o rim dá conta de perto de '+
+     '0,8 a 1 litro por hora, e beber muito além disso em pouco tempo dilui o sódio do sangue. '+
+     'Se você está bebendo por sede, siga. Se está bebendo para fechar número, o número já fechou.</p>'
+    :'')+'</div>'+
   '<div class="card">'+chTtl('chart','Últimos 7 dias')+barChart(dias,m.agua,'var(--water)')+
    '<p class="xtiny muted" style="margin-top:7px">A linha tracejada é a meta diária em mililitros.</p></div>'+
   '<div class="card">'+chTtl('bell','Lembretes de hidratação',
@@ -12934,7 +13797,6 @@ const ALIM_METAS=[
  {k:'D',min:1,q:'Vitamina D quase não vem da comida: vem do sol. Peixe gordo, ovo e produto fortificado ajudam, mas nenhum resolve sozinho.'}
 ];
 
-function alimGrupoNome(i){return ALIM_GRUPOS[i]||''}
 let _alimIdx=null;
 function alimIdx(){
  if(_alimIdx)return _alimIdx;
@@ -14329,10 +15191,11 @@ function stCorpoMasc(){
    como feito. O objetivo é tirar a tarefa do lugar de "falhei de novo".
    ===================================================================== */
 function sequenciaHig(){
- let n=0,d=hoje();
+ let n=0;
+ const teto=fundoDoHistorico(),dt=parseYmd(hoje());
  const fez=z=>Object.values((S.dias[z]||{}).hig||{}).some(v=>v>0);
- if(!fez(d))d=addDias(d,-1);
- for(let i=0;i<400;i++){if(fez(d))n++;else break;d=addDias(d,-1)}
+ if(!fez(ymd(dt)))dt.setDate(dt.getDate()-1);
+ for(let i=0;i<teto;i++){if(!fez(ymd(dt)))break;n++;dt.setDate(dt.getDate()-1)}
  return n;
 }
 /* Itens que a pessoa criou e o "meu mínimo" dos dias ruins: os dois vieram
@@ -14636,6 +15499,9 @@ function sairDoDisfarce(porResposta){
  });
  aplicaIdentidade();
  render();
+ /* Agora que há app na tela, a boas-vindas pode aparecer se ainda
+    faltava: enquanto o disfarce estava na frente ela foi adiada. */
+ if(precisaPrimeira())telaPrimeira();
  if(porResposta)avisoSenhaNova();
 }
 /* Volta a ser o outro app. Um toque, de qualquer lugar. */
@@ -14644,6 +15510,9 @@ function entrarNoDisfarce(){
  destravado=false;
  closeSheet();
  aplicaIdentidade();
+ /* Tira do documento o que estava montado antes de ela voltar ao
+    disfarce: a camada cobre o olho, não o texto da página. */
+ limpaPorBaixo();
  telaDisfarce();
 }
 const DISF_CSS=
@@ -14902,6 +15771,11 @@ function aplicaIdentidade(){
  const d=disfarceDe(S.perfil.disfarce);
  const nome=d.app;
  document.title=nome;
+ /* A sobrancelha do cabeçalho tinha a palavra "Norte" escrita no HTML, e
+    nada nunca a trocava: renderHeader troca o título, não ela. Com o
+    disfarce ligado era a única palavra "Norte" sobrando na tela — e a
+    primeira que apareceria se a camada do disfarce demorasse a pintar. */
+ const eb=$('#hdrEyebrow'); if(eb)eb.textContent=d.app;
  const icone=$('link[rel="icon"]'); if(icone)icone.href=d.ic;
  const apple=$('link[rel="apple-touch-icon"]'); if(apple)apple.href=d.ic;
  const mt=document.querySelector('meta[name="apple-mobile-web-app-title"]');
@@ -15287,6 +16161,9 @@ function fechaPrimeira(){
  });
 }
 function telaPrimeira(){
+ /* Nem esta: ela é a tela que diz, com todas as letras, para quem o app
+    foi feito. Volta assim que a pessoa destravar. */
+ if(emDisfarce()||precisaDestravar())return;
  const box=$('#primeira');
  if(!box)return;
  if(!precisaPrimeira()){fechaPrimeira();return}
@@ -15652,6 +16529,7 @@ function tentarDestravar(){
     sem trancar ninguem que ja tenha senha. */
  if(senhaBate(i.value)||hashSenha(i.value)===S.perfil.senha){
   destravado=true;i.value='';telaSenha();render();
+  if(precisaPrimeira())telaPrimeira();
  }else{
   const e=$('#senhaErro');if(e)e.textContent='Senha errada.';
   /* Reinicia a animação: sem tirar e repor a classe, a segunda tentativa
@@ -17994,9 +18872,10 @@ function stPeso(){
    avisoOculto('Dá para voltar a ver quando quiser.')+'</div>';
   return;
  }
- $('#st-peso').innerHTML=cardRumo()+
+ $('#st-peso').innerHTML=cardChegou()+cardRumo()+
   blocoAvisos('prog')+
   '<div class="card hero">'+chTtl('scale','Peso',semMeta?'<span class="tag n">sem meta</span>'
+   :rumoDaCaloria(atual).chegou?'<span class="tag o">meta alcançada</span>'
    :'<span class="tag '+(Math.abs(atual-meta)<.6?'o':'n')+'">meta '+meta+' kg</span>')+
   (semMeta?'<p class="tiny muted" style="margin:-2px 0 11px;line-height:1.6">Você escolheu não ter meta de peso. '+
    'O app continua guardando o registro, porque a variação ajuda a saber se a comida está dando conta do treino, '+
@@ -18034,7 +18913,9 @@ function stPeso(){
     return '<div class="li"><div class="grow"><div class="ttl num">'+n1(p.v)+' kg</div>'+
     '<div class="sub">'+fmtData(p.d)+'</div></div>'+
     (ant?'<span class="tag '+(dl<0?'o':dl>0?'w':'n')+'">'+(dl>0?'+':'')+n1(dl)+'</span>':'<span class="tag n">início</span>')+
-    '<button class="chip rm" data-a="rm-peso" data-d="'+p.d+'">'+ic('x')+'</button></div>';}).join('')+'</div></div>':'');
+    '<button class="chip rm" data-a="rm-peso" data-d="'+p.d+'" '+
+    'aria-label="Remover a pesagem de '+esc(fmtData(p.d))+', '+n1(p.v)+' kg">'+ic('x')+'</button></div>';
+   }).join('')+'</div></div>':'');
 }
 const CAMPOS=[['ombro','Ombro'],['torax','Tórax'],['cintura','Cintura'],['quadril','Quadril'],
  ['pescoco','Pescoço'],['braco','Braço'],['coxa','Coxa'],['pant','Panturrilha']];
@@ -18085,23 +18966,32 @@ function stMedidas(){
   (ms.length?'<div class="card">'+chTtl('clock','Medições anteriores')+'<div class="stack" style="gap:0">'+
    ms.slice().reverse().slice(0,10).map(m=>'<div class="li"><div class="grow"><div class="ttl">'+fmtData(m.d)+'</div>'+
    '<div class="sub num">'+CAMPOS.filter(([k])=>m[k]).map(([k,n])=>n.slice(0,3)+' '+m[k]).join(' · ')+'</div></div>'+
-   '<button class="chip rm" data-a="rm-medida" data-d="'+m.d+'">'+ic('x')+'</button></div>').join('')+'</div></div>':'')+
+   '<button class="chip rm" data-a="rm-medida" data-d="'+m.d+'" '+
+   'aria-label="Remover as medidas de '+esc(fmtData(m.d))+'">'+ic('x')+'</button></div>').join('')+'</div></div>':'')+
   blocoFotos();
  ligarFotos();
 }
 /* Estimativa de gordura corporal a partir das circunferências. */
 /* Metas para um peso qualquer — serve para mostrar o que mudou desde
    a pesagem anterior, já que tudo é recalculado sozinho. */
+/* As metas que valeriam com outro peso, para o cartão de evolução poder
+   comparar duas pesagens.
+
+   Isto era uma SEGUNDA CÓPIA da fórmula de metas(), e tinha ficado para
+   trás dela: sem o teto de proteína no peso de IMC 27 (a proteína saía
+   diferente em 55 de 100 perfis, até 88 g — o app usava 226 g e o cartão
+   mostrava 314) e sem a meta de corpo, que manda na direção da caloria
+   (em "corpo definido", 1800 kcal no app contra 2590 no cartão). E o
+   cartão termina dizendo "as metas acima já estão valendo".
+
+   Agora ela não refaz conta nenhuma: pede a MESMA de metas(), com o peso
+   fingido por um instante. Não tem como divergir de novo. */
 function metasDoPeso(peso){
- const p=S.perfil;
- const tmb=10*peso+6.25*p.altura-5*p.idade+constanteSexo();
- const gasto=tmb*p.ativ;
- let kcal=Math.round((p.obj==='perder'?gasto*.8:p.obj==='ganhar'?gasto*1.15:gasto)/10)*10;
- if(kcal<tmb*1.05)kcal=Math.ceil(tmb*1.05/10)*10;
- if(kcal<1200)kcal=1200;
- if(p.obj==='perder'&&imcDe(peso)<18.5)kcal=Math.round(gasto/10)*10;
- return{kcal,prot:Math.round(peso*(p.obj==='perder'?2.2:1.8)),
-  agua:(p.sexo==='m'?2000:p.sexo==='f'?1600:1800),tmb:Math.round(tmb)};
+ const salvos=S.pesos;
+ S.pesos=[{d:hoje(),v:peso}];
+ let m;
+ try{m=metas()}finally{S.pesos=salvos}
+ return{kcal:m.kcal,prot:m.prot,agua:m.agua,tmb:m.tmb};
 }
 function blocoRecalculo(){
  const ps=S.pesos.slice().sort((a,b)=>a.d<b.d?-1:1);
@@ -18214,6 +19104,44 @@ function blocoFotos(){
     '<div class="cap">'+fmtCurto(x.d)+'</div></div>').join('')+'</div></div>'
    :'<div class="card">'+vazio('cam','Nenhuma foto ainda. A primeira é a mais importante: é a referência de tudo que vem depois.')+'</div>');
 }
+/* ---------------------------------------------------------------------
+   A FOTO ENTRA REDUZIDA
+   Antes entrava crua, do jeito que sai da câmera — e foto de celular hoje
+   tem de 3 a 8 MB. O problema não é o espaço (o IndexedDB aguenta), é a
+   saída: exportar transforma cada uma em base64 dentro de um texto JSON
+   só. Medido com 10 fotos de 4 MB: arquivo de 53,6 MB e 69 MB de memória.
+   Quarenta fotos dariam uns 215 MB num texto só, e num celular simples é
+   onde a aba morre — justo na hora em que a pessoa precisa que funcione,
+   trocando de aparelho.
+
+   1280 px no lado maior é mais do que a tela de qualquer celular mostra
+   numa galeria, e derruba a foto para uns 200 a 400 KB. Se algo der
+   errado na redução, a foto original entra assim mesmo: perder a foto
+   seria pior que guardá-la grande. */
+function comprimeFoto(file){
+ return new Promise(function(res){
+  try{
+   const url=URL.createObjectURL(file),img=new Image();
+   const devolve=function(x){try{URL.revokeObjectURL(url)}catch(e){}res(x)};
+   img.onerror=function(){devolve(file)};
+   img.onload=function(){
+    try{
+     const MAX=1280;
+     const e=Math.min(1,MAX/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height));
+     const w=Math.round((img.naturalWidth||img.width)*e),h=Math.round((img.naturalHeight||img.height)*e);
+     if(!w||!h)return devolve(file);
+     const c=document.createElement('canvas');c.width=w;c.height=h;
+     c.getContext('2d').drawImage(img,0,0,w,h);
+     c.toBlob(function(b){
+      /* imagem pequena pode sair MAIOR depois de recomprimida */
+      devolve(b&&b.size&&b.size<file.size?b:file);
+     },'image/jpeg',0.82);
+    }catch(e2){devolve(file)}
+   };
+   img.src=url;
+  }catch(e){res(file)}
+ });
+}
 /* precisa rodar depois que o HTML já está na tela */
 function ligarFotos(){
  hidratarFotos();
@@ -18223,8 +19151,12 @@ function ligarFotos(){
   if(!/^image\//.test(file.type))return toast('Escolha um arquivo de imagem');
   if(file.size>25*1024*1024)return toast('Foto muito grande (máximo 25 MB)');
   const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-  fotoSalvar(id,file).then(()=>{
-   S.fotos.push({d:hoje(),id});save();render();toast('Foto adicionada');
+  comprimeFoto(file).then(function(b){
+   return fotoSalvar(id,b).then(function(){
+    S.fotos.push({d:hoje(),id});save();render();
+    const kb=Math.round(b.size/1024);
+    toast('Foto adicionada'+(b.size<file.size?' · '+kb+' KB':''));
+   });
   }).catch(()=>toast('Não consegui guardar a foto neste navegador'));
  });
 }
@@ -18580,7 +19512,7 @@ function renderProg(){
    ===================================================================== */
 /* Gasto calórico medido pelos seus dados, com a sugestão de meta que sai dele. */
 function blocoTdee(){
- const t=tdeeReal();
+ const t=tdeeReal(),rt=rumoDaCaloria(pesoAtual());
  if(t.faltam)return '<div class="card">'+chTtl('wand','Ajustar pelos seus dados')+
   '<p class="tiny muted">Depois de algumas semanas de registro, o app calcula seu gasto calórico <b>real</b> '+
   'comparando o que você comeu com o que o peso fez — e isso vale mais que qualquer fórmula.</p>'+
@@ -18596,7 +19528,8 @@ function blocoTdee(){
   '<p class="tiny muted" style="margin-top:11px;line-height:1.6">Em '+t.span+' dias você comeu em média <b>'+
   t.mediaKcal+' kcal</b> e o peso '+(t.deltaKg>0?'subiu':t.deltaKg<0?'caiu':'ficou igual')+
   (t.deltaKg?' <b>'+Math.abs(t.deltaKg)+' kg</b>':'')+'. Isso coloca seu gasto real perto de <b>'+t.tdee+
-  ' kcal</b> por dia. Para '+(S.perfil.obj==='perder'?'perder gordura':S.perfil.obj==='ganhar'?'ganhar massa':'manter')+
+  ' kcal</b> por dia. Para '+(rt.chegou?'manter o peso que você alcançou'
+   :rt.dir==='perder'?'perder gordura':rt.dir==='ganhar'?'ganhar massa':'manter')+
   ', a meta correspondente é <b>'+t.sugerido+' kcal</b>'+
   (Math.abs(dif)<60?' — praticamente a que você já usa.':', contra as '+t.atual+' kcal de agora.')+'</p>'+
   (Math.abs(dif)>=60?'<button class="btn acc bl" style="margin-top:12px" data-a="usar-tdee" data-v="'+t.sugerido+'">'+
@@ -18651,7 +19584,15 @@ function camposPerfil(pref){
 }
 function textoTreinoExterno(dow){
  return ((S.externo.treino||{})[dow]||[]).map(function(x){
-  return x.n+' - '+x.s+'x'+x.r;
+  /* Descanso e observação voltam entre parênteses porque é de lá que o
+     leitor os tira: abrir a folha, mexer numa linha e salvar de novo
+     não pode perder o que ela escreveu nas outras. */
+  /* sem parêntese dentro do parêntese: a observação volta para o campo
+     entre parênteses, e um parêntese no texto dela aninharia a cada
+     ida e volta até o leitor não conseguir mais separar nome de recado */
+  const ex=[(x.d&&x.d!=='60s'?'descanso '+x.d:''),String(x.o||'').replace(/[()\[\]]/g,'')]
+   .filter(Boolean).join(' · ');
+  return x.n+' - '+x.s+'x'+x.r+(ex?' ('+ex+')':'');
  }).join(String.fromCharCode(10));
 }
 function textoDietaExterna(){
@@ -18685,8 +19626,11 @@ function sheetExterno(){
   '<input type="text" id="ext_fonte" value="'+esc(E.fonte||'')+'" placeholder="Dra. Fulana, nutricionista" maxlength="70"></label>'+
 
   '<div class="lbl" style="margin:15px 0 7px">O treino, por dia da semana</div>'+
-  '<p class="xtiny muted" style="margin-bottom:9px">Um exercício por linha, assim: '+
-  '<b>Supino reto - 4x10</b>. Dia sem treino é só deixar vazio.</p>'+
+  '<p class="xtiny muted" style="margin-bottom:9px;line-height:1.6">Um exercício por linha, assim: '+
+  '<b>Supino reto - 4x10</b>. Escreva como está no seu plano: <b>4x8-10</b>, <b>4x10/12</b>, '+
+  '<b>4 séries de 10 repetições</b>, <b>3x30s</b> e <b>4x até a falha</b> são lidos igual. '+
+  'Descanso e recado podem ir entre parênteses: <b>Remada 4x10 (descanso 90s, pegada neutra)</b>. '+
+  'Título de treino e observação não viram exercício. Dia sem treino é só deixar vazio.</p>'+
   DIAS_SEM.map(function(dd){
    return '<label class="fld" style="margin-bottom:8px">'+dd[1]+
     '<textarea id="ext_'+dd[0]+'" rows="3" placeholder="Supino reto - 4x10">'+
@@ -18731,7 +19675,7 @@ function pf_dados(){
    '<button class="btn acc bl" style="margin-top:13px" data-a="salvar-perfil" data-pref="pf_">Salvar e recalcular tudo</button></div>';
 }
 function pf_metas(){
- const p=S.perfil,m=metas();
+ const p=S.perfil,m=metas(),rc=rumoDaCaloria(pesoAtual());
  return   (oculto('kcal')
    ?'<div class="card">'+chTtl('target','Metas calculadas')+
     '<p class="tiny muted" style="line-height:1.65">Você escolheu não ver calorias e macros, então eles não aparecem aqui. '+
@@ -18752,11 +19696,15 @@ function pf_metas(){
     '<div class="card"><p class="xtiny muted" style="line-height:1.6">'+
     'Gasto basal pela fórmula de Mifflin-St Jeor, multiplicado pelo nível de atividade. '+
     'É a que mais acerta nas comparações. '+selo('tmb','Sobre a fórmula')+' '+
-    (p.obj==='perder'?'Objetivo de perda: 20% abaixo do gasto, cerca de 0,5 kg por semana.':
-     p.obj==='ganhar'?'Objetivo de ganho: 15% acima do gasto, para ganhar massa com o mínimo de gordura.':
+    (rc.dir==='perder'?'Objetivo de perda: 20% abaixo do gasto, cerca de 0,5 kg por semana.':
+     rc.dir==='ganhar'?'Objetivo de ganho: 15% acima do gasto, para ganhar massa com o mínimo de gordura.':
      'Objetivo de manutenção: calorias iguais ao gasto.')+
+    (rc.chegou?' Você já chegou na meta de peso, então o que está valendo é manutenção: '+
+     'calorias iguais ao gasto, sem corte nenhum.'
+     :rc.forca<1?' Como falta pouco para a sua meta de peso, esse percentual já está reduzido — '+
+      'hoje em '+Math.round(rc.forca*100)+'% dele, e chega a zero quando você chegar.':'')+
     ' '+selo('deficit','Sobre esses percentuais')+
-    ' Proteína em '+(p.obj==='perder'?'2,2':'1,8')+' g por quilo — a meta-análise com 49 estudos coloca o ponto em que o ganho '+
+    ' Proteína em '+(rc.dir==='perder'&&rc.forca>0?'2,2':'1,8')+' g por quilo — a meta-análise com 49 estudos coloca o ponto em que o ganho '+
     'para de crescer perto de 1,6 g/kg, e em déficit o valor sobe porque a proteína é o que protege a massa magra. '+
     selo('prot','A meta-análise')+
     ' Gordura em 0,9 g por quilo; o restante vira carboidrato. '+
@@ -19906,8 +20854,37 @@ function viewBase(){
    'Se você encontrar estudo que contradiga alguma coisa daqui, ele vale mais que o que está escrito: este app foi feito para ser corrigido.</p></div>';
 }
 
+/* Esvazia o que o app desenha, sem encostar no esqueleto de seções e
+   sub-abas que mora no HTML e que render() espera encontrar de pé. */
+function limpaPorBaixo(){
+ /* Fora do documento, e não só vazio: sobravam 4 mil caracteres de
+    esqueleto escrito no HTML — a barra de abas ("Treino", "Comida",
+    "Cuidados", "Progresso") e os botões de sub-aba de cada seção. Texto
+    de elemento escondido não entra no innerText nem no "localizar na
+    página"; o render normal devolve os três assim que ela destravar. */
+ ['#main','#tabbar','.hdr'].forEach(function(sel){const el=$(sel);if(el)el.hidden=true});
+ const alvos=['#inicioBox','#cuidTopo','#cuidHub','#wstrip'];
+ alvos.forEach(function(sel){const el=$(sel);if(el)el.innerHTML=''});
+ $$('[id^="st-"]').forEach(function(el){el.innerHTML=''});
+ const t=$('#hdrTitle'); if(t)t.textContent=nomeDoApp();
+ const sb=$('#hdrSub'); if(sb)sb.textContent='';
+ const dd=$('#hdrDay'); if(dd)dd.innerHTML='';
+ const st=$('#hdrStreak'); if(st){st.innerHTML='';st.style.display='none'}
+}
 function render(){
  if(!S.perfil.inicio)S.perfil.inicio=hoje();
+ /* Com o disfarce ou a trava na frente, o Norte não é montado.
+    Antes ele era: por baixo da camada ficavam 28 mil caracteres de HTML
+    e 2.488 de texto — "TREINO DE HOJE", "Treino A — Corpo Inteiro",
+    "kcal" — que inert e aria-hidden escondem da seleção e do leitor de
+    tela, mas não do documento. "Localizar na página", leitura de texto e
+    impressão continuavam achando tudo. E desenhar isso custava 14 ms que
+    ninguém via.
+
+    A limpeza existe porque dá para voltar ao disfarce com o app já
+    aberto, por "entrarNoDisfarce": aí o que foi montado tem de sair. */
+ if(emDisfarce()||precisaDestravar()){limpaPorBaixo();lsSave();return}
+ ['#main','#tabbar','.hdr'].forEach(function(sel){const el=$(sel);if(el)el.hidden=false});
  renderHeader();
  const t=S.ui.tab;
  ['inicio','treino','nutri','cuidados','prog','perfil','ciencia','privacidade'].forEach(k=>{const el=$('#tab-'+k);if(el)el.hidden=(k!==t)});
@@ -19919,8 +20896,37 @@ function render(){
   b.classList.toggle('on',ativa);
   if(ativa)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  });
- ({inicio:renderInicio,treino:renderTreino,nutri:renderNutri,cuidados:renderCuidados,
-   prog:renderProg,perfil:renderPerfil,ciencia:renderCiencia,privacidade:stPrivacidade}[t]||renderInicio)();
+ /* Se o desenho de uma tela falhar, ela diz que falhou em vez de ficar
+    pela metade. Antes um único valor estranho no meio do dado parava o
+    render e deixava meia tela sem mensagem nenhuma: parecia que o app
+    simplesmente não tinha conteúdo ali. O resto do app continua de pé,
+    porque o cabeçalho e as abas já foram desenhados acima. */
+ /* O aviso de falha é tirado antes de cada desenho: se a tela voltar a
+    montar, ele não fica pendurado. */
+ const velhoErro=$('#erroTela'); if(velhoErro)velhoErro.remove();
+ try{
+  ({inicio:renderInicio,treino:renderTreino,nutri:renderNutri,cuidados:renderCuidados,
+    prog:renderProg,perfil:renderPerfil,ciencia:renderCiencia,privacidade:stPrivacidade}[t]||renderInicio)();
+ }catch(e){
+  try{console.error('tela '+t,e)}catch(e2){}
+  const sec=$('#tab-'+t);
+  /* Entra NA FRENTE do que já existe, sem apagar nada. Trocar o
+     innerHTML da seção levava junto o esqueleto de sub-abas escrito no
+     HTML, e aí a tela ficava quebrada até recarregar o app — o aviso
+     virava parte do problema. */
+  if(sec)sec.insertAdjacentHTML('afterbegin','<div class="card" id="erroTela"><div class="ch"><div class="grow">'+
+   '<h3>Esta tela não abriu</h3></div></div>'+
+   '<p class="tiny muted" style="line-height:1.65">Alguma coisa no que está guardado não deixou esta tela '+
+   'ser montada. <b>Nada foi apagado</b> — as outras telas continuam funcionando, e o que você já registrou '+
+   'continua aí.</p>'+
+   '<p class="xtiny muted" style="margin-top:8px;line-height:1.6">Se isso começou depois de importar um backup, '+
+   'o arquivo pode ter vindo com um pedaço estranho. Dá para exportar o que está aqui agora, no Perfil, '+
+   'antes de mexer em qualquer coisa.</p>'+
+   '<div class="row" style="gap:6px;margin-top:12px">'+
+   '<button class="btn gh sm grow" data-a="go" data-tab="inicio">Voltar ao início</button>'+
+   '<button class="btn gh sm grow" data-a="go-sub" data-tab="perfil" data-st="privado">Abrir o Perfil</button></div>'+
+   '<p class="xtiny muted num" style="margin-top:10px;opacity:.6">'+esc(String(e&&e.message||e).slice(0,120))+'</p></div>');
+ }
  lsSave();
 }
 
@@ -19976,7 +20982,7 @@ function baixarCSV(){
  try{
   const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='norte-'+hoje()+'.csv';
+  a.href=url;a.download=nomeDeArquivo('csv');
   document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1500);
   toast((linhas.length-1)+' dias na planilha');
@@ -20922,7 +21928,15 @@ document.addEventListener('click',ev=>{
    S.ui.cardapio=null;S.ui.refTudo=false;save();render();
    toast(l.length?RECIPES.filter(recPassa).length+' receitas combinam':'Sem restrição marcada');
    break}
-  case 'novo-cardapio':S.ui.cardapio=gerarCardapio(Math.floor(Math.random()*9999));render();toast('Novo cardápio');break;
+  case 'novo-cardapio':{
+   /* "Outro" tem de dar outro mesmo: o que está na tela agora entra na
+      lista de evitados, junto com o de ontem. */
+   const atual=((S.ui.cardapio||{}).itens)||{};
+   const fora=MEALS.map(function(r){return atual[r.k]}).filter(Boolean)
+    .concat(S.ui.cardOntem||[]);
+   S.ui.cardapio=gerarCardapio(Math.floor(Math.random()*9999),fora);
+   render();toast('Novo cardápio');break;
+  }
   case 'trocar-ref':sheetTrocar(d.m);break;
   case 'escolher-ref':S.ui.cardapio.itens[d.m]=d.id;closeSheet();render();break;
   case 'registrar-cardapio':{let n=0;
@@ -20973,13 +21987,36 @@ document.addEventListener('click',ev=>{
    S.medidas=S.medidas.filter(z=>z.d!==hj);S.medidas.push(m2);S.medidas.sort((a2,b2)=>a2.d<b2.d?-1:1);
    save('base');render();toast('Medição salva');break}
   case 'rm-medida':S.medidas=S.medidas.filter(z=>z.d!==d.d);save('base');render();break;
-  case 'foto-del':{S.fotos=S.fotos.filter(f=>f.id!==d.id);fotoApagar(d.id);save();render();toast('Foto removida');break}
+  case 'foto-del':{S.fotos=S.fotos.filter(f=>f.id!==d.id);esqueceFoto(d.id);fotoApagar(d.id);
+   save();render();toast('Foto removida');break}
   case 'copiar-resumo':copiar(($('#leituraTxt')||{}).textContent||'','Resumo copiado');break;
 
   /* dados */
   case 'exportar':exportarTudo();break;
+  /* Os três da tela de dado quebrado. Baixar não destranca nada: só
+     depois de escolher começar do zero é que o app volta a escrever. */
+  case 'baixar-quebrado':{
+   if(!dadoQuebrado)break;
+   if(!baixarArquivo('norte-dados-quebrados-'+hoje()+'.txt',dadoQuebrado,'text/plain;charset=utf-8'))
+    copiar(dadoQuebrado,'Copiado — cole num arquivo de texto e guarde');
+   else toast('Baixado. Guarde este arquivo antes de seguir.');
+   break}
+  case 'quebrado-zerar':{
+   /* o texto que não abriu vai para uma chave ao lado, se couber: é a
+      última chance de alguém tirar alguma coisa dele depois */
+   try{localStorage.setItem(LS+'.quebrado',dadoQuebrado||'')}catch(e){}
+   dadoQuebrado=null;gravacaoTrancada=false;
+   const t=document.getElementById('quebrado');if(t)t.remove();
+   ['#main','#tabbar','.hdr'].forEach(function(sel){
+    const el=document.querySelector(sel);
+    if(el){el.removeAttribute('inert');el.removeAttribute('aria-hidden')}
+   });
+   document.body.style.overflow='';
+   save();render();toast('App zerado. O arquivo antigo ficou guardado de lado.');
+   break}
   case 'importar':sheet('Importar dados',
-   '<p class="tiny muted" style="line-height:1.65;margin-bottom:11px">Escolha o arquivo <b>norte-....json</b> que você baixou '+
+   '<p class="tiny muted" style="line-height:1.65;margin-bottom:11px">Escolha o arquivo <b>'+
+   esc(nomeDeArquivo('json').replace(/\d{4}-\d{2}-\d{2}/,'....'))+'</b> que você baixou '+
    'no outro aparelho. O que já está aqui é mantido; o que vier no arquivo entra por cima.</p>'+
    '<label class="btn gh bl sm" style="display:block;text-align:center;cursor:pointer">'+
     ic('plus')+' Escolher o arquivo do backup'+
@@ -21127,6 +22164,9 @@ window.addEventListener('hashchange',function(){
 });
 render();
 telaDisfarce();
+/* Antes de tudo que pode escrever: se o guardado não abriu, a pessoa
+   precisa saber disso antes de encostar no app. */
+telaDadoQuebrado();
 /* Depois do primeiro desenho, para a camada já nascer por cima de uma
    tela pronta em vez de piscar em cima de nada. */
 if(precisaPrimeira())telaPrimeira();
