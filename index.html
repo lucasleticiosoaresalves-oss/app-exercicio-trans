@@ -46,7 +46,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 /* Reset mínimo e a PRIMEIRA PINTURA. O resto do estilo está no bloco
    principal, lá dentro do corpo — que o navegador só lê depois, e até lá
@@ -54,16 +54,16 @@
    à noite era um clarão branco na cara antes do tema escuro entrar. A cor
    de fundo agora já vale no primeiro quadro, nos dois temas. */
 :root{
-  --boot-bg:#f6f3f8;--boot-ink:#2a2338;
+  --boot-bg:#f5f9fd;--boot-ink:#12233a;
   color-scheme:light dark;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--boot-bg:#0e0b16;--boot-ink:#f0ecf8}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--boot-bg:#0a121c;--boot-ink:#eef6fd}}
 /* O color-scheme precisa ser dito nos tres casos, e nao so no
    automatico: quem escolheu "Claro" num celular que esta no escuro
    ficaria com a tela do app clara e a moldura do navegador escura,
    que e o que o light dark sozinho faz. */
-:root[data-theme="dark"]{--boot-bg:#0e0b16;--boot-ink:#f0ecf8;color-scheme:dark}
-:root[data-theme="light"]{--boot-bg:#f6f3f8;--boot-ink:#2a2338;color-scheme:light}
+:root[data-theme="dark"]{--boot-bg:#0a121c;--boot-ink:#eef6fd;color-scheme:dark}
+:root[data-theme="light"]{--boot-bg:#f5f9fd;--boot-ink:#12233a;color-scheme:light}
 html{background:var(--boot-bg)}
 body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--boot-bg)}
 img{max-width:100%}
@@ -85,7 +85,7 @@ img{max-width:100%}
    bandeira trans desenhando na tela de abertura de um app que se chama
    "Calculadora" entrega tudo antes de o app abrir. */
 #abre i{display:block;margin-top:13px;width:104px;height:4px;border-radius:999px;
-  box-shadow:inset 0 0 0 1px rgba(90,70,120,.16);
+  box-shadow:inset 0 0 0 1px rgba(40,80,120,.16);
   background:linear-gradient(90deg,#5BCEFA 0 20%,#F5A9B8 20% 40%,
    #FFFFFF 40% 60%,#F5A9B8 60% 80%,#5BCEFA 80% 100%);
   animation:abreFaixa .6s .18s cubic-bezier(.2,.8,.25,1) both}
@@ -134,7 +134,7 @@ img{max-width:100%}
    ===================================================================== */
 window.NORTE_ID={
  '':     {app:'Norte',ic:'./icone-192.png',ic2:'./icone-512.png',gr:'512x512',
-          barra:'#123c53',fundo:'#0e0b16',cat:['health','fitness','lifestyle'],
+          barra:'#123c53',fundo:'#0a121c',cat:['health','fitness','lifestyle'],
           desc:'Treino, alimentação, voz e pele organizados dia a dia, o ano inteiro.'},
  notas:  {app:'Notas',ic:'./icone-notas-192.png',ic2:'./icone-notas-384.png',gr:'384x384',
           barra:'#f2b42a',fundo:'#faf7ef',cat:['productivity','utilities'],
@@ -218,78 +218,78 @@ window.NORTE_ID={
 
   /* Fundo levemente quente, não azul frio: deixa o branco do cartão
      parecer branco de verdade e o rosa parecer rosa, não cinza. */
-  --bg:#f6f3f8;
+  --bg:#f5f9fd;
   --surface:#ffffff;
-  --surface-2:#f2eff7;
-  --surface-3:#e7e2f0;
-  --line:#e6e0ee;
-  --line-2:#cdc4dd;
-  --ink:#1c1730;
-  --ink-2:#5d5577;
-  --ink-3:#6e6486;
+  --surface-2:#eef5fb;
+  --surface-3:#e0edf8;
+  --line:#e0ecf6;
+  --line-2:#c3d9ec;
+  --ink:#12233a;
+  --ink-2:#48607c;
+  --ink-3:#57708c;
 
   /* Azul e rosa da bandeira, escurecidos até dar contraste de texto */
   --blue:#196ea3;
   --blue-soft:#e3f3fd;
   --pink:#bf325d;
   --pink-soft:#fde7ee;
-  --lilac:#7253cd;
-  --lilac-soft:#ede8fc;
+  --lilac:#196ea3;
+  --lilac-soft:#e3f3fd;
   --primary:var(--lilac);
   --primary-soft:var(--lilac-soft);
   --accent:var(--pink);
   --accent-soft:var(--pink-soft);
   --water:#196ea3;--water-soft:#e3f3fd;
-  --ok:#14775d;--ok-soft:#dcf3ec;
-  --warn:#8f6017;--warn-soft:#fbeed6;
-  --bad:#b83d58;--bad-soft:#fde3e8;
+  --ok:#196ea3;--ok-soft:#e3f3fd;
+  --warn:#b02a56;--warn-soft:#fde7ee;
+  --bad:#a3194a;--bad-soft:#fcdbe6;
 
   /* Cor da área em que você está. Trocada no corpo a cada tela. */
-  --area:#7253cd;
-  --area-soft:#ece7fc;
+  --area:#196ea3;
+  --area-soft:#e3f3fd;
   /* a tinta que vai EM CIMA de preenchimento colorido */
   --on-fill:#ffffff;
 
-  --hdr:linear-gradient(135deg,#9fdffb 0%,#cfc6f2 50%,#f9c3d1 100%);
+  --hdr:linear-gradient(135deg,#9fdffb 0%,#ffffff 50%,#f9c3d1 100%);
   --hdr-top:#9fdffb;
-  --hdr-fg:#1c1730;
-  --hdr-dim:rgba(28,23,48,.68);
+  --hdr-fg:#12233a;
+  --hdr-dim:rgba(18,35,58,.68);
   --hdr-chip:rgba(255,255,255,.58);
-  --sh-1:0 1px 2px rgba(28,23,48,.04),0 1px 1px rgba(28,23,48,.03);
-  --sh-2:0 2px 6px rgba(28,23,48,.05),0 18px 40px -22px rgba(28,23,48,.34);
-  --sh-up:0 -2px 24px -6px rgba(28,23,48,.16);
-  --sh-nav:0 8px 30px -8px rgba(28,23,48,.28),0 2px 8px rgba(28,23,48,.08);
+  --sh-1:0 1px 2px rgba(18,35,58,.04),0 1px 1px rgba(18,35,58,.03);
+  --sh-2:0 2px 6px rgba(18,35,58,.05),0 18px 40px -22px rgba(18,35,58,.34);
+  --sh-up:0 -2px 24px -6px rgba(18,35,58,.16);
+  --sh-nav:0 8px 30px -8px rgba(18,35,58,.28),0 2px 8px rgba(18,35,58,.08);
   --glow:inset 0 1px 0 rgba(255,255,255,.8);
   /* Mais arredondado: é o que mais diferencia na primeira olhada */
-  --r:24px;--r-s:16px;--r-xs:11px;
+  --r:22px;--r-s:16px;--r-xs:12px;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:22px;--s6:30px;
-  --f-d:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
-  --f-b:'Instrument Sans','Segoe UI',system-ui,sans-serif;
-  --f-m:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --f-d:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
+  --f-b:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
+  --f-m:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
   --gl:max(16px,env(safe-area-inset-left,0px));
   --gr:max(16px,env(safe-area-inset-right,0px));
 }
 /* ---------- cor por área ----------
    Seis destinos, seis cores derivadas da bandeira. O fundo, o cartão de
    destaque e os acentos daquela tela seguem a cor dela. */
-body[data-area="inicio"]{--area:#7253cd;--area-soft:#ece7fc}
+body[data-area="inicio"]{--area:#196ea3;--area-soft:#e3f3fd}
 body[data-area="treino"]{--area:#196ea3;--area-soft:#e1f2fd}
-body[data-area="nutri"]{--area:#b54057;--area-soft:#fde8ec}
-body[data-area="cuidados"]{--area:#a54782;--area-soft:#fbe6f4}
-body[data-area="prog"]{--area:#14775d;--area-soft:#dcf3ec}
-body[data-area="perfil"]{--area:#5560c0;--area-soft:#e7e9fb}
-body[data-area="ciencia"]{--area:#5560c0;--area-soft:#e7e9fb}
-body[data-area="privacidade"]{--area:#5560c0;--area-soft:#e7e9fb}
+body[data-area="nutri"]{--area:#bf325d;--area-soft:#fde8ec}
+body[data-area="cuidados"]{--area:#bf325d;--area-soft:#fde7ee}
+body[data-area="prog"]{--area:#196ea3;--area-soft:#e3f3fd}
+body[data-area="perfil"]{--area:#196ea3;--area-soft:#e3f3fd}
+body[data-area="ciencia"]{--area:#196ea3;--area-soft:#e3f3fd}
+body[data-area="privacidade"]{--area:#196ea3;--area-soft:#e3f3fd}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e0b16;--surface:#191327;--surface-2:#211a33;--surface-3:#2c2342;--line:#2f2645;--line-2:#473a63;
-  --ink:#f0ecf8;--ink-2:#b3a9c9;--ink-3:#948bae;
+  --bg:#0a121c;--surface:#111c2b;--surface-2:#17263a;--surface-3:#21344d;--line:#22354e;--line-2:#38557a;
+  --ink:#eef6fd;--ink-2:#b3c6da;--ink-3:#8fa4bb;
   --blue:#6ccdf5;--blue-soft:#12334a;--pink:#f3a3b6;--pink-soft:#3f1f2d;
-  --lilac:#b49bf5;--lilac-soft:#2a1f4d;
+  --lilac:#6ccdf5;--lilac-soft:#12334a;
   --water:#6ccdf5;--water-soft:#12334a;
-  --ok:#5cc09d;--ok-soft:#0e2d25;--warn:#dcae57;--warn-soft:#2e2612;--bad:#e78582;--bad-soft:#371c1c;
-  --area:#b49bf5;--area-soft:#241b3d;--on-fill:#140f20;
-  --hdr:linear-gradient(135deg,#17455e 0%,#2b2550 50%,#53243a 100%);
-  --hdr-top:#17455e;--hdr-fg:#f4f0fb;--hdr-dim:rgba(244,240,251,.66);--hdr-chip:rgba(255,255,255,.13);
+  --ok:#6ccdf5;--ok-soft:#12334a;--warn:#f3a3b6;--warn-soft:#3f1f2d;--bad:#ff8fab;--bad-soft:#45182a;
+  --area:#6ccdf5;--area-soft:#12334a;--on-fill:#0a121c;
+  --hdr:linear-gradient(135deg,#17455e 0%,#22354e 50%,#53243a 100%);
+  --hdr-top:#17455e;--hdr-fg:#eef6fd;--hdr-dim:rgba(238,246,253,.66);--hdr-chip:rgba(255,255,255,.13);
   --sh-1:0 1px 2px rgba(0,0,0,.45);--sh-2:0 2px 8px rgba(0,0,0,.5),0 20px 44px -24px #000;
   --sh-up:0 -2px 26px -6px rgba(0,0,0,.7);
   --sh-nav:0 10px 34px -10px rgba(0,0,0,.8),0 2px 8px rgba(0,0,0,.4);
@@ -297,37 +297,44 @@ body[data-area="privacidade"]{--area:#5560c0;--area-soft:#e7e9fb}
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#0e0b16;--surface:#191327;--surface-2:#211a33;--surface-3:#2c2342;--line:#2f2645;--line-2:#473a63;
-  --ink:#f0ecf8;--ink-2:#b3a9c9;--ink-3:#948bae;
+  --bg:#0a121c;--surface:#111c2b;--surface-2:#17263a;--surface-3:#21344d;--line:#22354e;--line-2:#38557a;
+  --ink:#eef6fd;--ink-2:#b3c6da;--ink-3:#8fa4bb;
   --blue:#6ccdf5;--blue-soft:#12334a;--pink:#f3a3b6;--pink-soft:#3f1f2d;
-  --lilac:#b49bf5;--lilac-soft:#2a1f4d;
+  --lilac:#6ccdf5;--lilac-soft:#12334a;
   --water:#6ccdf5;--water-soft:#12334a;
-  --ok:#5cc09d;--ok-soft:#0e2d25;--warn:#dcae57;--warn-soft:#2e2612;--bad:#e78582;--bad-soft:#371c1c;
-  --area:#b49bf5;--area-soft:#241b3d;--on-fill:#140f20;
-  --hdr:linear-gradient(135deg,#17455e 0%,#2b2550 50%,#53243a 100%);
-  --hdr-top:#17455e;--hdr-fg:#f4f0fb;--hdr-dim:rgba(244,240,251,.66);--hdr-chip:rgba(255,255,255,.13);
+  --ok:#6ccdf5;--ok-soft:#12334a;--warn:#f3a3b6;--warn-soft:#3f1f2d;--bad:#ff8fab;--bad-soft:#45182a;
+  --area:#6ccdf5;--area-soft:#12334a;--on-fill:#0a121c;
+  --hdr:linear-gradient(135deg,#17455e 0%,#22354e 50%,#53243a 100%);
+  --hdr-top:#17455e;--hdr-fg:#eef6fd;--hdr-dim:rgba(238,246,253,.66);--hdr-chip:rgba(255,255,255,.13);
   --sh-1:0 1px 2px rgba(0,0,0,.45);--sh-2:0 2px 8px rgba(0,0,0,.5),0 20px 44px -24px #000;
   --sh-up:0 -2px 26px -6px rgba(0,0,0,.7);
   --sh-nav:0 10px 34px -10px rgba(0,0,0,.8),0 2px 8px rgba(0,0,0,.4);
   --glow:inset 0 1px 0 rgba(255,255,255,.06);
   color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="inicio"]{--area:#b49bf5;--area-soft:#241b3d}}
-html[data-theme="dark"] body[data-area="inicio"]{--area:#b49bf5;--area-soft:#241b3d}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="inicio"]{--area:#6ccdf5;--area-soft:#132c3e}}
+html[data-theme="dark"] body[data-area="inicio"]{--area:#6ccdf5;--area-soft:#132c3e}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="treino"]{--area:#6ccdf5;--area-soft:#132c3e}}
 html[data-theme="dark"] body[data-area="treino"]{--area:#6ccdf5;--area-soft:#132c3e}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="nutri"]{--area:#f3a3b6;--area-soft:#3a1b25}}
 html[data-theme="dark"] body[data-area="nutri"]{--area:#f3a3b6;--area-soft:#3a1b25}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="cuidados"]{--area:#eb9fd0;--area-soft:#371a2d}}
-html[data-theme="dark"] body[data-area="cuidados"]{--area:#eb9fd0;--area-soft:#371a2d}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="prog"]{--area:#5cc09d;--area-soft:#102c24}}
-html[data-theme="dark"] body[data-area="prog"]{--area:#5cc09d;--area-soft:#102c24}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="perfil"]{--area:#9aa4ec;--area-soft:#1d2142}}
-html[data-theme="dark"] body[data-area="perfil"]{--area:#9aa4ec;--area-soft:#1d2142}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="ciencia"]{--area:#9aa4ec;--area-soft:#1d2142}}
-html[data-theme="dark"] body[data-area="ciencia"]{--area:#9aa4ec;--area-soft:#1d2142}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="privacidade"]{--area:#9aa4ec;--area-soft:#1d2142}}
-html[data-theme="dark"] body[data-area="privacidade"]{--area:#9aa4ec;--area-soft:#1d2142}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="cuidados"]{--area:#f3a3b6;--area-soft:#3a1b25}}
+html[data-theme="dark"] body[data-area="cuidados"]{--area:#f3a3b6;--area-soft:#3a1b25}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="prog"]{--area:#6ccdf5;--area-soft:#132c3e}}
+html[data-theme="dark"] body[data-area="prog"]{--area:#6ccdf5;--area-soft:#132c3e}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="perfil"]{--area:#6ccdf5;--area-soft:#132c3e}}
+html[data-theme="dark"] body[data-area="perfil"]{--area:#6ccdf5;--area-soft:#132c3e}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="ciencia"]{--area:#6ccdf5;--area-soft:#132c3e}}
+html[data-theme="dark"] body[data-area="ciencia"]{--area:#6ccdf5;--area-soft:#132c3e}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="privacidade"]{--area:#6ccdf5;--area-soft:#132c3e}}
+html[data-theme="dark"] body[data-area="privacidade"]{--area:#6ccdf5;--area-soft:#132c3e}
+/* Os nomes que o desenho usa, ligados às cores da bandeira:
+   --lime é o preenchimento de destaque (azul ou rosa, conforme a aba),
+   --preto é o cartão escuro, um azul-marinho. */
+:root{--lime:#5BCEFA;--lime-d:var(--area);--lime-soft:var(--area-soft);--preto:#12233a}
+body[data-area="nutri"],body[data-area="cuidados"]{--lime:#F5A9B8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--preto:#16263c}}
+:root[data-theme="dark"]{--preto:#16263c}
 *{box-sizing:border-box}
 ::selection{background:var(--pink-soft);color:var(--ink)}
 *{scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
@@ -366,7 +373,7 @@ html{scroll-behavior:smooth}
     barras soltas com um buraco no meio. Com o contorno, a faixa branca
     existe nos dois temas. */
 .flagbar{height:5px;width:100%;border-radius:999px;
-  box-shadow:inset 0 0 0 1px rgba(90,70,120,.16);
+  box-shadow:inset 0 0 0 1px rgba(40,80,120,.16);
   background:linear-gradient(90deg,var(--flag-blue) 0 20%,var(--flag-pink) 20% 40%,
    var(--flag-white) 40% 60%,var(--flag-pink) 60% 80%,var(--flag-blue) 80% 100%)}
 
@@ -380,10 +387,10 @@ html{scroll-behavior:smooth}
    do cabeçalho para de cortar as cores das pontas */
 .hdr .flagbar{margin-top:12px;height:4px;opacity:.95;
   transition:margin .26s cubic-bezier(.22,.8,.3,1),height .26s,opacity .26s}
-.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.18em;font-weight:700;color:var(--hdr-dim)}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.18em;font-weight:700;color:var(--hdr-dim)}
 .hdr h1{font-size:26px;font-weight:800;margin-top:3px;letter-spacing:-.03em;line-height:1.14;
   transition:font-size .26s cubic-bezier(.22,.8,.3,1)}
-.hdr .sub{font-size:12px;color:var(--hdr-dim);margin-top:3px;
+.hdr .sub{font-size:13px;color:var(--hdr-dim);margin-top:3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ao rolar, o cabeçalho encolhe: a faixa dos sete dias sai e o título
@@ -396,8 +403,25 @@ html{scroll-behavior:smooth}
 /* Perfil, ciência e privacidade não falam do dia de hoje: o cabeçalho
    fica só com o nome e a data, e devolve 90 px para o conteúdo. */
 .hdr.sodia #wstrip{display:none}
-.hdr.sodia{padding-block:14px 12px}
-.hpill{background:var(--hdr-chip);border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:700;
+.hdr.sodia{padding-block:11px 10px;border-radius:0 0 18px 18px}
+.hdr.sodia .eyebrow,.hdr.sodia .sub{display:none}
+.hdr.sodia h1{font-size:21px;margin:0}
+.hdr.sodia .flagbar{margin-top:9px;height:3px}
+.hpill:empty{display:none}
+details.aviso{background:var(--warn-soft);border-radius:var(--r-s)}
+details.aviso>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+  min-height:48px;padding:11px 14px;font-weight:700;font-size:14px;line-height:1.35;color:var(--warn)}
+details.aviso>summary::-webkit-details-marker{display:none}
+details.aviso>summary small{display:block;font-weight:500;font-size:13px;line-height:1.45;color:var(--ink-2);margin-top:2px}
+details.aviso>summary .ic{font-size:19px;flex:none}
+details.aviso>summary .seta{font-size:16px;transition:transform .2s}
+details.aviso[open]>summary .seta{transform:rotate(90deg)}
+details.aviso>.corpo{padding:0 14px 14px}
+details.mais{margin-top:8px}
+details.mais>summary{cursor:pointer;font-size:13px;font-weight:700;min-height:32px;display:flex;align-items:center;
+  gap:6px;text-decoration:underline;text-underline-offset:3px}
+details.mais>summary::-webkit-details-marker{display:none}
+.hpill{background:var(--hdr-chip);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;
   white-space:nowrap;display:inline-flex;gap:5px;align-items:center;
   backdrop-filter:saturate(1.5) blur(3px);box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .hpill b{font-family:var(--f-m);font-weight:700}
@@ -408,8 +432,8 @@ html{scroll-behavior:smooth}
 .wstrip button:hover{opacity:.92}
 .wstrip button:active{transform:scale(.95)}
 .wstrip button.now{opacity:1;background:var(--surface);box-shadow:0 3px 10px -3px rgba(0,0,0,.25)}
-.wstrip .d{font-size:9px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;opacity:.7}
-.wstrip .n{font-family:var(--f-m);font-size:12px;font-weight:700}
+.wstrip .d{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;opacity:.7}
+.wstrip .n{font-family:var(--f-m);font-size:13px;font-weight:700}
 .wstrip .b{width:16px;height:3px;border-radius:2px}
 
 /* ---------- shell ---------- */
@@ -442,10 +466,10 @@ html{scroll-behavior:smooth}
 .ch .ttl{display:flex;align-items:center;gap:var(--s2);min-width:0;flex:1 1 68%}
 .ch .ttl .ic{font-size:19px;color:var(--area)}
 .ch>.tag,.ch>span,.ch>.selo{flex:0 0 auto;margin-top:2px}
-.lbl{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--ink-3)}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--ink-3)}
 .muted{color:var(--ink-2)}
-.tiny{font-size:12.5px;line-height:1.6}
-.xtiny{font-size:11.5px;line-height:1.55}
+.tiny{font-size:13px;line-height:1.6}
+.xtiny{font-size:13px;line-height:1.55}
 .row{display:flex;flex-direction:row;align-items:center;gap:9px}
 .row.wrap{flex-wrap:wrap}.row.top{align-items:flex-start}
 .spread{justify-content:space-between}.grow{flex:1;min-width:0}
@@ -496,21 +520,21 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:var(--s3) 0}
    44. Os botões pequenos estavam em 30 a 37, o que erra no dedo. Subi o
    piso sem mudar o tamanho visual do texto. */
 .btn.sm{padding:10px 15px;font-size:13px;border-radius:13px;min-height:40px}
-.btn.xs{padding:6px 12px;font-size:11.5px;border-radius:11px;font-weight:600;min-height:36px}
+.btn.xs{padding:6px 12px;font-size:13px;border-radius:11px;font-weight:600;min-height:36px}
 .btn.bl{width:100%}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);
-  border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:500;color:var(--ink);min-height:38px;
+  border-radius:999px;padding:8px 13px;font-size:13px;font-weight:500;color:var(--ink);min-height:38px;
   transition:background .14s,border-color .14s,color .14s,transform .12s}
 .chip:hover{border-color:var(--line-2);background:var(--surface-3)}
 .chip:active{transform:scale(.96)}
 .chip.on{background:var(--area);color:var(--on-fill);border-color:transparent;font-weight:600;
   box-shadow:0 3px 12px -4px var(--area)}
 .chip.on:hover{background:var(--area);filter:brightness(1.06)}
-.chip.rm{background:transparent;border-color:transparent;color:var(--ink-3);font-size:11.5px;padding:5px 10px;min-height:30px}
+.chip.rm{background:transparent;border-color:transparent;color:var(--ink-3);font-size:13px;padding:5px 10px;min-height:30px}
 .chip.rm:hover{background:var(--bad-soft);color:var(--bad)}
-.chip.xs{font-size:11.5px;padding:5px 11px;min-height:30px}
-.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 10px;font-size:10.5px;
+.chip.xs{font-size:13px;padding:5px 11px;min-height:30px}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 10px;font-size:12px;
   font-weight:700;white-space:nowrap;letter-spacing:.01em}
 /* tag comprida demais para uma linha: quebra em vez de estourar o cartão */
 .tag.solta{white-space:normal;max-width:100%;line-height:1.45;text-align:left}
@@ -526,17 +550,17 @@ button.tag:active{transform:scale(.96)}
 .tag.n{background:var(--surface-2);color:var(--ink-3)}
 .selo{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;border:1px solid var(--line);
  background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:6px 10px 6px 8px;
- font-size:10.5px;font-weight:700;line-height:1.5;white-space:nowrap;cursor:pointer;min-height:32px;
+ font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap;cursor:pointer;min-height:32px;
  transition:border-color .14s,color .14s,background .14s}
-.selo .ic{font-size:12px}
+.selo .ic{font-size:13px}
 .selo:hover{border-color:var(--area);color:var(--area);background:var(--area-soft)}
 .fonte{display:flex;align-items:flex-start;gap:var(--s2);padding:10px 0;border-top:1px solid var(--line);
- font-size:11.5px;line-height:1.6;color:var(--ink-2);transition:color .14s}
+ font-size:13px;line-height:1.6;color:var(--ink-2);transition:color .14s}
 .fonte:first-of-type{border-top:0;padding-top:2px}
 .fonte:hover{color:var(--blue)}
 .fonte .ic{margin-top:2px}
 .seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;text-align:center;padding:10px 7px;border-radius:9px;font-size:12.5px;font-weight:600;min-height:40px;
+.seg button{flex:1;text-align:center;padding:10px 7px;border-radius:9px;font-size:13px;font-weight:600;min-height:40px;
   color:var(--ink-2);transition:background .16s,color .16s,box-shadow .16s}
 .seg button:hover{color:var(--ink)}
 .seg button.on{background:var(--surface);color:var(--area);box-shadow:var(--sh-1);font-weight:700}
@@ -544,7 +568,7 @@ button.tag:active{transform:scale(.96)}
 /* ---------- inputs ---------- */
 /* o rótulo do campo fica em caixa baixa de propósito: o título do grupo
    acima dele já é maiúsculo, e dois níveis de maiúscula apagam a hierarquia */
-label.fld{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--ink-2);min-width:0}
+label.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}
 /* password estava fora desta lista, e com isso TODO campo de senha do
    app — o da trava e os tres da folha de por senha — saia com o
    desenho cru do navegador: borda cinza de relevo, canto quadrado,
@@ -574,11 +598,11 @@ textarea{min-height:66px;resize:vertical}
 .tile:hover{transform:translateY(-1px)}
 /* "CARBOIDRATO" é o rótulo mais comprido e era quebrado no meio da
    palavra. Com este tamanho e este espaçamento ele cabe inteiro. */
-.tile .k{font-size:9px;text-transform:uppercase;letter-spacing:.055em;font-weight:700;
+.tile .k{font-size:11px;text-transform:uppercase;letter-spacing:.055em;font-weight:700;
   color:color-mix(in srgb,var(--area) 76%,var(--ink));line-height:1.3;overflow-wrap:break-word}
 .tile .v{font-family:var(--f-m);font-size:23px;font-weight:600;letter-spacing:-.05em;line-height:1.15;
   color:var(--ink)}
-.tile .u{font-size:10.5px;color:var(--ink-2);line-height:1.35}
+.tile .u{font-size:12px;color:var(--ink-2);line-height:1.35}
 .bar{height:10px;border-radius:999px;background:var(--surface-3);overflow:hidden}
 .bar>i{display:block;height:100%;border-radius:999px;background:var(--area);
   transition:width .55s cubic-bezier(.2,.8,.2,1)}
@@ -591,12 +615,12 @@ textarea{min-height:66px;resize:vertical}
 .li:last-child{border-bottom:0}
 .li:first-child{padding-top:2px}
 .li .ttl{font-size:14px;font-weight:600;line-height:1.4}
-.li .sub{font-size:11.8px;color:var(--ink-2);margin-top:2px;line-height:1.55}
+.li .sub{font-size:13px;color:var(--ink-2);margin-top:2px;line-height:1.55}
 button.li{transition:opacity .14s}button.li:hover{opacity:.78}
 /* 22x22 ficava abaixo do mínimo de 24x24 da WCAG 2.2 AA */
 .chk{width:26px;height:26px;border-radius:9px;border:2px solid var(--line-2);flex:none;display:grid;place-items:center;
   color:transparent;transition:background .18s,border-color .18s,color .18s,transform .14s}
-.chk .ic{font-size:12px;stroke-width:3}
+.chk .ic{font-size:13px;stroke-width:3}
 .chk.on{background:var(--ok);border-color:var(--ok);color:var(--on-fill);transform:scale(1.06);
   box-shadow:0 3px 10px -3px var(--ok)}
 .ex{border:1px solid var(--line);border-radius:var(--r-s);padding:14px;background:var(--surface);width:100%;
@@ -606,10 +630,10 @@ button.ex:active{transform:scale(.995)}
 .ex.done{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 32%,transparent)}
 .ex.done:hover{border-color:color-mix(in srgb,var(--ok) 48%,transparent)}
 .ex .nm{font-weight:600;font-size:14px;letter-spacing:-.01em;line-height:1.35}
-.ex .meta{font-family:var(--f-m);font-size:11.5px;color:var(--ink-2);margin-top:3px}
-.ex .obs{font-size:11.8px;color:var(--ink-3);margin-top:5px;line-height:1.5}
+.ex .meta{font-family:var(--f-m);font-size:13px;color:var(--ink-2);margin-top:3px}
+.ex .obs{font-size:13px;color:var(--ink-3);margin-top:5px;line-height:1.5}
 .idx{width:28px;height:28px;border-radius:10px;background:var(--area-soft);color:var(--area);
-  display:grid;place-items:center;font-family:var(--f-m);font-size:11.5px;font-weight:700;flex:none}
+  display:grid;place-items:center;font-family:var(--f-m);font-size:13px;font-weight:700;flex:none}
 .idx.pk{background:var(--pink-soft);color:var(--pink)}
 /* a linha discreta de ações do exercício: presente, mas sem competir
    com as séries, que são o que se toca durante o treino */
@@ -621,7 +645,7 @@ button.ex:active{transform:scale(.995)}
 /* A divisa entre o formulario e o texto do Perfil. */
 .pfsep{display:flex;align-items:center;gap:9px;margin:26px 2px 2px;color:var(--ink-3)}
 .pfsep .ic{font-size:16px;flex:none}
-.pfsep span{font-family:var(--f-d);font-weight:700;font-size:12px;letter-spacing:.04em;
+.pfsep span{font-family:var(--f-d);font-weight:700;font-size:13px;letter-spacing:.04em;
   text-transform:uppercase;white-space:nowrap}
 .pfsep::after{content:"";height:1px;background:var(--line);flex:1}
 .hubc{display:flex;align-items:center;gap:13px;width:100%;text-align:left;
@@ -633,15 +657,15 @@ button.ex:active{transform:scale(.995)}
 .hubc .hi{width:44px;height:44px;border-radius:14px;background:var(--area-soft);color:var(--area);
   display:grid;place-items:center;flex:none}
 .hubc .hi .ic{font-size:22px}
-.hubc .ht{font-family:var(--f-d);font-weight:700;font-size:15.5px;letter-spacing:-.015em;
+.hubc .ht{font-family:var(--f-d);font-weight:700;font-size:16px;letter-spacing:-.015em;
   display:block;line-height:1.3;color:var(--ink)}
-.hubc .hs{display:block;font-size:11.5px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.hubc .hs{display:block;font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45}
 /* o "ver este passo" dentro de um item da lista: menor que um vidLink inteiro */
 .vid-mini{margin-top:9px;padding:7px 9px;gap:7px;border-radius:11px;background:var(--surface-2);
   border:1px solid var(--line)}
-.vid-mini .pl{width:24px;height:24px;font-size:12px;flex:none}
+.vid-mini .pl{width:24px;height:24px;font-size:13px;flex:none}
 .vid-mini:hover{border-color:var(--area)}
-.voltar{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:650;
+.voltar{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:650;
   color:var(--area);padding:9px 15px 9px 11px;border-radius:999px;background:var(--area-soft);
   transition:filter .14s}
 .voltar:hover{filter:brightness(.96)}
@@ -654,11 +678,11 @@ button.ex:active{transform:scale(.995)}
 .dobra>.dh .ic:first-child{font-size:19px;color:var(--area);flex:none}
 /* o título da dobra às vezes é uma frase inteira (os fatos são assim):
    duas linhas e reticências, para o cabeçalho não virar um parágrafo */
-.dobra>.dh .dt{font-family:var(--f-d);font-weight:700;font-size:14.5px;letter-spacing:-.015em;
+.dobra>.dh .dt{font-family:var(--f-d);font-weight:700;font-size:15px;letter-spacing:-.015em;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.32}
 .dobra.on>.dh .dt{-webkit-line-clamp:4}
 .dobra>.dh .dr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  font-size:11.5px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+  font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.45}
 .dobra>.dh .seta{color:var(--ink-3);flex:none;transition:transform .2s cubic-bezier(.22,.8,.3,1)}
 .dobra.on>.dh{background:var(--area-soft);border-bottom:1px solid var(--line)}
 .dobra.on>.dh .seta{transform:rotate(90deg)}
@@ -667,20 +691,20 @@ button.ex:active{transform:scale(.995)}
 .dobra>.db>.card+.card{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}
 .exacoes{display:flex;gap:2px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);flex-wrap:wrap}
 .exacoes button{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;
-  font-size:11.5px;font-weight:600;color:var(--ink-3);min-height:30px;
+  font-size:13px;font-weight:600;color:var(--ink-3);min-height:30px;
   transition:background .14s,color .14s}
 .exacoes button .ic{font-size:13px}
 .exacoes button:hover{background:var(--surface-2);color:var(--primary)}
 .ex.done .exacoes{border-top-color:color-mix(in srgb,var(--ok) 28%,transparent)}
 .sets{display:flex;gap:6px;flex-wrap:wrap}
 .sets button{width:32px;height:32px;border-radius:10px;border:1.8px solid var(--line-2);background:var(--surface-2);
-  display:grid;place-items:center;font-family:var(--f-m);font-size:12px;font-weight:600;color:var(--ink-3);
+  display:grid;place-items:center;font-family:var(--f-m);font-size:13px;font-weight:600;color:var(--ink-3);
   transition:background .16s,border-color .16s,color .16s,transform .12s}
 .sets button:hover{border-color:var(--area);color:var(--area)}
 .sets button:active{transform:scale(.92)}
 .sets button.on{background:var(--area);border-color:var(--area);color:var(--on-fill);
   box-shadow:0 3px 10px -3px var(--area)}
-.empty{text-align:center;color:var(--ink-3);font-size:12.5px;padding:30px 18px;border:1.5px dashed var(--line-2);
+.empty{text-align:center;color:var(--ink-3);font-size:13px;padding:30px 18px;border:1.5px dashed var(--line-2);
   border-radius:var(--r);line-height:1.6;background:var(--surface-2)}
 .empty .ic{font-size:26px;display:block;margin:0 auto 10px;color:var(--line-2);stroke-width:1.3}
 .vid{display:flex;align-items:center;gap:var(--s2);padding:11px;border:1px solid var(--line);border-radius:var(--r-s);
@@ -702,7 +726,7 @@ button.ex:active{transform:scale(.995)}
 .vplay .ic{margin-left:3px}
 .vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.vfora{display:block;text-align:center;font-size:12px;padding:8px 10px 2px;color:var(--ink-2);text-decoration:underline}
+.vfora{display:block;text-align:center;font-size:13px;padding:8px 10px 2px;color:var(--ink-2);text-decoration:underline}
 .vtit{padding:9px 11px;font-size:13px;font-weight:600;line-height:1.35}
 .movcard{display:block;width:100%;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;
   background:var(--surface);text-align:left;transition:.14s}
@@ -710,7 +734,7 @@ button.ex:active{transform:scale(.995)}
 .movthumb{display:block;position:relative;width:100%;aspect-ratio:16/9;background:var(--surface-3)}
 .movthumb img{width:100%;height:100%;object-fit:cover;display:block}
 .movnome{display:block;font-weight:600;font-size:13px;padding:8px 10px 0;line-height:1.3}
-.movmusc{display:block;font-size:11px;color:var(--ink-2);padding:2px 10px 9px;line-height:1.3}
+.movmusc{display:block;font-size:12px;color:var(--ink-2);padding:2px 10px 9px;line-height:1.3}
 /* leitor de código de barras */
 .scanwrap{position:relative;width:100%;aspect-ratio:4/3;background:#000;border-radius:var(--r-s);overflow:hidden}
 .scanwrap video{width:100%;height:100%;object-fit:cover;display:block}
@@ -725,7 +749,7 @@ button.ex:active{transform:scale(.995)}
   -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
   mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%)}
 .subtabs::-webkit-scrollbar{display:none}
-.subtab{white-space:nowrap;padding:10px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink-2);
+.subtab{white-space:nowrap;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2);
   min-height:40px;background:var(--surface);border:1px solid var(--line);flex:none;
   transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
 .subtab:hover{color:var(--ink);border-color:var(--line-2)}
@@ -744,7 +768,7 @@ nav.tabbar{position:fixed;z-index:35;
   border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh-nav);
   display:grid;grid-template-columns:repeat(6,1fr);padding:7px 6px 6px}
 @supports not (backdrop-filter:blur(1px)){nav.tabbar{background:var(--surface)}}
-nav.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:600;
+nav.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;
   color:var(--ink-3);letter-spacing:.005em;position:relative;padding:7px 2px 5px;text-align:center;
   border-radius:19px;transition:color .16s,background .16s}
 nav.tabbar button .ic{font-size:21px;transition:transform .2s cubic-bezier(.22,.8,.3,1)}
@@ -756,10 +780,10 @@ nav.tabbar button.on .ic{transform:translateY(-1px)}
 
 /* ---------- calendário ---------- */
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.cal .dow{text-align:center;font-size:9.5px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;
+.cal .dow{text-align:center;font-size:11px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;
   padding-bottom:2px}
 .cday{aspect-ratio:1;border-radius:11px;background:var(--surface-2);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:3px;font-family:var(--f-m);font-size:12px;
+  align-items:center;justify-content:center;gap:3px;font-family:var(--f-m);font-size:13px;
   border:1.5px solid transparent;min-width:0;transition:background .14s,border-color .14s,transform .12s}
 button.cday:hover{background:var(--surface-3);border-color:var(--line-2)}
 button.cday:active{transform:scale(.94)}
@@ -796,11 +820,14 @@ button.cday:active{transform:scale(.94)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:92;
   background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:13px;font-weight:600;
   box-shadow:var(--sh-2);max-width:92vw;text-align:center;animation:up .22s}
+.toast-btn{margin-left:10px;min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid currentColor;
+  background:none;color:inherit;font:inherit;font-weight:800;cursor:pointer}
 
 /* ---------- gráficos ---------- */
 .chartbox{overflow-x:auto;scrollbar-width:thin;border-radius:var(--r-s);background:var(--surface-2);
   padding:10px 4px 2px;margin-top:2px}
-.chart text{font-family:var(--f-m);font-size:9px;fill:var(--ink-3)}
+.chart text{font-family:var(--f-m);font-size:11px;fill:var(--ink-3)}
+.chart{display:block;max-width:540px;margin:0 auto}
 .chart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4;opacity:.8}
 .chart .ln{fill:none;stroke:var(--pink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
 .timerbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(94px + env(safe-area-inset-bottom,0px));z-index:55;
@@ -811,9 +838,9 @@ button.cday:active{transform:scale(.94)}
 .fcell{position:relative;aspect-ratio:3/4;border-radius:var(--r-s);overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
 .fcell img{width:100%;height:100%;object-fit:cover;display:block}
 .fcell .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.72));
-  color:#fff;font-size:10px;font-family:var(--f-m);padding:14px 6px 5px;text-align:center}
+  color:#fff;font-size:12px;font-family:var(--f-m);padding:14px 6px 5px;text-align:center}
 .fcell button.del{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;
-  background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:11px}
+  background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:12px}
 .demo .ctl{position:absolute;right:8px;bottom:8px}
 /* ---------- telas grandes ---------- */
 @media (min-width:600px){
@@ -825,14 +852,14 @@ button.cday:active{transform:scale(.94)}
  .hdr .sub{font-size:13px}
  .g3,.gauto{gap:var(--s3)}
  .stack{gap:var(--s3)}
- body{font-size:15.5px}
+ body{font-size:16px}
 }
 @media (min-width:900px){
  /* o aplicativo é uma coluna de propósito: numa tela larga ele ganha ar
     nas laterais em vez de esticar a linha de texto, que fica ilegível */
  .page{max-width:820px}
  nav.tabbar{grid-template-columns:repeat(6,minmax(0,116px));justify-content:center;gap:var(--s4)}
- nav.tabbar button{font-size:10.5px}
+ nav.tabbar button{font-size:12px}
  nav.tabbar button .ic{font-size:22px}
  .hdr .in{padding-block:2px}
 }
@@ -841,6 +868,196 @@ button.cday:active{transform:scale(.94)}
  .btn:hover,.chip:hover,.ex:hover,.card:hover{filter:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* =====================================================================
+   ACABAMENTO
+   Menos moldura, menos arredondado, texto legível e botão que o dedo
+   acerta. Fica junto, no fim, para dar para ajustar num lugar só.
+   ===================================================================== */
+.hdr{border-radius:0 0 16px 16px}
+.hdr.mini,.hdr.sodia{border-radius:0 0 12px 12px}
+.card{box-shadow:var(--sh-1)}
+.card.hero::before{display:none}
+.card.hero{padding-left:var(--s5)}
+/* lista de exercícios: sem cartão dentro de cartão */
+#st-hoje .card:has(.ex){background:transparent;border:0;box-shadow:none;padding:0}
+/* etiqueta que só informa não parece botão; a que é botão tem contorno */
+.tag{border-radius:6px;padding:3px 8px}
+.agua-mais{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.agua-mais .chip{min-width:0;padding-left:0;padding-right:0}
+nav.tabbar button{font-size:11px;letter-spacing:-.01em}
+/* ---------- computador ----------
+   Menu na lateral e, onde os cartões são curtos, duas colunas. Os
+   seletores pedem :not([hidden]) porque mudar o display de um bloco
+   escondido o traria de volta. */
+@media (min-width:1000px){
+ body:has(#tabbar:not([hidden])){padding-left:208px}
+ nav.tabbar:not([hidden]){left:0;top:0;bottom:0;width:208px;transform:none;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:4px;padding:22px 12px;
+  border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--surface)}
+ nav.tabbar button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;
+  padding:12px 14px;border-radius:10px;min-height:46px;text-align:left}
+ nav.tabbar button .ic{font-size:20px}
+ .hdr{border-radius:0}
+ .hdr .in,.page{max-width:1040px}
+ .toast{left:calc(50% + 104px)}
+ .subtabs{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+ #inicioBox,#perfilBox,#st-hoje,#st-diario,#st-agua,#st-bebidas,#st-compras,#st-voz,#st-pele,
+ #st-corpo,#st-ciclo,#st-humor,#st-higiene,#st-peso,#st-medidas,#st-resumo{width:100%}
+ #st-diario:not([hidden]),#st-agua:not([hidden]),#st-bebidas:not([hidden]),#st-compras:not([hidden]),
+ #st-pele:not([hidden]),#st-corpo:not([hidden]),#st-ciclo:not([hidden]),#st-higiene:not([hidden]),
+ #st-peso:not([hidden]),#st-medidas:not([hidden]),#inicioBox{display:block;columns:2;column-gap:16px}
+ #st-diario>*,#st-agua>*,#st-bebidas>*,#st-compras>*,#st-pele>*,#st-corpo>*,#st-ciclo>*,
+ #st-higiene>*,#st-peso>*,#st-medidas>*,#inicioBox>*{break-inside:avoid;margin:0 0 16px}
+ /* listas compridas e telas de leitura: uma coluna de largura confortável */
+ #st-receitas,#st-exercicios,#st-agenda,#st-plano,#st-evolucao,#st-hoje,#st-voz,#st-humor,#st-guias,
+ #st-pratica,#st-semana,#st-habitos,#st-resumo,#st-exames,#st-notas,#st-aparencia,#st-profissionais,
+ #perfilBox,#cienciaBox,#privBox{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+}
+.gauto{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.voltar,.selo,.cday,.guia-h{min-height:44px}
+button.tag{border-radius:999px;border:1px solid var(--line-2);min-height:44px;padding:6px 14px;font-size:13px}
+/* áreas de toque de 44 px */
+.btn,.btn.sm,.btn.xs,.seg button,.subtab,.exacoes button,details.mais>summary,.chip,.chip.xs,.chip.rm{min-height:44px}
+.btn.xs,.chip,.chip.xs,.chip.rm{min-width:44px;justify-content:center}
+.sets button{width:44px;height:44px}
+.chk{position:relative}
+.chk::after{content:"";position:absolute;inset:-9px}
+.wstrip button{min-height:52px}
+.lbl,.eyebrow,.tile .k{letter-spacing:.08em}
+
+/* =====================================================================
+   DESENHO: cartões arredondados nas cores de sempre
+   Cartões sem borda e bem arredondados, botões em pílula, destaque em
+   escuro, rotina em linha do tempo e conquistas em medalhas.
+   ===================================================================== */
+.num{letter-spacing:-.01em}
+.card{border:0;border-radius:var(--r);box-shadow:var(--sh-1)}
+.card.lift{box-shadow:var(--sh-2)}
+/* o primeiro destaque de cada tela é preto, e tudo dentro dele se ajusta */
+.card.escuro,.card.hero:not(.card.hero ~ .card.hero){
+  --ink:#eef6fd;--ink-2:#c5d6e8;--ink-3:#9db1c8;--surface:#223a57;--surface-2:#1d324c;--surface-3:#2c476a;
+  --line:#2c476a;--line-2:#456a96;--area:var(--lime);--on-fill:#0a121c;--area-soft:#223a57;--lime-soft:#223a57;
+  --blue:#6ccdf5;--blue-soft:#12334a;--pink:#f3a3b6;--pink-soft:#3f1f2d;--lilac:#6ccdf5;--lilac-soft:#12334a;
+  --primary:#6ccdf5;--water:#6ccdf5;--water-soft:#12334a;--ok:#6ccdf5;--ok-soft:#12334a;
+  --warn:#f3a3b6;--warn-soft:#3f1f2d;--bad:#ff8fab;--bad-soft:#45182a;
+  background:var(--preto);color:var(--ink)}
+.card.hero ~ .card.hero{background:var(--surface)}
+.card.hero .ring .val{stroke:var(--lime)}
+.card.hero .ring .trk{stroke:var(--surface-3)}
+.card.escuro .ch .ttl .ic{color:var(--lime)}
+/* selo do canto em pílula */
+.ch>.tag{border-radius:999px;padding:5px 12px;font-weight:700}
+/* botões em pílula */
+.btn,.btn.sm,.btn.xs{border-radius:999px}
+.btn.gh{background:var(--surface);border:1px solid var(--line-2);color:var(--ink)}
+.btn.gh:hover{background:var(--surface-2)}
+.chip{border-radius:999px;border-color:transparent;background:var(--surface-2)}
+.chip.on,.chip.on:hover{background:var(--area);color:var(--on-fill);box-shadow:none}
+.subtab{background:transparent;border-color:transparent;padding:10px 16px}
+.subtab.on,.subtab.on:hover{background:var(--area);color:var(--on-fill);box-shadow:none;border-color:transparent}
+.seg{border:0;border-radius:999px;padding:4px;background:var(--surface-2)}
+.seg button{border-radius:999px;white-space:nowrap;padding-left:4px;padding-right:4px}
+.seg button.on{background:var(--area);color:var(--on-fill)}
+input[type=text],input[type=password],input[type=number],input[type=date],input[type=time],select,textarea{border-radius:14px}
+/* números em blocos verdes */
+.tile,.card.hero .tile{background:var(--lime);color:#0a121c;border-radius:var(--r-s);--bad:#8c1235;--warn:#8c1235}
+.tile .k,.tile .u{color:#12233a}
+.tile .v{font-weight:800;font-size:25px;letter-spacing:-.03em}
+.tile .v:not([style]){color:#0a121c}
+/* listas, atalhos e blocos que abrem */
+.hubc,.dobra{border:0;border-radius:var(--r)}
+.hubc .hi{border-radius:50%}
+.dobra>.dh .ic:first-child{background:var(--area-soft);border-radius:50%;width:36px;height:36px;padding:9px}
+details.aviso{border-radius:18px}
+.ex{border:0;border-radius:18px;box-shadow:var(--sh-1)}
+.idx,.sets button,.chk{border-radius:50%}
+.cday{border-radius:50%}
+.cday.today{background:var(--area);color:var(--on-fill);border-color:transparent}
+.cday.today .dot{background:var(--lime)!important}
+.cday.sel{background:var(--lime);color:#0a121c}
+.cday.ok{box-shadow:inset 0 0 0 2px var(--lime-d)}
+.sheet{border-radius:28px 28px 0 0}
+/* barra de navegação preta */
+nav.tabbar{background:var(--preto);border:1px solid #2c476a;border-radius:999px;padding:6px;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.tabbar button{color:#b3c6da;border-radius:22px;letter-spacing:-.02em;padding-left:0;padding-right:0}
+nav.tabbar button:hover{color:#fff}
+nav.tabbar button.on,nav.tabbar button.on:hover{background:var(--lime);color:#0a121c}
+@media (min-width:1000px){
+ nav.tabbar:not([hidden]){background:var(--preto);border:0;border-radius:0 28px 28px 0}
+ nav.tabbar button{border-radius:999px}
+}
+/* topo: avatar e nome, ou botão de voltar e título */
+.hdr{background:var(--hdr);color:var(--hdr-fg);border-radius:0 0 22px 22px;padding-block:14px 12px}
+.hdr.mini,.hdr.sodia{border-radius:0 0 16px 16px;padding-block:10px 10px}
+.hdr .eyebrow{display:none}
+.hdr h1{font-size:22px}
+.hdr .sub{font-size:13px}
+.hdr.mini h1{font-size:18px}
+.htop{display:flex;align-items:center;gap:12px;min-width:0}
+.htxt{display:block;min-width:0}
+.hava{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font:800 18px/1 var(--f-d);color:#0a121c;box-shadow:0 0 0 3px var(--surface);
+  background:linear-gradient(180deg,var(--flag-blue) 0 20%,var(--flag-pink) 20% 40%,
+   #fff 40% 60%,var(--flag-pink) 60% 80%,var(--flag-blue) 80% 100%)}
+.hava.neutro{background:var(--lime)}
+.hdr.mini .hava{width:36px;height:36px;font-size:15px}
+.hvolta{display:none;width:44px;height:44px;border-radius:50%;place-items:center;flex:none;
+  background:var(--area);color:var(--on-fill)}
+.hdr.sodia .hava{display:none}
+.hdr.sodia .hvolta{display:grid}
+.hdr.sodia .htxt{flex:1;text-align:center;padding-right:56px}
+.wstrip{--ink:#12233a;display:block;background:var(--preto);color:#fff;border-radius:var(--r);padding:14px 12px;margin-top:14px}
+.wt{font-weight:800;font-size:16px;margin:0 4px 11px}
+.wg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wstrip .wg button{background:#fff;color:#0a121c;opacity:1;border-radius:999px;padding:4px 0 7px;gap:3px;box-shadow:none}
+.wstrip .wg button.now{box-shadow:0 0 0 3px var(--lime)}
+.wstrip .n{width:28px;height:28px;border-radius:50%;background:#e3f3fd;display:grid;place-items:center;font-size:13px}
+.wstrip .ok .n{background:var(--lime)}
+.wstrip .d{font-size:11px;opacity:.75}
+.wstrip .b{width:5px;height:5px;border-radius:50%}
+/* os dois destaques do Início */
+.dq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dq>button{position:relative;overflow:hidden;border-radius:var(--r);min-height:134px;padding:16px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.dq .lima{background:var(--lime);color:#0a121c}
+.dq .escuro{background:var(--preto);color:#fff}
+.dq b{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.dq span{font-size:13px;font-weight:700;max-width:62%}
+.dq .arte{position:absolute;right:2px;bottom:2px;width:76px;height:76px}
+/* rotina em linha do tempo */
+.card.tl-wrap{background:transparent;box-shadow:none;padding:6px 0 0}
+.tlist{display:flex;flex-direction:column}
+.tl{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;width:100%;padding-bottom:10px;text-align:left}
+.tl-dot{position:relative}
+.tl-dot::before{content:"";position:absolute;left:5px;top:0;bottom:-10px;width:2px;background:var(--line-2)}
+.tl-dot::after{content:"";position:absolute;left:1px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--lime)}
+.tl:last-child .tl-dot::before{bottom:auto;height:19px}
+.tl-card{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:12px;background:var(--preto);color:#fff;
+  border-radius:18px;padding:12px 12px 12px 14px}
+.tl-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--lime)}
+.tl-n{display:block;font-size:15px;font-weight:700;margin-top:3px;line-height:1.35}
+.tl-s{display:block;font-size:13px;color:#c5d6e8;margin-top:2px;line-height:1.45}
+.tl-tab{display:grid;place-items:center;border-radius:12px;background:#2c476a;color:#8fa4bb}
+.tl.ok .tl-tab{background:var(--lime);color:#0a121c}
+.tl.ok .tl-n{color:#b3c6da}
+.tl.agora .tl-card{box-shadow:0 0 0 2px var(--lime)}
+.li.hab{border:5px solid var(--lime);border-radius:18px;background:var(--surface);padding:8px 10px;margin-bottom:8px;min-height:58px}
+.li.hab:first-child{padding-top:8px}
+.li.hab.on{background:var(--lime-soft)}
+/* conquistas em medalhas */
+.medalhas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}
+.medalha{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.medalha .hex{width:62px;height:68px;display:grid;place-items:center;background:var(--surface-3);color:var(--ink-3);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:3px}
+.medalha .hex .ic{font-size:26px}
+.medalha.ok .hex{background:var(--lime);color:#0a121c}
+.medalha b{font-size:13px;line-height:1.3}
+.medalha small{font-size:11px;color:var(--ink-2);line-height:1.35}
+.medalha .pg{font-weight:700}
+.arte-abre{display:block;width:100%;max-width:260px;margin:0 auto 14px}
+#primeira .passos span.on{background:var(--ink)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -893,9 +1110,15 @@ button.cday:active{transform:scale(.94)}
    <button class="grow" data-a="go" data-tab="inicio" aria-label="Voltar para o início"
     style="background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;
     font:inherit;min-width:0;cursor:pointer">
-    <div class="eyebrow" id="hdrEyebrow">Norte</div>
-    <h1 id="hdrTitle">Sua jornada</h1>
-    <div class="sub" id="hdrSub">Carregando…</div>
+    <span class="htop">
+     <span class="hava" id="hdrAva" aria-hidden="true"></span>
+     <span class="hvolta" aria-hidden="true"><svg class="ic"><use href="#i-left"/></svg></span>
+     <span class="htxt">
+      <div class="eyebrow" id="hdrEyebrow">Norte</div>
+      <h1 id="hdrTitle">Sua jornada</h1>
+      <div class="sub" id="hdrSub">Carregando…</div>
+     </span>
+    </span>
    </button>
    <div class="stack" style="gap:5px;align-items:flex-end">
     <span class="hpill" id="hdrDay">Dia <b>—</b></span>
@@ -917,8 +1140,8 @@ button.cday:active{transform:scale(.94)}
     <button class="subtab on" data-st="hoje">Hoje</button>
     <button class="subtab" data-st="agenda">Calendário</button>
     <button class="subtab" data-st="evolucao">Evolução</button>
-    <button class="subtab" data-st="plano">Plano e movimentos</button>
-    <button class="subtab" data-st="exercicios">Todos os exercícios</button>
+    <button class="subtab" data-st="plano">Plano</button>
+    <button class="subtab" data-st="exercicios">Exercícios</button>
    </div>
    <div id="st-hoje" class="stack" style="gap:14px"></div>
    <div id="st-agenda" class="stack" style="gap:14px" hidden></div>
@@ -966,7 +1189,7 @@ button.cday:active{transform:scale(.94)}
   <div class="stack" style="gap:14px">
    <div class="subtabs" id="progTabs">
     <button class="subtab on" data-st="peso">Peso</button>
-    <button class="subtab" data-st="medidas">Medidas e fotos</button>
+    <button class="subtab" data-st="medidas">Medidas</button>
     <button class="subtab" data-st="semana">Minha semana</button>
     <button class="subtab" data-st="habitos">Hábitos</button>
     <button class="subtab" data-st="resumo">Resumo</button>
@@ -1554,7 +1777,7 @@ const FOODS=[
 ['Aveia em flocos',389,13,66,7,'Carboidrato',40],
 ['Pão francês',300,8,58,3,'Carboidrato',50],
 ['Pão integral (fatia)',253,9,43,3.5,'Carboidrato',50],
-['Tapioca (goma hidratada)',350,0,86,0,'Carboidrato',50],
+['Tapioca (goma hidratada)',240,0,60,0,'Carboidrato',50],
 ['Cuscuz de milho cozido',113,2.2,25,0.5,'Carboidrato',120],
 ['Quinoa cozida',120,4.4,21,1.9,'Carboidrato',120],
 ['Granola',430,10,64,14,'Carboidrato',40],
@@ -1622,7 +1845,7 @@ const RECIPES=[
   'Repita com o restante.'],
  dica:'Quanto mais madura a banana, mais doce fica — não precisa de açúcar.'},
 
-{id:'r3',nome:'Tapioca com frango desfiado',ref:['cafe','lanche1','jantar'],t:12,kcal:305,p:25,c:43,g:3,rende:'1 tapioca',
+{id:'r3',nome:'Tapioca com frango desfiado',ref:['cafe','lanche1','jantar'],t:12,kcal:250,p:25,c:30,g:3,rende:'1 tapioca',
  ing:[i('Goma de tapioca',50,'tapioca'),i('Peito de frango desfiado',80,'frango'),i('Tomate',30,'tomate'),i('Cebola',15,'cebola'),i('Sal',1,'sal')],
  modo:['Refogue a cebola picada em uma gota de azeite, junte o frango já cozido e desfiado e o tomate em cubos. Tempere e reserve.',
   'Peneire a goma de tapioca sobre a frigideira quente, formando um disco uniforme.',
@@ -1656,7 +1879,7 @@ const RECIPES=[
   'Polvilhe canela e beba na hora.'],
  dica:'Congele a banana em rodelas: a vitamina fica com textura de milk-shake e não precisa de gelo.'},
 
-{id:'r7',nome:'Crepioca de queijo',ref:['cafe','lanche1','jantar'],t:8,kcal:290,p:21,c:24,g:12,rende:'1 crepioca',
+{id:'r7',nome:'Crepioca de queijo',ref:['cafe','lanche1','jantar'],t:8,kcal:257,p:21,c:16,g:12,rende:'1 crepioca',
  ing:[i('Ovo inteiro',100,'ovo'),i('Goma de tapioca',30,'tapioca'),i('Queijo minas',40,'queijo'),i('Orégano e sal',1,'sal')],
  modo:['Bata os 2 ovos com a goma de tapioca e o sal até virar uma massa lisa.',
   'Despeje numa frigideira antiaderente quente e espalhe como uma panqueca.',
@@ -1927,7 +2150,7 @@ RECIPES.push(
   'Dobre ao meio e sirva.'],
  dica:'Clara sozinha fica seca. Um ovo inteiro no meio das claras resolve o sabor e a textura sem pesar na gordura.'},
 
-{id:'r70',nome:'Tapioca com banana e canela',ref:['cafe','lanche1'],t:8,kcal:305,p:3,c:63,g:5,rende:'1 tapioca',
+{id:'r70',nome:'Tapioca com banana e canela',ref:['cafe','lanche1'],t:8,kcal:250,p:3,c:50,g:5,rende:'1 tapioca',
  ing:[i('Goma de tapioca',50,'tapioca'),i('Banana',80,'banana'),i('Canela em pó',1,'tempero'),i('Pasta de amendoim',10,'pasta de amendoim')],
  modo:[
   'Peneire a goma sobre a frigideira quente formando um disco.',
@@ -2482,7 +2705,7 @@ RECIPES.push(
   'Asse a 200 graus por 15 minutos.'],
  dica:'Purê de couve-flor tem um quinto do carboidrato do purê de batata e gratina do mesmo jeito.'},
 
-{id:'r132',nome:'Tapioca recheada de ovo, queijo e tomate',ref:['jantar','lanche1'],t:10,kcal:434,p:15,c:47,g:20,rende:'1 tapioca',
+{id:'r132',nome:'Tapioca recheada de ovo, queijo e tomate',ref:['jantar','lanche1'],t:10,kcal:379,p:15,c:34,g:20,rende:'1 tapioca',
  ing:[i('Goma de tapioca',50,'tapioca'),i('Ovo inteiro',50,'ovo'),i('Queijo minas frescal',50,'queijo minas'),i('Tomate',60,'tomate'),i('Azeite de oliva',5,'azeite'),i('Sal e orégano',2,'tempero')],
  modo:[
   'Peneire a goma na frigideira quente e espalhe em disco.',
@@ -3096,7 +3319,7 @@ RECIPES.push(
   'Tampe e deixe 4 minutos para a clara firmar e a gema ficar mole.'],
  dica:'Não mexa depois que o ovo entrou. É o molho que cozinha a clara, e mexer vira ovo mexido com tomate.'},
 
-{id:'r167',nome:'Crepioca de frango com requeijão',ref:['cafe','lanche1','jantar'],t:12,kcal:327,p:30,c:27,g:10,rende:'1 crepioca',
+{id:'r167',nome:'Crepioca de frango com requeijão',ref:['cafe','lanche1','jantar'],t:12,kcal:294,p:30,c:19,g:10,rende:'1 crepioca',
  ing:[i('Ovo inteiro',50,'ovo'),i('Goma de tapioca',30,'tapioca'),i('Peito de frango desfiado',70,'frango'),i('Requeijão light',20,'requeijao'),i('Sal e cebolinha',2,'tempero')],
  modo:['Bata o ovo com a goma e o sal até ficar liso, sem grumos.',
   'Despeje numa frigideira antiaderente quente e espalhe girando a frigideira.',
@@ -3105,7 +3328,7 @@ RECIPES.push(
   'Dobre, deixe 1 minuto para aquecer o recheio e sirva.'],
  dica:'A crepioca só solta sozinha quando está pronta. Se grudou, é porque você tentou virar cedo demais.'},
 
-{id:'r168',nome:'Mingau de tapioca com leite e canela',ref:['cafe','ceia'],t:15,kcal:258,p:9,c:55,g:0,rende:'1 porção',
+{id:'r168',nome:'Mingau de tapioca com leite e canela',ref:['cafe','ceia'],t:15,kcal:214,p:9,c:45,g:0,rende:'1 porção',
  ing:[i('Goma de tapioca',40,'tapioca'),i('Leite desnatado',250,'leite desnatado'),i('Mel',10,'mel'),i('Canela em pó',1,'tempero')],
  modo:['Dissolva a goma no leite ainda frio, mexendo bem. Isso evita bola na hora do calor.',
   'Leve ao fogo baixo mexendo sem parar com uma colher de pau.',
@@ -3196,7 +3419,7 @@ RECIPES.push(
   'Finalize com o parmesão e a cebolinha.'],
  dica:'Aveia não precisa ser doce. Salgada ela vira um risoto rápido e sai bem mais barata que arroz arbóreo.'},
 
-{id:'r179',nome:'Tapioca com queijo e orégano',ref:['cafe','lanche1'],t:8,kcal:295,p:9,c:44,g:9,rende:'1 tapioca',
+{id:'r179',nome:'Tapioca com queijo e orégano',ref:['cafe','lanche1'],t:8,kcal:240,p:9,c:31,g:9,rende:'1 tapioca',
  ing:[i('Goma de tapioca',50,'tapioca'),i('Queijo mussarela',40,'queijo'),i('Orégano',1,'tempero')],
  modo:['Peneire a goma sobre a frigideira quente formando um disco parelho. Não aperte.',
   'Quando a goma se unir, em cerca de 1 minuto, espalhe o queijo em metade do disco.',
@@ -3266,7 +3489,7 @@ RECIPES.push(
   'Misture o mel fora do fogo.'],
  dica:'A casca da maçã tem a maior parte da fibra. Lave bem e deixe.'},
 
-{id:'r188',nome:'Crepioca doce de banana',ref:['cafe','lanche1'],t:10,kcal:318,p:10,c:47,g:11,rende:'1 crepioca',
+{id:'r188',nome:'Crepioca doce de banana',ref:['cafe','lanche1'],t:10,kcal:285,p:10,c:39,g:11,rende:'1 crepioca',
  ing:[i('Ovo inteiro',50,'ovo'),i('Goma de tapioca',30,'tapioca'),i('Banana',80,'banana'),i('Canela em pó',1,'tempero'),i('Pasta de amendoim',12,'pasta de amendoim')],
  modo:['Bata o ovo com a goma até ficar liso.',
   'Despeje na frigideira antiaderente quente e espalhe.',
@@ -3382,7 +3605,7 @@ RECIPES.push(
   'Beba na hora, enquanto está espumando.'],
  dica:'Se o morango estiver passando do ponto, congele. Em vitamina ninguém percebe e nada se perde.'},
 
-{id:'r203',nome:'Tapioca com ovo e cebolinha',ref:['cafe','jantar'],t:10,kcal:365,p:13,c:44,g:15,rende:'1 tapioca',
+{id:'r203',nome:'Tapioca com ovo e cebolinha',ref:['cafe','jantar'],t:10,kcal:310,p:13,c:31,g:15,rende:'1 tapioca',
  ing:[i('Goma de tapioca',50,'tapioca'),i('Ovo inteiro',100,'ovo'),i('Cebolinha',8,'cebolinha'),i('Azeite de oliva',5,'azeite'),i('Sal',1,'tempero')],
  modo:['Mexa os ovos no azeite em fogo baixo, com sal, até ficarem cremosos. Reserve.',
   'Peneire a goma na frigideira quente formando o disco.',
@@ -3496,7 +3719,7 @@ RECIPES.push(
   'Regue com o mel.'],
  dica:'Iogurte grego natural tem o dobro da proteína do comum. O "grego" de supermercado com calda é outra coisa: leia o rótulo.'},
 
-{id:'r219',nome:'Tapioca pequena com queijo',ref:['lanche1','lanche2'],t:7,kcal:211,p:7,c:27,g:8,rende:'1 tapioca',
+{id:'r219',nome:'Tapioca pequena com queijo',ref:['lanche1','lanche2'],t:7,kcal:178,p:7,c:19,g:8,rende:'1 tapioca',
  ing:[i('Goma de tapioca',30,'tapioca'),i('Queijo minas frescal',40,'queijo minas'),i('Orégano',1,'tempero')],
  modo:['Peneire a goma na frigideira quente formando um disco pequeno.',
   'Quando unir, ponha o queijo e o orégano em metade.',
@@ -6136,7 +6359,7 @@ function prSem(itens){
   ic('heart','color:var(--ok);flex:none')+
   '<div class="lbl" style="color:var(--ok)">Se não der para comprar</div></div>'+
   '<div class="stack" style="gap:9px">'+itens.map(function(x){
-   return '<div><div style="font-size:13.5px;font-weight:650;color:var(--ink)">'+x[0]+'</div>'+
+   return '<div><div style="font-size:14px;font-weight:650;color:var(--ink)">'+x[0]+'</div>'+
     '<div class="xtiny muted" style="line-height:1.6;margin-top:2px">'+x[1]+'</div></div>';
   }).join('')+'</div>';
 }
@@ -6449,9 +6672,9 @@ function progHig(d){
    que não cabe, em vez de empilhar hábito em cima de trabalho.
    ===================================================================== */
 const AG_TIPOS=[
- ['trabalho','Trabalho','#5b8def'],['estudo','Estudo','#9b6bdf'],
- ['sono','Sono','#4a5368'],['desloc','Deslocamento','#d98b3a'],
- ['cuidar','Cuidar de alguém','#d9638b'],['outro','Outro','#6b7280']
+ ['trabalho','Trabalho','#196ea3'],['estudo','Estudo','#d9638b'],
+ ['sono','Sono','#3d5a80'],['desloc','Deslocamento','#5BCEFA'],
+ ['cuidar','Cuidar de alguém','#F5A9B8'],['outro','Outro','#6b7280']
 ];
 /* O app já tinha um DIAS_SEM, em outro formato (pares id/nome), lá na
    parte do calendário. Estes aqui são só para a rotina, e levam nome
@@ -6547,7 +6770,7 @@ function progHabitos(d){
  return{f:hs.filter(function(h){return habFeito(h,d)}).length,t:hs.length};
 }
 const DEF={
- perfil:{nome:'',sexo:'naosei',idade:28,altura:172,peso:70,meta:74,ativ:1.375,obj:'ganhar',
+ perfil:{nome:'',sexo:'naosei',idade:28,altura:172,peso:70,meta:0,ativ:1.375,obj:'ganhar',
    inicio:'',local:'casa',thIni:'',onboard:false,manual:null,mig:0,trilha:'masc',higOff:[],
    vozAlvo:'masc',pele:'oleosa',horaTreino:'18:00',acordar:'07:00',dormir:'23:00',
    lembretes:['09:00','11:00','14:00','16:30','19:00','21:00'],ocultar:[],alarmes:[],notifica:false,
@@ -6693,6 +6916,28 @@ function numLido(v){
  const n=Number(v);
  return isFinite(n)?n:null;
 }
+/* As metas escritas à mão: fora disto é erro de digitação. */
+const FAIXA_MANUAL={kcal:[800,8000,'Calorias'],prot:[20,500,'Proteína'],carb:[0,1500,'Carboidrato'],
+ gord:[10,500,'Gordura'],agua:[500,8000,'Água']};
+/* Lê um campo numérico NA HORA DE SALVAR. Vazio devolve null; fora da
+   faixa avisa, deixa o que foi digitado no lugar para corrigir e devolve
+   false. Antes a conferência só existia ao abrir o app: a medida dizia
+   "salva" e sumia na abertura seguinte, sem uma palavra. */
+function lerNum(id,min,max,nome){
+ const el=document.getElementById(id);
+ if(!el)return null;
+ const txt=String(el.value).trim();
+ const torto=el.validity&&el.validity.badInput;
+ if(!txt&&!torto)return null;
+ const v=Number(txt);
+ if(torto||!isFinite(v)||v<min||v>max){
+  el.setAttribute('aria-invalid','true');el.focus();
+  toast(nome+': use um número entre '+min+' e '+max+'. Não salvei.');
+  return false;
+ }
+ el.removeAttribute('aria-invalid');
+ return v;
+}
 function dentro(campo,valor,padrao){
  const L=LIMITES_NUM[campo];
  const v=numLido(valor);
@@ -6713,10 +6958,31 @@ let _jogado={pesos:0,dias:0,itens:0,medidas:0,datas:0};
    em vez de mudar o número dela em silêncio. */
 function sanearPerfil(){
  const p=S.perfil,mudou=[];
- ['idade','altura','meta','ativ'].forEach(function(k){
+ ['idade','altura','ativ'].forEach(function(k){
   const antes=Number(p[k]), depois=dentro(k,p[k],DEF.perfil[k]);
   if(antes!==depois){mudou.push(LIMITES_NUM[k][2]);p[k]=depois}
  });
+ /* Peso alvo é o único que pode não existir: zero quer dizer "não
+    escolhi", e não é um número a corrigir. */
+ const alvo=numLido(p.meta);
+ if(alvo===null||alvo<=0)p.meta=0;
+ else{
+  const v=dentro('meta',alvo,0);
+  if(v!==alvo)mudou.push(LIMITES_NUM.meta[2]);
+  p.meta=v;
+ }
+ /* meta escrita à mão que ficou gravada antes de haver conferência */
+ if(p.manual&&typeof p.manual==='object'){
+  const o={};let tirou=false;
+  Object.keys(FAIXA_MANUAL).forEach(function(k){
+   const v=numLido(p.manual[k]),f=FAIXA_MANUAL[k];
+   o[k]=0;
+   if(v===null||v===0)return;
+   if(v<f[0]||v>f[1])tirou=true;else o[k]=v;
+  });
+  p.manual=Object.keys(o).some(function(k){return o[k]})?o:null;
+  if(tirou)mudou.push('uma meta escrita à mão');
+ }
  const ap=Number(p.peso),dp=dentro('peso',p.peso,DEF.perfil.peso);
  if(ap!==dp){mudou.push('peso');p.peso=dp}
  /* O histórico de peso também: um registro absurdo estraga todo o
@@ -6842,7 +7108,8 @@ function normalizaTudo(){
  _jogado.datas=(_jogado.datas||0)+Math.max(0,ciAntes-S.ciclo.regras.length);
  S.ciclo.sintomas=(S.ciclo.sintomas&&typeof S.ciclo.sintomas==='object'&&!Array.isArray(S.ciclo.sintomas))?S.ciclo.sintomas:{};
  S.vozLog=Array.isArray(S.vozLog)?S.vozLog.filter(function(z){
-  return z&&/^\d{4}-\d{2}-\d{2}$/.test(z.d);
+  const hz=z&&numLido(z.hz);
+  return z&&/^\d{4}-\d{2}-\d{2}$/.test(z.d)&&hz!==null&&hz>=VOZ_MIN_HZ&&hz<=VOZ_MAX_HZ;
  }):[];
  S.trocas=(S.trocas&&typeof S.trocas==='object'&&!Array.isArray(S.trocas))?S.trocas:{};
  S.cargas=(S.cargas&&typeof S.cargas==='object'&&!Array.isArray(S.cargas))?S.cargas:{};
@@ -7050,46 +7317,107 @@ let dadoQuebrado=null,gravacaoTrancada=false;
    "bebi um copo" numa aba parada apagou uma pesagem, uma nota e o dia
    inteiro de ontem — sem erro e sem aviso.
 
-   O carimbo é um número que sobe a cada gravação, guardado ao lado do
-   estado. Cada aba lembra o último que viu. Antes de gravar ela confere:
-   se o carimbo no disco não é o dela, outra aba escreveu desde então, e
-   aí ela NÃO grava por cima. Lê o que está lá e avisa.
+   O carimbo é uma marca trocada toda vez que os DADOS mudam, guardada
+   ao lado do estado. Cada aba lembra a última que viu. Antes de gravar
+   ela confere: se a marca no disco não é a dela, outra aba escreveu
+   desde então, e aí ela NÃO grava por cima. Lê o que está lá e avisa.
+
+   Só dado troca a marca. Trocar de tela ou de tema grava, mas não avisa
+   ninguém — senão duas janelas abertas ficariam se respondendo para
+   sempre, cada desenho de uma provocando um desenho na outra.
 
    Perde-se o último toque da aba velha, que a pessoa refaz em um
    segundo. Não se perde o dia da outra.
    ===================================================================== */
 const SELO=LS+'.selo';
-let meuSelo=0;
-function leSelo(){try{return Number(localStorage.getItem(SELO))||0}catch(e){return 0}}
+let meuSelo=null,sinc='',tinhaDisco=false;
+function leSelo(){try{return localStorage.getItem(SELO)}catch(e){return null}}
+function semDisco(){try{return localStorage.getItem(LS)===null}catch(e){return false}}
+/* os dados, sem o que é só de tela desta aba */
+function assinatura(){return JSON.stringify(Object.assign({},S,{ui:null}))}
+/* No meio de uma folha ou de um campo, redesenhar apagaria o que está
+   sendo digitado. */
+function abaOcupada(){
+ if(document.querySelector('#sheetBox'))return true;
+ const a=document.activeElement;
+ return !document.hidden&&!!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+}
+/* Troca o estado desta aba pelo que está guardado, sem mudar a tela em
+   que a pessoa está. Se a outra aba criou senha ou disfarce, esta tranca
+   junto: antes ela recebia a senha, parava de desenhar o app e não
+   mostrava a tela de senha — ficava em branco. */
+function adotaDoDisco(){
+ const ui=S.ui,fechada=precisaDestravar(),disf=S.perfil.disfarce||'';
+ lsLoad();
+ if(gravacaoTrancada){telaDadoQuebrado();return}
+ normalizaTudo();
+ S.ui=ui;
+ sinc=assinatura();
+ if(fechada!==precisaDestravar()||disf!==(S.perfil.disfarce||'')){
+  closeSheet();aplicaIdentidade();telaSenha();
+ }
+ const p=$('#primeira');
+ if(p&&!p.hidden&&!precisaPrimeira()&&!precisaDestravar())fechaPrimeira();
+ try{render()}catch(e){}
+}
+/* Senha nova em outra aba não espera folha nem campo: o que está na tela
+   é justamente o que ela acabou de mandar proteger. */
+function discoPedeTrava(){
+ if(temSenha())return false;
+ try{const o=JSON.parse(localStorage.getItem(LS));return !!(o&&o.perfil&&o.perfil.senha)}catch(e){return false}
+}
+function alcancaOutraAba(){
+ if(gravacaoTrancada)return;
+ /* Toque ainda não gravado passa primeiro pela conferência do carimbo,
+    que avisa em vez de o perder em silêncio. */
+ if(lsPendente){lsFlush();return}
+ /* A marca só é anotada quando o estado é de fato adotado. Anotar antes,
+    com uma folha aberta, fazia a gravação seguinte passar pela
+    conferência e escrever a cópia velha por cima da nova. */
+ if(leSelo()===meuSelo||semDisco()||(abaOcupada()&&!discoPedeTrava()))return;
+ adotaDoDisco();
+}
+/* "Apagar tudo" em uma aba tem de valer para as outras. A que ficava
+   aberta ainda tinha tudo na memória e gravava de volta no toque
+   seguinte. Aqui ela esquece, para de gravar e esvazia a tela — em
+   branco se havia senha ou disfarce, para não dizer que app é este. */
+function apagadoEmOutraAba(){
+ const coberto=disfarceLigado()||temSenha();
+ gravacaoTrancada=true;lsPendente=false;clearTimeout(lsTimer);
+ closeSheet();
+ S=JSON.parse(JSON.stringify(DEF));
+ document.body.innerHTML=coberto?'':'<div style="padding:40px 22px;text-align:center;font-family:inherit">'+
+  '<h1 style="font-size:19px;margin-bottom:10px">Apagado</h1>'+
+  '<p style="font-size:14px;line-height:1.6;color:#666">Os dados foram apagados em outra aba. '+
+  'Recarregue a página se quiser começar do zero.</p></div>';
+}
 function lsGravaAgora(){
  lsPendente=false;
  /* não escrever é o conserto: o que está lá pode ser a única cópia */
  if(gravacaoTrancada)return;
- const noDisco=leSelo();
- if(noDisco>meuSelo){
-  /* outra aba gravou depois desta: adota o que está guardado */
-  meuSelo=noDisco;
-  lsLoad();
-  normalizaTudo();
-  /* Durante o fechamento da aba (pagehide) não há tela para desenhar nem
-     para ler aviso, e desenhar ali atrasa o fechamento. */
-  if(!document.hidden){
-   try{render()}catch(e){}
-   /* Com o disfarce ou a trava na frente, o aviso não sai: ele fala de
-      "o app" e de abas, numa tela que está fingindo ser um bloco de
-      notas, e sobraria no texto da página que a camada existe para
-      deixar limpo. A pessoa também não teria o que fazer com ele ali —
-      o conflito já foi resolvido sem perder nada do outro lado. */
-   if(!emDisfarce()&&!precisaDestravar()){
-    try{toast('Outra aba do app gravou depois desta. Recarreguei o que está guardado para não apagar o que você fez lá — refaça o último toque daqui.')}catch(e){}
-   }
+ const disco=leSelo();
+ if(tinhaDisco&&(disco!==meuSelo||disco===null)&&semDisco()){apagadoEmOutraAba();return}
+ const dados=assinatura(),mudou=dados!==sinc;
+ if(disco!==meuSelo){
+  /* outra aba gravou depois desta */
+  if(!mudou&&abaOcupada()&&!discoPedeTrava())return;
+  adotaDoDisco();
+  /* Só há o que avisar se esta aba tinha mesmo algo a perder. E com o
+     disfarce ou a trava na frente o aviso não sai: ele fala do app numa
+     tela que está fingindo ser outra coisa. */
+  if(mudou&&!emDisfarce()&&!precisaDestravar()){
+   try{toast('Outra aba do app gravou depois desta. Recarreguei o que está guardado para não apagar o que você fez lá — refaça o último toque daqui.')}catch(e){}
   }
   return;
  }
  try{
   localStorage.setItem(LS,JSON.stringify(S));
-  meuSelo=noDisco+1;
-  try{localStorage.setItem(SELO,String(meuSelo))}catch(e2){}
+  tinhaDisco=true;
+  if(mudou){
+   const marca=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+   try{localStorage.setItem(SELO,marca);meuSelo=marca}catch(e2){}
+   sinc=dados;
+  }
   if(gravacaoFalhou){gravacaoFalhou=false}
  }catch(e){
   if(!gravacaoFalhou){
@@ -7111,38 +7439,33 @@ function lsSave(){
  lsTimer=setTimeout(function(){lsOcioso(function(){if(lsPendente)lsGravaAgora()})},60);
 }
 function lsFlush(){if(lsPendente){clearTimeout(lsTimer);lsGravaAgora()}}
-window.addEventListener('visibilitychange',function(){if(document.hidden)lsFlush()});
+window.addEventListener('visibilitychange',function(){
+ if(document.hidden)lsFlush();else alcancaOutraAba();
+});
 window.addEventListener('pagehide',lsFlush);
 window.addEventListener('beforeunload',lsFlush);
-/* A aba que está parada adota na hora o que a outra gravou, em vez de
-   esperar o próximo toque para descobrir que estava velha. Com isto, o
-   caso do carimbo acima vira raro: só acontece quando as duas abas
-   escrevem no mesmo instante. */
+/* A aba que está parada adota na hora o que a outra gravou. */
 window.addEventListener('storage',function(ev){
- if(!ev||ev.key!==SELO)return;
- const novo=leSelo();
- if(novo<=meuSelo)return;
- /* Esta aba tem toque ainda não gravado: grava ANTES de adotar. Assim o
-    toque dela passa pela conferência do carimbo, que avisa em vez de o
-    perder em silêncio — adotar direto trocaria o S inteiro e levaria a
-    marcação dela junto, sem uma palavra. */
- if(lsPendente){lsFlush();return}
- meuSelo=novo;
- /* Se há uma folha aberta, a pessoa está no meio de escrever alguma
-    coisa; redesenhar agora apagaria o que ela digitou. Fica para quando
-    ela fechar — o carimbo já está anotado, então a gravação dela vai
-    passar pelo caminho de cima. */
- if(document.querySelector('#sheetBox'))return;
- lsLoad();
- normalizaTudo();
- try{render()}catch(e){}
+ if(!ev||gravacaoTrancada)return;
+ if((ev.key===LS&&ev.newValue===null)||(ev.key===null&&semDisco())){
+  if(tinhaDisco)apagadoEmOutraAba();
+  return;
+ }
+ if(ev.key===SELO&&ev.newValue!==null)alcancaOutraAba();
 });
 function lsLoad(){
  /* Adota o carimbo que esta no disco: sem isto a primeira gravacao
     desta aba acharia que outra escreveu e se recusaria a gravar. */
  meuSelo=leSelo();
  let r=null;
- try{r=localStorage.getItem(LS)||localStorage.getItem('rotaforte.v2')}catch(e){return}
+ /* 'tinhaDisco' só vale para a chave atual. Quem vem da versão antiga só
+    tem 'rotaforte.v2': contar isso como "havia dado" fazia o app achar,
+    no primeiro salvamento, que outra aba tinha apagado tudo. */
+ try{
+  const atual=localStorage.getItem(LS);
+  if(atual)tinhaDisco=true;
+  r=atual||localStorage.getItem('rotaforte.v2');
+ }catch(e){return}
  if(!r)return;
  let o=null;
  try{o=JSON.parse(r)}catch(e){o=null}
@@ -7154,6 +7477,7 @@ function lsLoad(){
  }
  S={...DEF,...o,perfil:{...DEF.perfil,...(o.perfil||{})},
   ui:{...DEF.ui,...(o.ui||{}),sub:{...DEF.ui.sub,...((o.ui||{}).sub||{})}}};
+ sinc=assinatura();
 }
 /* A tela que conta. Cobre o app inteiro e não fecha sozinha: por baixo
    dela está um app vazio que parece novo, e deixar a pessoa usar isso
@@ -7198,9 +7522,13 @@ function save(){lsSave()}
 /* Ajusta os padrões para masculinização uma única vez. */
 function migrar(){
  const p=S.perfil;
- if(p.mig>=2)return false;
- p.mig=2;
- if(!p.onboard){p.vozAlvo='masc';p.obj='ganhar';p.pele='oleosa'}
+ if(p.mig>=3)return false;
+ if(!(p.mig>=2)&&!p.onboard){p.vozAlvo='masc';p.obj='ganhar';p.pele='oleosa'}
+ /* 74 kg era o valor de fábrica da meta, e a primeira abertura nunca
+    perguntava. Quem tem 74 guardado quase sempre nunca escolheu; quem
+    escolheu de verdade escreve de novo, e daqui em diante fica. */
+ if(Number(p.meta)===74)p.meta=0;
+ p.mig=3;
  return true;
 }
 
@@ -7214,7 +7542,11 @@ function fotoStore(modo){
   if(!window.indexedDB)return rej(new Error('sem indexedDB'));
   const req=indexedDB.open(FOTO_DB,1);
   req.onupgradeneeded=()=>{const b=req.result;if(!b.objectStoreNames.contains('f'))b.createObjectStore('f')};
-  req.onsuccess=()=>{try{res(req.result.transaction('f',modo).objectStore('f'))}catch(e){rej(e)}};
+  req.onsuccess=()=>{const db=req.result;
+   /* sem isto a conexão aberta segurava o "apagar tudo": as fotos só
+      sumiam quando a página fosse fechada */
+   db.onversionchange=()=>db.close();
+   try{res(db.transaction('f',modo).objectStore('f'))}catch(e){rej(e)}};
   req.onerror=()=>rej(req.error);
  });
 }
@@ -7386,8 +7718,17 @@ function importarTexto(txt){
  let o;
  try{o=JSON.parse(txt||'')}catch(e){return toast('Não consegui ler esse texto')}
  if(!o||typeof o!=='object'||Array.isArray(o))return toast('Arquivo inválido')
+ const senhaAntes=S.perfil.senha||'';
  const r=aplicaBackup(o);
+ migrar();
  const corrigidos=normalizaTudo();
+ /* Quem está importando já está dentro do app. O backup pode trazer a
+    senha do aparelho antigo: sem isto o app se achava trancado, parava
+    de desenhar e não mostrava a tela de senha — ficava em branco, e
+    parecia que os dados tinham sumido. */
+ destravado=true;
+ aplicaIdentidade();
+ const senhaNova=temSenha()&&S.perfil.senha!==senhaAntes;
  save('base');closeSheet();render();
  setTimeout(function(){if(typeof hidratarFotos==='function')hidratarFotos()},400);
  /* Corrigir e perder são coisas diferentes, e cada uma tem a sua frase.
@@ -7407,7 +7748,12 @@ function importarTexto(txt){
   (r.fotos?' e '+r.fotos+(r.fotos===1?' foto':' fotos'):'')+'.'];
  if(corrigidos.length)frases.push('Ajustei '+corrigidos.join(', ')+' para valores possíveis.');
  if(perdas.length)frases.push('Não consegui ler '+perdas.join(', ')+' — esse pedaço ficou de fora.');
+ if(senhaNova)frases.push(disfarceLigado()
+  ?'O backup trouxe a senha e o disfarce: na próxima vez o app abre como '+nomeDoApp()+', e é lá que a senha é digitada.'
+  :'O backup trouxe a senha do outro aparelho: ela vai ser pedida na próxima abertura.');
  toast(frases.join(' '));
+ /* um aviso que muda como se entra no app precisa de tempo para ser lido */
+ if(senhaNova){clearTimeout(toast._t);toast._t=setTimeout(function(){$('#toastRoot').innerHTML=''},9000)}
 }
 
 /* =====================================================================
@@ -7714,8 +8060,10 @@ function imcDe(peso){const a=(S.perfil.altura||170)/100;return peso/(a*a)}
 /* Peso mínimo que o app aceita como meta: IMC 18.5, o limite de baixo peso.
    Abaixo disso ele não planeja — não é papel de um app ajudar alguém a chegar lá. */
 function pesoMinimoSeguro(){const a=(S.perfil.altura||170)/100;return Math.round(18.5*a*a*10)/10}
+function temPesoAlvo(){return Number(S.perfil.meta)>0}
 function metaSegura(){
- const m=Number(S.perfil.meta)||pesoAtual();
+ if(!temPesoAlvo())return{v:pesoAtual(),limitada:false,pedida:0};
+ const m=Number(S.perfil.meta);
  const min=pesoMinimoSeguro();
  return m<min?{v:min,limitada:true,pedida:m}:{v:m,limitada:false,pedida:m};
 }
@@ -8065,7 +8413,7 @@ function addItem(d,k,item,silencio){
  const x=dia(d);x.ref[k]=x.ref[k]||[];x.ref[k].push(item);
  S.recentes=[item,...S.recentes.filter(r=>r.n!==item.n)].slice(0,14);
  save('dia',d);save('base');
- if(!silencio){render();toast('Registrado em '+MEALS.find(m=>m.k===k).n)}
+ if(!silencio){render();toast('Registrado em '+MEALS.find(m=>m.k===k).n+(d!==hoje()?' · '+fmtData(d):''))}
 }
 /* A pontuacao agora aceita qualquer lista de ingredientes, nao so a
    despensa: a lista do mes usa a mesma conta com outra lista. */
@@ -8460,8 +8808,13 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
    um leitor de tela anuncia milhares de gráficos sem nome. */
 function ic(n,st){return '<svg class="ic" aria-hidden="true" focusable="false"'+
  (st?' style="'+st+'"':'')+'><use href="#i-'+n+'"/></svg>'}
-function toast(t){const r=$('#toastRoot');r.innerHTML='<div class="toast">'+esc(t)+'</div>';
- clearTimeout(toast._t);toast._t=setTimeout(()=>r.innerHTML='',2300)}
+/* Com 'desfaz', o aviso ganha um botão e dura mais. Apagar continua
+   sendo um toque, sem pergunta; o que faltava era a volta. */
+let desfazerFn=null;
+function toast(t,desfaz){const r=$('#toastRoot');desfazerFn=desfaz||null;
+ r.innerHTML='<div class="toast">'+esc(t)+
+  (desfaz?' <button type="button" class="toast-btn" data-a="desfazer">Desfazer</button>':'')+'</div>';
+ clearTimeout(toast._t);toast._t=setTimeout(()=>{r.innerHTML='';desfazerFn=null},desfaz?7000:2300)}
 /* De onde o foco veio, para poder voltar. Quem navega por teclado
    abria uma folha e, ao fechar, caía no começo da página sem saber onde
    estava. */
@@ -8556,6 +8909,8 @@ function closeSheet(){
     feito com a folha fechada. */
  if(typeof pararSessaoVoz==='function')pararSessaoVoz();
  $('#modalRoot').innerHTML='';document.body.style.overflow='';
+ /* se outra aba gravou enquanto a folha estava aberta, alcança agora */
+ setTimeout(alcancaOutraAba,0);
  const app=$('#main');
  if(app){app.removeAttribute('inert');app.removeAttribute('aria-hidden')}
  if(focoAntesDaFolha&&document.contains(focoAntesDaFolha)){
@@ -8586,13 +8941,13 @@ function ring(pct,cor,size,txt,sub){
   '<circle class="val" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke="'+cor+'" stroke-dasharray="'+v.toFixed(1)+' '+c.toFixed(1)+'"/></svg>'+
   '<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.08">'+
   '<div><div class="num" style="font-size:'+(size>95?18:size>70?15:13)+'px;font-weight:600">'+txt+'</div>'+
-  (sub?'<div style="font-size:8.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.09em;font-weight:700;margin-top:1px">'+sub+'</div>':'')+
+  (sub?'<div style="font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.09em;font-weight:700;margin-top:1px">'+sub+'</div>':'')+
   '</div></div></div>';
 }
 function barra(v,m,cor){const p=Math.min(100,m?(v/m)*100:0);
  return '<div class="bar"><i style="width:'+p.toFixed(1)+'%;background:'+(cor||'var(--blue)')+'"></i></div>'}
 function tile(k,v,u,cor){return '<div class="tile"><div class="k">'+esc(k)+'</div>'+
- '<div class="v"'+(cor?' style="color:'+cor+'"':'')+'>'+v+'</div>'+(u?'<div class="u">'+esc(u)+'</div>':'')+'</div>'}
+ '<div class="v"'+(/--(bad|warn)/.test(cor||'')?' style="color:'+cor+'"':'')+'>'+v+'</div>'+(u?'<div class="u">'+esc(u)+'</div>':'')+'</div>'}
 function vazio(icone,txt){return '<div class="empty">'+ic(icone)+esc(txt)+'</div>'}
 /* =====================================================================
    BLOCO QUE DOBRA
@@ -8635,15 +8990,15 @@ function dobra(id,titulo,icone,resumo,html){
 function chTtl(icone,titulo,dir){return '<div class="ch"><div class="ttl">'+ic(icone)+'<h2>'+esc(titulo)+'</h2></div>'+(dir||'')+'</div>'}
 function vidLink(t,q,d){return '<a class="vid" href="'+esc(yt(q))+'" target="_blank" rel="noopener">'+
  '<span class="pl">'+ic('play')+'</span><span class="grow" style="min-width:0">'+
- '<span style="display:block;font-weight:600;font-size:13.5px;color:var(--ink)">'+esc(t)+'</span>'+
- (d?'<span style="display:block;font-size:11.5px;color:var(--ink-2);margin-top:1px">'+esc(d)+'</span>':'')+'</span>'+
+ '<span style="display:block;font-weight:600;font-size:14px;color:var(--ink)">'+esc(t)+'</span>'+
+ (d?'<span style="display:block;font-size:13px;color:var(--ink-2);margin-top:1px">'+esc(d)+'</span>':'')+'</span>'+
  ic('right','color:var(--ink-3)')+'</a>'}
 
 /* ---------- gráficos ---------- */
 function lineChart(pts,unid,cor,media){
  if(pts.length<2)return vazio('chart','Registre pelo menos duas medições para o gráfico aparecer.');
  cor=cor||'var(--pink)';
- const W=560,H=172,L=40,R=14,T=14,B=26;
+ const W=360,H=172,L=40,R=14,T=14,B=26;
  const ys=pts.map(p=>p.y),mn=Math.min(...ys),mx=Math.max(...ys),pad=(mx-mn)||Math.max(1,mx*.05);
  const lo=mn-pad*.3,hi=mx+pad*.3;
  const X=i=>L+i*(W-L-R)/(pts.length-1),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
@@ -8653,7 +9008,7 @@ function lineChart(pts,unid,cor,media){
    '<text x="'+(L-7)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end">'+n1(v)+'</text>';}
  const d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.y).toFixed(1)).join(' ');
  const area=d+' L'+X(pts.length-1).toFixed(1)+' '+(H-B)+' L'+L+' '+(H-B)+' Z';
- const step=Math.ceil(pts.length/6);
+ const step=Math.ceil(pts.length/4);
  pts.forEach((p,i)=>{if(i%step===0||i===pts.length-1)
   lbl+='<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+esc(p.x)+'</text>'});
  const dots=pts.map((p,i)=>'<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="'+(i===pts.length-1?4.2:2.4)+'" fill="'+cor+'"/>').join('');
@@ -8667,9 +9022,9 @@ function lineChart(pts,unid,cor,media){
   dots+lbl+'</svg></div>';
 }
 function barChart(pts,meta,cor){
- if(!pts.length)return vazio('chart','Sem dados no período.');
+ if(!pts.length||!pts.some(p=>p.y))return vazio('chart','Nada registrado neste período ainda.');
  cor=cor||'var(--blue)';
- const W=560,H=152,L=40,R=14,T=12,B=24;
+ const W=360,H=152,L=40,R=14,T=12,B=24;
  const mx=Math.max(meta||0,...pts.map(p=>p.y),1)*1.14;
  const bw=(W-L-R)/pts.length,Y=v=>T+(1-v/mx)*(H-T-B);
  let s='';
@@ -8789,10 +9144,13 @@ function ligaCabecalhoMini(){
  ver();
 }
 
-/* As abas que não falam do dia de hoje. Nelas o cabeçalho fica só com o
-   nome e a data: contador, fase e a faixa da semana não respondem nada
-   do que está na tela, e custam 90 px num celular. */
-const SEM_PAINEL_DO_DIA=['perfil','ciencia','privacidade'];
+/* Só o Início e o Treino falam do dia de hoje. Nas outras abas o
+   cabeçalho é uma linha com o nome da tela: saudação, contador, fase e
+   faixa da semana não respondiam nada do que estava embaixo, e levavam
+   quase um quarto da altura do celular. */
+const SEM_PAINEL_DO_DIA=['nutri','cuidados','prog','perfil','ciencia','privacidade'];
+const TITULO_ABA={nutri:'Comida',cuidados:'Cuidados',prog:'Progresso',perfil:'Perfil',
+ ciencia:'Ciência',privacidade:'Privacidade'};
 function renderHeader(){
  const p=S.perfil,se=sessaoDe(),n=se.n;
  const semDia=SEM_PAINEL_DO_DIA.indexOf(S.ui.tab)>=0;
@@ -8802,27 +9160,36 @@ function renderHeader(){
  const disf=!!p.disfarce;
  /* p.disfarce agora é o id ('notas'), não o nome visível. Sem isto o
     cabeçalho mostraria 'notas' em minúscula. */
- $('#hdrTitle').textContent=disf?nomeDoApp():(p.nome?'Olá, '+p.nome:'Sua jornada');
- $('#hdrSub').textContent=fmtLonga(hoje())+(!disf&&se.s?' · '+se.s.nome:'');
+ $('#hdrTitle').textContent=disf?nomeDoApp():semDia?(TITULO_ABA[S.ui.tab]||'Norte')
+  :(p.nome?'Olá, '+p.nome:'Sua jornada');
+ const ava=$('#hdrAva');
+ /* no disfarce, nem bandeira nem inicial: as duas contam quem é */
+ ava.classList.toggle('neutro',disf);
+ ava.textContent=disf?'':(Array.from((p.nome||'').trim())[0]||'N').toUpperCase();
+ /* O nome do treino já está no cartão logo abaixo; aqui ele só saía
+    cortado ("Descanso …"). */
+ const curta=fmtData(hoje());
+ $('#hdrSub').textContent=curta.charAt(0).toUpperCase()+curta.slice(1);
  /* A fase do app não manda em nada quando o treino veio de fora: pôr
     "Fase 1" ao lado do plano dela é o app se colocando na frente de quem
     passou o treino. O dia continua, que é a jornada dela. */
  $('#hdrDay').innerHTML=(disf||semDia)?'':(n>0?'Dia <b>'+n+'</b> · '+esc(se.externo?'seu plano':se.fase.nome.split('—')[0].trim()):'Começa em <b>'+Math.abs(n-1)+'</b>d');
  const mct=modoContador();
  $('#hdrStreak').innerHTML=(disf||semDia||mct==='off')?''
-  :(mct==='mes'?ic('check')+'<b>'+diasAtivosMes()+'</b><span class="xtiny" style="opacity:.7">/30</span>'
+  :(mct==='mes'?ic('check')+'<b>'+diasAtivosMes()+'</b><span class="xtiny" style="opacity:.7">/30 dias</span>'
    :ic('flame')+'<b>'+streak()+'</b>');
- $('#hdrStreak').style.display=(disf||semDia||mct==='off')?'none':'';
+ /* no Início o contador já tem cartão próprio */
+ $('#hdrStreak').style.display=(disf||semDia||mct==='off'||S.ui.tab==='inicio')?'none':'';
  if(semDia){$('#wstrip').innerHTML='';return}
  const ini=addDias(hoje(),-se.idx);
  let h='';
  for(let i=0;i<7;i++){const ds=addDias(ini,i),s2=sessaoDe(ds),hj=ds===hoje();
   const feito=(diaRO(ds).treino||{}).feito;
-  h+='<button class="'+(hj?'now':'')+'" data-a="open-dia" data-d="'+ds+'" title="'+esc(disf?'':(s2.s?s2.s.nome:''))+'">'+
-   '<span class="d">'+['D','S','T','Q','Q','S','S'][parseYmd(ds).getDay()]+'</span>'+
+  h+='<button class="'+(hj?'now ':'')+(feito?'ok':'')+'" data-a="open-dia" data-d="'+ds+'" title="'+esc(disf?'':(s2.s?s2.s.nome:''))+'">'+
    '<span class="n">'+parseYmd(ds).getDate()+'</span>'+
+   '<span class="d">'+['D','S','T','Q','Q','S','S'][parseYmd(ds).getDay()]+'</span>'+
    '<span class="b" style="background:'+(s2.s?corTipo(s2.s.tipo):'currentColor')+';opacity:'+(feito?1:.5)+'"></span></button>';}
- $('#wstrip').innerHTML=h;
+ $('#wstrip').innerHTML='<div class="wt">Sua semana</div><div class="wg">'+h+'</div>';
 }
 
 /* =====================================================================
@@ -8873,18 +9240,17 @@ function cardRotina(){
   else if(i.tipo==='alarme')attrs='data-a="hab" data-k="'+i.v+'"';
   else attrs='data-a="go" data-tab="prog"';
   const agora=!i.ok&&hm2min(i.h)<=ag&&hm2min(i.h)>ag-120;
-  return '<button class="li" '+attrs+' style="'+(agora?'background:var(--pink-soft);border-radius:9px;padding-left:7px;padding-right:7px':'')+'">'+
-   '<span class="num" style="font-size:11.5px;font-weight:600;color:var(--ink-3);width:38px;flex:none">'+i.h+'</span>'+
-   '<span class="chk '+(i.ok?'on':'')+'" style="flex:none">'+ic('check')+'</span>'+
-   '<span class="grow" style="min-width:0"><span style="display:block;font-size:13.6px;font-weight:600;'+
-    (i.ok?'color:var(--ink-3)':'')+'">'+esc(i.n)+'</span>'+
-   '<span style="display:block;font-size:11.3px;color:var(--ink-2);margin-top:1px">'+esc(i.sub)+'</span></span>'+
-   ic(i.ic,'color:var(--ink-3);font-size:15px')+'</button>';
+  return '<button class="tl'+(i.ok?' ok':'')+(agora?' agora':'')+'" '+attrs+' aria-pressed="'+(i.ok?'true':'false')+'">'+
+   '<span class="tl-dot"></span><span class="tl-card"><span style="min-width:0">'+
+    '<span class="tl-h num">'+i.h+ic(i.ic)+'</span>'+
+    '<span class="tl-n">'+esc(i.n)+'</span>'+
+    '<span class="tl-s">'+esc(i.sub)+'</span></span>'+
+   '<span class="tl-tab">'+ic('check')+'</span></span></button>';
  }).join('');
- return '<div class="card hero">'+chTtl('clock','Sua rotina de hoje',
+ return '<div class="card tl-wrap">'+chTtl('clock','Sua rotina de hoje',
    '<span class="tag '+(feitos===it.length?'o':'n')+'">'+feitos+'/'+it.length+'</span>')+
   '<div style="margin-bottom:11px">'+barra(feitos,it.length,'var(--pink)')+'</div>'+
-  '<div class="stack" style="gap:0">'+linhas+'</div>'+
+  '<div class="tlist">'+linhas+'</div>'+
   /* O texto fala só do que foi feito. Nunca do que faltou: lista cobrando
      é exatamente o que faz a pessoa fechar o app num dia ruim. */
   '<p class="tiny" style="margin-top:11px;font-weight:600;color:'+(feitos?'var(--ok)':'var(--ink-2)')+'">'+
@@ -8903,7 +9269,7 @@ function cardMacros(){
   '<div class="row" style="gap:14px;align-items:center">'+
    ring(t.kcal/m.kcal,'var(--pink)',96,Math.round(t.kcal),'de '+m.kcal)+
    '<div class="grow stack" style="gap:9px">'+linhas.map(([n,v,a,c])=>
-    '<div><div class="row spread" style="font-size:11.5px;margin-bottom:3px"><span style="font-weight:600">'+n+'</span>'+
+    '<div><div class="row spread" style="font-size:13px;margin-bottom:3px"><span style="font-weight:600">'+n+'</span>'+
     '<span class="num muted">'+Math.round(v)+'/'+a+' g</span></div>'+barra(v,a,c)+'</div>').join('')+'</div></div>'+
   '<div class="tiny muted" style="margin-top:11px">Faltam <b class="num">'+Math.max(0,m.kcal-Math.round(t.kcal))+'</b> kcal e '+
    '<b class="num">'+Math.max(0,m.prot-Math.round(t.p))+'</b> g de proteína para fechar o dia.</div></div>';
@@ -9044,10 +9410,10 @@ function cardHabitos(){
      dentro de botão é HTML inválido, e o toque fica imprevisível. */
   '<div class="stack" style="gap:0">'+LH.map(([k,t,i2])=>{
    const onde=HAB_TELA[k];
-   const linha='<button class="li grow" data-a="hab" data-k="'+k+'">'+
+   const linha='<button class="li hab grow'+(x.hab[k]?' on':'')+'" data-a="hab" data-k="'+k+'">'+
     '<span class="chk '+(x.hab[k]?'on':'')+'">'+ic('check')+'</span>'+
     ic(i2,'font-size:16px;color:var(--ink-3)')+
-    '<span class="grow" style="font-size:13.8px;font-weight:600;'+
+    '<span class="grow" style="font-size:14px;font-weight:600;'+
     (x.hab[k]?'text-decoration:line-through;color:var(--ink-3)':'')+'">'+t+'</span></button>';
    if(!onde)return linha;
    return '<div class="row" style="gap:6px;align-items:stretch">'+linha+
@@ -9081,7 +9447,7 @@ function blocoMeusHabitos(){
      'aria-pressed="'+(feito?'true':'false')+'" style="flex:none">'+ic('check')+'</button>'+
     '<span class="num tiny" style="flex:none;min-width:44px;color:var(--ink-3)">'+
      (r.ini===null?'—':emHora(r.ini))+'</span>'+
-    '<span class="grow" style="font-size:13.8px;font-weight:600;'+
+    '<span class="grow" style="font-size:14px;font-weight:600;'+
      (feito?'text-decoration:line-through;color:var(--ink-3)':'')+'">'+esc(r.h.n)+'</span>'+
     (r.semLugar?'<span class="tag w" style="flex:none">não coube</span>':'')+
     '</div>';
@@ -9119,10 +9485,30 @@ function cardFatos(){
   ic('book')+' Abrir os fatos</button></div>';
 }
 
+const ARTE_CHAMA='<svg class="arte" viewBox="0 0 80 80" aria-hidden="true">'+
+ '<path d="M45 8c3 14 22 22 22 42a27 27 0 0 1-54 0c0-12 7-19 13-24 0 8 3 12 7 13-3-13 3-24 12-31z" fill="#e8688a"/>'+
+ '<path d="M41 40c2 8 13 12 13 23a14 14 0 0 1-28 0c0-9 9-12 15-23z" fill="#ffd1dc"/></svg>';
+const ARTE_BROTO='<svg class="arte" viewBox="0 0 80 80" aria-hidden="true">'+
+ '<circle cx="46" cy="44" r="30" fill="#12233a"/>'+
+ '<path d="M46 62V36" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>'+
+ '<path d="M45 44c-13 2-19-6-19-15 12-2 19 4 19 15z" fill="#bfe9fb"/>'+
+ '<path d="M47 38c0-12 8-18 19-16 1 11-7 18-19 16z" fill="#fff"/></svg>';
+function cardDestaques(){
+ const x=dia(hoje()),LH=HABITS.filter(h=>h[0]!=='voz'||trilha().voz!=='off');
+ const feitos=LH.filter(h=>x.hab[h[0]]).length,mct=modoContador();
+ /* quem desligou o contador não ganha um número grande de volta aqui */
+ const num=mct==='off'?Math.max(1,sessaoDe().n):mct==='mes'?diasAtivosMes():streak();
+ const rot=mct==='off'?'dia do seu plano':mct==='mes'?'dias ativos no mês':'dias seguidos';
+ return '<div class="dq">'+
+  '<button class="lima" data-a="go-sub" data-tab="prog" data-st="habitos">'+
+   '<span>Hábitos</span><b class="num">'+feitos+'/'+LH.length+'</b><span>hoje</span>'+ARTE_BROTO+'</button>'+
+  '<button class="escuro" data-a="go-sub" data-tab="prog" data-st="resumo">'+
+   '<b class="num">'+num+'</b><span>'+rot+'</span>'+ARTE_CHAMA+'</button></div>';
+}
 function renderInicio(){
  /* A rotina do dia já lista voz e pele com marcação própria, então os
     cartões separados dos dois saíram daqui: viravam repetição. */
- $('#inicioBox').innerHTML=(S.perfil.onboard?'':cardOnboard())+cardHero()+cardRotina()+cardMacros()+
+ $('#inicioBox').innerHTML=(S.perfil.onboard?'':cardOnboard())+cardDestaques()+cardHero()+cardRotina()+cardMacros()+
   cardAgua()+cardHabitos()+cardSemana()+cardComecar()+cardFatos();
 }
 
@@ -9227,6 +9613,15 @@ const POR_QUE={
   bem:'Dois minutos já contam. É a versão mínima que mantém a sequência viva.',
   semEle:'O encurtamento de peito e flexor de quadril se acumula, e isso puxa a postura para a frente.'}
 };
+POR_QUE.leve=POR_QUE.cardio;
+POR_QUE.passolateral=POR_QUE.abdutora;
+/* Onde anotar quilo não faz sentido: caminhada, alongamento, massagem. */
+const SEM_CARGA={cardio:1,leve:1,along:1,massagem:1};
+function usaCarga(nome){
+ const m=movDe(nome);
+ return !!(m&&!SEM_CARGA[m.k])||!!(S.cargas[nome]||[]).length;
+}
+function temPorque(nome){const m=movDe(nome);return !!(m&&POR_QUE[m.k])}
 function porqueMov(k){
  const q=POR_QUE[k];if(!q)return null;
  const t=S.perfil.trilha||'masc';
@@ -9289,7 +9684,7 @@ const LIMITES=[
   tira:['flexao','supino','mergulho','puxada','remada']},
  {id:'pe',n:'Treino sentado, ou pouco tempo em pé',
   d:'Tira o que exige ficar em pé e equilibrar.',
-  tira:['agachamento','afundo','panturrilha','cardio']}
+  tira:['agachamento','afundo','panturrilha','cardio','leve','carregar','passolateral']}
 ];
 function limitesOn(){return (S.perfil.limites||[]).map(id=>LIMITES.find(l=>l.id===id)).filter(Boolean)}
 function movsBloqueados(){
@@ -9349,7 +9744,7 @@ function exCard(d,key,ex,i,semana,checklist){
     app é sem peso. Com plano de fora os três lugares mostram a MESMA
     lista — a dela —, então tocar em Calistenia só tirava o lugar de
     anotar o peso do leg press que a profissional prescreveu. */
- const peso=((S.externo||{}).ativo||S.perfil.local!=='cal')&&!checklist;
+ const peso=((S.externo||{}).ativo||S.perfil.local!=='cal')&&!checklist&&usaCarga(ex.n);
  return '<div class="ex '+(ok?'done':'')+'">'+
   /* linha 1: o nome, com a largura inteira do cartão */
   '<div class="row top" style="gap:10px">'+
@@ -9375,14 +9770,14 @@ function exCard(d,key,ex,i,semana,checklist){
    '<div class="row" style="gap:5px">'+
     (seg?'<button class="btn gh xs" data-a="timer" data-s="'+seg+'" aria-label="Cronômetro de descanso">'+
      ic('timer')+'</button>':'')+
-    (peso?'<input type="number" inputmode="decimal" placeholder="kg" style="width:76px;padding:7px 9px;font-size:12.5px" '+
+    (peso?'<input type="number" inputmode="decimal" placeholder="kg" style="width:76px;padding:7px 9px;font-size:13px" '+
      'aria-label="Carga em quilos" data-a="kg" data-n="'+esc(ex.n)+'" data-r="'+esc(ex.r)+'" value="'+(ult?ult.kg:'')+'">':'')+
    '</div></div>'+
   /* linha 3: o que se usa de vez em quando, discreto e com nome.
      Num dia de descanso ela não existe: não há o que trocar nem ajustar. */
   (checklist?''
    :'<div class="exacoes">'+
-    '<button data-a="porque-ex" data-n="'+esc(ex.n)+'">'+ic('info')+' por quê</button>'+
+    (temPorque(ex.n)?'<button data-a="porque-ex" data-n="'+esc(ex.n)+'">'+ic('info')+' por quê</button>':'')+
     '<button data-a="trocar-ex" data-n="'+esc(ex.trocado||ex.n)+'">'+ic('redo')+' trocar</button>'+
     '<button data-a="ficha" data-key="'+esc(key)+'" data-i="'+i+'">'+ic('ruler')+' ajustar</button>'+
    '</div>')+'</div>';
@@ -9404,7 +9799,7 @@ function stHoje(){
  const lista=(t,arr0,icone)=>{const arr=semBloq(arr0);return arr.length?'<div class="card">'+chTtl(icone,t,'<span class="tag n">'+arr.length+'</span>')+
    '<div class="stack" style="gap:7px">'+arr.map(ex=>'<div class="ex" style="border-style:dashed;padding:9px">'+
    '<div class="row top" style="gap:9px"><div class="grow">'+
-   '<div class="nm" style="font-size:13.5px">'+esc(ex.n)+'</div><div class="meta">'+esc(ex.s)+' × '+esc(ex.r)+'</div>'+
+   '<div class="nm" style="font-size:14px">'+esc(ex.n)+'</div><div class="meta">'+esc(ex.s)+' × '+esc(ex.r)+'</div>'+
    (ex.o?'<div class="obs">'+esc(ex.o)+'</div>':'')+'</div>'+
    '<button class="btn gh xs" data-a="ex-info" data-n="'+esc(ex.n)+'" '+
    'aria-label="Como fazer: '+esc(ex.n)+'">'+ic('play')+'</button>'+
@@ -9442,9 +9837,6 @@ function stHoje(){
     ' <button class="btn gh xs" data-a="dia-hoje">voltar para hoje</button></div>':'')+
    /* Este parágrafo fala do plano do app. Com treino de fora não há
       plano de casa nem de academia: é a mesma lista escrita por ela. */
-   (!se.externo&&(S.perfil.local==='casa'||S.perfil.local==='cal')
-    ?'<p class="xtiny muted" style="margin-bottom:8px;line-height:1.6">O plano de casa é completo, não é a versão reduzida da academia. '+
-     'Se a academia não é um lugar seguro para você, não está faltando nada aqui.</p>':'')+
    /* O seletor de lugar sai de cena com plano de fora: os três mostram a
       mesma lista, a dela. Ficava um botão que não muda nada — e um deles
       ainda apagava os campos de carga. A escolha fica guardada e volta
@@ -9453,7 +9845,12 @@ function stHoje(){
     :'<div class="seg" style="margin-bottom:10px">'+LOCAIS.map(([v,t,e3])=>
      '<button class="'+(S.perfil.local===v?'on':'')+'" data-a="set-local" data-v="'+v+'">'+
      ic(e3,'font-size:14px;margin-right:5px')+t+'</button>').join('')+'</div>')+
-   '<p class="tiny" style="background:var(--surface-2);border-radius:11px;padding:10px;line-height:1.5">'+esc(se.s.nota)+'</p>'+
+   '<details class="mais"><summary>Sobre este treino</summary>'+
+   '<p class="tiny" style="line-height:1.55">'+esc(se.s.nota)+'</p>'+
+   (!se.externo&&(S.perfil.local==='casa'||S.perfil.local==='cal')
+    ?'<p class="xtiny muted" style="margin-top:8px;line-height:1.6">O plano de casa é completo, não é a versão reduzida da academia. '+
+     'Se a academia não é um lugar seguro para você, não está faltando nada aqui.</p>':'')+
+   '</details>'+
    '<div class="row wrap" style="gap:6px;margin-top:11px">'+
     /* A prescrição da fase do app ia aqui, debaixo de um plano de 4x10:
        "2 a 3 séries · 12 a 15 repetições · carga leve". Era o app
@@ -9477,9 +9874,7 @@ function stHoje(){
   lista('Aquecimento',se.s.aquec,'flame')+
   '<div class="card">'+chTtl(se.s.tipo==='off'?'moon':'dumb',se.s.tipo==='off'?'Checklist do descanso':'Treino',
     se.externo?'':'<span class="tag p">'+esc(L[1])+'</span>')+
-   '<p class="tiny" style="margin:-4px 0 11px;background:var(--blue-soft);color:var(--blue);border-radius:11px;'+
-   'padding:10px;line-height:1.55;font-weight:600">'+ic('play')+' Não sabe como faz um exercício? '+
-   'Toque no botão de play do lado dele: o vídeo roda aqui dentro, com passo a passo, erros comuns e seu histórico de carga.</p>'+
+   '<p class="tiny muted" style="margin:-8px 0 11px">Em dúvida num movimento? Toque em <b>ver</b>.</p>'+
    (ehDeload(se.semana)?'<p class="tiny" style="background:var(--warn-soft);color:var(--warn);border-radius:11px;'+
      'padding:10px;margin-bottom:11px;line-height:1.5;font-weight:600">Semana leve (deload). '+
      'Uma série a menos em cada exercício e carga uns 40% menor que a habitual. '+
@@ -9611,7 +10006,18 @@ const MOV={
   erros:['Balançar para forçar amplitude','Prender a respiração','Alongar músculo frio e sem aquecer']}
 };
 const MOV_MAP=[
- ['__none__',['dormir','meta de','beber','liberação','automassagem','rolinho','hidrat']],
+ ['massagem',['liberação','automassagem','rolinho']],
+ ['__none__',['dormir','meta de','beber','hidrat']],
+ /* Andar e pedalar leve NÃO são o "cardio" da ficha, que é de intervalado:
+    com um balde só, a caminhada abria vídeo de HIIT, e quem marcava "sem
+    impacto" perdia justamente a caminhada que a opção promete manter.
+    Os três primeiros tokens têm de vir antes do "caminhada" solto. */
+ ['panturrilha',['caminhada na ponta']],
+ ['carregar',['fazendeiro']],
+ ['passolateral',['monster walk']],
+ ['leve',['bicicleta ou caminhada','bicicleta ergométrica','bicicleta na rua','elíptico',
+  'caminhada na rua','caminhada ou bike','caminhada inclinada','caminhada leve',
+  'caminhada rápida','caminhada em subida','caminhada na esteira','caminhada com peso']],
  /* Desempate, e vem antes de tudo porque a lista é lida em ordem e a
     primeira que bate ganha. Dois nomes caíam no movimento errado, e
     errado aqui significa limitação errada:
@@ -9699,7 +10105,9 @@ const MOV_MAP=[
  ['ponte',['pélvica','ponte','glúteo']],
  ['panturrilha',['panturrilha']],
  ['agachamento',['agachamento','leg press','extensora','cadeirinha','pistol','sumô','goblet']],
- ['cardio',['caminhada','corrida','hiit','burpee','polichinelo','bike','esteira','skater','mountain','salto','explosiva']],
+ ['cardio',['caminhada do urso']],
+ ['leve',['caminhada']],
+ ['cardio',['corrida','hiit','burpee','polichinelo','bike','esteira','skater','mountain','salto','explosiva']],
  /* Rotacao externa e interna com elastico sao FORTALECIMENTO do manguito
     rotador, em repeticao — nao alongamento. Estavam na lista do 'along',
     e com isso a ficha mandava "segure a posicao por 30 segundos", que e
@@ -9756,6 +10164,31 @@ Object.assign(MOV,{
    'No chão, sem banco: de barriga para baixo, levante peito e pernas alguns centímetros e segure 2 segundos.'],
   erros:['Subir além da linha do corpo, jogando a lombar para trás','Pegar impulso para sair do fundo',
    'Pôr carga no peito antes de fazer o movimento limpo sem peso nenhum']},
+ leve:{n:'Caminhada e bicicleta leve',m:'Condicionamento e recuperação',
+  passos:['Comece devagar nos primeiros minutos.',
+   'Mantenha um ritmo em que dá para conversar sem perder o fôlego.',
+   'Deixe os ombros soltos e respire normalmente.',
+   'Termine diminuindo o passo em vez de parar de uma vez.'],
+  erros:['Transformar o dia leve em treino puxado','Continuar com tontura ou dor no peito: pare e procure ajuda']},
+ massagem:{n:'Automassagem e liberação',m:'Recuperação dos músculos trabalhados',
+  passos:['Use as mãos, um rolo ou uma bolinha na região dolorida.',
+   'Passe devagar, com pressão firme que ainda deixa você respirar com calma.',
+   'Fique de 30 a 60 segundos em cada região.',
+   'Evite osso, articulação, pescoço e lombar.'],
+  erros:['Forçar até doer forte','Passar em cima de machucado, inchaço ou mancha roxa',
+   'Massagear panturrilha inchada, quente e dolorida: pode ser trombose, procure atendimento']},
+ carregar:{n:'Caminhada do fazendeiro',m:'Pegada, trapézio e core',
+  passos:['Segure um peso em cada mão, como quem carrega sacolas.',
+   'Coluna reta, ombros para trás e para baixo.',
+   'Ande em passos curtos e firmes.',
+   'Para largar, agache com a coluna reta em vez de dobrar as costas.'],
+  erros:['Inclinar o tronco para um lado','Curvar as costas para pegar ou largar o peso','Continuar depois que a mão já não segura']},
+ passolateral:{n:'Passo lateral com elástico',m:'Glúteo médio',
+  passos:['Coloque o elástico acima dos joelhos ou no tornozelo.',
+   'Dobre um pouco os joelhos e o quadril.',
+   'Dê passos para o lado sem deixar o elástico afrouxar.',
+   'Faça o mesmo número de passos para os dois lados.'],
+  erros:['Juntar os pés e deixar o elástico frouxo','Deixar o joelho cair para dentro','Balançar o tronco a cada passo']},
  geral:{n:'Orientação geral',m:'Vale para qualquer exercício de força',
   passos:['Esta é uma orientação geral: o app ainda não tem a técnica específica deste exercício.',
    'Comece com carga leve e veja o movimento inteiro antes de pensar em peso.',
@@ -9990,7 +10423,7 @@ function sheetTrocarEx(nome){
   });
  }catch(e){}
  const bt=function(o){return '<button class="ex" data-a="trocar-ok" data-n="'+esc(nome)+'" '+
-  'data-v="'+esc(o)+'"><div class="nm" style="font-size:13.5px">'+esc(o)+'</div></button>'};
+  'data-v="'+esc(o)+'"><div class="nm" style="font-size:14px">'+esc(o)+'</div></button>'};
  const atual=S.trocas[nome];
  sheet('Trocar exercício',
   '<p class="tiny muted" style="margin-bottom:12px">No lugar de <b>'+esc(nome)+'</b>, escolha outro de '+
@@ -10019,9 +10452,10 @@ function sheetEx(nome){
  const best=reg.length?Math.max(...reg.map(r=>r.kg)):0;
  const rm=reg.length?Math.max(...reg.map(r=>e1rm(r.kg,r.reps||10))):0;
  const mov=movDe(nome);
+ const carga=usaCarga(nome);
  sheet(nome,
   (mov?blocoTecnica(mov)+'<hr class="sep">':'')+
-  (oculto('graficos')?''
+  (!carga?'':(oculto('graficos')?''
    :'<div class="g3" style="margin-bottom:12px">'+
    tile('Último',reg.length?n1(reg[reg.length-1].kg)+' kg':'—','registro')+
    tile('Recorde',best?n1(best)+' kg':'—','na carga')+
@@ -10038,9 +10472,10 @@ function sheetEx(nome){
    reg.slice().reverse().slice(0,12).map(r=>'<div class="li"><div class="grow"><div class="ttl num">'+n1(r.kg)+' kg</div>'+
    '<div class="sub">'+fmtData(r.d)+(r.reps?' · '+r.reps+' reps':'')+'</div></div>'+
    '<span class="tag n">1RM '+e1rm(r.kg,r.reps||10)+'</span></div>').join('')+'</div>':'')+
-  '<hr class="sep"><a class="btn gh bl sm" href="'+esc(yt(exQuery(nome)))+'" target="_blank" rel="noopener">'+
+  '<hr class="sep">')+
+  '<a class="btn gh bl sm" href="'+esc(yt(exQuery(nome)))+'" target="_blank" rel="noopener">'+
    ic('play')+' Buscar mais vídeos deste exercício</a>',
-  'Execução, histórico e progressão');
+  carga?'Execução, histórico e progressão':'Como fazer');
 }
 function stAgenda(){
  const base=S.ui.calMes||hoje().slice(0,7)+'-01';
@@ -10059,7 +10494,7 @@ function stAgenda(){
  $('#st-agenda').innerHTML=
   '<div class="card"><div class="ch" style="align-items:center">'+
    '<button class="btn gh xs" data-a="mes" data-v="-1" aria-label="Mês anterior">'+ic('left')+'</button>'+
-   '<h2 style="font-size:15.5px">'+mesNome.charAt(0).toUpperCase()+mesNome.slice(1)+'</h2>'+
+   '<h2 style="font-size:16px">'+mesNome.charAt(0).toUpperCase()+mesNome.slice(1)+'</h2>'+
    '<button class="btn gh xs" data-a="mes" data-v="1" aria-label="Próximo mês">'+ic('right')+'</button></div>'+
    '<div class="cal" style="margin-bottom:6px">'+['D','S','T','Q','Q','S','S'].map(x=>'<div class="dow">'+x+'</div>').join('')+'</div>'+
    '<div class="cal">'+cells+'</div>'+
@@ -10265,7 +10700,12 @@ function stEvolucao(){
    blocoHistorico();
   return;
  }
- $('#st-evolucao').innerHTML=blocoRecordes()+stCargas()+stVolume()+blocoHistorico();
+ const temAlgo=Object.keys(S.cargas).some(n=>(S.cargas[n]||[]).length)||
+  Object.values(S.dias).some(x=>(x.treino||{}).feito||Object.values((x.treino||{}).sets||{}).some(Boolean));
+ $('#st-evolucao').innerHTML=temAlgo?blocoRecordes()+stCargas()+stVolume()+blocoHistorico()
+  :'<div class="card">'+chTtl('chart','Evolução do treino')+
+   vazio('dumb','Ainda não há o que mostrar. Marque as séries durante o treino e as cargas, o volume e o histórico aparecem aqui.')+
+   '<button class="btn gh bl sm" style="margin-top:12px" data-a="go-sub" data-tab="treino" data-st="hoje">Ir para o treino de hoje</button></div>';
 }
 /* Os pesos mais altos já registrados, e quando. */
 function blocoRecordes(){
@@ -11186,7 +11626,7 @@ function blocoMicro(d){
    const cor=r.tipo==='maximo'
     ?(v>alvo?'var(--warn)':'var(--ok)')
     :(v>=alvo?'var(--ok)':v>=alvo*0.5?'var(--blue)':'var(--ink-3)');
-   return '<div><div class="row spread" style="font-size:12px;margin-bottom:4px">'+
+   return '<div><div class="row spread" style="font-size:13px;margin-bottom:4px">'+
     '<span style="font-weight:600">'+esc(r.n)+'</span>'+
     '<span class="num muted">'+(r.u==='mg'?Math.round(v):n1(v))+
     (r.tipo==='maximo'?' de no máximo ':' de ')+alvo+' '+r.u+'</span></div>'+
@@ -11244,21 +11684,27 @@ function sheetMicro(){
    some: é a moldura de tudo que vem abaixo.
    --------------------------------------------------------------------- */
 function avisoComida(){
- return '<div class="card" style="border-color:var(--warn)">'+
-  chTtl('info','Isto é sugestão de comida, não é dieta')+
+ /* O aviso ocupava a primeira tela inteira do celular, e o que a pessoa
+    veio fazer ficava lá embaixo. O que protege continua à vista; o resto
+    está a um toque. */
+ return '<details class="aviso">'+
+  '<summary>'+ic('info')+'<span class="grow">Sugestão de comida, não é dieta'+
+  '<small>Com condição de saúde ou histórico de transtorno alimentar, procure profissional.</small></span>'+
+  ic('right','seta')+'</summary><div class="corpo">'+
+  '<p class="tiny" style="line-height:1.7">É uma conta feita com os números que você digitou e pode estar errada para você. '+
+  '<b>Procure profissional</b> se tem condição de saúde, está em gestação, usa remédio contínuo, tem alergia alimentar, '+
+  'tem ou já teve transtorno alimentar, ou algum exame veio alterado.</p>'+
   '<p class="tiny" style="line-height:1.7">Tudo nesta aba — a meta de caloria, o cardápio, a ordem das receitas — '+
   'é <b>sugestão montada a partir dos números que você digitou</b>: peso, altura, idade e nível de atividade. '+
   'É um ponto de partida razoável para a maioria das pessoas, e pode estar errado para você.</p>'+
   '<p class="tiny muted" style="line-height:1.7;margin-top:10px">O app não sabe do seu exame de sangue, da sua medicação, '+
   'de como está o seu intestino, de condição de saúde nem do seu histórico com comida. '+
   'Quem prescreve dieta é nutricionista ou médico — é profissão regulamentada, e por um motivo.</p>'+
-  '<p class="tiny muted" style="line-height:1.7;margin-top:10px"><b>Procure profissional</b> se você tem alguma condição de saúde, '+
-  'está em gestação, usa medicação de uso contínuo, tem alergia alimentar diagnosticada, tem ou já teve transtorno alimentar, '+
-  'ou se algum exame veio alterado. Nesses casos o que está aqui não serve como plano.</p>'+
+  '<p class="tiny muted" style="line-height:1.7;margin-top:10px">Nos casos acima, o que está aqui não serve como plano.</p>'+
   '<p class="tiny" style="line-height:1.7;margin-top:10px">E vale dizer o óbvio: <b>você pode ignorar qualquer sugestão daqui.</b> '+
   'Nada nesta tela cobra nada de ninguém, e um dia fora da conta não desfaz nada.</p>'+
   '<button class="btn gh bl sm" style="margin-top:12px" data-a="go-sub" data-tab="cuidados" data-st="profissionais">'+
-  ic('user')+' Como achar profissional que atende pessoas trans</button></div>';
+  ic('user')+' Como achar profissional que atende pessoas trans</button></div></details>';
 }
 
 function stDiario(){
@@ -11276,13 +11722,10 @@ function stDiario(){
    '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">Este é o plano que te passaram. '+
    'O app não recalcula nem discute com ele — registre abaixo o que você realmente comeu.</p></div>'
   :'';
- $('#st-diario').innerHTML=avisoComida()+cardChegou()+cardRumo()+blocoMicro(d)+
-  (oculto('kcal')?'':dobra('nutri:porque','Por que estes números','info',
-   'de onde sai cada meta da sua conta',blocoPorqueComida))+
-  dietaFora+
+ $('#st-diario').innerHTML=
   '<div class="card" style="padding:9px 11px"><div class="row spread">'+
    '<button class="btn gh xs" data-a="dia-diario" data-v="-1" aria-label="Dia anterior">'+ic('left')+'</button>'+
-   '<div style="text-align:center"><div style="font-weight:700;font-size:13.5px">'+
+   '<div style="text-align:center"><div style="font-weight:700;font-size:14px">'+
     (ehHoje?'Hoje':fmtData(d))+'</div>'+
     '<div class="xtiny muted">'+(ehHoje?fmtData(d):'toque em hoje para voltar')+'</div></div>'+
    (ehHoje?'<button class="btn gh xs" disabled aria-hidden="true">'+ic('right')+'</button>'
@@ -11301,12 +11744,13 @@ function stDiario(){
     tile('Restam',restante>0?restante:0,'kcal no dia',restante<0?'var(--bad)':'var(--ink)')+
     tile('Proteína',Math.round(t.p)+'g','de '+m.prot+' g','var(--primary)')+
     tile('Carboidrato',Math.round(t.c)+'g','de '+m.carb+' g','var(--water)')+
-    tile('Gordura',Math.round(t.g)+'g','de '+m.gord+' g','var(--warn)')+'</div>'+
+    tile('Gordura',Math.round(t.g)+'g','de '+m.gord+' g')+'</div>'+
    (restante<0&&S.perfil.obj!=='ganhar'?'<p class="tiny" style="margin-top:9px;color:var(--bad)">Você passou '+Math.abs(restante)+
     ' kcal da meta. Nada quebrado: compense amanhã ou acrescente 20 minutos de caminhada hoje.</p>':'')+
    (S.perfil.obj==='ganhar'&&restante>300?'<p class="tiny" style="margin-top:9px;color:var(--pink)">Faltam '+restante+
     ' kcal para o superávit do dia. Treino sem comida suficiente não vira músculo: um lanche com proteína e carboidrato resolve.</p>':'')+
   '</div>')+
+  avisoComida()+dietaFora+
   MEALS.map(r=>{
    const it=(x.ref[r.k]||[]),tt=totalRef(d,r.k),alvo=Math.round(m.kcal*r.pct/10)*10;
    const ontem=(diaRO(addDias(d,-1)).ref||{})[r.k]||[];
@@ -11331,6 +11775,9 @@ function stDiario(){
      (ontem.length?'<button class="btn gh sm" data-a="repetir" data-m="'+r.k+'" title="Repetir o que comi ontem">'+ic('redo')+'</button>':'')+
     '</div></div>';
   }).join('')+
+  cardChegou()+cardRumo()+blocoMicro(d)+
+  (oculto('kcal')?'':dobra('nutri:porque','Por que estes números','info',
+   'de onde sai cada meta da sua conta',blocoPorqueComida))+
   '<div class="card">'+chTtl('info','Dica de hoje')+'<p class="tiny muted" style="line-height:1.55">'+esc(dicaDoDia())+'</p></div>';
 }
 
@@ -12010,10 +12457,10 @@ function blocoRecNutri(){
    'uma tese de outra área com nome parecido.</p>'+
    '<div class="stack" style="gap:9px">'+REC_NUTRI.map(function(x){
     return '<a class="fonte" href="'+esc(x.u)+'" target="_blank" rel="noopener" style="align-items:flex-start">'+
-     '<span class="grow"><span style="display:block;font-weight:700;font-size:13.5px;color:var(--ink)">'+
+     '<span class="grow"><span style="display:block;font-weight:700;font-size:14px;color:var(--ink)">'+
      esc(x.t)+'</span>'+
-     '<span style="display:block;font-size:11.5px;color:var(--accent);margin:2px 0 3px">'+esc(x.q)+'</span>'+
-     '<span style="display:block;font-size:12px;line-height:1.5;color:var(--ink-2)">'+esc(x.d)+'</span></span>'+
+     '<span style="display:block;font-size:13px;color:var(--accent);margin:2px 0 3px">'+esc(x.q)+'</span>'+
+     '<span style="display:block;font-size:13px;line-height:1.5;color:var(--ink-2)">'+esc(x.d)+'</span></span>'+
      ic('right','color:var(--ink-3);flex:none;margin-top:3px')+'</a>';
    }).join('')+'</div>'+
    '<p class="xtiny muted" style="margin-top:12px;line-height:1.6">As receitas delas não foram copiadas '+
@@ -12252,7 +12699,7 @@ function sheetReceita(id){
    r.ing.map(x=>'<div class="li" style="padding:7px 0"><div class="grow">'+
     '<button data-a="ing-troca" data-k="'+esc(x.k)+'" data-n="'+esc(x.n)+'" '+
     'style="text-align:left;width:100%" aria-label="Não tenho '+esc(x.n)+'">'+
-    '<span class="ttl" style="font-size:13.5px">'+esc(x.n)+'</span>'+
+    '<span class="ttl" style="font-size:14px">'+esc(x.n)+'</span>'+
     (SUBST.some(z=>tokenBate(x.k,z.k))?'<span class="xtiny" style="display:block;color:var(--accent)">não tenho — ver troca</span>':'')+'</button></div>'+
    '<div class="num tiny" style="font-weight:600">'+x.g+' g</div></div>').join('')+'</div>'+
   '<div class="lbl" style="margin-bottom:8px">Modo de preparo</div><div class="stack" style="gap:10px;margin-bottom:15px">'+
@@ -12318,10 +12765,10 @@ function addCorpo(meal){
    recentes+'<div class="stack" style="gap:7px">'+base.map(f=>{
    const idx=FOODS.indexOf(f),med=MEDIDAS[f.n];
    return '<div class="ex"><div class="row top" style="gap:9px"><div class="grow">'+
-    '<div class="nm" style="font-size:13.5px">'+esc(f.n)+'</div>'+
+    '<div class="nm" style="font-size:14px">'+esc(f.n)+'</div>'+
     '<div class="meta">'+f.kcal+' kcal · P '+f.p+' C '+f.c+' G '+f.g+' por 100 g</div></div>'+
     '<div class="row" style="gap:5px"><input type="number" inputmode="numeric" value="'+f.d+
-     '" style="width:66px;padding:6px 8px;font-size:12.5px" id="fg'+idx+'">'+
+     '" style="width:66px;padding:6px 8px;font-size:13px" id="fg'+idx+'">'+
     '<button class="btn xs" data-a="add-alimento" data-i="'+idx+'">'+ic('plus')+'</button></div></div>'+
     (med?'<div class="row wrap" style="gap:4px;margin-top:7px">'+med.map(([rot,g])=>
      '<button class="chip xs" data-a="med" data-i="'+idx+'" data-g="'+g+'">'+esc(rot)+'</button>').join('')+'</div>':'')+
@@ -12400,7 +12847,9 @@ function addTroca(modo){
 function sheetAdd(meal){
  addMeal=meal;
  const nome=(MEALS.find(m=>m.k===meal)||MEALS[0]).n;
- sheet('Adicionar em '+nome,'<div id="addBody">'+addCabeca(meal)+'</div>');
+ const d=diaFoco();
+ sheet('Adicionar em '+nome,'<div id="addBody">'+addCabeca(meal)+'</div>',
+  d!==hoje()?'Vai para '+fmtData(d)+', não para hoje':undefined);
  addLiga(false);
 }
 
@@ -12536,7 +12985,7 @@ function sheetSemana(){
    MEALS.map(ref=>{const r=RECIPES.find(z=>z.id===x.c.itens[ref.k]);
     return r?'<div class="row spread" style="gap:8px;padding:3px 0">'+
      '<span class="xtiny muted" style="width:62px;flex:none">'+ref.n.split(' ')[0]+'</span>'+
-     '<span class="grow" style="font-size:12.5px;font-weight:600">'+esc(r.nome)+'</span>'+
+     '<span class="grow" style="font-size:13px;font-weight:600">'+esc(r.nome)+'</span>'+
      (oculto('kcal')?'':'<span class="xtiny muted num">'+r.kcal+'</span>')+'</div>':''}).join('')+'</div>').join('')+'</div>'+
   (lista.length?'<hr class="sep"><div class="lbl" style="margin-bottom:8px">Comprar para a semana</div>'+
    '<div class="row wrap" style="gap:5px;margin-bottom:12px">'+lista.map(x=>
@@ -12591,13 +13040,13 @@ function stAgua(){
  const treino=(sessaoDe(d).s||{}).tipo==='treino';
  $('#st-agua').innerHTML=
   '<div class="card hero">'+chTtl('drop','Água de hoje','<span class="tag b">meta '+(m.agua/1000).toFixed(1)+' L</span>')+
-  '<div class="row" style="gap:16px;align-items:center">'+
-   ring(a/m.agua,'var(--water)',110,(a/1000).toFixed(2)+' L',Math.round(a/m.agua*100)+'%')+
-   '<div class="grow stack" style="gap:9px">'+
-    '<div class="row wrap" style="gap:5px">'+[200,250,300,500,750].map(v=>
-     '<button class="chip" data-a="agua" data-v="'+v+'">+'+v+'</button>').join('')+'</div>'+
-    '<div class="row" style="gap:6px"><button class="btn wtr sm grow" data-a="agua" data-v="250">'+ic('drop')+' Bebi um copo</button>'+
-    '<button class="chip rm" data-a="agua" data-v="-250">desfazer</button></div></div></div>'+
+  '<div class="row" style="justify-content:center;margin-bottom:14px">'+
+   ring(a/m.agua,'var(--water)',132,(a/1000).toFixed(2)+' L',Math.round(a/m.agua*100)+'%')+'</div>'+
+  '<div class="stack" style="gap:8px">'+
+   '<button class="btn wtr bl" data-a="agua" data-v="250">'+ic('drop')+' Bebi um copo</button>'+
+   '<div class="agua-mais">'+[200,250,300,500,750].map(v=>
+    '<button class="chip" data-a="agua" data-v="'+v+'">+'+v+'</button>').join('')+'</div>'+
+   '<button class="chip rm" style="align-self:center" data-a="agua" data-v="-250">desfazer</button></div>'+
   '<div class="row wrap" style="gap:4px;margin-top:14px">'+Array.from({length:copos},(_,i)=>
    ic('drop','font-size:19px;'+(i<cheios?'color:var(--water);fill:var(--water)':'color:var(--line-2)'))).join('')+'</div>'+
   '<p class="tiny muted" style="margin-top:8px"><b class="num">'+cheios+'</b> de '+copos+' copos de 250 ml. '+
@@ -12617,7 +13066,7 @@ function stAgua(){
      'Se você está bebendo por sede, siga. Se está bebendo para fechar número, o número já fechou.</p>'
     :'')+'</div>'+
   '<div class="card">'+chTtl('chart','Últimos 7 dias')+barChart(dias,m.agua,'var(--water)')+
-   '<p class="xtiny muted" style="margin-top:7px">A linha tracejada é a meta diária em mililitros.</p></div>'+
+   (dias.some(z=>z.y)?'<p class="xtiny muted" style="margin-top:7px">A linha tracejada é a meta diária em mililitros.</p>':'')+'</div>'+
   '<div class="card">'+chTtl('bell','Lembretes de hidratação',
    '<button class="btn gh xs" data-a="go-sub" data-tab="perfil" data-st="voce">editar horários</button>')+
    '<div class="stack" style="gap:0">'+(S.perfil.lembretes||[]).map((h,i)=>{
@@ -12638,7 +13087,8 @@ function stAgua(){
 /* Faixas, não valores exatos: depende do grão, do tempo de infusão e da
    marca. As faixas são as que a FDA publica para consumidor. */
 const CAFEINA=[
- ['Café coado ou espresso','1 xícara (240 ml)','80 a 100 mg'],
+ ['Café coado','1 xícara (240 ml)','80 a 100 mg'],
+ ['Café espresso','1 dose (30 ml)','cerca de 60 mg'],
  ['Café solúvel','1 xícara (240 ml)','60 a 80 mg'],
  ['Chá preto ou verde','1 xícara (240 ml)','30 a 50 mg'],
  ['Refrigerante de cola','1 lata (350 ml)','30 a 40 mg'],
@@ -12771,7 +13221,7 @@ function blocoChas(){
     const sl=c[1]==='ok'?['check','var(--ok)']:c[1]==='meio'?['info','var(--warn)']:['x','var(--bad)'];
     return '<div class="row top" style="gap:9px">'+
      ic(sl[0],'color:'+sl[1]+';font-size:15px;margin-top:2px;flex:none')+
-     '<div class="grow"><div style="font-weight:700;font-size:13.5px">'+esc(c[0])+'</div>'+
+     '<div class="grow"><div style="font-weight:700;font-size:14px">'+esc(c[0])+'</div>'+
      '<div class="tiny muted" style="line-height:1.6;margin-top:3px">'+esc(c[2])+'</div></div></div>';
    }).join('')+'</div>'+
    '<p class="xtiny muted" style="margin-top:13px;line-height:1.6">O app não recomenda chá para '+
@@ -12832,7 +13282,7 @@ function blocoSuplementos(){
     return '<div style="margin-top:15px">'+
      '<div class="row" style="gap:7px;margin-bottom:8px">'+
       ic(sl[0],'color:'+sl[1]+';font-size:15px;flex:none')+
-      '<div style="font-weight:700;font-size:13.5px">'+esc(gr[0])+'</div></div>'+
+      '<div style="font-weight:700;font-size:14px">'+esc(gr[0])+'</div></div>'+
      '<div class="stack" style="gap:0">'+gr[2].map(function(x){
       const t0=typeof x[0]==='function'?x[0]():x[0], t1=typeof x[1]==='function'?x[1]():x[1];
       return '<div class="li"><div class="grow"><div class="ttl">'+esc(t0)+'</div>'+
@@ -12978,11 +13428,11 @@ function stBebidas(){
    'É por isso que ela aparece aqui separada da comida.</p>'+
    '<div class="g2" style="margin-top:12px">'+
     tile('Água hoje',(a/1000).toFixed(1)+'L','de '+(m.agua/1000).toFixed(1)+'L','var(--water)')+
-    tile('Cafeína','até 400 mg','por dia, adulto')+'</div>'+
-   '<div class="row" style="gap:6px;margin-top:11px">'+
-    '<button class="btn gh sm grow" data-a="go-sub" data-tab="nutri" data-st="agua">'+
+    tile('Cafeína','400 mg','limite por dia, adulto')+'</div>'+
+   '<div class="stack" style="gap:7px;margin-top:11px">'+
+    '<button class="btn gh sm bl" data-a="go-sub" data-tab="nutri" data-st="agua">'+
     ic('drop')+' Registrar água</button>'+
-    '<button class="btn sm grow" data-a="add-food" data-m="lanche2">'+
+    '<button class="btn sm bl" data-a="add-food" data-m="lanche2">'+
     ic('plus')+' Registrar bebida</button></div>'+
    '<button class="btn gh bl sm" style="margin-top:7px" data-a="go-sub" data-tab="nutri" '+
    'data-st="receitas" data-ref="bebida">'+ic('book')+' Ver as '+
@@ -13010,7 +13460,7 @@ function stBebidas(){
    '<div class="stack" style="gap:10px">'+BEBIDAS.map(function(b){
     const sl=sel(b.e);
     return '<div class="row top" style="gap:9px">'+ic(sl[0],'color:'+sl[1]+';font-size:15px;margin-top:2px;flex:none')+
-     '<div class="grow"><div style="font-weight:700;font-size:13.5px">'+esc(b.n)+
+     '<div class="grow"><div style="font-weight:700;font-size:14px">'+esc(b.n)+
       (b.ev?' '+selo(b.ev,'de onde vem'):'')+'</div>'+
      '<div class="tiny muted" style="line-height:1.55;margin-top:2px">'+esc(typeof b.d==='function'?b.d():b.d)+'</div></div></div>';
    }).join('')+'</div></div>'+
@@ -14254,7 +14704,7 @@ function blocoAtivos(){
     '<div class="row wrap" style="gap:6px;margin-bottom:6px"><span class="tag '+f[1]+'">'+esc(f[0])+'</span>'+
      (a.ev?selo(a.ev,'o estudo'):'')+'</div>'+
     '<div class="nm">'+esc(a.n)+'</div>'+
-    '<div class="meta" style="font-family:var(--f-b);font-size:12px">para '+esc(a.pra)+'</div>'+
+    '<div class="meta" style="font-family:var(--f-b);font-size:13px">para '+esc(a.pra)+'</div>'+
     '<p class="tiny" style="margin-top:7px;line-height:1.6">'+esc(a.o)+'</p>'+
     '<p class="xtiny muted" style="margin-top:6px;line-height:1.55"><b>Como usar:</b> '+esc(a.c)+'</p>'+
     '<p class="xtiny muted" style="margin-top:4px;line-height:1.55"><b>Cuidado:</b> '+esc(a.cuid)+'</p></div>';
@@ -14304,8 +14754,6 @@ function stVoz(){
    '<button class="btn gh bl sm" style="margin-top:10px" data-a="go" data-tab="perfil">Abrir Perfil</button></div>';return}
  $('#st-voz').innerHTML=
   blocoAvisos('voz')+
-  dobra('voz:elementos','Os três elementos da voz','wave',
-   'altura, ressonância e entonação — e por que a altura sozinha muda menos',blocoVozElementos)+
   '<div class="card hero">'+chTtl('mic','Voz de hoje — '+v.bloco.t,
     '<span class="tag a">'+v.min+' min</span>')+
    '<div class="row" style="gap:14px;align-items:center">'+
@@ -14314,13 +14762,16 @@ function stVoz(){
     '<div style="font-weight:700;font-size:15px;margin-top:2px">'+esc(alvo.nome)+'</div>'+
     '<div class="tiny muted" style="margin-top:3px">Faixa alvo: <b class="num">'+esc(alvo.hz)+'</b><br>'+
     'Zona confortável: <b class="num">'+esc(alvo.conf)+'</b></div></div></div>'+
-   '<p class="xtiny muted" style="margin-top:11px;line-height:1.6">O treino muda a frequência da voz de verdade: '+
+   '<details class="mais"><summary>O que os estudos dizem sobre esse alvo</summary>'+
+   '<p class="xtiny muted" style="line-height:1.6">O treino muda a frequência da voz de verdade: '+
    'uma meta-análise de 2025, com 24 estudos e 893 pessoas, achou efeito grande da terapia vocal sobre a frequência. '+
    '<b>Mas altura sozinha pode não mudar como você é ouvida ou ouvido</b> — ressonância pesa, e é mais difícil de medir que Hz. '+
    'Por isso o Hz aqui é termômetro, não objetivo. E o tempo de terapia não previu o ganho: '+
-   'quem faz diferença é o fonoaudiólogo, não a quantidade de sessões. '+selo('voz','O que os estudos acharam')+'</p>'+
+   'quem faz diferença é o fonoaudiólogo, não a quantidade de sessões. '+selo('voz','O que os estudos acharam')+'</p></details>'+
    '<button class="btn '+(x.voz.feito?'gh':'acc')+' bl" style="margin-top:12px" data-a="fim-voz">'+
     (x.voz.feito?'Treino de voz concluído — desfazer':'Concluir treino de voz')+'</button></div>'+
+  dobra('voz:elementos','Os três elementos da voz','wave',
+   'altura, ressonância e entonação — e por que a altura sozinha muda menos',blocoVozElementos)+
 
   '<div class="card">'+chTtl('wave','Os exercícios de hoje',
     '<span class="tag a">'+v.min+' min</span>')+
@@ -14810,7 +15261,7 @@ function blocoRotinaOlhada(){
  const col=function(per,titulo,icone){
   return '<div class="grow" style="min-width:0">'+
    '<div class="row" style="gap:6px;margin-bottom:9px">'+ic(icone,'color:var(--accent)')+
-   '<span style="font-weight:700;font-size:13.5px">'+esc(titulo)+'</span></div>'+
+   '<span style="font-weight:700;font-size:14px">'+esc(titulo)+'</span></div>'+
    '<div class="stack" style="gap:7px">'+passosPele(per).map(function(p,i){
     const prod=(p.prod[tp]||[])[0];
     return '<div><div style="font-size:13px;font-weight:600;line-height:1.35">'+
@@ -14870,7 +15321,7 @@ function stPele(){
     '<div class="grow"><div class="nm">'+esc(p.n)+'</div>'+
     '<div class="obs">'+esc(p.como)+'</div>'+
     '<div class="row wrap" style="gap:4px;margin-top:7px">'+(p.prod[tp]||[]).map(z=>
-     '<span class="tag n">'+esc(z)+'</span>').join('')+'</div></div></div></div>').join('')+'</div></div>';
+     '<span class="tag n solta">'+esc(z)+'</span>').join('')+'</div></div></div></div>').join('')+'</div></div>';
  };
  $('#st-pele').innerHTML=
   dobra('pele:ativos','Qual ativo serve para quê','wand',
@@ -15376,7 +15827,7 @@ function cardRefCalculo(){
     '<div class="row top" style="gap:10px">'+
     '<span class="chk '+(on?'on':'')+'" style="flex:none">'+ic('check')+'</span>'+
     '<span class="grow"><span class="nm" style="display:block">'+esc(r.n)+'</span>'+
-    '<span class="meta" style="display:block;line-height:1.5;font-family:var(--f-b);font-size:12px">'+esc(r.d)+'</span></span></div></button>';
+    '<span class="meta" style="display:block;line-height:1.5;font-family:var(--f-b);font-size:13px">'+esc(r.d)+'</span></span></div></button>';
   }).join('')+'</div>'+
   (temReal
    ?'<p class="tiny" style="margin-top:11px;color:var(--ok);line-height:1.6">Você já tem registro suficiente: o app calculou '+
@@ -15510,6 +15961,8 @@ function entrarNoDisfarce(){
  destravado=false;
  closeSheet();
  aplicaIdentidade();
+ /* um aviso com o nome do que foi apagado não pode sobrar em cima */
+ desfazerFn=null;$('#toastRoot').innerHTML='';
  /* Tira do documento o que estava montado antes de ela voltar ao
     disfarce: a camada cobre o olho, não o texto da página. */
  limpaPorBaixo();
@@ -15581,7 +16034,7 @@ function telaNotas(){
       return '<li style="background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;'+
        'box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;gap:10px;align-items:flex-start">'+
        '<span style="flex:1;white-space:pre-wrap;word-break:break-word;line-height:1.5">'+esc(x.t)+
-       '<br><span style="color:#9a9a9a;font-size:12px">'+esc(x.d)+'</span></span>'+
+       '<br><span style="color:#9a9a9a;font-size:13px">'+esc(x.d)+'</span></span>'+
        '<button class="dbt" data-dn="'+i+'" style="background:none;color:#c0392b;padding:2px 6px;font-size:20px"'+
        ' aria-label="Apagar">&times;</button></li>';
      }).join('')+'</ul>'
@@ -15799,7 +16252,7 @@ function aplicaIdentidade(){
       outro app, que não tem tema. */
    const escuro=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches;
    const tm=S.ui.tema;
-   const fundoNorte=(tm==='dark'||(tm!=='light'&&escuro))?'#0e0b16':'#f6f3f8';
+   const fundoNorte=(tm==='dark'||(tm!=='light'&&escuro))?'#0a121c':'#f5f9fd';
    /* ABSOLUTO, e não relativo. Este manifesto não é um arquivo: ele vira
       uma URL blob:, e caminho relativo dentro de um manifesto é resolvido
       contra a URL DELE. URL blob: é um caminho opaco — não dá para
@@ -16140,6 +16593,10 @@ function guardaPrimeira(){
  if(vv('idade'))p.idade=dentro('idade',vv('idade'),p.idade);
  if(vv('altura'))p.altura=dentro('altura',vv('altura'),p.altura);
  if(vv('obj'))p.obj=vv('obj');
+ if($('#pv_meta')){
+  const vm=numLido(vv('meta'));
+  p.meta=(vm===null||vm<=0)?0:dentro('meta',vm,p.meta);
+ }
  const pz=Number(vv('peso')||0);
  if(pz){
   const np=dentro('peso',pz,pesoAtual());
@@ -16160,6 +16617,19 @@ function fechaPrimeira(){
   if(el){el.removeAttribute('inert');el.removeAttribute('aria-hidden')}
  });
 }
+const ARTE_ABRE=(function(){
+ let pts='';
+ for(let i=0;i<24;i++){const r=i%2?25:35,a=Math.PI*i/12-Math.PI/2;
+  pts+=(i?' ':'')+(132+r*Math.cos(a)).toFixed(1)+','+(64+r*Math.sin(a)).toFixed(1)}
+ return '<svg class="arte-abre" viewBox="0 0 260 170" aria-hidden="true">'+
+  '<path d="M76 64a56 56 0 0 1 112 0z" fill="#12233a"/><path d="M76 64a56 56 0 0 0 112 0z" fill="#12233a"/>'+
+  '<polygon points="'+pts+'" fill="#fff"/><circle cx="132" cy="64" r="20" fill="#12233a"/><circle cx="132" cy="64" r="15" fill="#fff"/>'+
+  '<path d="M24 162a54 54 0 0 1 108 0z" fill="#5BCEFA"/>'+
+  '<path d="M138 108h98a49 49 0 0 1-98 0z" fill="#F5A9B8"/>'+
+  '<path d="M150 162a34 34 0 0 1 68 0z" fill="#12233a"/>'+
+  '<circle cx="44" cy="44" r="9" fill="#F5A9B8"/><circle cx="222" cy="40" r="12" fill="#5BCEFA"/>'+
+  '<circle cx="52" cy="90" r="6" fill="#12233a"/></svg>';
+})();
 function telaPrimeira(){
  /* Nem esta: ela é a tela que diz, com todas as letras, para quem o app
     foi feito. Volta assim que a pessoa destravar. */
@@ -16185,7 +16655,8 @@ function telaPrimeira(){
  let c='';
  if(passoPrimeira===0){
   c='<div class="card" style="text-align:center">'+
-   '<img src="'+esc(disfarceAtual().ic)+'" alt="" width="76" height="76" style="display:block;margin:4px auto 12px">'+
+   (p.disfarce?'<img src="'+esc(disfarceAtual().ic)+'" alt="" width="76" height="76" style="display:block;margin:4px auto 12px">'
+    :ARTE_ABRE)+
    '<h2 style="margin:0;font:800 23px/1.2 var(--f-d);letter-spacing:-.02em;color:var(--ink)">Norte</h2>'+
    '<p class="tiny muted" style="margin:9px 0 0;line-height:1.65">Treino, comida, voz e pele organizados '+
    'dia a dia, o ano inteiro. Feito para pessoas trans.</p>'+
@@ -16196,7 +16667,7 @@ function telaPrimeira(){
     ['face','Dá para esconder','O app pode abrir com a cara de outro app, com senha.']
    ].map(function(x){
     return '<div class="row top" style="gap:10px">'+ic(x[0],'color:var(--area);flex:none;margin-top:2px')+
-     '<div class="grow"><div style="font-size:13.5px;font-weight:650;color:var(--ink)">'+x[1]+'</div>'+
+     '<div class="grow"><div style="font-size:14px;font-weight:650;color:var(--ink)">'+x[1]+'</div>'+
      '<div class="xtiny muted" style="line-height:1.5">'+x[2]+'</div></div></div>';
    }).join('')+'</div>'+
    segue('Começar')+
@@ -16261,7 +16732,10 @@ function telaPrimeira(){
    '<label class="fld">Objetivo<select id="pv_obj">'+
     [['perder','Perder gordura'],['manter','Manter'],['ganhar','Ganhar massa']].map(function(x){
      return '<option value="'+x[0]+'"'+(p.obj===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+
-    '</select></label></div>'+
+    '</select></label>'+
+   '<label class="fld" style="grid-column:1/-1">Peso que quer alcançar, em kg (opcional)'+
+    '<input type="number" step="0.1" inputmode="decimal" id="pv_meta" value="'+(p.meta>0?p.meta:'')+'" '+
+    'placeholder="pode deixar em branco"></label></div>'+
    '<button class="btn acc bl" style="margin-top:14px" data-a="pv-seguir">Seguir</button>'+
    '<button class="btn gh bl sm" style="margin-top:8px" data-a="pv-pular">Agora não</button>'+
    '</div>';
@@ -16346,10 +16820,18 @@ function telaPrimeira(){
 
    A senha e o disfarce moram no mesmo localStorage, entao recomecar
    tambem e a saida de quem esqueceu a senha. */
+/* Tudo que este app escreve no localStorage. A cópia do arquivo que não
+   abriu e o carimbo ficavam para trás depois do "apagar tudo". O estado
+   sai primeiro: é a saída dele que avisa as outras abas. */
+function apagaChaves(){
+ [LS,'rotaforte.v2',LS+'.quebrado',SELO].forEach(function(k){
+  try{localStorage.removeItem(k)}catch(e){}
+ });
+}
 function recomecarAgora(){
  /* mesma razao de sempre: uma gravacao atrasada escreveria tudo de volta */
- lsPendente=false;clearTimeout(lsTimer);
- try{localStorage.removeItem(LS);localStorage.removeItem('rotaforte.v2')}catch(e){}
+ lsPendente=false;clearTimeout(lsTimer);gravacaoTrancada=true;
+ apagaChaves();
  try{if(window.indexedDB&&indexedDB.deleteDatabase)indexedDB.deleteDatabase(FOTO_DB)}catch(e){}
  closeSheet();
  document.body.innerHTML='<div style="padding:40px 22px;text-align:center;font-family:inherit">'+
@@ -16366,8 +16848,8 @@ function apagarTudoAgora(){
     pendente, uma gravação atrasada escreveria o estado de volta logo
     depois de apagar — e a tela diria "apagado" por cima de dados que
     continuariam lá. */
- lsPendente=false;clearTimeout(lsTimer);
- try{localStorage.removeItem(LS);localStorage.removeItem('rotaforte.v2')}catch(e){}
+ lsPendente=false;clearTimeout(lsTimer);gravacaoTrancada=true;
+ apagaChaves();
  try{if(window.indexedDB&&indexedDB.deleteDatabase)indexedDB.deleteDatabase(FOTO_DB)}catch(e){}
  try{
   if(window.caches&&caches.keys)caches.keys().then(function(ns){
@@ -16375,6 +16857,9 @@ function apagarTudoAgora(){
   });
  }catch(e){}
  closeSheet();
+ /* e da memória também: senão o lembrete seguia tocando com o nome do
+    que ela acabou de apagar */
+ S=JSON.parse(JSON.stringify(DEF));
  document.body.innerHTML='<div style="padding:40px 22px;text-align:center;font-family:inherit">'+
   '<h1 style="font-size:19px;margin-bottom:10px">Apagado</h1>'+
   '<p style="font-size:14px;line-height:1.6;color:#666">Não sobrou nada deste app neste aparelho. '+
@@ -17001,13 +17486,16 @@ function blocoPorqueComida(){
 const GUIAS=[
  {id:'horm',t:'Começar hormonização pelo SUS',ic:'bell',
   pass:[
+   ['Antes de tudo: idade e prazo','Pela Resolução CFM 2.427/2025, o hormônio só pode ser prescrito a partir dos 18 anos, depois de pelo menos 1 ano de acompanhamento, principalmente psiquiátrico e endocrinológico, e com avaliação do coração e do metabolismo. Bloqueador de puberdade para incongruência ou disforia de gênero está proibido. O texto abre exceção para quem já estava usando hormônio ou bloqueador. Vale no SUS e na rede particular, por liminar, até o STF decidir.'],
    ['Procure a unidade básica mais perto de casa','Leve documento com foto e o Cartão SUS. O pedido é de encaminhamento para o serviço especializado — a UBS em si não faz o acompanhamento hormonal.'],
    ['Peça o encaminhamento por escrito','O atendimento acontece só em serviço habilitado como Unidade de Atenção Especializada no Processo Transexualizador. A UBS encaminha, a central de regulação agenda.'],
    ['Pergunte qual serviço atende a sua região','Isso varia por estado e município, e a lista muda. Quem responde é a secretaria municipal ou estadual de saúde. A rede foi ampliada e habilitações novas continuam saindo.'],
    ['Se travar, a recusa tem para onde ir','Atendimento negado ou atraso sem explicação é assunto da ouvidoria do serviço, do Disque 100 e da Defensoria Pública, que atende de graça.'],
-   ['O que esperar do acompanhamento','Consulta, exames periódicos e ajuste feito por quem acompanha. Nenhum app, este inclusive, entra nessa parte.']],
-  base:'A base é a Portaria 2.803/2013, que ampliou o programa para homens trans e travestis além das mulheres trans, hoje incorporada ao Anexo XXI da Portaria de Consolidação nº 2, de 2017.',
+   ['O que esperar do acompanhamento','Consulta, exames periódicos e ajuste feito por quem acompanha. Nenhum app, este inclusive, entra nessa parte.'],
+   ['Se você pensa em ter filhos','O hormônio pode reduzir a fertilidade. Pergunte sobre como preservá-la antes da primeira dose.']],
+  base:'A base é a Portaria 2.803/2013, que ampliou o programa para homens trans e travestis além das mulheres trans, hoje incorporada ao Anexo XXI da Portaria de Consolidação nº 2, de 2017. As regras de idade e prazo são da Resolução CFM 2.427/2025, que está sendo discutida no STF e pode mudar.',
   links:[['Portaria 2.803/2013 na íntegra','https://bvsms.saude.gov.br/bvs/saudelegis/gm/2013/prt2803_19_11_2013.html'],
+   ['Resolução CFM 2.427/2025 na íntegra','https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2025/2427_2025.pdf'],
    ['Como acessar o SUS para transição — ANTRA','https://antrabrasil.org/2020/07/27/como-acessar-o-sus-para-questoes-de-transicao/']]},
  {id:'retif',t:'Retificar nome e gênero',ic:'check',
   pass:[
@@ -17017,23 +17505,26 @@ const GUIAS=[
    ['Custo e prazo','Varia por estado. Como referência, em Brasília em 2022 o total das taxas ficou perto de R$ 121,50, com prazo médio de cinco dias quando a documentação está completa. A Defensoria Pública pode conseguir gratuidade.'],
    ['Se o cartório criar exigência que não existe','Acontece. Procure a Defensoria Pública ou a Corregedoria de Justiça do seu estado. Exigência de cirurgia ou de laudo é ilegal desde 2018.'],
    ['Menor de 18 anos','Aqui a situação não é uniforme e as fontes divergem. Procure a Defensoria antes de ir ao cartório.']],
-  base:'A regra foi regulamentada pelo Provimento 73/2018 do CNJ e atualizada pelos Provimentos 152 e 153, de 2023. Confirme o texto em vigor no site do CNJ antes de ir, porque esta parte muda.',
+  base:'As regras estão no Provimento 149/2023 do CNJ, artigos 516 a 523, que incorporou e revogou o Provimento 73/2018 e já teve alterações. Confirme o texto em vigor no site do CNJ antes de ir, porque esta parte muda.',
   /* O endereço anterior desta notícia do CNJ saiu do ar (404, conferido
      com GET e seguindo redirecionamento). Este responde 200 e é a mesma
      coisa, do mesmo lugar: "CNJ Serviço: Como fazer a troca de nome e
      gênero em cartórios". */
-  links:[['CNJ: como fazer a troca de nome e gênero em cartório','https://www.cnj.jus.br/cnj-servico-como-fazer-a-troca-de-nome-e-genero-em-cartorios/'],
+  links:[['Provimento CNJ 149/2023','https://atos.cnj.jus.br/atos/detalhar/5283'],
+   ['CNJ: como fazer a troca de nome e gênero em cartório','https://www.cnj.jus.br/cnj-servico-como-fazer-a-troca-de-nome-e-genero-em-cartorios/'],
    ['Cartilha de retificação — Ministério Público do Ceará','https://www.mpce.mp.br/wp-content/uploads/2024/02/Cartilha-Retificacao-de-Nome-e-Genero-de-Pessoas-Trans.pdf'],
    ['Cartilha de alteração de nome e gênero — ANTRA','https://antrabrasil.org/wp-content/uploads/2020/03/cartilha-alterac3a7c3a3o-nome-e-genero.pdf']]},
  {id:'cirurgia',t:'Cirurgias: por onde a fila começa',ic:'heart',
   pass:[
+   ['Antes de tudo: idade e prazo','Pela Resolução CFM 2.427/2025, cirurgia de afirmação de gênero só a partir dos 18 anos, e só a partir dos 21 quando pode causar esterilidade, como a retirada dos testículos ou do útero e dos ovários. Exige pelo menos 1 ano de acompanhamento antes. Vale por liminar, até o STF decidir.'],
    ['O caminho é o mesmo da hormonização','A porta de entrada é a UBS, com encaminhamento para serviço habilitado. Cirurgia pelo SUS acontece dentro do processo transexualizador, não por fora dele.'],
    ['A fila é longa, e isso não é falha sua','O número de serviços habilitados é pequeno para o tamanho do país. Entrar na fila cedo é o que mais adianta, mesmo que você ainda não tenha decidido.'],
    ['Acompanhamento pré e pós também é parte','A modalidade ambulatorial cobre acompanhamento clínico antes e depois da cirurgia, além da hormonioterapia.'],
    ['Sobre arrependimento','Nas revisões sistemáticas ele fica perto de 1%, com os problemas de medida que essas revisões apontam. Isso não diz nada sobre a sua decisão — serve só para desarmar quem usa o argumento contra você.'],
    ['Na rede privada','Peça registro no CRM, número de cirurgias feitas daquele procedimento e contato de quem já operou. Preço baixo demais costuma sair caro.']],
   base:'A cirurgia está prevista no mesmo programa do SUS, e a lista de serviços habilitados muda. Pergunte na secretaria de saúde do seu estado.',
-  links:[['Portaria 2.803/2013 na íntegra','https://bvsms.saude.gov.br/bvs/saudelegis/gm/2013/prt2803_19_11_2013.html']]},
+  links:[['Resolução CFM 2.427/2025 na íntegra','https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2025/2427_2025.pdf'],
+   ['Portaria 2.803/2013 na íntegra','https://bvsms.saude.gov.br/bvs/saudelegis/gm/2013/prt2803_19_11_2013.html']]},
  {id:'nomesocial',t:'Nome social, antes da retificação',ic:'sparkle',
   pass:[
    ['No SUS é direito, e é imediato','Dá para pedir no cadastro da UBS e passa a valer na chamada, na pulseira e no prontuário. Não depende de retificação nem de documento novo.'],
@@ -17120,7 +17611,7 @@ function stGuias(){
    return '<div class="card">'+
     '<button class="row guia-h" data-a="guia" data-v="'+g.id+'">'+
      ic(g.ic,'font-size:18px;color:var(--primary);flex:none')+
-     '<span class="grow" style="font-weight:700;font-size:14.5px">'+esc(g.t)+'</span>'+
+     '<span class="grow" style="font-weight:700;font-size:15px">'+esc(g.t)+'</span>'+
      ic('right','color:var(--ink-3);flex:none;transition:transform .15s;transform:rotate('+(on?'90':'0')+'deg)')+'</button>'+
     (on?'<div class="stack" style="gap:0;margin-top:11px">'+g.pass.map(function(x,i){
       return '<div class="li"><div class="idx pk" style="flex:none">'+(i+1)+'</div>'+
@@ -17255,9 +17746,9 @@ function stHigiene(){
   '<div class="row top" style="gap:10px">'+
    ic(t.ic,'font-size:17px;color:'+(t.nivel?'var(--ok)':'var(--ink-3)')+';margin-top:2px')+
    '<div class="grow"><div class="nm">'+esc(t.n)+'</div>'+
-   (t.nivel?'<div class="meta" style="color:var(--ok);font-family:var(--f-b);font-size:12px">'+
+   (t.nivel?'<div class="meta" style="color:var(--ok);font-family:var(--f-b);font-size:13px">'+
      esc(t.niveis[t.nivel-1])+'</div>'
-    :'<div class="meta" style="font-family:var(--f-b);font-size:12px">escolha o que couber hoje</div>')+'</div>'+
+    :'<div class="meta" style="font-family:var(--f-b);font-size:13px">escolha o que couber hoje</div>')+'</div>'+
    '<button class="btn gh xs" data-a="hig-porque" data-id="'+t.id+'" aria-label="Por quê">'+ic('info')+'</button>'+
   '</div>'+
   '<div class="row wrap" style="gap:5px;margin-top:9px">'+t.niveis.map((lab,i)=>
@@ -17525,7 +18016,7 @@ function calendarioSaude(){
  return '<div class="card">'+
   '<div class="ch" style="align-items:center">'+
    '<button class="btn gh xs" data-a="mes-saude" data-v="-1" aria-label="Mês anterior">'+ic('left')+'</button>'+
-   '<h2 style="font-size:15.5px">'+mesNome.charAt(0).toUpperCase()+mesNome.slice(1)+'</h2>'+
+   '<h2 style="font-size:16px">'+mesNome.charAt(0).toUpperCase()+mesNome.slice(1)+'</h2>'+
    '<button class="btn gh xs" data-a="mes-saude" data-v="1" aria-label="Próximo mês">'+ic('right')+'</button></div>'+
   '<div class="cal" style="margin-bottom:6px">'+['D','S','T','Q','Q','S','S'].map(x=>'<div class="dow">'+x+'</div>').join('')+'</div>'+
   '<div class="cal">'+cells+'</div>'+
@@ -17959,7 +18450,7 @@ function listaMaquiagem(itens,titulo,sub,dir){
       '</b> no YouTube.</p></div>'
      :'<a class="vid vid-mini" href="'+esc(yt(maqBusca(m.n,dir)))+'" target="_blank" rel="noopener">'+
       '<span class="pl">'+ic('play')+'</span>'+
-      '<span class="grow" style="min-width:0;font-size:12px;font-weight:600;color:var(--ink-2)">procurar este passo no YouTube</span>'+
+      '<span class="grow" style="min-width:0;font-size:13px;font-weight:600;color:var(--ink-2)">procurar este passo no YouTube</span>'+
       ic('right','color:var(--ink-3);flex:none')+'</a>')+
     '</div></div></div>';
   }).join('')+'</div></div>';
@@ -18169,20 +18660,20 @@ function avisosDe(onde){
 function cardAviso(a){
  const v=a.ev?evidDe(a.ev):null;
  const FORCATXT={forte:'Evidência forte',media:'Evidência moderada',fraca:'Evidência limitada',sem:'Sem estudo que fixe'};
- return '<div class="card" style="border-color:var(--warn);background:var(--warn-soft)">'+
-  '<div class="row top" style="gap:10px">'+ic('info','color:var(--warn);font-size:20px;margin-top:1px')+
-  '<div class="grow" style="min-width:0">'+
-   '<div style="font-weight:800;font-size:14.5px;line-height:1.3;color:var(--warn);margin-bottom:7px">'+esc(a.t)+'</div>'+
-   '<p class="tiny" style="line-height:1.7;margin:0">'+esc(a.d)+'</p>'+
-   (v?'<div style="margin-top:10px;padding:10px;border-radius:10px;background:var(--surface)">'+
-     '<div class="lbl" style="margin-bottom:4px">De onde vem isto · '+esc(FORCATXT[v.forca]||'')+'</div>'+
+ /* Fechado, o aviso é uma linha que diz o essencial no título, e o que a
+    pessoa veio fazer sobe para a primeira tela. Os dois que falam do
+    estado dela (meta abaixo do mínimo, menor de idade) já nascem abertos. */
+ return '<details class="aviso"'+(a.id==='meta_baixa'||a.id==='menor'?' open':'')+'>'+
+  '<summary>'+ic('info')+'<span class="grow">'+esc(a.t)+'</span>'+ic('right','seta')+'</summary>'+
+  '<div class="corpo">'+
+   '<p class="tiny" style="line-height:1.65;margin:0">'+esc(a.d)+'</p>'+
+   (v?'<details class="mais"><summary>De onde vem isto · '+esc(FORCATXT[v.forca]||'')+'</summary>'+
+     '<div style="padding:10px;border-radius:10px;background:var(--surface)">'+
      '<p class="xtiny" style="line-height:1.6;margin:0;color:var(--ink-2)">'+esc(v.por.slice(0,320))+
      (v.por.length>320?'…':'')+'</p>'+
-     '<div style="margin-top:7px">'+selo(a.ev,'Ver o estudo inteiro')+'</div></div>':'')+
-   '<div class="row wrap" style="gap:5px;margin-top:9px">'+
-    (a.fixo?'<span class="tag w">aviso de segurança, não some</span>'
-     :'<button class="chip xs" data-a="aviso-off" data-id="'+a.id+'">já li, pode esconder</button>')+
-   '</div></div></div></div>';
+     '<div style="margin-top:7px">'+selo(a.ev,'Ver o estudo inteiro')+'</div></div></details>':'')+
+   (a.fixo?'':'<button class="chip xs" style="margin-top:9px" data-a="aviso-off" data-id="'+a.id+'">já li, pode esconder</button>')+
+  '</div></details>';
 }
 function blocoAvisos(onde){
  const lista=avisosDe(onde);
@@ -18431,7 +18922,7 @@ function stPrivacidade(){
     ['Não é emergência','Se você está em risco agora, o CVV atende 24 horas no 188, de graça. Em emergência médica, SAMU 192.']
    ].map(function(x){
     return '<div class="row top" style="gap:9px">'+ic('x','color:var(--warn);font-size:15px;margin-top:2px')+
-     '<div class="grow"><div style="font-weight:700;font-size:13.5px">'+esc(x[0])+'</div>'+
+     '<div class="grow"><div style="font-weight:700;font-size:14px">'+esc(x[0])+'</div>'+
      '<div class="tiny muted" style="line-height:1.55;margin-top:2px">'+esc(x[1])+'</div></div></div>';
    }).join('')+'</div></div>'+
 
@@ -18508,6 +18999,19 @@ const LIDAR_HORM=[
  ['A parte emocional é parte do processo','Começar hormônio mexe com humor, libido e sono, e mexe também com expectativa e medo. Procurar psicólogo nessa fase não é sinal de fraqueza: é usar a ferramenta certa.']
 ];
 
+/* Gravidez e fertilidade: o que a pessoa precisa saber antes, não depois.
+   Testosterona: CDC, U.S. SPR, "testosterone and pregnancy risk".
+   Fertilidade: a diretriz da Endocrine Society (2017) manda aconselhar
+   antes de começar o tratamento. */
+const FERT_MASC=[
+ ['Testosterona não é anticoncepcional','Dá para engravidar mesmo com a menstruação parada, e a testosterona pode prejudicar o feto. Se existe chance de gravidez, converse sobre método com quem te acompanha.'],
+ ['Se você pensa em ter filhos','O hormônio pode afetar a fertilidade. A recomendação é conversar sobre como preservá-la antes da primeira dose.']
+];
+const FERT_FEM=[
+ ['Não conte com o hormônio para evitar gravidez','A produção de espermatozoide cai, mas em algumas pessoas continua durante o tratamento. Se existe chance de gravidez, converse sobre método com quem te acompanha.'],
+ ['Se você pensa em ter filhos','Não há garantia de que a fertilidade volte, mesmo parando depois. Pergunte sobre congelar sêmen antes da primeira dose.']
+];
+
 function blocoHormonios(){
  let t=S.perfil.trilha;
  if(t==='bem')return '';
@@ -18533,7 +19037,7 @@ function blocoHormonios(){
  };
  let h='<div class="card" style="border-color:var(--warn);background:var(--warn-soft)">'+
   '<div class="row top" style="gap:9px">'+ic('info','color:var(--warn);font-size:19px;margin-top:1px')+
-  '<div class="grow"><div style="font-weight:800;font-size:14.5px;color:var(--warn);margin-bottom:6px">'+
+  '<div class="grow"><div style="font-weight:800;font-size:15px;color:var(--warn);margin-bottom:6px">'+
   'Informação, nunca receita</div>'+
   '<p class="tiny" style="line-height:1.7;margin:0">Não existe aqui dose, marca, via nem ajuste, e nunca vai existir. '+
   'Isso é prescrição, e prescrição tem responsável com registro no conselho. '+
@@ -18541,6 +19045,7 @@ function blocoHormonios(){
   '<p class="tiny" style="line-height:1.7;margin-top:9px"><b>Nunca mude dose por conta própria.</b></p></div></div></div>';
  h+=linhas(t==='masc'?'Testosterona: o que acontece e quando':'Estrogênio: o que acontece e quando',
    'clock', t==='masc'?HORM_MASC:HORM_FEM, '<span class="tag n">linha do tempo típica</span>');
+ h+=linhas('Gravidez e fertilidade','info',t==='masc'?FERT_MASC:FERT_FEM);
  if(t==='masc'){
   h+=linhas('Raiva e testosterona: o que os estudos dizem','heart',RAIVA_T,
     '<span class="tag p">'+selo('raiva','os estudos')+'</span>');
@@ -18848,6 +19353,8 @@ function stPeso(){
  const ms=metaSegura(),meta=ms.v;
  /* Quem escolheu não ter meta de peso vê a tela sem alvo e sem cobrança. */
  const semMeta=semMetaDePeso();
+ /* sem alvo: porque ela não quer um, ou porque ainda não disse qual */
+ const semAlvo=semMeta||!temPesoAlvo();
  const imc=atual/Math.pow(S.perfil.altura/100,2);
  /* O IMC fica, sem adjetivo. Ele foi feito para comparar populações, não
     para dar nota a uma pessoa, e não distingue músculo de gordura. A única
@@ -18872,14 +19379,16 @@ function stPeso(){
    avisoOculto('Dá para voltar a ver quando quiser.')+'</div>';
   return;
  }
- $('#st-peso').innerHTML=cardChegou()+cardRumo()+
-  blocoAvisos('prog')+
-  '<div class="card hero">'+chTtl('scale','Peso',semMeta?'<span class="tag n">sem meta</span>'
+ $('#st-peso').innerHTML=
+  '<div class="card hero">'+chTtl('scale','Peso',semAlvo?'<span class="tag n">sem meta</span>'
    :rumoDaCaloria(atual).chegou?'<span class="tag o">meta alcançada</span>'
    :'<span class="tag '+(Math.abs(atual-meta)<.6?'o':'n')+'">meta '+meta+' kg</span>')+
   (semMeta?'<p class="tiny muted" style="margin:-2px 0 11px;line-height:1.6">Você escolheu não ter meta de peso. '+
    'O app continua guardando o registro, porque a variação ajuda a saber se a comida está dando conta do treino, '+
-   'mas não existe alvo aqui e nada fica vermelho.</p>':'')+
+   'mas não existe alvo aqui e nada fica vermelho.</p>'
+   :semAlvo?'<p class="tiny muted" style="margin:-2px 0 6px;line-height:1.6">Você ainda não disse que peso quer alcançar. '+
+   'As contas seguem o seu objetivo, sem alvo.</p>'+
+   '<button class="btn gh sm" style="margin-bottom:11px" data-a="go-sub" data-tab="perfil" data-st="voce">Dizer a minha meta</button>':'')+
   (ms.limitada?'<p class="tiny" style="margin:-2px 0 11px;color:var(--warn);font-weight:600;line-height:1.55">'+
    'Você pediu '+ms.pedida+' kg. O app está usando '+meta+' kg, que é o mínimo saudável para a sua altura.</p>':'')+
   '<div class="gauto">'+
@@ -18888,7 +19397,7 @@ function stPeso(){
       quilo a menos de verde é ensinar que menos é sempre melhor. */
    tile('Variação',(atual-ini>0?'+':'')+n1(atual-ini),'kg',
     (imcDe(atual)<18.5?'var(--warn)'
-     :semMeta?'var(--ink)'
+     :semAlvo?'var(--ink)'
      :Math.abs(atual-meta)<Math.abs(ini-meta)?'var(--ok)':'var(--ink)'))+
    tile('IMC',n1(imc),cls[0],cls[1])+'</div>'+
   '<div class="row" style="gap:7px;margin-top:12px">'+
@@ -18901,6 +19410,7 @@ function stPeso(){
    (ritmo?' Nos últimos 28 dias você variou <b>'+(ritmo>0?'+':'')+ritmo+' kg</b>.':'')+
    (imc<18.5?' <b>Abaixo de 18,5 de IMC o app não sugere déficit de calorias</b> — é trava do cálculo, não recado sobre você.':'')+
    '</p></div>'+
+  blocoAvisos('prog')+cardChegou()+cardRumo()+
   blocoRecalculo()+
   '<div class="card">'+chTtl('chart','Evolução','<span class="tag n">'+ps.length+' registros</span>')+
    lineChart(ps.map(p=>({x:fmtCurto(p.d),y:p.v})),'kg',null,
@@ -19244,6 +19754,12 @@ function stResumo(){
  const vozes=dias.filter(d=>(diaRO(d).voz||{}).feito).length;
  const peles=dias.filter(d=>(diaRO(d).pele||{}).manha&&(diaRO(d).pele||{}).noite).length;
  const ps=S.pesos.filter(p=>diffDias(p.d,hoje())<=30);
+ if(!comReg.length&&!treinos&&!vozes&&!peles&&!comAgua.length&&!comSono.length){
+  $('#st-resumo').innerHTML='<div class="card">'+chTtl('chart','Últimos 30 dias')+
+   vazio('chart','Nada registrado ainda. Marque um treino, uma refeição ou um copo de água e o resumo aparece aqui.')+
+   '</div>'+stConquistas();
+  return;
+ }
  $('#st-resumo').innerHTML=
   blocoTendencia()+
   '<div class="card hero">'+chTtl('chart','Últimos 30 dias',
@@ -19325,15 +19841,11 @@ function conquistas(){
 }
 function stConquistas(){
  const c=conquistas(),feitas=c.filter(x=>x[3]).length;
- return ''+
-  '<div class="card">'+chTtl('trophy','Conquistas','<span class="tag o">'+feitas+' de '+c.length+'</span>')+
-  '<div style="margin-bottom:13px">'+barra(feitas,c.length,'var(--pink)')+'</div>'+
-  '<div class="g2">'+c.map(([icone,t,d,ok,prog])=>
-   '<div class="tile" style="'+(ok?'background:var(--ok-soft)':'opacity:.7')+'">'+
-   ic(icone,'font-size:21px;color:'+(ok?'var(--ok)':'var(--ink-3)'))+
-   '<div style="font-weight:700;font-size:13px;margin-top:5px">'+t+'</div>'+
-   '<div class="u">'+d+'</div>'+
-   '<div class="num xtiny" style="margin-top:4px;font-weight:600">'+prog+'</div></div>').join('')+
+ return '<div class="card escuro">'+chTtl('trophy','Conquistas','<span class="tag o">'+feitas+' de '+c.length+'</span>')+
+  '<div style="margin-bottom:16px">'+barra(feitas,c.length,'var(--lime)')+'</div>'+
+  '<div class="medalhas">'+c.map(([icone,t,d,ok,prog])=>
+   '<div class="medalha'+(ok?' ok':'')+'"><span class="hex">'+ic(icone)+'</span>'+
+   '<b>'+t+'</b><small>'+d+'</small><small class="num pg">'+prog+'</small></div>').join('')+
   '</div></div>';
 }
 /* =====================================================================
@@ -19416,7 +19928,7 @@ function stHabitos(){
  /* a grade: uma linha por hábito, sete colunas */
  h+='<div class="card">'+chTtl('cal','A semana inteira')+
   '<div style="overflow-x:auto;margin:0 -4px">'+
-  '<table style="width:100%;border-collapse:collapse;font-size:12px">'+
+  '<table style="width:100%;border-collapse:collapse;font-size:13px">'+
   '<thead><tr><th style="text-align:left;padding:5px 6px;font-weight:600;color:var(--ink-3)">Hábito</th>'+
    ROT_CURTO.map(function(n,i){
     return '<th style="padding:5px 3px;font-weight:600;color:var(--ink-3)'+
@@ -19433,7 +19945,7 @@ function stHabitos(){
       '<button data-a="hab-dia" data-id="'+esc(x.id)+'" data-w="'+i+'" '+
       'aria-label="'+(quer?'Tirar de ':'Pôr em ')+ROT_DIAS[i]+'" '+
       'style="width:22px;height:22px;border-radius:7px;border:1px solid var(--line);'+
-      'background:'+(quer?'var(--accent)':'transparent')+';color:#fff;font-size:11px;line-height:1">'+
+      'background:'+(quer?'var(--accent)':'transparent')+';color:#fff;font-size:12px;line-height:1">'+
       (quer?'✓':'')+'</button></td>';
     }).join('')+'</tr>';
   }).join('')+'</tbody></table></div>'+
@@ -19558,7 +20070,7 @@ function camposPerfil(pref){
   '<label class="fld">Idade<input type="number" inputmode="numeric" id="'+pref+'idade" value="'+p.idade+'"></label>'+
   '<label class="fld">Altura (cm)<input type="number" inputmode="numeric" id="'+pref+'altura" value="'+p.altura+'"></label>'+
   '<label class="fld">Peso atual (kg)<input type="number" step="0.1" inputmode="decimal" id="'+pref+'peso" value="'+n1(pesoAtual())+'"></label>'+
-  '<label class="fld">Peso alvo (kg)<input type="number" step="0.1" inputmode="decimal" id="'+pref+'meta" value="'+p.meta+'"></label>'+
+  '<label class="fld">Peso alvo (kg)<input type="number" step="0.1" inputmode="decimal" id="'+pref+'meta" value="'+(p.meta>0?p.meta:'')+'" placeholder="opcional"></label>'+
   grupo('Objetivo e treino','Define suas metas de caloria e proteína e qual versão do plano aparece.')+
   '<label class="fld">Objetivo<select id="'+pref+'obj">'+
    [['perder','Perder gordura'],['manter','Manter e recompor'],['ganhar','Ganhar massa']].map(([v,n])=>
@@ -20401,7 +20913,7 @@ const FONTES={
  descanso_sch:{r:'Schoenfeld e colegas. Ensaio comparando 1 minuto com 3 minutos de descanso entre séries, em homens treinados. Journal of Strength and Conditioning Research, 2016',
   u:'https://pubmed.ncbi.nlm.nih.gov/26605807/'},
  refalo23:{r:'Refalo e colegas. Influence of resistance training proximity-to-failure on skeletal muscle hypertrophy: a systematic review with meta-analysis. Sports Medicine, 2023',
-  u:'https://openrepository.aut.ac.nz/items/78679612-6ff4-4d00-95d1-7920d072a760'},
+  u:'https://pubmed.ncbi.nlm.nih.gov/36334240/'},
  frankenfield05:{r:'Frankenfield, Roth-Yousey e Compher. Comparison of predictive equations for resting metabolic rate. Journal of the American Dietetic Association, 2005',
   u:'https://pubmed.ncbi.nlm.nih.gov/15883556/'},
  morton18:{r:'Morton e colegas. Effect of protein supplementation on resistance training-induced gains in muscle mass and strength: systematic review, meta-analysis and meta-regression. British Journal of Sports Medicine, 2018',
@@ -20695,7 +21207,7 @@ function fichaEvid(v,semTitulo){
  return '<div class="card" id="ev-'+v.id+'">'+
   '<div class="stack" style="gap:7px;margin-bottom:11px">'+
    '<span class="tag '+fc[1]+'" style="align-self:flex-start">'+esc(fc[0])+'</span>'+
-   (semTitulo?'':'<h3 style="font-size:15.5px;line-height:1.3;font-weight:700;margin:0">'+esc(v.af)+'</h3>')+'</div>'+
+   (semTitulo?'':'<h3 style="font-size:16px;line-height:1.3;font-weight:700;margin:0">'+esc(v.af)+'</h3>')+'</div>'+
   '<div class="lbl">O que os estudos dizem</div>'+
   '<p class="tiny" style="line-height:1.65;margin:4px 0 11px">'+esc(v.por)+'</p>'+
   (v.masnao?'<div class="lbl">O que isto não prova</div>'+
@@ -20729,7 +21241,7 @@ const FATOS=[
 
  {id:'fat_via',area:'Hormonização',forca:'media',
   t:'A via do estrogênio muda o risco de trombose, e isso é pergunta de consulta',
-  d:'Em mulheres cis na menopausa, uma meta-análise achou risco de trombose venosa 1,9 vez maior com estrogênio oral e sem aumento com adesivo. Em mulheres trans, uma coorte grande achou risco 2,7 vezes maior com estrogênio oral e nenhum aumento com a via transdérmica, com incidência absoluta baixa nos dois casos. Boa parte do sinal da via oral vem do etinilestradiol, que é outra molécula, e não do estradiol: num grupo de 41 casos de trombose, 40 usavam etinilestradiol oral. As revisões chamam a via transdérmica de opção de menor risco, mas dizem com clareza que não existe comparação direta entre as apresentações, e que as doses comparadas não eram equivalentes.',
+  d:'Em mulheres cis na menopausa, uma meta-análise achou risco de trombose venosa 1,9 vez maior com estrogênio oral e sem aumento com adesivo. Em mulheres trans, uma coorte grande achou risco 2,7 vezes maior com estrogênio oral e nenhum aumento com a via transdérmica, com incidência absoluta baixa nos dois casos. Boa parte do sinal da via oral vem do etinilestradiol, que é outra molécula, e não do estradiol. As revisões chamam a via transdérmica de opção de menor risco, mas dizem com clareza que não existe comparação direta entre as apresentações, e que as doses comparadas não eram equivalentes.',
   pra:'Isto está aqui para você ter a pergunta pronta, não para mudar nada por conta própria: nunca mude via, dose nem marca sem acompanhamento, muito menos por causa de um texto de app. O que fazer é levar a pergunta à consulta — ainda mais se você fuma, tem histórico de trombose na família, vai operar ou vai ficar muito tempo sem se mexer. Dor, inchaço ou calor numa perna só, ou falta de ar que apareceu de repente, é emergência no mesmo dia.',
   fontes:['vte_rev','ash24']},
 
@@ -20781,7 +21293,7 @@ function cardFato(f){
  return '<div class="card" id="fato-'+f.id+'">'+
   '<div class="stack" style="gap:7px;margin-bottom:11px">'+
    '<span class="tag '+fc[1]+'" style="align-self:flex-start">'+esc(fc[0])+'</span>'+
-   '<h3 style="font-size:15.5px;line-height:1.3;font-weight:700;margin:0">'+esc(f.t)+'</h3></div>'+
+   '<h3 style="font-size:16px;line-height:1.3;font-weight:700;margin:0">'+esc(f.t)+'</h3></div>'+
   '<div class="lbl">O que os estudos acharam</div>'+
   '<p class="tiny" style="line-height:1.65;margin:4px 0 11px">'+esc(f.d)+'</p>'+
   '<div class="lbl">O que isso muda para você</div>'+
@@ -20949,7 +21461,7 @@ function iniciaTimer(seg){
   const mm=String(Math.floor(s/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');
   el.innerHTML='<span class="num" style="font-size:20px;font-weight:600">'+mm+':'+ss+'</span>'+
    '<span class="xtiny" style="opacity:.7">descanso</span>'+
-   '<button data-a="timer-mais" style="font-size:12px;font-weight:700;opacity:.85">+30s</button>'+
+   '<button data-a="timer-mais" style="font-size:13px;font-weight:700;opacity:.85">+30s</button>'+
    '<button data-a="timer-stop" aria-label="Parar">'+ic('x')+'</button>';
   s--;
  };
@@ -20978,7 +21490,9 @@ function baixarCSV(){
    (x.voz||{}).feito?'sim':'nao',(x.pele||{}).manha?'sim':'nao',(x.pele||{}).noite?'sim':'nao']);
  });
  if(linhas.length<2)return toast('Ainda não há dias registrados');
- const csv=linhas.map(l=>l.join(';')).join('\r\n');
+ /* Excel em português lê "12.5" como data ou texto. Só os números com
+    casa decimal mudam; a data continua como está. */
+ const csv=linhas.map(l=>l.map(v=>typeof v==='number'?String(v).replace('.',','):v).join(';')).join('\r\n');
  try{
   const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -21256,7 +21770,9 @@ document.addEventListener('click',ev=>{
    p.nome=String(val('nome',p.nome)||'').trim();
    p.idade=dentro('idade',val('idade',p.idade),p.idade);
    p.altura=dentro('altura',val('altura',p.altura),p.altura);
-   p.meta=dentro('meta',val('meta',p.meta),p.meta);
+   /* apagar o campo é tirar a meta */
+   const vm=numLido(val('meta',p.meta));
+   p.meta=(vm===null||vm<=0)?0:dentro('meta',vm,p.meta);
    p.obj=val('obj',p.obj);p.ativ=dentro('ativ',val('ativ',p.ativ),p.ativ);
    p.inicio=val('inicio','')||p.inicio;p.local=val('local',p.local);
    p.vozAlvo=val('vozAlvo',p.vozAlvo);p.pele=val('pele',p.pele);
@@ -21269,11 +21785,21 @@ document.addEventListener('click',ev=>{
    const fora=normalizaTudo();
    S.ui.cardapio=null;save('base');if(d.close)closeSheet();render();
    toast(fora.length?'Ajustei '+fora.join(', ')+' para um valor possível.':'Tudo recalculado');break}
-  case 'salvar-manual':{const v=k=>Number(($('#mn_'+k)||{}).value)||0;
-   const m={kcal:v('kcal'),prot:v('prot'),carb:v('carb'),gord:v('gord'),agua:v('agua')};
+  case 'salvar-manual':{const m={};let ruim=false;
+   Object.keys(FAIXA_MANUAL).some(function(k){
+    const f=FAIXA_MANUAL[k],el=$('#mn_'+k);
+    /* zero continua querendo dizer "deixa o app calcular" */
+    if(el&&el.value.trim()==='0'){m[k]=0;return false}
+    const v=lerNum('mn_'+k,f[0],f[1],f[2]);
+    if(v===false){ruim=true;return true}
+    m[k]=v||0;return false;
+   });
+   if(ruim)break;
    S.perfil.manual=Object.values(m).some(Boolean)?m:null;save('base');render();toast('Metas atualizadas');break}
   case 'limpar-manual':S.perfil.manual=null;save('base');render();toast('De volta ao cálculo automático');break;
-  case 'salvar-th':S.perfil.thIni=$('#pf_th').value;save('base');render();toast('Data salva');break;
+  case 'salvar-th':{const v=$('#pf_th').value;
+   if(v&&v>hoje()){toast('A data de início não pode ser no futuro. Não salvei.');break}
+   S.perfil.thIni=v;save('base');render();toast('Data salva');break}
   case 'lemb-add':{const v=$('#lembIn').value;if(!v)return toast('Escolha um horário');
    const L=S.perfil.lembretes||[];if(!L.includes(v))L.push(v);
    L.sort((a2,b2)=>hm2min(a2)-hm2min(b2));S.perfil.lembretes=L;save('base');render();break}
@@ -21295,7 +21821,7 @@ document.addEventListener('click',ev=>{
    y.treino.feito=!y.treino.feito;y.hab.treino=y.treino.feito;
    if(!y.treino.feito){y.treino.rpe=0;y.treino.nota=''}
    save('dia',dd);render();
-   if(y.treino.feito){toast('Treino concluído');sheetRPE()}break}
+   if(y.treino.feito){pararTimer();toast('Treino concluído');sheetRPE()}break}
   case 'rpe':{const dd=S.ui.diaSel||hj,y=dia(dd);
    y.treino.rpe=Number(d.v);const nt=$('#rpeNota');y.treino.nota=nt?nt.value.trim():'';
    save('dia',dd);closeSheet();render();break}
@@ -21412,7 +21938,9 @@ document.addEventListener('click',ev=>{
   case 'scan':sheetScan();break;
   case 'buscar-cod':buscarCodigo(($('#codIn')||{}).value||'');break;
   case 'add-scan':{if(!ultimoScan)return;
-   const g=Math.max(1,Number(($('#scanG')||{}).value)||100);
+   const lg=lerNum('scanG',1,5000,'Quantidade em gramas');
+   if(lg===false)break;
+   const g=lg||100;
    addItem(df,addMeal,{n:ultimoScan.n,q:g+' g',
     fib:ultimoScan.fib!=null?ultimoScan.fib*g/100:undefined,
     na:ultimoScan.na!=null?ultimoScan.na*g/100:undefined,
@@ -21543,6 +22071,7 @@ document.addEventListener('click',ev=>{
    const n=(($('#exN')||{}).value||'').trim(),v=(($('#exV')||{}).value||'').trim();
    if(!n)return toast('Escreva qual exame é');
    if(!v)return toast('Escreva o resultado');
+   if((($('#exD')||{}).value||'')>hj)return toast('A data do exame não pode ser no futuro');
    S.exames.push({id:'x'+Date.now(),n:n.slice(0,40),v:v.slice(0,16),
     u:(($('#exU')||{}).value||'').trim().slice(0,12),
     d:(($('#exD')||{}).value||hj),
@@ -21588,7 +22117,17 @@ document.addEventListener('click',ev=>{
   case 'nota-nova':{const t=(($('#notaTxt')||{}).value||'').trim();
    if(!t){toast('Escreva alguma coisa');break}
    S.notas.push({id:'n'+Date.now(),d:hj,t:t.slice(0,4000)});save();render();toast('Guardado');break}
-  case 'nota-rm':{S.notas=(S.notas||[]).filter(n=>n.id!==d.id);save();render();toast('Apagada');break}
+  case 'nota-rm':{const i=(S.notas||[]).findIndex(n=>n.id===d.id);
+   if(i<0)break;
+   const fora=S.notas.splice(i,1)[0];save();render();
+   toast('Nota apagada',function(){
+    if(S.notas.some(n=>n.id===fora.id))return false;
+    S.notas.splice(Math.min(i,S.notas.length),0,fora)});
+   break}
+  case 'desfazer':{const f=desfazerFn;desfazerFn=null;$('#toastRoot').innerHTML='';
+   if(!f)break;
+   const nao=f()===false;save();render();
+   toast(nao?'Já existe outro registro nesse dia':'De volta');break}
   case 'med-novo':sheetMedNovo();break;
   case 'med-salvar':{const n=($('#medN')||{}).value||'';
    if(!n.trim()){toast('Escreva um nome');break}
@@ -21670,7 +22209,7 @@ document.addEventListener('click',ev=>{
     '<p class="tiny" style="background:var(--surface-2);border-radius:11px;padding:11px;margin-bottom:13px;line-height:1.5">'+esc(s.nota)+'</p>'+
     '<div class="lbl" style="margin-bottom:8px">Versão: '+esc(localInfo()[1])+'</div>'+
     '<div class="stack" style="gap:7px">'+exs.map((e2,i2)=>'<div class="ex"><div class="row top" style="gap:10px">'+
-    '<div class="idx">'+(i2+1)+'</div><div class="grow"><div class="nm" style="font-size:13.5px">'+esc(e2.n)+'</div>'+
+    '<div class="idx">'+(i2+1)+'</div><div class="grow"><div class="nm" style="font-size:14px">'+esc(e2.n)+'</div>'+
     '<div class="meta">'+esc(e2.s)+' × '+esc(e2.r)+(e2.d!=='—'?' · '+esc(e2.d):'')+'</div>'+
     (e2.o?'<div class="obs">'+esc(e2.o)+'</div>':'')+'</div>'+
     '<button class="btn acc xs" data-a="ex-info" data-n="'+esc(e2.n)+'">'+ic('play')+' ver</button>'+
@@ -21795,8 +22334,13 @@ document.addEventListener('click',ev=>{
   case 'voz-ses-parar':pararSessaoVoz();closeSheet();render();break;
   case 'fim-voz':{const y=dia(hj);y.voz.feito=!y.voz.feito;y.hab.voz=y.voz.feito;
    save('dia',hj);render();if(y.voz.feito)toast('Treino de voz concluído');break}
-  case 'add-voz':{const hz=Number(($('#hzIn')||{}).value),min=Number(($('#minIn')||{}).value)||0;
+  case 'add-voz':{
+   const hz=lerNum('hzIn',VOZ_MIN_HZ,VOZ_MAX_HZ,'Frequência em Hz');
+   if(hz===false)break;
    if(!hz)return toast('Digite a frequência em Hz');
+   const lm=lerNum('minIn',0,600,'Minutos');
+   if(lm===false)break;
+   const min=lm||0;
    S.vozLog=S.vozLog.filter(z=>z.d!==hj);S.vozLog.push({d:hj,hz,min});
    S.vozLog.sort((a2,b2)=>a2.d<b2.d?-1:1);
    const y=dia(hj);if(min){y.voz.min=min}
@@ -21830,11 +22374,14 @@ document.addEventListener('click',ev=>{
   case 'editar-item':sheetEditarItem(d.m,Number(d.i));break;
   case 'editar-ok':{const arr=xf.ref[d.m]||[],it=arr[Number(d.i)];
    if(!it)return closeSheet();
+   const k=lerNum('edK',0,5000,'Calorias');if(k===false)break;
+   const pr=lerNum('edP',0,500,'Proteína');if(pr===false)break;
+   const cb=lerNum('edC',0,500,'Carboidrato');if(cb===false)break;
+   const gd=lerNum('edG',0,500,'Gordura');if(gd===false)break;
    const nm=(($('#edNome')||{}).value||'').trim();
    if(nm)it.n=nm;
    it.q=(($('#edQtd')||{}).value||'').trim()||it.q;
-   it.kcal=Number(($('#edK')||{}).value)||0;it.p=Number(($('#edP')||{}).value)||0;
-   it.c=Number(($('#edC')||{}).value)||0;it.g=Number(($('#edG')||{}).value)||0;
+   it.kcal=k||0;it.p=pr||0;it.c=cb||0;it.g=gd||0;
    save();closeSheet();render();toast('Item atualizado');break}
   case 'fav':{const i2=S.favs.indexOf(d.id);
    if(i2>=0)S.favs.splice(i2,1);else S.favs.push(d.id);
@@ -21846,19 +22393,32 @@ document.addEventListener('click',ev=>{
    if(bf)bf.innerHTML=ic('star')+(S.favs.indexOf(d.id)>=0?' Remover dos favoritos':' Favoritar');
    else render();
    break}
-  case 'add-alimento':{const f=FOODS[Number(d.i)],inp=$('#fg'+d.i);
-   const g=Math.max(1,Number(inp&&inp.value)||f.d);
+  case 'add-alimento':{const f=FOODS[Number(d.i)];
+   const lg=lerNum('fg'+d.i,1,5000,'Quantidade em gramas');
+   if(lg===false)break;
+   const g=lg||f.d;
    {const mi=microDe(f.n);
     const it={n:f.n,q:g+' g',kcal:f.kcal*g/100,p:f.p*g/100,c:f.c*g/100,g:f.g*g/100};
     if(mi){it.fib=mi[0]*g/100;it.na=mi[1]*g/100;it.fe=mi[2]*g/100;it.ca=mi[3]*g/100}
     addItem(df,addMeal,it);}break}
   case 'add-recente':{const r=S.recentes[Number(d.i)];if(r)addItem(df,addMeal,{...r});break}
   case 'add-manual':{const nm=($('#mNome').value||'').trim()||'Refeição';
+   /* tocar em adicionar sem escrever nada marcava a refeição como feita */
+   if(!['mNome','mQtd','mK','mP','mC','mG'].some(function(id){
+    const e=document.getElementById(id);
+    return e&&(String(e.value).trim()||(e.validity&&e.validity.badInput))})){
+    toast('Escreva o que comeu ou pelo menos um número');break}
+   const k=lerNum('mK',0,5000,'Calorias');if(k===false)break;
+   const pr=lerNum('mP',0,500,'Proteína');if(pr===false)break;
+   const cb=lerNum('mC',0,500,'Carboidrato');if(cb===false)break;
+   const gd=lerNum('mG',0,500,'Gordura');if(gd===false)break;
    addItem(df,addMeal,{n:nm,q:($('#mQtd').value||'').trim()||'porção',
-    kcal:Number($('#mK').value)||0,p:Number($('#mP').value)||0,
-    c:Number($('#mC').value)||0,g:Number($('#mG').value)||0});closeSheet();break}
-  case 'rm-item':{(xf.ref[d.m]||[]).splice(Number(d.i),1);save();
-   if($('#sheetBox'))closeSheet();render();break}
+    kcal:k||0,p:pr||0,c:cb||0,g:gd||0});closeSheet();break}
+  case 'rm-item':{const i=Number(d.i),mk=d.m,dd=df,fora=(xf.ref[mk]||[]).splice(i,1)[0];save();
+   if($('#sheetBox'))closeSheet();render();
+   if(fora)toast('Apagado: '+fora.n,function(){
+    const x=dia(dd);x.ref[mk]=x.ref[mk]||[];x.ref[mk].splice(Math.min(i,x.ref[mk].length),0,fora)});
+   break}
   case 'repetir':{const ont=((diaRO(addDias(df,-1)).ref||{})[d.m]||[]);
    if(!ont.length)return toast('Nada registrado ontem');
    ont.forEach(z=>addItem(df,d.m,{...z},true));render();toast(ont.length+' itens copiados de ontem');break}
@@ -21969,7 +22529,13 @@ document.addEventListener('click',ev=>{
     if(!S.compras.some(function(c){return nrm(c.t)===nrm(t)})){S.compras.push({t:t,ok:false});mn++}});
    save('base');render();toast(mn+' itens na lista de compras');break}
   case 'comp-add':{const inp=$('#compIn'),v=inp.value.trim();
-   if(v){S.compras.push({t:v,ok:false});inp.value='';save('base');render()}break}
+   if(!v)break;
+   const ja=S.compras.find(c=>nrm(c.t)===nrm(v));
+   inp.value='';
+   if(ja&&!ja.ok){toast('Já está na lista');break}
+   /* já estava riscado: volta para a fazer em vez de duplicar */
+   if(ja)ja.ok=false;else S.compras.push({t:v,ok:false});
+   save('base');render();break}
   case 'comp-tog':S.compras[Number(d.i)].ok=!S.compras[Number(d.i)].ok;save('base');render();break;
   case 'comp-rm':S.compras.splice(Number(d.i),1);save('base');render();break;
   case 'compras-limpa':S.compras=S.compras.filter(c=>!c.ok);save('base');render();toast('Marcados removidos');break;
@@ -21979,14 +22545,29 @@ document.addEventListener('click',ev=>{
   case 'add-peso':{const v=Number($('#pesoIn').value);if(!v)return toast('Digite o peso');
    S.pesos=S.pesos.filter(p=>p.d!==hj);S.pesos.push({d:hj,v});S.pesos.sort((a2,b2)=>a2.d<b2.d?-1:1);
    S.perfil.peso=v;save('base');render();toast('Peso registrado');break}
-  case 'rm-peso':S.pesos=S.pesos.filter(p=>p.d!==d.d);save('base');render();break;
+  case 'rm-peso':{const fora=S.pesos.filter(p=>p.d===d.d);
+   S.pesos=S.pesos.filter(p=>p.d!==d.d);save('base');render();
+   if(fora.length)toast('Pesagem apagada',function(){
+    /* se ela já pesou de novo naquele dia, o novo fica */
+    if(S.pesos.some(p=>p.d===fora[0].d))return false;
+    S.pesos=S.pesos.concat(fora).sort((a2,b2)=>a2.d<b2.d?-1:1)});
+   break}
   case 'med-sel':S.ui.medSel=d.v;render();break;
-  case 'add-medida':{const m2={d:hj};let tem=false;
-   CAMPOS.forEach(([k])=>{const el2=$('#md_'+k),v=Number(el2&&el2.value);if(v){m2[k]=v;tem=true}});
+  case 'add-medida':{const m2={d:hj};let tem=false,ruim=false;
+   CAMPOS.some(([k,n])=>{const v=lerNum('md_'+k,10,300,n+' em cm');
+    if(v===false){ruim=true;return true}
+    if(v!==null){m2[k]=v;tem=true}
+    return false});
+   if(ruim)break;
    if(!tem)return toast('Preencha pelo menos uma medida');
    S.medidas=S.medidas.filter(z=>z.d!==hj);S.medidas.push(m2);S.medidas.sort((a2,b2)=>a2.d<b2.d?-1:1);
    save('base');render();toast('Medição salva');break}
-  case 'rm-medida':S.medidas=S.medidas.filter(z=>z.d!==d.d);save('base');render();break;
+  case 'rm-medida':{const fora=S.medidas.filter(z=>z.d===d.d);
+   S.medidas=S.medidas.filter(z=>z.d!==d.d);save('base');render();
+   if(fora.length)toast('Medição apagada',function(){
+    if(S.medidas.some(z=>z.d===fora[0].d))return false;
+    S.medidas=S.medidas.concat(fora).sort((a2,b2)=>a2.d<b2.d?-1:1)});
+   break}
   case 'foto-del':{S.fotos=S.fotos.filter(f=>f.id!==d.id);esqueceFoto(d.id);fotoApagar(d.id);
    save();render();toast('Foto removida');break}
   case 'copiar-resumo':copiar(($('#leituraTxt')||{}).textContent||'','Resumo copiado');break;
@@ -22023,7 +22604,7 @@ document.addEventListener('click',ev=>{
     '<input type="file" id="impArq" accept="application/json,.json" style="display:none"></label>'+
    '<hr class="sep"><p class="xtiny muted" style="line-height:1.6;margin-bottom:9px">Ou cole o texto, se o backup que você tem '+
    'veio por mensagem em vez de arquivo. Backup colado não traz as fotos: elas só cabem no arquivo.</p>'+
-   '<textarea id="impTxt" placeholder="Cole o texto aqui" style="min-height:140px;font-family:var(--f-m);font-size:11px"></textarea>'+
+   '<textarea id="impTxt" placeholder="Cole o texto aqui" style="min-height:140px;font-family:var(--f-m);font-size:12px"></textarea>'+
    '<button class="btn acc bl" style="margin-top:11px" data-a="importar-ok">Importar o texto colado</button>',
    'Trazer dados de outro aparelho');break;
   case 'importar-ok':importarTexto(($('#impTxt')||{}).value||'');break;
@@ -22051,7 +22632,14 @@ document.addEventListener('change',ev=>{
   S.cargas[nome].push({d:hoje(),kg:v,reps});
   save('base');toast('Carga anotada: '+v+' kg');return}
  const dn=ev.target.closest('[data-a="dia-num"]');
- if(dn){const x=dia(hoje());x[dn.dataset.f]=Number(dn.value)||0;
+ if(dn){
+  const sono=dn.dataset.f==='sono',teto=sono?24:200000,txt=String(dn.value).trim(),num=Number(txt);
+  if((txt&&(!isFinite(num)||num<0||num>teto))||(dn.validity&&dn.validity.badInput)){
+   dn.setAttribute('aria-invalid','true');
+   toast((sono?'Sono':'Passos')+': use um número entre 0 e '+teto+'. Não salvei.');return;
+  }
+  dn.removeAttribute('aria-invalid');
+  const x=dia(hoje());x[dn.dataset.f]=num||0;
   if(dn.dataset.f==='sono'&&x.sono>=7)x.hab.sono=true;
   if(dn.dataset.f==='passos'&&x.passos>=8000)x.hab.passos=true;
   save('dia',hoje());return}
@@ -22087,6 +22675,10 @@ document.addEventListener('keydown',ev=>{
    INÍCIO
    ===================================================================== */
 lsLoad();
+/* O dia passado que ela estava olhando não sobrevive a fechar o app:
+   reabria dias depois ainda nele, e o café de hoje ia para a semana
+   passada. */
+S.ui.diaDiario=null;S.ui.diaSel=null;
 /* garante que as listas novas existam e sejam próprias deste estado,
    mesmo em dados salvos por uma versão anterior */
 S.salvos=Array.isArray(S.salvos)?S.salvos.slice():[];
@@ -22193,7 +22785,16 @@ document.body.dataset.area=S.ui.tab;
 if(foraDaFaixa.length)setTimeout(function(){
  toast('Ajustei '+foraDaFaixa.join(', ')+' para um valor possível.');
 },900);
-setInterval(()=>{if(S.ui.tab==='inicio'&&!$('#sheetBox'))renderInicio()},60000);
+setInterval(()=>{if(S.ui.tab==='inicio'&&$('#inicioBox')&&!$('#sheetBox'))renderInicio()},60000);
+/* O app instalado fica dias aberto. Quando o dia vira, a tela volta para
+   hoje — menos no meio de uma folha ou de um campo, que espera. */
+let diaDoApp=hoje();
+function viraODia(){
+ if(gravacaoTrancada||hoje()===diaDoApp||abaOcupada())return;
+ diaDoApp=hoje();S.ui.diaDiario=null;S.ui.diaSel=null;render();
+}
+setInterval(viraODia,60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)viraODia()});
 /* A cada meio minuto, e não a cada minuto: com um minuto cheio um tique
    que atrase um segundo pula o minuto do lembrete inteiro. */
 setInterval(tiqueNotifica,30000);
@@ -22231,7 +22832,13 @@ if('serviceWorker' in navigator){
   }).catch(function(){/* sem service worker o app funciona igual, só precisa de rede */});
 
   let recarregando=false;
+  /* Na PRIMEIRA visita o service worker assume a página e isto dispara
+     também — e o app recarregava sozinho segundos depois de aberto,
+     jogando a pessoa nova de volta ao começo das boas-vindas. Só há
+     versão nova para aplicar se já havia alguém no controle. */
+  let tinhaControle=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',function(){
+   if(!tinhaControle){tinhaControle=true;return}
    if(recarregando)return;recarregando=true;location.reload();
   });
   /* =====================================================================

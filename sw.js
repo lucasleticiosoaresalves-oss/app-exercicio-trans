@@ -124,6 +124,12 @@ self.addEventListener('fetch', function (ev) {
           const copia = r.clone();
           caches.open(CASCA).then(function (c) { c.put('./index.html', copia); });
         }
+        /* Servidor com erro: se há cópia guardada, ela vale mais que a
+           página de erro. Só de 400 para cima — redirecionamento chega
+           aqui sem 'ok' e tem de passar. */
+        if (r && r.status >= 400) {
+          return caches.match('./index.html').then(function (c) { return c || r; });
+        }
         return r;
       }).catch(function () {
         return caches.match('./index.html').then(function (r) {
