@@ -54,16 +54,16 @@
    à noite era um clarão branco na cara antes do tema escuro entrar. A cor
    de fundo agora já vale no primeiro quadro, nos dois temas. */
 :root{
-  --boot-bg:#f5f9fd;--boot-ink:#12233a;
+  --boot-bg:#f6f3f8;--boot-ink:#2a2338;
   color-scheme:light dark;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--boot-bg:#0a121c;--boot-ink:#eef6fd}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--boot-bg:#0e0b16;--boot-ink:#f0ecf8}}
 /* O color-scheme precisa ser dito nos tres casos, e nao so no
    automatico: quem escolheu "Claro" num celular que esta no escuro
    ficaria com a tela do app clara e a moldura do navegador escura,
    que e o que o light dark sozinho faz. */
-:root[data-theme="dark"]{--boot-bg:#0a121c;--boot-ink:#eef6fd;color-scheme:dark}
-:root[data-theme="light"]{--boot-bg:#f5f9fd;--boot-ink:#12233a;color-scheme:light}
+:root[data-theme="dark"]{--boot-bg:#0e0b16;--boot-ink:#f0ecf8;color-scheme:dark}
+:root[data-theme="light"]{--boot-bg:#f6f3f8;--boot-ink:#2a2338;color-scheme:light}
 html{background:var(--boot-bg)}
 body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--boot-bg)}
 img{max-width:100%}
@@ -85,7 +85,7 @@ img{max-width:100%}
    bandeira trans desenhando na tela de abertura de um app que se chama
    "Calculadora" entrega tudo antes de o app abrir. */
 #abre i{display:block;margin-top:13px;width:104px;height:4px;border-radius:999px;
-  box-shadow:inset 0 0 0 1px rgba(40,80,120,.16);
+  box-shadow:inset 0 0 0 1px rgba(90,70,120,.16);
   background:linear-gradient(90deg,#5BCEFA 0 20%,#F5A9B8 20% 40%,
    #FFFFFF 40% 60%,#F5A9B8 60% 80%,#5BCEFA 80% 100%);
   animation:abreFaixa .6s .18s cubic-bezier(.2,.8,.25,1) both}
@@ -134,7 +134,7 @@ img{max-width:100%}
    ===================================================================== */
 window.NORTE_ID={
  '':     {app:'Norte',ic:'./icone-192.png',ic2:'./icone-512.png',gr:'512x512',
-          barra:'#123c53',fundo:'#0a121c',cat:['health','fitness','lifestyle'],
+          barra:'#123c53',fundo:'#0e0b16',cat:['health','fitness','lifestyle'],
           desc:'Treino, alimentação, voz e pele organizados dia a dia, o ano inteiro.'},
  notas:  {app:'Notas',ic:'./icone-notas-192.png',ic2:'./icone-notas-384.png',gr:'384x384',
           barra:'#f2b42a',fundo:'#faf7ef',cat:['productivity','utilities'],
@@ -218,47 +218,47 @@ window.NORTE_ID={
 
   /* Fundo levemente quente, não azul frio: deixa o branco do cartão
      parecer branco de verdade e o rosa parecer rosa, não cinza. */
-  --bg:#f5f9fd;
+  --bg:#f6f3f8;
   --surface:#ffffff;
-  --surface-2:#eef5fb;
-  --surface-3:#e0edf8;
-  --line:#e0ecf6;
-  --line-2:#c3d9ec;
-  --ink:#12233a;
-  --ink-2:#48607c;
-  --ink-3:#57708c;
+  --surface-2:#f2eff7;
+  --surface-3:#e7e2f0;
+  --line:#e6e0ee;
+  --line-2:#cdc4dd;
+  --ink:#1c1730;
+  --ink-2:#5d5577;
+  --ink-3:#6e6486;
 
   /* Azul e rosa da bandeira, escurecidos até dar contraste de texto */
   --blue:#196ea3;
   --blue-soft:#e3f3fd;
   --pink:#bf325d;
   --pink-soft:#fde7ee;
-  --lilac:#196ea3;
-  --lilac-soft:#e3f3fd;
+  --lilac:#7253cd;
+  --lilac-soft:#ede8fc;
   --primary:var(--lilac);
   --primary-soft:var(--lilac-soft);
   --accent:var(--pink);
   --accent-soft:var(--pink-soft);
   --water:#196ea3;--water-soft:#e3f3fd;
   --ok:#196ea3;--ok-soft:#e3f3fd;
-  --warn:#b02a56;--warn-soft:#fde7ee;
-  --bad:#a3194a;--bad-soft:#fcdbe6;
+  --warn:#a8285c;--warn-soft:#fde7ee;
+  --bad:#b83d58;--bad-soft:#fde3e8;
 
   /* Cor da área em que você está. Trocada no corpo a cada tela. */
-  --area:#196ea3;
-  --area-soft:#e3f3fd;
+  --area:#7253cd;
+  --area-soft:#ece7fc;
   /* a tinta que vai EM CIMA de preenchimento colorido */
   --on-fill:#ffffff;
 
-  --hdr:linear-gradient(135deg,#9fdffb 0%,#ffffff 50%,#f9c3d1 100%);
+  --hdr:linear-gradient(135deg,#9fdffb 0%,#cfc6f2 50%,#f9c3d1 100%);
   --hdr-top:#9fdffb;
-  --hdr-fg:#12233a;
-  --hdr-dim:rgba(18,35,58,.68);
+  --hdr-fg:#1c1730;
+  --hdr-dim:rgba(28,23,48,.68);
   --hdr-chip:rgba(255,255,255,.58);
-  --sh-1:0 1px 2px rgba(18,35,58,.04),0 1px 1px rgba(18,35,58,.03);
-  --sh-2:0 2px 6px rgba(18,35,58,.05),0 18px 40px -22px rgba(18,35,58,.34);
-  --sh-up:0 -2px 24px -6px rgba(18,35,58,.16);
-  --sh-nav:0 8px 30px -8px rgba(18,35,58,.28),0 2px 8px rgba(18,35,58,.08);
+  --sh-1:0 1px 2px rgba(28,23,48,.04),0 1px 1px rgba(28,23,48,.03);
+  --sh-2:0 2px 6px rgba(28,23,48,.05),0 18px 40px -22px rgba(28,23,48,.34);
+  --sh-up:0 -2px 24px -6px rgba(28,23,48,.16);
+  --sh-nav:0 8px 30px -8px rgba(28,23,48,.28),0 2px 8px rgba(28,23,48,.08);
   --glow:inset 0 1px 0 rgba(255,255,255,.8);
   /* Mais arredondado: é o que mais diferencia na primeira olhada */
   --r:22px;--r-s:16px;--r-xs:12px;
@@ -272,24 +272,24 @@ window.NORTE_ID={
 /* ---------- cor por área ----------
    Seis destinos, seis cores derivadas da bandeira. O fundo, o cartão de
    destaque e os acentos daquela tela seguem a cor dela. */
-body[data-area="inicio"]{--area:#196ea3;--area-soft:#e3f3fd}
+body[data-area="inicio"]{--area:#7253cd;--area-soft:#ece7fc}
 body[data-area="treino"]{--area:#196ea3;--area-soft:#e1f2fd}
-body[data-area="nutri"]{--area:#bf325d;--area-soft:#fde8ec}
-body[data-area="cuidados"]{--area:#bf325d;--area-soft:#fde7ee}
-body[data-area="prog"]{--area:#196ea3;--area-soft:#e3f3fd}
-body[data-area="perfil"]{--area:#196ea3;--area-soft:#e3f3fd}
-body[data-area="ciencia"]{--area:#196ea3;--area-soft:#e3f3fd}
-body[data-area="privacidade"]{--area:#196ea3;--area-soft:#e3f3fd}
+body[data-area="nutri"]{--area:#b54057;--area-soft:#fde8ec}
+body[data-area="cuidados"]{--area:#a54782;--area-soft:#fbe6f4}
+body[data-area="prog"]{--area:#7253cd;--area-soft:#ece7fc}
+body[data-area="perfil"]{--area:#5560c0;--area-soft:#e7e9fb}
+body[data-area="ciencia"]{--area:#5560c0;--area-soft:#e7e9fb}
+body[data-area="privacidade"]{--area:#5560c0;--area-soft:#e7e9fb}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0a121c;--surface:#111c2b;--surface-2:#17263a;--surface-3:#21344d;--line:#22354e;--line-2:#38557a;
-  --ink:#eef6fd;--ink-2:#b3c6da;--ink-3:#8fa4bb;
+  --bg:#0e0b16;--surface:#191327;--surface-2:#211a33;--surface-3:#2c2342;--line:#2f2645;--line-2:#473a63;
+  --ink:#f0ecf8;--ink-2:#b3a9c9;--ink-3:#948bae;
   --blue:#6ccdf5;--blue-soft:#12334a;--pink:#f3a3b6;--pink-soft:#3f1f2d;
-  --lilac:#6ccdf5;--lilac-soft:#12334a;
+  --lilac:#b49bf5;--lilac-soft:#2a1f4d;
   --water:#6ccdf5;--water-soft:#12334a;
-  --ok:#6ccdf5;--ok-soft:#12334a;--warn:#f3a3b6;--warn-soft:#3f1f2d;--bad:#ff8fab;--bad-soft:#45182a;
-  --area:#6ccdf5;--area-soft:#12334a;--on-fill:#0a121c;
-  --hdr:linear-gradient(135deg,#17455e 0%,#22354e 50%,#53243a 100%);
-  --hdr-top:#17455e;--hdr-fg:#eef6fd;--hdr-dim:rgba(238,246,253,.66);--hdr-chip:rgba(255,255,255,.13);
+  --ok:#6ccdf5;--ok-soft:#12334a;--warn:#f3a3b6;--warn-soft:#3f1f2d;--bad:#e78582;--bad-soft:#371c1c;
+  --area:#b49bf5;--area-soft:#241b3d;--on-fill:#140f20;
+  --hdr:linear-gradient(135deg,#17455e 0%,#2b2550 50%,#53243a 100%);
+  --hdr-top:#17455e;--hdr-fg:#f4f0fb;--hdr-dim:rgba(244,240,251,.66);--hdr-chip:rgba(255,255,255,.13);
   --sh-1:0 1px 2px rgba(0,0,0,.45);--sh-2:0 2px 8px rgba(0,0,0,.5),0 20px 44px -24px #000;
   --sh-up:0 -2px 26px -6px rgba(0,0,0,.7);
   --sh-nav:0 10px 34px -10px rgba(0,0,0,.8),0 2px 8px rgba(0,0,0,.4);
@@ -297,44 +297,48 @@ body[data-area="privacidade"]{--area:#196ea3;--area-soft:#e3f3fd}
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#0a121c;--surface:#111c2b;--surface-2:#17263a;--surface-3:#21344d;--line:#22354e;--line-2:#38557a;
-  --ink:#eef6fd;--ink-2:#b3c6da;--ink-3:#8fa4bb;
+  --bg:#0e0b16;--surface:#191327;--surface-2:#211a33;--surface-3:#2c2342;--line:#2f2645;--line-2:#473a63;
+  --ink:#f0ecf8;--ink-2:#b3a9c9;--ink-3:#948bae;
   --blue:#6ccdf5;--blue-soft:#12334a;--pink:#f3a3b6;--pink-soft:#3f1f2d;
-  --lilac:#6ccdf5;--lilac-soft:#12334a;
+  --lilac:#b49bf5;--lilac-soft:#2a1f4d;
   --water:#6ccdf5;--water-soft:#12334a;
-  --ok:#6ccdf5;--ok-soft:#12334a;--warn:#f3a3b6;--warn-soft:#3f1f2d;--bad:#ff8fab;--bad-soft:#45182a;
-  --area:#6ccdf5;--area-soft:#12334a;--on-fill:#0a121c;
-  --hdr:linear-gradient(135deg,#17455e 0%,#22354e 50%,#53243a 100%);
-  --hdr-top:#17455e;--hdr-fg:#eef6fd;--hdr-dim:rgba(238,246,253,.66);--hdr-chip:rgba(255,255,255,.13);
+  --ok:#6ccdf5;--ok-soft:#12334a;--warn:#f3a3b6;--warn-soft:#3f1f2d;--bad:#e78582;--bad-soft:#371c1c;
+  --area:#b49bf5;--area-soft:#241b3d;--on-fill:#140f20;
+  --hdr:linear-gradient(135deg,#17455e 0%,#2b2550 50%,#53243a 100%);
+  --hdr-top:#17455e;--hdr-fg:#f4f0fb;--hdr-dim:rgba(244,240,251,.66);--hdr-chip:rgba(255,255,255,.13);
   --sh-1:0 1px 2px rgba(0,0,0,.45);--sh-2:0 2px 8px rgba(0,0,0,.5),0 20px 44px -24px #000;
   --sh-up:0 -2px 26px -6px rgba(0,0,0,.7);
   --sh-nav:0 10px 34px -10px rgba(0,0,0,.8),0 2px 8px rgba(0,0,0,.4);
   --glow:inset 0 1px 0 rgba(255,255,255,.06);
   color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="inicio"]{--area:#6ccdf5;--area-soft:#132c3e}}
-html[data-theme="dark"] body[data-area="inicio"]{--area:#6ccdf5;--area-soft:#132c3e}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="inicio"]{--area:#b49bf5;--area-soft:#241b3d}}
+html[data-theme="dark"] body[data-area="inicio"]{--area:#b49bf5;--area-soft:#241b3d}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="treino"]{--area:#6ccdf5;--area-soft:#132c3e}}
 html[data-theme="dark"] body[data-area="treino"]{--area:#6ccdf5;--area-soft:#132c3e}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="nutri"]{--area:#f3a3b6;--area-soft:#3a1b25}}
 html[data-theme="dark"] body[data-area="nutri"]{--area:#f3a3b6;--area-soft:#3a1b25}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="cuidados"]{--area:#f3a3b6;--area-soft:#3a1b25}}
-html[data-theme="dark"] body[data-area="cuidados"]{--area:#f3a3b6;--area-soft:#3a1b25}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="prog"]{--area:#6ccdf5;--area-soft:#132c3e}}
-html[data-theme="dark"] body[data-area="prog"]{--area:#6ccdf5;--area-soft:#132c3e}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="perfil"]{--area:#6ccdf5;--area-soft:#132c3e}}
-html[data-theme="dark"] body[data-area="perfil"]{--area:#6ccdf5;--area-soft:#132c3e}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="ciencia"]{--area:#6ccdf5;--area-soft:#132c3e}}
-html[data-theme="dark"] body[data-area="ciencia"]{--area:#6ccdf5;--area-soft:#132c3e}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="privacidade"]{--area:#6ccdf5;--area-soft:#132c3e}}
-html[data-theme="dark"] body[data-area="privacidade"]{--area:#6ccdf5;--area-soft:#132c3e}
-/* Os nomes que o desenho usa, ligados às cores da bandeira:
-   --lime é o preenchimento de destaque (azul ou rosa, conforme a aba),
-   --preto é o cartão escuro, um azul-marinho. */
-:root{--lime:#5BCEFA;--lime-d:var(--area);--lime-soft:var(--area-soft);--preto:#12233a}
-body[data-area="nutri"],body[data-area="cuidados"]{--lime:#F5A9B8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--preto:#16263c}}
-:root[data-theme="dark"]{--preto:#16263c}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="cuidados"]{--area:#eb9fd0;--area-soft:#371a2d}}
+html[data-theme="dark"] body[data-area="cuidados"]{--area:#eb9fd0;--area-soft:#371a2d}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="prog"]{--area:#b49bf5;--area-soft:#241b3d}}
+html[data-theme="dark"] body[data-area="prog"]{--area:#b49bf5;--area-soft:#241b3d}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="perfil"]{--area:#9aa4ec;--area-soft:#1d2142}}
+html[data-theme="dark"] body[data-area="perfil"]{--area:#9aa4ec;--area-soft:#1d2142}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="ciencia"]{--area:#9aa4ec;--area-soft:#1d2142}}
+html[data-theme="dark"] body[data-area="ciencia"]{--area:#9aa4ec;--area-soft:#1d2142}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body[data-area="privacidade"]{--area:#9aa4ec;--area-soft:#1d2142}}
+html[data-theme="dark"] body[data-area="privacidade"]{--area:#9aa4ec;--area-soft:#1d2142}
+/* Os nomes que o desenho usa, ligados às cores de sempre:
+   --lime é o preenchimento claro de destaque (um pastel por aba),
+   --preto é o cartão escuro, no tom roxo da tinta do app. */
+:root{--lime:#b49bf5;--lime-d:var(--area);--lime-soft:var(--area-soft);--preto:#1c1730}
+body[data-area="treino"]{--lime:#6ccdf5}
+body[data-area="nutri"]{--lime:#f3a3b6}
+body[data-area="cuidados"]{--lime:#eb9fd0}
+body[data-area="prog"]{--lime:#b49bf5}
+body[data-area="perfil"],body[data-area="ciencia"],body[data-area="privacidade"]{--lime:#9aa4ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--preto:#231b3b}}
+:root[data-theme="dark"]{--preto:#231b3b}
 *{box-sizing:border-box}
 ::selection{background:var(--pink-soft);color:var(--ink)}
 *{scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
@@ -373,7 +377,7 @@ html{scroll-behavior:smooth}
     barras soltas com um buraco no meio. Com o contorno, a faixa branca
     existe nos dois temas. */
 .flagbar{height:5px;width:100%;border-radius:999px;
-  box-shadow:inset 0 0 0 1px rgba(40,80,120,.16);
+  box-shadow:inset 0 0 0 1px rgba(90,70,120,.16);
   background:linear-gradient(90deg,var(--flag-blue) 0 20%,var(--flag-pink) 20% 40%,
    var(--flag-white) 40% 60%,var(--flag-pink) 60% 80%,var(--flag-blue) 80% 100%)}
 
@@ -936,11 +940,11 @@ button.tag{border-radius:999px;border:1px solid var(--line-2);min-height:44px;pa
 .card.lift{box-shadow:var(--sh-2)}
 /* o primeiro destaque de cada tela é preto, e tudo dentro dele se ajusta */
 .card.escuro,.card.hero:not(.card.hero ~ .card.hero){
-  --ink:#eef6fd;--ink-2:#c5d6e8;--ink-3:#9db1c8;--surface:#223a57;--surface-2:#1d324c;--surface-3:#2c476a;
-  --line:#2c476a;--line-2:#456a96;--area:var(--lime);--on-fill:#0a121c;--area-soft:#223a57;--lime-soft:#223a57;
-  --blue:#6ccdf5;--blue-soft:#12334a;--pink:#f3a3b6;--pink-soft:#3f1f2d;--lilac:#6ccdf5;--lilac-soft:#12334a;
-  --primary:#6ccdf5;--water:#6ccdf5;--water-soft:#12334a;--ok:#6ccdf5;--ok-soft:#12334a;
-  --warn:#f3a3b6;--warn-soft:#3f1f2d;--bad:#ff8fab;--bad-soft:#45182a;
+  --ink:#f0ecf8;--ink-2:#cbc2e0;--ink-3:#a299bd;--surface:#2c2444;--surface-2:#2a2142;--surface-3:#3a3058;
+  --line:#3a3058;--line-2:#52457a;--area:var(--lime);--on-fill:#140f20;--area-soft:#2f2650;--lime-soft:#2f2650;
+  --blue:#6ccdf5;--blue-soft:#12334a;--pink:#f3a3b6;--pink-soft:#3f1f2d;--lilac:#b49bf5;--lilac-soft:#2a1f4d;
+  --primary:#b49bf5;--water:#6ccdf5;--water-soft:#12334a;--ok:#6ccdf5;--ok-soft:#12334a;
+  --warn:#f3a3b6;--warn-soft:#3f1f2d;--bad:#e78582;--bad-soft:#371c1c;
   background:var(--preto);color:var(--ink)}
 .card.hero ~ .card.hero{background:var(--surface)}
 .card.hero .ring .val{stroke:var(--lime)}
@@ -961,10 +965,10 @@ button.tag{border-radius:999px;border:1px solid var(--line-2);min-height:44px;pa
 .seg button.on{background:var(--area);color:var(--on-fill)}
 input[type=text],input[type=password],input[type=number],input[type=date],input[type=time],select,textarea{border-radius:14px}
 /* números em blocos verdes */
-.tile,.card.hero .tile{background:var(--lime);color:#0a121c;border-radius:var(--r-s);--bad:#8c1235;--warn:#8c1235}
-.tile .k,.tile .u{color:#12233a}
+.tile,.card.hero .tile{background:var(--lime);color:#140f20;border-radius:var(--r-s);--bad:#8c1235;--warn:#8c1235}
+.tile .k,.tile .u{color:#241b3d}
 .tile .v{font-weight:800;font-size:25px;letter-spacing:-.03em}
-.tile .v:not([style]){color:#0a121c}
+.tile .v:not([style]){color:#140f20}
 /* listas, atalhos e blocos que abrem */
 .hubc,.dobra{border:0;border-radius:var(--r)}
 .hubc .hi{border-radius:50%}
@@ -975,15 +979,15 @@ details.aviso{border-radius:18px}
 .cday{border-radius:50%}
 .cday.today{background:var(--area);color:var(--on-fill);border-color:transparent}
 .cday.today .dot{background:var(--lime)!important}
-.cday.sel{background:var(--lime);color:#0a121c}
+.cday.sel{background:var(--lime);color:#140f20}
 .cday.ok{box-shadow:inset 0 0 0 2px var(--lime-d)}
 .sheet{border-radius:28px 28px 0 0}
 /* barra de navegação preta */
-nav.tabbar{background:var(--preto);border:1px solid #2c476a;border-radius:999px;padding:6px;
+nav.tabbar{background:var(--preto);border:1px solid #3a3058;border-radius:999px;padding:6px;
   backdrop-filter:none;-webkit-backdrop-filter:none}
-nav.tabbar button{color:#b3c6da;border-radius:22px;letter-spacing:-.02em;padding-left:0;padding-right:0}
+nav.tabbar button{color:#b3a9c9;border-radius:22px;letter-spacing:-.02em;padding-left:0;padding-right:0}
 nav.tabbar button:hover{color:#fff}
-nav.tabbar button.on,nav.tabbar button.on:hover{background:var(--lime);color:#0a121c}
+nav.tabbar button.on,nav.tabbar button.on:hover{background:var(--lime);color:#140f20}
 @media (min-width:1000px){
  nav.tabbar:not([hidden]){background:var(--preto);border:0;border-radius:0 28px 28px 0}
  nav.tabbar button{border-radius:999px}
@@ -998,7 +1002,7 @@ nav.tabbar button.on,nav.tabbar button.on:hover{background:var(--lime);color:#0a
 .htop{display:flex;align-items:center;gap:12px;min-width:0}
 .htxt{display:block;min-width:0}
 .hava{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;
-  font:800 18px/1 var(--f-d);color:#0a121c;box-shadow:0 0 0 3px var(--surface);
+  font:800 18px/1 var(--f-d);color:#140f20;box-shadow:0 0 0 3px var(--surface);
   background:linear-gradient(180deg,var(--flag-blue) 0 20%,var(--flag-pink) 20% 40%,
    #fff 40% 60%,var(--flag-pink) 60% 80%,var(--flag-blue) 80% 100%)}
 .hava.neutro{background:var(--lime)}
@@ -1006,42 +1010,45 @@ nav.tabbar button.on,nav.tabbar button.on:hover{background:var(--lime);color:#0a
 .hvolta{display:none;width:44px;height:44px;border-radius:50%;place-items:center;flex:none;
   background:var(--area);color:var(--on-fill)}
 .hdr.sodia .hava{display:none}
-.hdr.sodia .hvolta{display:grid}
-.hdr.sodia .htxt{flex:1;text-align:center;padding-right:56px}
-.wstrip{--ink:#12233a;display:block;background:var(--preto);color:#fff;border-radius:var(--r);padding:14px 12px;margin-top:14px}
+.hdr.sodia .htxt{flex:1;text-align:center}
+.hdr.sodia .htop{min-height:44px}
+.hdr.com-volta .hvolta{display:grid}
+.hdr.com-volta .htxt{padding-right:56px}
+.wstrip{--ink:#1c1730;display:block;background:var(--preto);color:#fff;border-radius:var(--r);padding:7px 8px;margin-top:10px}
 .wt{font-weight:800;font-size:16px;margin:0 4px 11px}
 .wg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.wstrip .wg button{background:#fff;color:#0a121c;opacity:1;border-radius:999px;padding:4px 0 7px;gap:3px;box-shadow:none}
+.wstrip .wg button{background:#fff;color:#140f20;opacity:1;border-radius:999px;padding:3px 0 5px;gap:1px;min-height:48px;box-shadow:none}
 .wstrip .wg button.now{box-shadow:0 0 0 3px var(--lime)}
-.wstrip .n{width:28px;height:28px;border-radius:50%;background:#e3f3fd;display:grid;place-items:center;font-size:13px}
+.wstrip .wg button.sel{background:var(--lilac)}
+.wstrip .n{width:25px;height:25px;border-radius:50%;background:#ececec;display:grid;place-items:center;font-size:13px}
 .wstrip .ok .n{background:var(--lime)}
 .wstrip .d{font-size:11px;opacity:.75}
 .wstrip .b{width:5px;height:5px;border-radius:50%}
 /* os dois destaques do Início */
 .dq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.dq>button{position:relative;overflow:hidden;border-radius:var(--r);min-height:134px;padding:16px;
+.dq>button{position:relative;overflow:hidden;border-radius:var(--r);min-height:112px;padding:13px 14px;
   display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.dq .lima{background:var(--lime);color:#0a121c}
+.dq .lima{background:var(--lime);color:#140f20}
 .dq .escuro{background:var(--preto);color:#fff}
-.dq b{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.dq b{font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
 .dq span{font-size:13px;font-weight:700;max-width:62%}
-.dq .arte{position:absolute;right:2px;bottom:2px;width:76px;height:76px}
+.dq .arte{position:absolute;right:2px;bottom:2px;width:64px;height:64px}
 /* rotina em linha do tempo */
 .card.tl-wrap{background:transparent;box-shadow:none;padding:6px 0 0}
 .tlist{display:flex;flex-direction:column}
-.tl{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;width:100%;padding-bottom:10px;text-align:left}
+.tl{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;width:100%;padding-bottom:8px;text-align:left}
 .tl-dot{position:relative}
 .tl-dot::before{content:"";position:absolute;left:5px;top:0;bottom:-10px;width:2px;background:var(--line-2)}
 .tl-dot::after{content:"";position:absolute;left:1px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--lime)}
 .tl:last-child .tl-dot::before{bottom:auto;height:19px}
 .tl-card{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:12px;background:var(--preto);color:#fff;
-  border-radius:18px;padding:12px 12px 12px 14px}
+  border-radius:16px;padding:9px 10px 9px 13px}
 .tl-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--lime)}
-.tl-n{display:block;font-size:15px;font-weight:700;margin-top:3px;line-height:1.35}
-.tl-s{display:block;font-size:13px;color:#c5d6e8;margin-top:2px;line-height:1.45}
-.tl-tab{display:grid;place-items:center;border-radius:12px;background:#2c476a;color:#8fa4bb}
-.tl.ok .tl-tab{background:var(--lime);color:#0a121c}
-.tl.ok .tl-n{color:#b3c6da}
+.tl-n{display:block;font-size:14.5px;font-weight:700;margin-top:1px;line-height:1.3}
+.tl-s{display:block;font-size:12.5px;color:#c3bbd6;margin-top:2px;line-height:1.45}
+.tl-tab{display:grid;place-items:center;border-radius:12px;background:#3a3058;color:#8d84a8}
+.tl.ok .tl-tab{background:var(--lime);color:#140f20}
+.tl.ok .tl-n{color:#b3a9c9}
 .tl.agora .tl-card{box-shadow:0 0 0 2px var(--lime)}
 .li.hab{border:5px solid var(--lime);border-radius:18px;background:var(--surface);padding:8px 10px;margin-bottom:8px;min-height:58px}
 .li.hab:first-child{padding-top:8px}
@@ -1052,11 +1059,22 @@ nav.tabbar button.on,nav.tabbar button.on:hover{background:var(--lime);color:#0a
 .medalha .hex{width:62px;height:68px;display:grid;place-items:center;background:var(--surface-3);color:var(--ink-3);
   clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:3px}
 .medalha .hex .ic{font-size:26px}
-.medalha.ok .hex{background:var(--lime);color:#0a121c}
+.medalha.ok .hex{background:var(--lime);color:#140f20}
 .medalha b{font-size:13px;line-height:1.3}
 .medalha small{font-size:11px;color:var(--ink-2);line-height:1.35}
 .medalha .pg{font-weight:700}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .arte-abre{display:block;width:100%;max-width:260px;margin:0 auto 14px}
+/* celulares estreitos: o menu ocupa a largura toda e os três lugares de
+   treino perdem o ícone para caber */
+@media (max-width:359px){
+ nav.tabbar{width:calc(100vw - 12px);padding:5px 3px}
+ nav.tabbar button{font-size:10px;letter-spacing:-.035em}
+ .seg button .ic{display:none}
+ .seg button{font-size:12px}
+ .wg{gap:3px}
+ .wstrip{padding-left:8px;padding-right:8px}
+}
 #primeira .passos span.on{background:var(--ink)}
 </style>
 
@@ -6266,11 +6284,84 @@ const MEALS=[
  {k:'jantar',n:'Jantar',pct:.20,h:'19:30',dica:'Mais proteína e legumes, menos carboidrato. Ajuda no sono e na perda de gordura.'},
  {k:'ceia',n:'Ceia',pct:.05,h:'22:00',dica:'Opcional. Proteína de digestão lenta ajuda a recuperação durante a noite.'}
 ];
-const HABITS=[['higiene','Higiene: alguma coisa feita','sparkle'],
- ['treino','Fazer o treino do dia','dumb'],['voz','Treinar a voz','mic'],
- ['pele','Skincare manhã e noite','sparkle'],['prot','Bater a meta de proteína','target'],
- ['agua','Bater a meta de água','drop'],['sono','Dormir 7 a 9 horas','moon'],
- ['passos','Caminhar 8 mil passos','steps'],['ultra','Zero ultraprocessado','leaf']];
+/* Recomendações, não obrigação: o app começa sem nenhum hábito, e cada um
+   destes só entra na lista do dia quando a pessoa toca em adicionar
+   (S.habApp). [chave, nome, ícone, para que serve] */
+/* As seis refeições que o app conhece. MEALS é a lista das que ESTA pessoa
+   faz, com os horários dela; o histórico continua podendo ter qualquer uma
+   das seis, então somar e procurar por chave usa MEALS_TODAS. */
+const MEALS_TODAS=MEALS.map(function(m){return Object.assign({},m)});
+function aplicaRefeicoes(){
+ const fora=S.perfil.refOff||[],hs=S.perfil.refHoras||{};
+ let at=MEALS_TODAS.filter(function(m){return fora.indexOf(m.k)<0});
+ if(!at.length)at=MEALS_TODAS;
+ const soma=at.reduce(function(a,m){return a+m.pct},0);
+ const nova=at.map(function(m){
+  return Object.assign({},m,{pct:m.pct/soma,h:hhmmOk(hs[m.k])?hs[m.k]:m.h});
+ }).sort(function(a,b){return a.h<b.h?-1:a.h>b.h?1:0});
+ MEALS.length=0;Array.prototype.push.apply(MEALS,nova);
+}
+/* No diário: as da pessoa, mais qualquer outra que tenha coisa registrada
+   naquele dia. Desligar uma refeição não pode sumir com o que já foi anotado. */
+function refsDoDia(d){
+ const ref=diaRO(d).ref||{};
+ const extra=MEALS_TODAS.filter(function(m){
+  return (ref[m.k]||[]).length&&!MEALS.some(function(z){return z.k===m.k});
+ });
+ return extra.length?MEALS.concat(extra).sort(function(a,b){return a.h<b.h?-1:a.h>b.h?1:0}):MEALS;
+}
+const ORDEM_SEMANA=[1,2,3,4,5,6,0];
+const TEMPOS_TREINO=[[20,'uns 20 min'],[40,'uns 40 min'],[60,'1 hora ou mais']];
+const TEMPOS_COZINHA=[[15,'até 15 min'],[30,'até 30 min'],[0,'tanto faz']];
+/* o que pode aparecer na rotina do Início */
+const ROTINA_ITENS=[['treino','Treino do dia','dumb'],['comida','Refeições','leaf'],['agua','Água','drop'],
+ ['sono','Dormir','moon'],['higiene','Higiene','sparkle'],['pele','Cuidado com a pele','sparkle'],['voz','Treino de voz','mic']];
+function acompanha(k){const r=S.perfil.rotina;return !Array.isArray(r)||r.indexOf(k)>=0}
+function diasDeTreino(){
+ const l=S.perfil.diasTreino||[];
+ return ORDEM_SEMANA.filter(function(w){return l.indexOf(w)>=0});
+}
+/* Com dias escolhidos, os treinos da fase vão para eles na ordem, e a fila
+   continua de uma semana para a outra: quem treina 2 dias num ciclo de 5
+   passa pelos 5, só que em mais tempo. Fora dos dias é descanso. */
+function chaveNosSeusDias(d,fase,dias){
+ const pos=dias.indexOf(parseYmd(d).getDay());
+ if(pos<0)return 'OFF';
+ const fila=cicloDa(fase).filter(function(k){return W[k].tipo==='treino'});
+ const ini=S.perfil.inicio||hoje();
+ const seg=addDias(ini,-((parseYmd(ini).getDay()+6)%7));
+ const semanas=Math.max(0,Math.floor(diffDias(seg,d)/7));
+ return fila[(semanas*dias.length+pos)%fila.length];
+}
+function minutosDoTreino(s){
+ const t=S.perfil.tempoTreino;
+ return (t===20||t===40)&&s.tipo==='treino'&&!(S.externo||{}).ativo?Math.min(t,s.dur):s.dur;
+}
+/* "Só barato" tira receita que leva um destes. É lista de nome de
+   ingrediente, não preço: preço muda de cidade para cidade. */
+const INGREDIENTE_CARO=/salmao|camarao|bacalhau|whey|castanha|amendoa|nozes|pistache|quinoa|file mignon|picanha|alcatra|cottage|bufala/;
+function receitaCara(r){return (r.ing||[]).some(function(x){return INGREDIENTE_CARO.test(nrm(x.n))})}
+const HABITS=[['agua','Bater a meta de água','drop','A meta sai do seu peso.'],
+ ['sono','Dormir 7 a 9 horas','moon','É quando o corpo se recupera.'],
+ ['treino','Fazer o treino do dia','dumb','O do seu plano, no seu ritmo.'],
+ ['prot','Bater a meta de proteína','target','Ajuda a manter e ganhar músculo.'],
+ ['higiene','Higiene: alguma coisa feita','sparkle','O básico conta, mesmo em dia ruim.'],
+ ['pele','Skincare manhã e noite','sparkle','De manhã com protetor, à noite com limpeza.'],
+ ['voz','Treinar a voz','mic','Pouco e sempre rende mais que muito de vez em quando.'],
+ ['passos','Caminhar 8 mil passos','steps','Movimento fora do treino.'],
+ ['ultra','Zero ultraprocessado','leaf','Comida de verdade na maior parte do dia.']];
+function habVale(k){return k!=='voz'||(trilha().voz!=='off'&&S.perfil.vozAlvo!=='off')}
+function meusHab(){return HABITS.filter(h=>(S.habApp||[]).indexOf(h[0])>=0&&habVale(h[0]))}
+function recomendadosHab(){return HABITS.filter(h=>(S.habApp||[]).indexOf(h[0])<0&&habVale(h[0]))}
+function blocoRecomendados(){
+ const l=recomendadosHab();
+ if(!l.length)return '';
+ return '<div class="stack" style="gap:0">'+l.map(([k,t,i2,p])=>
+  '<div class="li">'+ic(i2,'font-size:16px;color:var(--ink-3)')+
+  '<div class="grow"><div class="ttl">'+t+'</div><div class="sub">'+p+'</div></div>'+
+  '<button class="btn gh xs" data-a="hab-add" data-k="'+k+'" aria-label="Adicionar: '+t+'">'+ic('plus')+' adicionar</button></div>'
+ ).join('')+'</div>';
+}
 /* Para onde cada hábito leva. Os que não estão aqui não têm tela
    própria — sono, passos e ultraprocessado se registram no próprio
    cartão, e seta que não leva a lugar nenhum é pior que seta nenhuma. */
@@ -6672,8 +6763,8 @@ function progHig(d){
    que não cabe, em vez de empilhar hábito em cima de trabalho.
    ===================================================================== */
 const AG_TIPOS=[
- ['trabalho','Trabalho','#196ea3'],['estudo','Estudo','#d9638b'],
- ['sono','Sono','#3d5a80'],['desloc','Deslocamento','#5BCEFA'],
+ ['trabalho','Trabalho','#196ea3'],['estudo','Estudo','#9b6bdf'],
+ ['sono','Sono','#4a5368'],['desloc','Deslocamento','#5BCEFA'],
  ['cuidar','Cuidar de alguém','#F5A9B8'],['outro','Outro','#6b7280']
 ];
 /* O app já tinha um DIAS_SEM, em outro formato (pares id/nome), lá na
@@ -6777,7 +6868,8 @@ const DEF={
    viuOcultar:false,disfarce:'',diaCheio:false,avisosOff:[],nivel:'zero',limites:[],higMin:[],
    corpoMeta:'',rampa:false,contador:'mes',hormAndro:'',pronome:'',identidade:'',localQuer:'',senha:'',
    pergunta:'',resposta:'',
-   restricoes:[],alergias:[],semIng:[],ta:{}},
+   restricoes:[],alergias:[],semIng:[],ta:{},
+   diasTreino:[],tempoTreino:0,refOff:[],refHoras:{},cozinha:0,barato:false,rotina:null,ocupado:null},
  dias:{},pesos:[],medidas:[],cargas:{},despensa:[],fotos:[],compras:[],recentes:[],favs:[],vozLog:[],
  /* O que foi comprado, por mes: {'2026-11':['Ovo de galinha',...]}.
     Por mes e nao por dia porque compra de mercado e mensal na maior
@@ -6793,6 +6885,8 @@ const DEF={
  /* Os hábitos que a pessoa quer ter. O app acha a hora; ela pode fixar
     outra em `fixa` e aí o cálculo respeita. */
  habitos:[],
+ /* os recomendados que ela escolheu (chaves de HABITS) */
+ habApp:[],
  /* O que a pessoa escrever DENTRO do disfarce. É conteúdo de verdade:
     sem ele a tela fica vazia, e tela vazia entrega o disfarce. */
  disf:{notas:[],lista:[],calc:''},
@@ -7024,6 +7118,20 @@ function normalizaTudo(){
  p.lembretes=Array.isArray(p.lembretes)?p.lembretes.filter(x=>/^\d{1,2}:\d{2}$/.test(x)):[];
  p.notifica=!!p.notifica;
  if(['zero','algum','avancado'].indexOf(p.nivel)<0)p.nivel='zero';
+ p.diasTreino=Array.isArray(p.diasTreino)?p.diasTreino.filter(function(w,i,l){
+  return ORDEM_SEMANA.indexOf(w)>=0&&l.indexOf(w)===i}):[];
+ p.tempoTreino=[20,40,60].indexOf(p.tempoTreino)>=0?p.tempoTreino:0;
+ p.refOff=Array.isArray(p.refOff)?p.refOff.filter(function(k){return MEALS_TODAS.some(function(m){return m.k===k})}):[];
+ p.refHoras=(p.refHoras&&typeof p.refHoras==='object'&&!Array.isArray(p.refHoras))?p.refHoras:{};
+ p.cozinha=[15,30].indexOf(p.cozinha)>=0?p.cozinha:0;
+ p.barato=!!p.barato;
+ /* Quem já passou pela primeira tela usa a rotina completa de sempre; quem
+    está chegando monta a própria, e ela começa vazia. */
+ if(!Array.isArray(p.rotina))p.rotina=(p.onboard||p.viuOcultar)?ROTINA_ITENS.map(function(x){return x[0]}):[];
+ const oc=(p.ocupado&&typeof p.ocupado==='object')?p.ocupado:{};
+ p.ocupado={dias:Array.isArray(oc.dias)?oc.dias.filter(function(w){return ORDEM_SEMANA.indexOf(w)>=0}):[],
+  ini:hhmmOk(oc.ini)?oc.ini:'',fim:hhmmOk(oc.fim)?oc.fim:'',o:oc.o==='estudo'?'estudo':'trabalho'};
+ aplicaRefeicoes();
  p.limites=Array.isArray(p.limites)?p.limites.filter(x=>LIMITES.some(l=>l.id===x)):[];
  if(!METAS_CORPO.some(m=>m.id===p.corpoMeta))p.corpoMeta='';
  if(!CONTADORES.some(c=>c[0]===p.contador))p.contador='mes';
@@ -7074,6 +7182,9 @@ function normalizaTudo(){
    return b&&b.id&&hhmmOk(b.ini)&&hhmmOk(b.fim)&&emMin(b.fim)>emMin(b.ini);
   }).slice(0,12);
  });
+ S.habApp=Array.isArray(S.habApp)?S.habApp.filter(function(k,i,l){
+  return l.indexOf(k)===i&&HABITS.some(function(h){return h[0]===k});
+ }):[];
  S.habitos=Array.isArray(S.habitos)?S.habitos.filter(function(h){
   return h&&h.id&&typeof h.n==='string'&&h.n.trim();
  }).slice(0,30).map(function(h){
@@ -7167,7 +7278,7 @@ function sanearDias(){
   const ref=obj(x.ref)||{};
   x.ref={};
   Object.keys(ref).forEach(function(mk){
-   if(!MEALS.some(function(z){return z.k===mk}))return;
+   if(!MEALS_TODAS.some(function(z){return z.k===mk}))return;
    const crus=Array.isArray(ref[mk])?ref[mk]:[];
    const lista=crus.filter(obj).map(function(it){
     const o=Object.assign({},it);
@@ -7950,7 +8061,8 @@ function sessaoDe(d){
     meio da semana reinicia o ciclo no meio da semana. Com 90 dias, a
     virada da fase 2 para a 3 empilhava TRES dias de perna numa semana
     so: 50 series, contra 32 da semana anterior e 34 da seguinte. */
- const fase=faseDe(n),idx=(n-fase.ini)%7,key=cicloDa(fase)[idx];
+ const fase=faseDe(n),idx=(n-fase.ini)%7,meus=diasDeTreino();
+ const key=meus.length?chaveNosSeusDias(d||hoje(),fase,meus):cicloDa(fase)[idx];
  const semana=Math.floor((n-1)/7)+1;
  /* Treino escolhido na mão para este dia ganha do ciclo. É o que permite
     encurtar um dia pesado sem furar a semana inteira. */
@@ -7975,7 +8087,7 @@ function listaBase(key){const s=W[key];if(!s)return[];
  const L=S.perfil.local;
  return L==='academia'?s.gym:L==='cal'?(s.cal||s.home):s.home}
 function localInfo(){return LOCAIS.find(l=>l[0]===S.perfil.local)||LOCAIS[0]}
-function corTipo(t){return t==='treino'?'var(--pink)':t==='ativo'?'var(--ok)':'var(--warn)'}
+function corTipo(t){return t==='treino'?'var(--pink)':t==='ativo'?'var(--ok)':'var(--lilac)'}
 /* A cada 8 semanas entra uma semana mais leve, para o corpo recuperar. */
 /* Semana leve é periodização do app. Tirar uma série de cada exercício e
    pedir 40% menos carga em cima do plano de uma profissional é mudar a
@@ -8014,6 +8126,7 @@ function aplicaLimites(lista){
 function exerciciosDoDia(d,key){
  let lista=exercicios(key);
  if(ehCurto(d))lista=lista.slice(0,4).map(ex=>Object.assign({},ex,{s:String(Math.min(Number(ex.s)||3,3))}));
+ else if(S.perfil.tempoTreino===40&&!diaRO(d).longo&&!(S.externo||{}).ativo&&(W[key]||{}).tipo==='treino')lista=lista.slice(0,6);
  /* Séries e repetições que você mudou na mão valem mais que o plano. */
  const fin=lista.map(function(ex,i){
   const ed=(S.ficha||{})[key+':'+i];
@@ -8359,7 +8472,7 @@ function tdeeReal(){
     registrou só o café puxa o resultado para baixo e estraga a conta */
  const comReg=dias.filter(d=>{
   const ref=S.dias[d].ref||{};
-  const slots=MEALS.filter(m=>(ref[m.k]||[]).length).length;
+  const slots=MEALS_TODAS.filter(m=>(ref[m.k]||[]).length).length;
   return slots>=3||totalDia(d).kcal>=metas().kcal*0.6;
  });
  const ps=S.pesos.filter(p=>p.d>=d0).sort((a,b)=>a.d<b.d?-1:1);
@@ -8407,13 +8520,13 @@ function mediaMovel(pts,janela){
 }
 function totalRef(d,k){const it=((diaRO(d).ref||{})[k]||[]);
  return it.reduce((a,x)=>({kcal:a.kcal+(x.kcal||0),p:a.p+(x.p||0),c:a.c+(x.c||0),g:a.g+(x.g||0)}),{kcal:0,p:0,c:0,g:0})}
-function totalDia(d){return MEALS.reduce((a,m)=>{const t=totalRef(d,m.k);
+function totalDia(d){return MEALS_TODAS.reduce((a,m)=>{const t=totalRef(d,m.k);
  return{kcal:a.kcal+t.kcal,p:a.p+t.p,c:a.c+t.c,g:a.g+t.g}},{kcal:0,p:0,c:0,g:0})}
 function addItem(d,k,item,silencio){
  const x=dia(d);x.ref[k]=x.ref[k]||[];x.ref[k].push(item);
  S.recentes=[item,...S.recentes.filter(r=>r.n!==item.n)].slice(0,14);
  save('dia',d);save('base');
- if(!silencio){render();toast('Registrado em '+MEALS.find(m=>m.k===k).n+(d!==hoje()?' · '+fmtData(d):''))}
+ if(!silencio){render();toast('Registrado em '+MEALS_TODAS.find(m=>m.k===k).n+(d!==hoje()?' · '+fmtData(d):''))}
 }
 /* A pontuacao agora aceita qualquer lista de ingredientes, nao so a
    despensa: a lista do mes usa a mesma conta com outra lista. */
@@ -8448,9 +8561,9 @@ function refeicoesDoTreino(d){
    do dia inteiro, e quem almoçasse e abrisse a tela às 15h via sugestão de
    almoço — a conta só fechava jogando fora o almoço que já tinha sido
    comido. */
-function comidoHoje(){
- const d=hoje(),por={};let kcal=0,p=0;
- MEALS.forEach(function(ref){
+function comidoHoje(dia0){
+ const d=dia0||hoje(),por={};let kcal=0,p=0;
+ MEALS_TODAS.forEach(function(ref){
   const t=totalRef(d,ref.k);por[ref.k]=t;kcal+=t.kcal;p+=t.p;
  });
  return{por,kcal:Math.round(kcal),p:Math.round(p)};
@@ -8461,11 +8574,14 @@ function ruidoCard(sem,i){
  const x=Math.sin(sem*97.13+i*131.7)*10000;
  return x-Math.floor(x);
 }
-function gerarCardapio(semente,evitar){
- const m=metas(),out={};
+/* `d` é a data do cardápio (hoje, se não vier). `plano` monta o dia inteiro
+   sem olhar o diário: é o cardápio de uma data que não é hoje. */
+function gerarCardapio(semente,evitar,d,plano){
+ const dd=d||hoje();
+ const m=metas(dd),out={};
  const sem=semente||Math.floor(Math.random()*9999);
- const tr=refeicoesDoTreino();
- const ja=comidoHoje();
+ const tr=refeicoesDoTreino(dd);
+ const ja=plano?{kcal:0,p:0,por:MEALS_TODAS.reduce((a,r)=>(a[r.k]={kcal:0,p:0},a),{})}:comidoHoje(dd);
  /* Receitas que este cardápio deve evitar: as de ontem, as que estão na
     tela quando ela pede "outro", as que já entraram nos outros dias da
     semana planejada. Não é proibição — é um empurrão para baixo, porque
@@ -8480,7 +8596,7 @@ function gerarCardapio(semente,evitar){
  /* Abaixo disto o app não sugere mais refeição nenhuma: a meta do dia já
     está alcançada pelo que foi registrado, e empurrar mais comida seria
     o app ensinando a ignorar saciedade. */
- if(restam<150)return{sem,itens:{},treino:tr,comido:ja.kcal,dia:hoje(),restam:Math.round(restam),cheio:true};
+ if(restam<150)return{sem,itens:{},treino:tr,comido:ja.kcal,dia:dd,restam:Math.round(restam),cheio:true};
  const escolhas={};
  /* O universo de cada refeição, uma vez só. Antes filtraRestr(RECIPES)
     rodava sobre as 495 receitas seis vezes por cardápio. */
@@ -8492,6 +8608,9 @@ function gerarCardapio(semente,evitar){
   let cand=universo.filter(function(r){return r.ref.includes(ref.k)});
   if(!cand.length)cand=universo;
   if(!cand.length)cand=RECIPES;
+  /* tempo e custo são preferência: se não sobrar nada, valem menos que ter o que comer */
+  if(S.perfil.cozinha){const r2=cand.filter(function(r){return r.t<=S.perfil.cozinha});if(r2.length)cand=r2}
+  if(S.perfil.barato){const r3=cand.filter(function(r){return !receitaCara(r)});if(r3.length)cand=r3}
   return cand;
  });
  /* O teto do que estas receitas conseguem, refeição por refeição. Serve
@@ -8692,7 +8811,7 @@ function gerarCardapio(semente,evitar){
  /* 'comido' é a assinatura do dia no momento em que este cardápio foi
     montado. A tela compara com o valor atual e remonta quando muda, para
     o cardápio não ficar falando de um dia que já passou. */
- return{sem,itens:out,treino:tr,comido:ja.kcal,dia:hoje(),restam:Math.round(restam),teto:teto};
+ return{sem,itens:out,treino:tr,comido:ja.kcal,dia:dd,restam:Math.round(restam),teto:teto};
 }
 
 /* =====================================================================
@@ -8722,30 +8841,86 @@ function refsExternas(){
  if(!ds.length)return null;
  /* sem horário escrito, vale o horário do espaço da vez */
  const fila=ds.map(function(r,i){
-  const base=MEALS[Math.min(i,MEALS.length-1)];
+  const base=MEALS_TODAS[Math.min(i,MEALS_TODAS.length-1)];
   return{r:r,min:horaValida(r.h)?hm2min(r.h):hm2min(base.h)};
  }).sort(function(a,b){return a.min-b.min});
  /* O encaixe mantém a ORDEM dela: a refeição de depois nunca cai num
     espaço anterior ao da refeição de antes, e sempre sobra espaço para
     as que ainda vêm. Só pegar o espaço mais próximo embaralhava — com
     três refeições, o almoço do meio-dia caía no lanche da manhã. */
- const ult=MEALS.length-1,n=fila.length,usados={};
+ const ult=MEALS_TODAS.length-1,n=fila.length,usados={};
  let prox=0;
  return fila.map(function(f,i){
   const de=Math.min(prox,ult),ate=Math.max(de,Math.min(ult,ult-(n-1-i)));
   let j=de,melhor=1e9;
   for(let z=de;z<=ate;z++){
-   const dif=Math.abs(hm2min(MEALS[z].h)-f.min);
+   const dif=Math.abs(hm2min(MEALS_TODAS[z].h)-f.min);
    if(dif<melhor){melhor=dif;j=z}
   }
   prox=j+1;
-  const alvo=MEALS[j],dup=!!usados[alvo.k];
+  const alvo=MEALS_TODAS[j],dup=!!usados[alvo.k];
   usados[alvo.k]=1;
   /* passando de seis refeições as que sobram dividem o último espaço:
      'dup' existe para que só a primeira delas diga "registrado" */
   return{k:alvo.k,dup:dup,n:String(f.r.n||'').trim()||alvo.n,
    h:horaValida(f.r.h)?f.r.h:alvo.h,itens:String(f.r.itens||'').trim()};
  });
+}
+/* Um cardápio para cada data. A semente sai da própria data, então o dia
+   não muda sozinho, e dentro da semana (segunda a domingo) cada dia foge
+   das receitas dos anteriores. */
+function semDoDia(d){return (Math.round(parseYmd(d).getTime()/864e5)%9973)*7+3}
+function semanaDoCardapio(d){
+ const usadas=[];let x=addDias(d,-((parseYmd(d).getDay()+6)%7)),c,antes;
+ for(let i=0;i<7;i++){
+  antes=usadas.slice();
+  c=gerarCardapio(semDoDia(x),antes,x,true);
+  if(x===d)break;
+  MEALS.forEach(function(r){if(c.itens[r.k])usadas.push(c.itens[r.k])});
+  x=addDias(x,1);
+ }
+ return{c:c,antes:antes};
+}
+/* O de hoje acompanha o diário: refaz só o que ainda falta comer. */
+function cardapioDeHoje(){
+ const d=hoje(),ja=comidoHoje(),c0=S.ui.cardapio;
+ if(!c0||c0.dia!==d||c0.comido!==ja.kcal)
+  S.ui.cardapio=gerarCardapio(c0&&c0.dia===d?c0.sem:semDoDia(d),semanaDoCardapio(d).antes,d);
+ return S.ui.cardapio;
+}
+/* Com dieta passada por alguém, o app não sugere comida por cima dela. */
+function dietaDeFora(){return !!((S.externo||{}).ativo&&(S.externo.dieta||[]).length)}
+function cardCardapioDia(){
+ if(dietaDeFora())return '';
+ const hj=hoje(),d=S.ui.diaInicio||hj,ehHoje=d===hj;
+ const c=ehHoje?cardapioDeHoje():semanaDoCardapio(d).c;
+ const linhas=refsDoDia(d).map(function(r){
+  const comeu=d<=hj&&totalRef(d,r.k).kcal>0;
+  const rec=RECIPES.find(z=>z.id===c.itens[r.k]);
+  if(comeu){
+   const it=((diaRO(d).ref||{})[r.k]||[]);
+   return '<div class="li"><div class="grow"><div class="xtiny muted">'+r.n+' · '+r.h+'</div>'+
+    '<div class="ttl">'+esc(it.map(z=>z.n).join(', '))+'</div></div>'+
+    '<span class="tag o">'+ic('check')+'<span class="so-leitor">comido</span></span></div>';
+  }
+  if(!rec)return '';
+  return '<div class="li"><button class="grow" data-a="ver-receita-ini" data-id="'+rec.id+'" style="min-width:0;text-align:left">'+
+    '<div class="xtiny muted">'+r.n+' · '+r.h+'</div><div class="ttl">'+esc(rec.nome)+'</div>'+
+    (oculto('kcal')?'':'<div class="sub num">'+rec.kcal+' kcal · '+rec.p+' g de proteína</div>')+'</button>'+
+   (ehHoje?'<button class="btn gh xs" data-a="comi-hoje" data-id="'+rec.id+'" data-m="'+r.k+'">comi</button>':'')+'</div>';
+ }).join('');
+ const nome=ehHoje?'hoje':fmtLonga(d).split(',')[0].toLowerCase();
+ return '<div class="card" id="cardapioDia">'+chTtl('pot','Cardápio de '+nome,
+   ehHoje?'<button class="btn gh xs" data-a="novo-cardapio">'+ic('redo')+' outro</button>':'<span class="tag n">'+fmtCurto(d)+'</span>')+
+  (linhas?'<div class="stack" style="gap:0">'+linhas+'</div>'
+   :'<p class="tiny muted" style="line-height:1.65">O que você registrou já alcança a sua meta de hoje. Se estiver com fome, coma.</p>')+
+  '<div class="row wrap" style="gap:6px;margin-top:10px">'+
+   (ehHoje?'':'<button class="btn gh sm grow" data-a="dia-inicio">voltar para hoje</button>'+
+     '<button class="btn gh sm grow" data-a="ver-treino-dia" data-d="'+d+'">ver o treino do dia</button>')+
+   (ehHoje?'<button class="btn gh sm grow" data-a="plano-semana">'+ic('cal')+' semana e compras</button>':'')+
+  '</div>'+
+  '<p class="xtiny muted" style="margin-top:8px;line-height:1.55">Toque num dia lá em cima para ver o cardápio dele. '+
+  'É sugestão, não prescrição.</p></div>';
 }
 function rotinaDoDia(d){
  d=d||hoje();
@@ -8793,7 +8968,8 @@ function rotinaDoDia(d){
   it.push({h:a.h,n:a.t,ic:'bell',tipo:'alarme',ok:!!(x.hab||{})['al:'+a.h],
    act:'hab',v:'al:'+a.h,sub:'Lembrete seu'});
  });
- return it.sort((a,b)=>hm2min(a.h)-hm2min(b.h));
+ const DE={agua:'agua',hig:'higiene',pele:'pele',ref:'comida',treino:'treino',voz:'voz',sono:'sono'};
+ return it.filter(i=>!DE[i.tipo]||acompanha(DE[i.tipo])).sort((a,b)=>hm2min(a.h)-hm2min(b.h));
 }
 function somaMin(h,min){
  let t=hm2min(h)+min;t=((t%1440)+1440)%1440;
@@ -9064,7 +9240,7 @@ function fundoDoHistorico(){
 }
 function streak(){
  const vivo=z=>{const x=S.dias[z];return !!(x&&(((x.treino||{}).feito)||(x.agua||0)>0||((x.voz||{}).feito)||
-  ((x.pele||{}).manha)||MEALS.some(m=>((x.ref||{})[m.k]||[]).length)))};
+  ((x.pele||{}).manha)||MEALS_TODAS.some(m=>((x.ref||{})[m.k]||[]).length)))};
  /* Anda com um Date na mão em vez de refazer addDias a cada volta:
     addDias desmonta e remonta a data em texto, e com três anos de
     histórico isso punha 6,6 ms em TODO desenho de tela, porque o
@@ -9162,6 +9338,20 @@ function renderHeader(){
     cabeçalho mostraria 'notas' em minúscula. */
  $('#hdrTitle').textContent=disf?nomeDoApp():semDia?(TITULO_ABA[S.ui.tab]||'Norte')
   :(p.nome?'Olá, '+p.nome:'Sua jornada');
+ /* O círculo "‹" do topo só aparece quando há para onde voltar, e volta
+    de verdade: antes ele levava ao Início, e logo embaixo havia um segundo
+    botão de voltar fazendo outra coisa. */
+ const tb=S.ui.tab;
+ const volta=tb==='cuidados'&&cuBloco(S.ui.sub.cuidados||'')?['cuid-hub','','Voltar para Cuidados']
+  :tb==='perfil'&&pfGrupo(S.ui.sub.perfil||'')?['perfil-hub','','Voltar para o Perfil']
+  :tb==='privacidade'?['go','perfil','Voltar para o Perfil']
+  :tb==='ciencia'?['go','inicio','Voltar para o início']:null;
+ const hb=$('#hdrTitle').closest('button');
+ hb.dataset.a=volta?volta[0]:'go';
+ hb.dataset.tab=(volta&&volta[1])||'inicio';
+ hb.setAttribute('aria-label',volta?volta[2]:'Voltar para o início');
+ /* com disfarce também: a seta não conta nada, e sem ela não há como voltar */
+ hdr.classList.toggle('com-volta',!!volta);
  const ava=$('#hdrAva');
  /* no disfarce, nem bandeira nem inicial: as duas contam quem é */
  ava.classList.toggle('neutro',disf);
@@ -9185,20 +9375,23 @@ function renderHeader(){
  let h='';
  for(let i=0;i<7;i++){const ds=addDias(ini,i),s2=sessaoDe(ds),hj=ds===hoje();
   const feito=(diaRO(ds).treino||{}).feito;
-  h+='<button class="'+(hj?'now ':'')+(feito?'ok':'')+'" data-a="open-dia" data-d="'+ds+'" title="'+esc(disf?'':(s2.s?s2.s.nome:''))+'">'+
+  const rotulo=fmtLonga(ds)+(!disf&&s2.s?': '+s2.s.nome:'')+(hj?', hoje':'')+(!disf&&feito?', concluído':'');
+  const sel=S.ui.tab==='inicio'&&S.ui.diaInicio===ds&&!dietaDeFora();
+  h+='<button class="'+(hj?'now ':'')+(sel?'sel ':'')+(feito?'ok':'')+'"'+(sel?' aria-pressed="true"':'')+' data-a="open-dia" data-d="'+ds+'" title="'+esc(disf?'':(s2.s?s2.s.nome:''))+'" '+
+   'aria-label="'+esc(rotulo)+'"'+(hj?' aria-current="date"':'')+'>'+
    '<span class="n">'+parseYmd(ds).getDate()+'</span>'+
    '<span class="d">'+['D','S','T','Q','Q','S','S'][parseYmd(ds).getDay()]+'</span>'+
    '<span class="b" style="background:'+(s2.s?corTipo(s2.s.tipo):'currentColor')+';opacity:'+(feito?1:.5)+'"></span></button>';}
- $('#wstrip').innerHTML='<div class="wt">Sua semana</div><div class="wg">'+h+'</div>';
+ $('#wstrip').innerHTML='<div class="wg" role="group" aria-label="Sua semana">'+h+'</div>';
 }
 
 /* =====================================================================
    INÍCIO — a rotina do dia inteiro
    ===================================================================== */
 function cardOnboard(){
- return '<div class="card hero lift">'+chTtl('wand','Vamos calibrar o app','<span class="tag a">1 minuto</span>')+
-  '<p class="tiny muted">Peso, altura, idade, objetivo, onde você treina, a meta da sua voz e o seu tipo de pele. '+
-  'Com isso o app monta a rotina masculinizante completa de todos os dias do ano: treino, comida, voz e pele.</p>'+
+ return '<div class="card hero lift">'+chTtl('wand','Vamos calibrar o app','<span class="tag a">2 minutos</span>')+
+  '<p class="tiny muted">Treino, comida, rotina e horários do seu jeito. Responda o que quiser: '+
+  'tudo pode ser pulado e mudado depois.</p>'+
   '<button class="btn acc bl" style="margin-top:12px" data-a="onboard">Configurar agora</button>'+
   '<button class="btn gh bl sm" style="margin-top:7px" data-a="pular-onboard">Depois eu faço</button></div>';
 }
@@ -9214,7 +9407,7 @@ function cardHero(){
    '<h2 style="margin-top:3px;font-size:19px">'+esc(se.s.nome)+'</h2>'+
    '<p class="tiny muted" style="margin-top:3px">'+esc(se.s.foco)+'</p></div>'+
    ring(x.treino.feito?1:pct,corTipo(se.s.tipo),74,x.treino.feito?ic('check','font-size:18px'):Math.round(pct*100)+'%',
-    se.s.tipo==='off'?'descanso':se.s.dur+' min')+'</div>'+
+    se.s.tipo==='off'?'descanso':minutosDoTreino(se.s)+' min')+'</div>'+
   '<div class="row wrap" style="gap:5px;margin-bottom:11px">'+
    '<span class="tag '+se.s.cor+'">Semana '+se.semana+'</span>'+
    '<span class="tag n">'+esc(se.externo?'plano de fora':se.fase.nome.split('—')[1].trim())+'</span>'+
@@ -9229,7 +9422,17 @@ function cardHero(){
 function cardRotina(){
  const d=hoje(),it=rotinaDoDia(d),ag=agoraMin();
  const feitos=it.filter(i=>i.ok).length;
- const linhas=it.map(i=>{
+ if(!it.length)return '<div class="card">'+chTtl('clock','Sua rotina está vazia')+
+  '<p class="tiny muted" style="line-height:1.65">Ela se monta com o que você quiser acompanhar: '+
+  'treino, refeições, água, sono, higiene, pele ou voz.</p>'+
+  '<button class="btn acc bl sm" style="margin-top:11px" data-a="montar-rotina">Montar a minha rotina</button></div>';
+ /* Cinco itens a partir do que está perto da hora: os treze cartões de
+    uma vez faziam o Início ter quase seis telas de rolagem. */
+ const POUCOS=5,tudo=!!S.ui.rotinaTudo;
+ let de=it.findIndex(i=>hm2min(i.h)>=ag-120);
+ de=Math.max(0,Math.min(de<0?it.length:de,it.length-POUCOS));
+ const vistos=tudo?it:it.slice(de,de+POUCOS);
+ const linhas=vistos.map(i=>{
   let attrs='';
   if(i.tipo==='agua')attrs='data-a="agua" data-v="250"';
   else if(i.tipo==='pele')attrs='data-a="pele" data-p="'+i.v+'"';
@@ -9240,17 +9443,23 @@ function cardRotina(){
   else if(i.tipo==='alarme')attrs='data-a="hab" data-k="'+i.v+'"';
   else attrs='data-a="go" data-tab="prog"';
   const agora=!i.ok&&hm2min(i.h)<=ag&&hm2min(i.h)>ag-120;
-  return '<button class="tl'+(i.ok?' ok':'')+(agora?' agora':'')+'" '+attrs+' aria-pressed="'+(i.ok?'true':'false')+'">'+
+  /* só os que marcam e desmarcam são anunciados como botão de marcar;
+     os outros abrem uma tela, e dizem "feito" em texto quando é o caso */
+  const marca=i.tipo==='alarme'||i.tipo==='pele';
+  return '<button class="tl'+(i.ok?' ok':'')+(agora?' agora':'')+'" '+attrs+
+   (marca?' aria-pressed="'+(i.ok?'true':'false')+'"':'')+'>'+
    '<span class="tl-dot"></span><span class="tl-card"><span style="min-width:0">'+
     '<span class="tl-h num">'+i.h+ic(i.ic)+'</span>'+
     '<span class="tl-n">'+esc(i.n)+'</span>'+
     '<span class="tl-s">'+esc(i.sub)+'</span></span>'+
-   '<span class="tl-tab">'+ic('check')+'</span></span></button>';
+   '<span class="tl-tab">'+ic('check')+(i.ok&&!marca?'<span class="so-leitor">feito</span>':'')+'</span></span></button>';
  }).join('');
  return '<div class="card tl-wrap">'+chTtl('clock','Sua rotina de hoje',
    '<span class="tag '+(feitos===it.length?'o':'n')+'">'+feitos+'/'+it.length+'</span>')+
   '<div style="margin-bottom:11px">'+barra(feitos,it.length,'var(--pink)')+'</div>'+
   '<div class="tlist">'+linhas+'</div>'+
+  (it.length>POUCOS?'<button class="btn gh bl sm" data-a="rotina-tudo" aria-expanded="'+(tudo?'true':'false')+'">'+
+   (tudo?'Mostrar só o que está perto de agora':'Ver o dia inteiro · '+it.length+' itens')+'</button>':'')+
   /* O texto fala só do que foi feito. Nunca do que faltou: lista cobrando
      é exatamente o que faz a pessoa fechar o app num dia ruim. */
   '<p class="tiny" style="margin-top:11px;font-weight:600;color:'+(feitos?'var(--ok)':'var(--ink-2)')+'">'+
@@ -9397,9 +9606,14 @@ function proxLembrete(){
  return lista.find(x=>hm2min(x.h)>ag)||null;
 }
 function cardHabitos(){
- const x=dia(hoje()),LH=HABITS.filter(h=>h[0]!=='voz'||trilha().voz!=='off');
+ const x=dia(hoje()),LH=meusHab(),editar=!!S.ui.habEditar&&LH.length>0;
  const n=LH.filter(h=>x.hab[h[0]]).length;
- return '<div class="card">'+chTtl('check','Hábitos de hoje','<span class="tag '+(n===HABITS.length?'o':'n')+'">'+n+'/'+HABITS.length+'</span>')+
+ /* sem nenhum escolhido as recomendações já vêm abertas */
+ const aberto=S.ui.recAberto==null?!LH.length:!!S.ui.recAberto;
+ return '<div class="card">'+chTtl('check','Hábitos de hoje',
+   LH.length?'<span class="tag '+(n===LH.length?'o':'n')+'">'+n+'/'+LH.length+'</span>':'')+
+  (LH.length?'':'<p class="tiny muted" style="line-height:1.65;margin-bottom:8px">Você ainda não tem nenhum hábito. '+
+   'Escolha um ou dois para começar.</p>')+
   /* Cada hábito que tem tela atrás ganha uma seta que leva até ela. O
      corpo da linha continua sendo o que marca feito — quem quer riscar
      rico ainda toca na linha —, mas antes não havia caminho nenhum
@@ -9415,6 +9629,9 @@ function cardHabitos(){
     ic(i2,'font-size:16px;color:var(--ink-3)')+
     '<span class="grow" style="font-size:14px;font-weight:600;'+
     (x.hab[k]?'text-decoration:line-through;color:var(--ink-3)':'')+'">'+t+'</span></button>';
+   if(editar)return '<div class="row" style="gap:6px;align-items:stretch">'+linha+
+    '<button class="li" data-a="hab-tirar" data-k="'+k+'" aria-label="Tirar: '+t+'" '+
+    'style="width:auto;flex:none;padding-left:8px;padding-right:2px">'+ic('x','color:var(--bad)')+'</button></div>';
    if(!onde)return linha;
    return '<div class="row" style="gap:6px;align-items:stretch">'+linha+
     '<button class="li" '+onde[0]+' aria-label="Abrir '+esc(onde[1])+'" '+
@@ -9424,7 +9641,15 @@ function cardHabitos(){
   /* Os hábitos que a própria pessoa criou entram aqui, no mesmo cartão
      dos do app, com a hora que o cálculo da semana achou. Em cartão
      separado seriam duas listas chamadas "hábitos" na mesma tela. */
+  (LH.length?'<button class="btn gh xs" data-a="hab-editar">'+(editar?'pronto':'tirar algum')+'</button>':'')+
   blocoMeusHabitos()+
+  (recomendadosHab().length
+   ?'<hr class="sep"><div class="row" style="gap:8px;align-items:baseline;margin-bottom:6px">'+
+     '<span class="lbl grow">Recomendados</span>'+
+     '<button class="btn gh xs" data-a="hab-rec" data-v="'+(aberto?'0':'1')+'" aria-expanded="'+aberto+'">'+
+     (aberto?'esconder':'ver '+recomendadosHab().length)+'</button></div>'+
+     (aberto?blocoRecomendados():'')
+   :'')+
   '<hr class="sep"><div class="g3">'+
    '<label class="fld">Sono (h) '+selo('sono','7 h')+'<input type="number" step="0.5" inputmode="decimal" data-a="dia-num" data-f="sono" value="'+(x.sono||'')+'" placeholder="0"></label>'+
    '<label class="fld">Passos<input type="number" inputmode="numeric" data-a="dia-num" data-f="passos" value="'+(x.passos||'')+'" placeholder="0"></label>'+
@@ -9489,27 +9714,28 @@ const ARTE_CHAMA='<svg class="arte" viewBox="0 0 80 80" aria-hidden="true">'+
  '<path d="M45 8c3 14 22 22 22 42a27 27 0 0 1-54 0c0-12 7-19 13-24 0 8 3 12 7 13-3-13 3-24 12-31z" fill="#e8688a"/>'+
  '<path d="M41 40c2 8 13 12 13 23a14 14 0 0 1-28 0c0-9 9-12 15-23z" fill="#ffd1dc"/></svg>';
 const ARTE_BROTO='<svg class="arte" viewBox="0 0 80 80" aria-hidden="true">'+
- '<circle cx="46" cy="44" r="30" fill="#12233a"/>'+
+ '<circle cx="46" cy="44" r="30" fill="#1c1730"/>'+
  '<path d="M46 62V36" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>'+
  '<path d="M45 44c-13 2-19-6-19-15 12-2 19 4 19 15z" fill="#bfe9fb"/>'+
  '<path d="M47 38c0-12 8-18 19-16 1 11-7 18-19 16z" fill="#fff"/></svg>';
 function cardDestaques(){
- const x=dia(hoje()),LH=HABITS.filter(h=>h[0]!=='voz'||trilha().voz!=='off');
+ const x=dia(hoje()),LH=meusHab();
  const feitos=LH.filter(h=>x.hab[h[0]]).length,mct=modoContador();
  /* quem desligou o contador não ganha um número grande de volta aqui */
  const num=mct==='off'?Math.max(1,sessaoDe().n):mct==='mes'?diasAtivosMes():streak();
  const rot=mct==='off'?'dia do seu plano':mct==='mes'?'dias ativos no mês':'dias seguidos';
  return '<div class="dq">'+
   '<button class="lima" data-a="go-sub" data-tab="prog" data-st="habitos">'+
-   '<span>Hábitos</span><b class="num">'+feitos+'/'+LH.length+'</b><span>hoje</span>'+ARTE_BROTO+'</button>'+
+   '<span>Hábitos</span><b class="num">'+(LH.length?feitos+'/'+LH.length:'+')+'</b><span>'+
+   (LH.length?'hoje':'escolher')+'</span>'+ARTE_BROTO+'</button>'+
   '<button class="escuro" data-a="go-sub" data-tab="prog" data-st="resumo">'+
    '<b class="num">'+num+'</b><span>'+rot+'</span>'+ARTE_CHAMA+'</button></div>';
 }
 function renderInicio(){
  /* A rotina do dia já lista voz e pele com marcação própria, então os
     cartões separados dos dois saíram daqui: viravam repetição. */
- $('#inicioBox').innerHTML=(S.perfil.onboard?'':cardOnboard())+cardDestaques()+cardHero()+cardRotina()+cardMacros()+
-  cardAgua()+cardHabitos()+cardSemana()+cardComecar()+cardFatos();
+ $('#inicioBox').innerHTML=(S.perfil.onboard?'':cardOnboard())+cardCardapioDia()+cardDestaques()+cardHero()+cardRotina()+cardMacros()+
+  (acompanha('agua')?cardAgua():'')+cardHabitos()+cardSemana()+cardComecar()+cardFatos();
 }
 
 /* =====================================================================
@@ -10341,17 +10567,745 @@ const EXVID={
    e nao antes: EXVID ainda nao existe la em cima */
 Object.assign(EXVID,EXVID_NOVOS);
 
+/* Em que segundo de cada vídeo aparece o exercício que tem esse nome.
+   Tirado dos capítulos ou da fala do vídeo e conferido na imagem em
+   dezembro de 2026. [id do vídeo, segundo, o que se vê ali]
+   Só entra o que foi conferido: exercício sem linha aqui não ganha minuto
+   chutado. Trocou o vídeo, confira o segundo de novo. */
+const VIDEO_NO_PONTO={
+ 'Alongamento geral':['ALrxeixOMPg',60,'o começo da sequência, em pé'],
+ 'Alongamento leve se quiser':['ALrxeixOMPg',60,'o começo da sequência, em pé'],
+ 'Mobilidade de quadril':['ALrxeixOMPg',160,'quadril, com as pernas afastadas'],
+ 'Mobilidade de quadril e ombro':['ALrxeixOMPg',160,'a parte de quadril e coluna, com as pernas afastadas'],
+ 'Postura da criança':['ALrxeixOMPg',298,'de quatro apoios, levando o quadril para trás'],
+ 'Postura do bebê (alongamento de lombar)':['ALrxeixOMPg',298,'de quatro apoios, levando o quadril para trás'],
+ 'Alongamento de pescoço lateral':['2TMSxdzE0lU',150,'sentado, puxando a cabeça para o lado'],
+ 'Alongamento de flexor de quadril ajoelhada':['2TMSxdzE0lU',335,'um joelho no chão e o quadril para a frente'],
+ 'Rotação de tronco deitada':['w4LCsSxB-SQ',318,'a torção deitada'],
+ 'Polichinelo sem salto':['61bKx0ew0qM',1145,'o polichinelo alternado, sem pular'],
+ 'Polichinelo':['61bKx0ew0qM',1175,'o polichinelo completo'],
+ 'Remada australiana':['7TXkDmQin-M',229,'a barra australiana'],
+ 'Remada australiana com pés no chão':['7TXkDmQin-M',229,'a barra australiana'],
+ 'Remada invertida (australiana)':['7TXkDmQin-M',336,'a remada invertida'],
+ 'Barra fixa com elástico de ajuda':['7TXkDmQin-M',390,'a barra fixa com elástico']
+};
+/* Um vídeo para cada exercício cujo vídeo do grupo não mostra aquele nome.
+   [id, título no YouTube, canal] — e um 4º item quando o vídeo é do
+   movimento base, sem a variação. {partes} nos bi-sets. Escolhidos em dezembro de 2026 por busca,
+   com o nome do exercício inteiro no título; a maioria NÃO foi assistida.
+   0 = procurei e não achei um com esse nome: aí a tela avisa que o vídeo
+   mostra um movimento parecido. */
+const VIDEO_DO_EXERCICIO={
+ 'Stiff':['iN3O5U_Ujxc','COMO FAZER STIFF COM BARRA CORRETAMENTE','Ademar Rodrigues Personal'],
+ 'Stiff com barra':['iN3O5U_Ujxc','COMO FAZER STIFF COM BARRA CORRETAMENTE','Ademar Rodrigues Personal'],
+ 'Rosca direta':['Q8TqfD8E7BU','Como fazer rosca direta','Leandro Twin'],
+ 'Ab wheel ajoelhada':0,
+ 'Ab wheel em pé':0,
+ 'Abdominal V-up':['O6jmoSuGGAc','ABDOMINAL V-UP: COMO FAZER?','Miqueias Alves Personal'],
+ 'Abdominal bicicleta':['fjIhgwe_htI','COMO FAZER ABDOMINAL BICICLETA','João Martins Personal Trainer'],
+ 'Abdominal canivete':['q7RZUefECHU','Como fazer o ABDOMINAL CANIVETE? Dicas para iniciantes até avançados!','Hora do Treino'],
+ 'Abdominal com bola entre os joelhos':['OCqUZQHQ2us','Abdominal lateral com bola entre os joelho (Para brisa)','Musculaçãoonline contato@musculacaoonlin'],
+ 'Abdominal com elástico':['JSNQ87X-ihI','CORE- Abdominal com elástico- RunFun Assessoria Esportiva','RunFun Assessoria Esportiva'],
+ 'Abdominal com pernas na parede':0,
+ 'Abdominal infra':['ixJcUH8AlL8','Como fazer abdominal infra','Leandro Twin'],
+ 'Abdominal infra com elevação de quadril':['WsQ6RmkM3MQ','ABDOMINAL INFRA NO SOLO COM ELEVAÇÃO DE QUADRIL - TUTORIAL','Miqueias Alves Personal'],
+ 'Abdominal infra na paralela':['xPV1lIF75FI','ABDOMINAL INFRA NAS PARALELAS','Clínica WA Saúde Integrada Waltão Abreu'],
+ 'Abdominal infra no solo':['-l1IHdexcA0','ABDOMINAL INFRA NO SOLO','Clínica WA Saúde Integrada Waltão Abreu'],
+ 'Abdominal na máquina':['pR7WtwTOOTw','Abdominal na máquina (flexão de tronco): como fazer [certo!] e benefícios 🏋🏼‍♀️','FISIculturismo.com.br'],
+ 'Abdominal na polia (crucifixo ajoelhado)':['I64bjVbs7XI','ABDOMINAL NA POLIA AJOELHADO- como executar de maneira correta!','Treinador Morin'],
+ 'Abdominal na polia ajoelhada':['I64bjVbs7XI','ABDOMINAL NA POLIA AJOELHADO- como executar de maneira correta!','Treinador Morin'],
+ 'Abdominal oblíquo no solo':['-TEXglsgdP8','COMO FAZER ABDOMINAL OBLÍQUO NO SOLO','JULIO MORAES- A CORRIDA INTELIGENTE'],
+ 'Abdominal supra no solo':['mfkfUkj24co','Abdominal Supra no Solo (Livre)','MyTrainingPRO'],
+ 'Abdução com elástico':['GgGb_0ESHdw','Guia de Execução para Abdução de Quadril com Miniband deitado com as pernas esticadas.','Treinadora Sarah Castro'],
+ 'Abdução com pausa de 2 segundos':['9dKETIDUFV0','Como fazer a abdução de quadril deitada','Lisi Goulart','abdução deitado de lado'],
+ 'Abdução de quadril em pé, segurando na cadeira':0,
+ 'Abdução de quadril na cadeira abdutora':0,
+ 'Abdução deitado com elástico':['GgGb_0ESHdw','Guia de Execução para Abdução de Quadril com Miniband deitado com as pernas esticadas.','Treinadora Sarah Castro'],
+ 'Abdução deitado de lado':['9dKETIDUFV0','Como fazer a abdução de quadril deitada','Lisi Goulart'],
+ 'Abdução em pé na polia':['bazE6-gTWs8','ABDUÇÃO EM PÉ NA POLIA - COMO FAZER EXECUÇÃO DO EXERCÍCIO','MF Consultoria - Execução de Exercícios'],
+ 'Abdução horizontal com elástico':['COLkE4048FQ','Abdução horizontal de ombro com elástico','MAV Mulheres de Alto Valor'],
+ 'Adução com elástico em pé':['yAa7oZ-y1NI','Adução de quadril em pé com elástico','Geizi Power'],
+ 'Adução deitado de lado':['JbGS_RGODIU','Adução de Quadril Deitado de Lado | Fortalecimento da Parte Interna da Coxa | Movimento em','Movimento em casa'],
+ 'Afundo':['TIIreexu5B0','APRENDENDO A FAZER AFUNDO CORRETAMENTE','Léo Brasil'],
+ 'Afundo apoiado no sofá':['gozl4u--XYk','Afundo na cadeira com apoio e sem apoio','Williane Miranda','afundo com apoio na cadeira'],
+ 'Afundo caminhando':['6uGnZ0qYr3A','Afundo caminhando.','Laís Paiola'],
+ 'Afundo caminhando com carga':['6uGnZ0qYr3A','Afundo caminhando.','Laís Paiola','Afundo caminhando'],
+ 'Afundo caminhando com halteres':0,
+ 'Afundo com barra':['MsxKFZ4gL54','Afundo com Barra nas Costas (Barbell Back Rack Split Squat) - Execução','Treinador Paulinho Gomes'],
+ 'Afundo com elástico':['zKlWgNccDL8','AFUNDO COM ELÁSTICO (FORTALECIMENTO DE ADUTOR) - COMO FAZER','Ítalo Orion'],
+ 'Afundo com salto':['BIr-JF_P-GI','COMO FAZER?  Afundo com Salto (PLIOMETRIA)','Gabriel Krohn'],
+ 'Afundo estático':['Bw0zFh2pt-s','Afundo estático','HR Studio Personal Training'],
+ 'Afundo estático segurando na cadeira':0,
+ 'Afundo lateral':['zV5Vm_hWAwM','AFUNDO LATERAL','Filipe Franco'],
+ 'Afundo no TRX':['zg1XsYLn2wM','Como executar o exercício Afundo TRX corretamente','Diego Cavalli'],
+ 'Afundo no step':['u3Jg9yOHOMM','Afundo no step: como realizar corretamente?','VOLL TV'],
+ 'Afundo parado':['4wofnvLQ210','Afundo parado (Standing lunges)','Natan Tafarel Ribeiro'],
+ 'Afundo parado com halteres':0,
+ 'Afundo reverso':['fFvezpTaT2o','Afundo Reverso com Halteres (Dumbbell Reverse Lunge) - Execução','Treinador Paulinho Gomes'],
+ 'Afundo reverso com halteres':['fFvezpTaT2o','Afundo Reverso com Halteres (Dumbbell Reverse Lunge) - Execução','Treinador Paulinho Gomes'],
+ 'Agachamento 1 e 1/2':0,
+ 'Agachamento búlgaro com carga máxima':['IL4ebT8L1aQ','AGACHAMENTO BULGARO COM HALTER - como fazer','Miqueias Alves Personal','agachamento búlgaro com halter'],
+ 'Agachamento búlgaro com halter':['IL4ebT8L1aQ','AGACHAMENTO BULGARO COM HALTER - como fazer','Miqueias Alves Personal'],
+ 'Agachamento búlgaro com mochila':['IL4ebT8L1aQ','AGACHAMENTO BULGARO COM HALTER - como fazer','Miqueias Alves Personal','agachamento búlgaro com halter'],
+ 'Agachamento búlgaro com pausa no fundo':['oCDzb3awUDw','Agachamento búlgaro com pausa no fundo','Marcus Godinho'],
+ 'Agachamento búlgaro com salto':['Vuq2d96TUbM','Agachamento Bulgaro com salto','FPACE'],
+ 'Agachamento búlgaro explosivo':['IL4ebT8L1aQ','AGACHAMENTO BULGARO COM HALTER - como fazer','Miqueias Alves Personal','agachamento búlgaro com halter'],
+ 'Agachamento búlgaro só com o peso do corpo':0,
+ 'Agachamento com cadeira atrás':['qZw8UNyHEuA','Agachamento na Cadeira - Comece agachando assim!','UFG Grupo de Extensão'],
+ 'Agachamento com elástico nos joelhos':['1RSDTxVsxiE','Agachamento com elástico no Joelho! por quê?','Tiago Batista Musculação Feminina'],
+ 'Agachamento com elástico sobre os ombros':0,
+ 'Agachamento com kettlebell no ombro (rack)':0,
+ 'Agachamento com peso na frente do corpo (zercher)':0,
+ 'Agachamento com peso no colo, sentada':0,
+ 'Agachamento com salto':['PAvP8GzfJj8','COMO FAZER AGACHAMENTO COM SALTO','João Martins Personal Trainer'],
+ 'Agachamento com salto alternando as pernas':['_18d2upMKDI','Exercício Agachamento Avanço com salto alternando as pernas','Diego Silvaa_'],
+ 'Agachamento com salto e giro':['78aH3e2jcvc','Exercício Agachamento com salto e giro 180°','Monegatto Training'],
+ 'Agachamento com uma perna no banco':0,
+ 'Agachamento e levantar do chão (get-up simples)':0,
+ 'Agachamento frontal com barra':['Ets0ZGbU99E','Agachamento Frontal com Barra (Barbell Front Squat) - Execução','Treinador Paulinho Gomes'],
+ 'Agachamento goblet (halter)':['ge1vdJRP0UA','COMO FAZER AGACHAMENTO GOBLET (Agachamento frontal) - Fisioprev','Guilherme Stellbrink I FisioPrev'],
+ 'Agachamento goblet com halter':['VZGzR7OgMTg','Agachamento Goblet c/ Halter.','Personal Trainer Débora Lourenco'],
+ 'Agachamento goblet com kettlebell':['EkSAynpQxuo','Agachamento Goblet com Kettlebell | Técnica | Kettlebell Athletes','Bij & Gab - Kettlebell Athletes'],
+ 'Agachamento hack na máquina':['ILmSBNxqTR0','AGACHAMENTO HACK MACHINE (20)','Impacto academia'],
+ 'Agachamento isométrico com pausa no fundo':['A7WRWEb5fvU','Como fazer Agachamento Isométrico','João Martins Personal Trainer','Agachamento isométrico'],
+ 'Agachamento isométrico na parede com elevação de panturrilha':0,
+ 'Agachamento livre sem carga':['X3_7IhzjGi8','COMO EXECUTAR O AGACHAMENTO LIVRE SEM CARGA','Lucas Coelho'],
+ 'Agachamento na cadeira':['qZw8UNyHEuA','Agachamento na Cadeira - Comece agachando assim!','UFG Grupo de Extensão'],
+ 'Agachamento na máquina ou hack':['NRRXXPEIxZ8','PERSONAL, ENTENDA TUDO SOBRE O AGACHAMENTO NO HACK ARTICULADO E SUAS VARIAÇÕES | João Fran','João Franken - Biomecânica Descomplicada'],
+ 'Agachamento na parede (cadeirinha)':['AAfik8FAIog','Como fazer Agachamento na parede - Passo a passo agachamento na parede','Próximo Treino'],
+ 'Agachamento no Smith':['EiZnx6a0zyw','Como Fazer o Agachamento no Smith','Laércio Refundini - Aulas'],
+ 'Agachamento no TRX ou fita de suspensão':['XIpGmClkWsU','Agachamento + alcance de mão na fita de suspensão (TRX)','adrianarrosa'],
+ 'Agachamento no banco com pausa':['0xB4O5PO1oE','Agachamento no Banco','Adrenalina Training','Agachamento no banco'],
+ 'Agachamento no ritmo da respiração':0,
+ 'Agachamento parcial com apoio nas duas mãos':0,
+ 'Agachamento pistol apoiado':['hH6IyNI1XYw','PISTOL SQUAT: 5 PASSOS PARA APRENDER ESSE MOVIMENTO!','Bruno Marafon','Agachamento pistol'],
+ 'Agachamento pistol completo':0,
+ 'Agachamento segurando no batente':0,
+ 'Agachamento sumô':['u5oQkchmUWE','AGACHAMENTO SUMÔ COM MOCHILA - COMO FAZER','Miqueias Alves Personal','agachamento sumô com mochila'],
+ 'Agachamento sumô com halter':['ED9NUglcBrs','AGACHAMENTO SUMÔ COM HALTER - O JEITO CERTO DE FAZER','Miqueias Alves Personal'],
+ 'Agachamento sumô com kettlebell':['ohqJTXjmZKU','💪 AGACHAMENTO SUMÔ COM KETTLEBELL: APRENDA A EXECUTAR CORRETAMENTE!','DAZ FIT'],
+ 'Agachamento sumô com mochila':['u5oQkchmUWE','AGACHAMENTO SUMÔ COM MOCHILA - COMO FAZER','Miqueias Alves Personal'],
+ 'Agachamento sumô com pausa':['O6Cmxez6D0k','Como fazer agachamento sumo','Leandro Twin','Agachamento sumô'],
+ 'Agachamento sumô lento':['u5oQkchmUWE','AGACHAMENTO SUMÔ COM MOCHILA - COMO FAZER','Miqueias Alves Personal','agachamento sumô com mochila'],
+ 'Alongamento de adutor sentada (borboleta)':['8oKN73ShaT4','Alongamento de Adutores Borboleta Sentado','PERFORMANCE GYM'],
+ 'Alongamento de dorsal pendurada':0,
+ 'Alongamento de glúteo deitada (figura 4)':['8FWqE5Xmlso','Figura 4: Alongamento de glúteos #shorts','The Irish Physios'],
+ 'Alongamento de panturrilha na parede':['ltH2dnWUnPY','ALONGAMENTO DA PANTURRILHA NA PAREDE - MÉTODO YOUFISIO','Canal das Fraturas'],
+ 'Alongamento de peitoral no batente':0,
+ 'Alongamento de posterior de coxa sentada':0,
+ 'Alongamento de quadríceps em pé':['vrrUcPM7YN8','Alongamento Quadríceps Em Pé','Marcus Abade Personal'],
+ 'Automassagem nas pernas e costas':{partes:[['Pernas','Gqg5HsCGCR4','💡 Alivie Pernas Cansadas com Rolo de Espuma: Técnicas de Liberação Miofascial!','Dr. Rodrigo Lopes - Fisioterapeuta',330],['Costas','a0NnZdtdjHs','Liberação dorsal com rolinho (prisioneiro)','Clair José MOV.']]},
+ 'Barra fixa':['thg6cGXSlvY','Como fazer barra fixa','Leandro Twin'],
+ 'Barra fixa (com peso se precisar)':['thg6cGXSlvY','Como fazer barra fixa','Leandro Twin'],
+ 'Barra fixa (ou puxada assistida)':['thg6cGXSlvY','Como fazer barra fixa','Leandro Twin'],
+ 'Barra fixa com mochila':['c4WZowPpqW8','barra fixa com mochila de dez kg.','mentalizando soluções'],
+ 'Barra fixa com pausa no topo':['thg6cGXSlvY','Como fazer barra fixa','Leandro Twin','Barra fixa'],
+ 'Barra fixa com pegada larga e pausa no topo':0,
+ 'Barra fixa com peso':['c4WZowPpqW8','barra fixa com mochila de dez kg.','mentalizando soluções','barra fixa com mochila'],
+ 'Barra fixa na porta ou no parque':['thg6cGXSlvY','Como fazer barra fixa','Leandro Twin','Barra fixa'],
+ 'Barra fixa negativa':['wWfJFHZQnqQ','Barra fixa negativa (pegada pronada)','PA Performance'],
+ 'Barra fixa negativa (descer em 5 segundos)':['1wu0AQf1neQ','BARRA NEGATIVA – O CAMINHO MAIS RÁPIDO PRA CONSEGUIR SUA PRIMEIRA BARRA FIXA 💪 | EDU TREIN','EDU TREINADOR'],
+ 'Barra fixa neutra':['pmDEhjDUQeA','BARRA FIXA NEUTRA - O JEITO CERTO DE FAZER','Miqueias Alves Personal'],
+ 'Barra fixa pegada aberta':['ip6L0WlCXao','Como executar barra fixa aberta','Ícaro Barcelos'],
+ 'Barra fixa pegada pronada':['thg6cGXSlvY','Como fazer barra fixa','Leandro Twin','barra fixa'],
+ 'Barra fixa pegada supinada (ou negativa)':['RX-zKIbcg3s','A Maneira Mais FÁCIL de Fazer Barra Fixa com Pegada Supinada','Ryan Silva Gonçalves'],
+ 'Barra fixa pronada':0,
+ 'Barra fixa supinada (chin-up)':['RX-zKIbcg3s','A Maneira Mais FÁCIL de Fazer Barra Fixa com Pegada Supinada','Ryan Silva Gonçalves'],
+ 'Barra fixa supinada com pausa':['RX-zKIbcg3s','A Maneira Mais FÁCIL de Fazer Barra Fixa com Pegada Supinada','Ryan Silva Gonçalves','Barra fixa supinada'],
+ 'Bi-set: rosca + tríceps banco':{partes:[['Rosca','Q8TqfD8E7BU','Como fazer rosca direta','Leandro Twin']]},
+ 'Bi-set: rosca com mochila + tríceps banco':{partes:[['Rosca com mochila','Qz4JWzkyJek','ROSCA UNILATERAL COM MOCHILA - COMO FAZER?','Miqueias Alves Personal']]},
+ 'Bi-set: rosca direta + tríceps corda':{partes:[['Rosca direta','Q8TqfD8E7BU','Como fazer rosca direta','Leandro Twin'],['Tríceps corda','KhK5HWJfsrQ','PULLEY TRÍCEPS CORDA - FAÇA ASSIM!','Miqueias Alves Personal']]},
+ 'Bi-set: rosca direta + tríceps testa':{partes:[['Rosca direta','Q8TqfD8E7BU','Como fazer rosca direta','Leandro Twin'],['Tríceps testa','VakpIeaaeXA','Como fazer o  Tríceps Testa com Halteres (Aprenda em 1 Minuto)','Laércio Refundini - Aulas']]},
+ 'Bi-set: rosca martelo + mergulho na cadeira':{partes:[['Rosca martelo','OnNmaG_tZM4','Aprenda em 1 Minuto Como fazer a Rosca Martelo','Laércio Refundini - Aulas'],['Mergulho na cadeira','Q_K8C04cF6M','Tríceps Mergulho na Cadeira - Treino em Casa','Estilo Fit']]},
+ 'Bi-set: rosca martelo + tríceps corda':{partes:[['Rosca martelo','OnNmaG_tZM4','Aprenda em 1 Minuto Como fazer a Rosca Martelo','Laércio Refundini - Aulas'],['Tríceps corda','KhK5HWJfsrQ','PULLEY TRÍCEPS CORDA - FAÇA ASSIM!','Miqueias Alves Personal']]},
+ 'Bird dog':['QABW99qPiNM','Exercício Bird Dog | Melhore seu Core e Equilíbrio','Muscle & Motion'],
+ 'Bom dia com barra':['D5ytsCmuiGA','Bom dia com barra - Execução correta #treinofeminino #academia #dicasdetreino','RK Trainer - Risia Ketlen'],
+ 'Bom dia com elástico':['QZhAgvdnv6g','Goodmorning ou bom dia com elástico','Fabio Munhoz'],
+ 'Bom-dia com mochila nas costas':['r8f8rVpQgps','Backpack Good Mornings','Embody Health & Fitness'],
+ 'Burpee':['Qdj4TraBDHA','BURPEE - 3 DICAS SIMPLES PARA FAZER CORRETAMENTE','Fit Nerdz'],
+ 'Burpee na parede':0,
+ 'Burpee sem salto':['iLL2Yyjs2m4','BURPEE ADPATADO SEM SALTO- EXERCÍCIO PARA INICIANTE','Otto Personal'],
+ 'Cadeira abdutora com drop-set':['rKK---_vqLo','Cadeira abdutora(Drop-set)','Alex Bevilaqua'],
+ 'Cadeira extensora com drop':['cacQfCsnriE','Cadeira Extensora Drop-set','Adrenalina Training'],
+ 'Cadeira flexora na máquina':0,
+ 'Cadeirinha isométrica na parede':['nwgQAQmaC3U','Cadeira Isométrica na Parede | Execução Correta','Henrique Guimarães Theodoro'],
+ 'Cadeirinha na parede':['sJ-_tp5ppMY','Cadeira isométrica parede','Clair José MOV.'],
+ 'Caminhada do fazendeiro com halteres':['fKseAoHoSQ0','Caminhada Do Fazendeiro Com Halteres Ponta Dos Pés','Cloud Gym'],
+ 'Caminhada do fazendeiro com um lado só':0,
+ 'Caminhada do urso':['ZCix5EaLTvE','Caminhada do Urso','Treinador Ronan - Exercícios'],
+ 'Caminhada lateral com elástico (monster walk)':['i3QEPYPhVYA','Como e porquê fazer o "monster walk"?','Bruno Uemura'],
+ 'Caminhada na ponta dos pés':['Vn5yRhjDByQ','AQUECIMENTO 3   CAMINHADA PONTA DOS PÉS  E CALCANHARES.','ROTINA FIT'],
+ 'Canivete com uma perna':['eq4e6koc3d8','Abdominal canivete com perna unilateral','Thomas Somers'],
+ 'Chin-up':['RX-zKIbcg3s','A Maneira Mais FÁCIL de Fazer Barra Fixa com Pegada Supinada','Ryan Silva Gonçalves'],
+ 'Chin-up (pegada supinada)':['RX-zKIbcg3s','A Maneira Mais FÁCIL de Fazer Barra Fixa com Pegada Supinada','Ryan Silva Gonçalves'],
+ 'Chute no bumbum':0,
+ 'Circuito de core: hollow + prancha + canivete':{partes:[['Hollow','9ryjFfS1WDA','Como fazer Hollow Hold (Posição de Canoinha)','Carlos Klein'],['Prancha','qNRqGqESAWU','Como fazer abdominal prancha','Leandro Twin'],['Canivete','q7RZUefECHU','Como fazer o ABDOMINAL CANIVETE? Dicas para iniciantes até avançados!','Hora do Treino']]},
+ 'Circuito de core: prancha + abdominal bicicleta':{partes:[['Prancha','qNRqGqESAWU','Como fazer abdominal prancha','Leandro Twin'],['Abdominal bicicleta','fjIhgwe_htI','COMO FAZER ABDOMINAL BICICLETA','João Martins Personal Trainer']]},
+ 'Circuito de core: prancha + bicicleta + canivete':{partes:[['Prancha','qNRqGqESAWU','Como fazer abdominal prancha','Leandro Twin'],['Bicicleta','oB6Hn_PaM9U','🚴 COMO FAZER ABDOMINAL BIKE (Abdominal Bicicleta)😅 | #MêsDaBarrigaReta | Saúde na Rotina','Saúde na Rotina com Diego e Dafne'],['Canivete','q7RZUefECHU','Como fazer o ABDOMINAL CANIVETE? Dicas para iniciantes até avançados!','Hora do Treino']]},
+ 'Circuito de corpo inteiro em casa':0,
+ 'Circundução de ombro':['AdGIW9C4OqY','CIRCUNDUÇÃO DOS OMBROS - LIVRE - EXECUÇÃO','Matheus Nascimento - Emagrecimento Femin'],
+ 'Clean com kettlebell':['H4C21y08Wfw','Como fazer o Kettlebell Clean / Exercício fácil para Kettlebell Clean','Pavel Krotov'],
+ 'Coice de glúteo com elástico':['O5-ROTyo2dA','Como fazer glúteo coice com elástico','Get Strong with Emily'],
+ 'Coice de glúteo de quatro':0,
+ 'Coice de glúteo na polia':['DHCv6Vjakv0','GLÚTEO COICE POLIA - O JEITO CERTO DE FAZER','Miqueias Alves Personal'],
+ 'Concha (clamshell) com elástico':['m_ZPapmqeNM','Como fazer conchas com faixas de resistência','Openfit on BODi'],
+ 'Copenhagen plank':['bU8aazv5voo','Tutorial de Copenhagen Plank (Alavanca Curta) - Forma e Técnica Corretas','Runna'],
+ 'Corrida estacionária':['AjKNsaieu2Y','Como fazer Corrida estacionária [ jeito fácil ]','RAMON MAGNUS'],
+ 'Corrida intervalada':0,
+ 'Corrida leve':0,
+ 'Corrida parada com joelho alto':['fnv5fgl03Oo','Corrida parada com joelho alto','Método Saúde Certa'],
+ 'Crucifixo':['uDMmccuPVPQ','Como fazer crucifixo reto','Leandro Twin'],
+ 'Crucifixo com elástico':['CZQipl-zQsQ','CRUCIFIXO CROSSOVER COM ELÁSTICOS - COMO FAZER CERTO','Fit Nerdz'],
+ 'Crucifixo com pausa de 2 segundos na abertura':0,
+ 'Crucifixo deitado no chão com halteres':0,
+ 'Crucifixo inclinado':['uy9Xk3SVrms','Como fazer crucifixo inclinado','Leandro Twin'],
+ 'Crucifixo inclinado com halteres':['MEouME-ymto','Crucifixo Inclinado com Halteres - Exercício para Peito','MyTrainingPRO'],
+ 'Crucifixo invertido':['_ZbSH2E_HcI','CRUCIFIXO INVERTIDO - EXECUÇÃO CORRETA','Junior De Lima'],
+ 'Crucifixo invertido com garrafas':['_ZbSH2E_HcI','CRUCIFIXO INVERTIDO - EXECUÇÃO CORRETA','Junior De Lima','Crucifixo invertido'],
+ 'Crucifixo invertido com halteres':['7KNUN6i1vV0','Crucifixo Invertido com Halter','Treinador Tollendal'],
+ 'Crucifixo invertido na máquina':0,
+ 'Crucifixo invertido na polia alta':['qkibIEAd2Ak','Crucifixo Invertido Crossover Polia Alta','Bryan Lima'],
+ 'Crucifixo invertido no banco inclinado':['yC1Uh26vX8A','CRUCIFIXO INVERTIDO NO BANCO INCLINADO','Clínica WA Saúde Integrada Waltão Abreu'],
+ 'Crucifixo na máquina':['FzCnfD0gOXo','Como fazer peck deck ou crucifixo na máquina','Leandro Twin'],
+ 'Crucifixo na máquina (peck deck)':['FzCnfD0gOXo','Como fazer peck deck ou crucifixo na máquina','Leandro Twin'],
+ 'Crucifixo na polia (cross-over)':['pdMWt71MPlw','Como fazer o Crossover (Aprenda em 1 Minuto)','Laércio Refundini - Aulas'],
+ 'Crucifixo na polia de baixo para cima':0,
+ 'Crucifixo na polia de cima para baixo':0,
+ 'Crucifixo no TRX':['RGE4PzcmHoU','Como fazer Crucifixo Fita Treinamento Suspenso  TRX','João Martins Personal Trainer'],
+ 'Crucifixo reto com halteres':['NB_1mCfIOLU','Crucifixo Reto com Halteres - Exercício para Peito - Baixe o App!','MyTrainingPRO'],
+ 'Curl de perna com bola ou toalha':['R_ixoqCNuNE','Flexão de pernas com bola suíça (hamstring curl)','[P]rehab','Curl de perna com bola'],
+ 'Círculo de braço + agachamento sem carga':{partes:[['Círculo de braço','ndmSvkEdNQQ','Arm Circles - Shoulder Warm Up','Dr. Christy Lee'],['Agachamento sem carga','X3_7IhzjGi8','COMO EXECUTAR O AGACHAMENTO LIVRE SEM CARGA','Lucas Coelho']]},
+ 'Dança livre':0,
+ 'Dead bug':['uQfzuKBMJeE','💡 Sabe como é que o exercício Dead Bug pode fortalecer o seu core e melhorar a estabilidad','Clínica das Conchas'],
+ 'Dead bug com elástico':['eufYDHUtScc','Como fazer um Dead Bug com resistência de banda','TurnFit - Vancouver Personal Trainers'],
+ 'Dead hang':['0r6xaOpKwuE','DEAD HANG | Demonstração de exercício','Coach Léo Marchioli'],
+ 'Dead hang (pendurar na barra)':['0r6xaOpKwuE','DEAD HANG | Demonstração de exercício','Coach Léo Marchioli'],
+ 'Dead hang com mochila':['0r6xaOpKwuE','DEAD HANG | Demonstração de exercício','Coach Léo Marchioli','Dead hang'],
+ 'Desenvolvimento Arnold':['yhJWRlfpEuk','COMO FAZER DESENVOLVIMENTO ARNOLD - Fisioprev','Guilherme Stellbrink I FisioPrev'],
+ 'Desenvolvimento Arnold com garrafas':['RGQn_31YJfA','Desenvolvimento arnold com garrafas/caixinhas','Fit at Home! pela personal trainer Jenni'],
+ 'Desenvolvimento com elástico':['7UrcwLK-Xqw','Desenvolvimento elástico sentada - Treino Certo','Treino Certo'],
+ 'Desenvolvimento com garrafas de água':['wE9XvilMobA','Exercício em casa (Desenvolvimento com garrafa de água)','Karla Laleska'],
+ 'Desenvolvimento com halteres e rotação':0,
+ 'Desenvolvimento com halteres em pé':['3ZwwrTtnGJo','DESENVOLVIMENTO EM PÉ COM HALTER - a forma correta de fazer','Miqueias Alves Personal'],
+ 'Desenvolvimento com halteres sentada':['0uB7PH3oFVo','DESENVOLVIMENTO COM HALTERES SENTADO - APRENDA O PASSO A PASSO DE COMO FAZER','Miqueias Alves Personal'],
+ 'Desenvolvimento com kettlebell':['-5LdvC1NoDI','Desenvolvimento Bottoms-up com Kettlebell - Execução do Exercício','Alarcon Preparação Física'],
+ 'Desenvolvimento com mochila':['kX5d57JQKPg','DESENVOLVIMENTO COM MOCHILA - COMO FAZER','Miqueias Alves Personal'],
+ 'Desenvolvimento com mochila carregada':['kX5d57JQKPg','DESENVOLVIMENTO COM MOCHILA - COMO FAZER','Miqueias Alves Personal','Desenvolvimento com mochila'],
+ 'Desenvolvimento com mochila ou garrafas':['kX5d57JQKPg','DESENVOLVIMENTO COM MOCHILA - COMO FAZER','Miqueias Alves Personal','Desenvolvimento com mochila'],
+ 'Desenvolvimento com pegada neutra':['2MrbRJN4CuU','Como Fazer DESENVOLVIMENTO SENTADO PEGADA NEUTRA na Máquina Técnica Perfeita para Ombros G','Miqueias Alves Personal'],
+ 'Desenvolvimento de ombro na máquina':['cAwjHUklmig','Como Fazer DESENVOLVIMENTO SENTADO na Máquina: Técnica Perfeita para Ombros Grandes!','Miqueias Alves Personal'],
+ 'Desenvolvimento em pé com elástico sob os pés':0,
+ 'Desenvolvimento landmine':['DgZkoWsVLBo','Desenvolvimento landmine bilateral','Hugo Siqueira'],
+ 'Desenvolvimento militar com barra':['zaLgQYZUBkU','Desenvolvimento Militar com Barra (Barbell Shoulder Press) - Execução','Treinador Paulinho Gomes'],
+ 'Desenvolvimento militar em pé':['ImiL8KIIywc','Desenvolvimento na barra em pé','Alex Bevilaqua'],
+ 'Desenvolvimento militar sentado':['ug7BgsBYrxI','DESENVOLVIMENTO MILITAR COM HALTERES SENTADO','WINZ Personal Academia'],
+ 'Desenvolvimento na máquina':['cAwjHUklmig','Como Fazer DESENVOLVIMENTO SENTADO na Máquina: Técnica Perfeita para Ombros Grandes!','Miqueias Alves Personal'],
+ 'Desenvolvimento no Smith':['Jk5h691iPk4','DESENVOLVIMENTO NO SMITH SENTADO – COMO FAZER?','Miqueias Alves Personal'],
+ 'Desenvolvimento por trás da nuca':['79U4SSTyIY4','Nei Farinazo | Desenvolvimento por Trás da Nuca no Smith','Nei Farinazo'],
+ 'Desenvolvimento sentada com apoio nas costas':0,
+ 'Desenvolvimento sentado na máquina com pegada neutra':['2MrbRJN4CuU','Como Fazer DESENVOLVIMENTO SENTADO PEGADA NEUTRA na Máquina Técnica Perfeita para Ombros G','Miqueias Alves Personal'],
+ 'Desenvolvimento unilateral com halter':['ce2KsNkS3sI','Desenvolvimento Unilateral Com Halteres','Cloud Gym'],
+ 'Dorsal — pendurado ou mãos na mesa':['rCiEwojaGJU','Alongamento Dorsal pendurado no espaldar','mi treino','Dorsal — pendurado'],
+ 'Elevação de calcanhar segurando na parede':0,
+ 'Elevação de joelhos na paralela':0,
+ 'Elevação de perna estendida sentada':0,
+ 'Elevação de pernas':['0W1ErIP4LZI','ELEVAÇÃO DE PERNAS ABDOMINAL - COMO FAZER, EXECUÇÃO DO EXERCÍCIO','MF Consultoria - Execução de Exercícios'],
+ 'Elevação de pernas com pausa':['LOZYMDMnUBA','lifting legs with pause ( Elevação de pernas com pausa )','Fabrício Dias Paes'],
+ 'Elevação de pernas deitada':0,
+ 'Elevação de pernas na barra':['LK973rUDRAg','Leg Raises na Barra (Elevação de Pernas - Calistenia)','Believe Calistenia'],
+ 'Elevação de pernas suspenso ou no chão':['-FQn23icsoY','ABDOMINAIS: Elevação de Pernas Suspenso | Suspended Leg Raise','Vinicius Piffardini','Elevação de pernas suspenso'],
+ 'Elevação de quadril com uma perna e pé no banco':0,
+ 'Elevação de tronco com apoio no cotovelo':0,
+ 'Elevação em T no banco inclinado':['51TuqOOQBl8','Elevação “T” no banco inclinado com halteres','CT Powerfit'],
+ 'Elevação em W no banco inclinado':0,
+ 'Elevação em Y no banco inclinado':['pPHMnAQzbNk','Elevação Y com halter no banco inclinado em 45º','Mikael Science'],
+ 'Elevação frontal alternada':['aCYKuPcIG5w','Como fazer a Elevação Frontal Alternada (Execução Correta)','Renan Koiti - Personal Curitiba & Consul'],
+ 'Elevação frontal com anilha':['EqIYVm6l5MY','COMO FAZER ELEVAÇÃO FRONTAL COM ANILHA - Fisioprev','Guilherme Stellbrink I FisioPrev'],
+ 'Elevação frontal com barra':['_ZQhDiONpZA','Como fazer elevação frontal barra','Leandro Twin'],
+ 'Elevação frontal com corda na polia':['YScflfnZwA4','Elevação Frontal na Polia com Corda | Execução Correta (Cable Rope Front Raise)','Atlas Treino'],
+ 'Elevação frontal com elástico':['wwnSVsbzyN0','Execução do Exercício - MMSS -  Elevação Frontal com elástico - RunFun Assessoria Esportiv','RunFun Assessoria Esportiva'],
+ 'Elevação frontal com halteres':['NxSuojHZa8k','Como fazer elevação frontal halteres','Leandro Twin'],
+ 'Elevação frontal na polia':['Ed1jFL_2464','ELEVAÇÃO FRONTAL NA POLIA - COMO FAZER CORRETAMENTE?','Miqueias Alves Personal'],
+ 'Elevação lateral 21':['LGhBEEnU0hQ','ELEVAÇÃO LATERAL 21 - VITOR ZANELATO','Vitão Dicas de Treino'],
+ 'Elevação lateral com drop':['fxuKzNeNs3g','Elevação Lateral Drop-Set','Adrenalina Training'],
+ 'Elevação lateral com drop-set':['fxuKzNeNs3g','Elevação Lateral Drop-Set','Adrenalina Training'],
+ 'Elevação lateral com elástico':['yfNg5sFndbw','Elevação Lateral com Elástico','Men\'s Health'],
+ 'Elevação lateral com elástico sentada':['lYJcaZgTCyA','Elevação Lateral Sentada com Elástico','Shirlen Personal'],
+ 'Elevação lateral com garrafa de água':['Qj_wJLpeOCU','ELEVAÇÃO LATERAL COM GALÃO DE ÁGUA - COMO EXECUTAR CORRETAMENTE para hipertrofia dos ombro','Fit Nerdz','Elevação lateral de água'],
+ 'Elevação lateral com garrafas':['I9m5r2Jyn9M','ELEVAÇÃO LATERAL COM GARRAFA PET','Vinicius Garcia Seu Personal Pessoal'],
+ 'Elevação lateral com garrafas de 1,5 L':['I9m5r2Jyn9M','ELEVAÇÃO LATERAL COM GARRAFA PET','Vinicius Garcia Seu Personal Pessoal','Elevação lateral com garrafas'],
+ 'Elevação lateral com garrafas de 500 ml':['I9m5r2Jyn9M','ELEVAÇÃO LATERAL COM GARRAFA PET','Vinicius Garcia Seu Personal Pessoal','Elevação lateral com garrafas'],
+ 'Elevação lateral com halter deitada no banco':0,
+ 'Elevação lateral com pausa e descida lenta':['IwWvZ0rlNXs','Como fazer elevação lateral','Leandro Twin','Elevação lateral'],
+ 'Elevação lateral com pausa no topo':['IwWvZ0rlNXs','Como fazer elevação lateral','Leandro Twin','Elevação lateral'],
+ 'Elevação lateral deitada de lado':['LeGSp7OQXHk','Elevação Lateral com Haltere Deitado de lado no Banco  45º - Exercício de Ombro','Daniel Bonisson'],
+ 'Elevação lateral inclinada no banco':['RhoZcmska98','ELEVAÇÃO LATERAL COM HALTER UNILATERAL NO BANCO INCLINADO | Otto','Otto Leone Personal'],
+ 'Elevação lateral na máquina':['yw2kRhYzDno','Elevação lateral em pé na maquina','Thiago Fagoni'],
+ 'Elevação lateral na polia':['3vbYw9xklBc','Como Fazer a ELEVAÇÃO LATERAL Na Polia (Aprenda e 1 Minuto)','Laércio Refundini - Aulas'],
+ 'Elevação lateral no cabo cruzado':['jMNZ8dSoA7g','Elevação lateral polia cabo cruzado','Fábio Julião'],
+ 'Elevação lateral sentada':['4cFpu_wwmx0','ELEVAÇÃO LATERAL SENTADO - APRENDA O JEITO CERTO DE FAZER','Miqueias Alves Personal'],
+ 'Elevação lateral tri-set':['IWGwwIQ12y0','Elevação lateral-Triset matador para os Ombros!!!','Treino Monstro'],
+ 'Elevação lateral unilateral':['ze9B6VX4nUs','ELEVAÇÃO UNILATERAL NA POLIA - O JEITO CERTO DE FAZER','Miqueias Alves Personal'],
+ 'Elevação lateral — 3 séries seguidas (tri-set)':['IWGwwIQ12y0','Elevação lateral-Triset matador para os Ombros!!!','Treino Monstro'],
+ 'Elevação pélvica apoiada no banco (hip thrust)':['Y0CalyZrWcc','TÉCNICA HIP THRUST | ELEVAÇÃO DE QUADRIL | GLÚTEO MÁXIMO | Isquiotibiais | Treinamento Fun','Bruna Nunes - Treinamento Funcional'],
+ 'Elevação pélvica com barra':['6sTO9ejM-Ew','Elevação Pélvica com Barra – Execução Correta - Via Brasil Club','Via Brasil Club'],
+ 'Elevação pélvica com carga':['t-PppINML4M','Elevação Pélvica com Carga em Casa','Adrenalina Training'],
+ 'Elevação pélvica com os pés no banco':0,
+ 'Elevação pélvica com pausa de 3 segundos':['nwkXOSKGnQQ','Como fazer elevação pélvica: dicas básicas para o exercício | Smart Fit','Smart Fit','Elevação pélvica'],
+ 'Elevação pélvica no banco':['sY-EoNdqhrc','Explicação Elevação pélvica no Banco','Adrenalina Training'],
+ 'Elevação pélvica no chão':['Luvxb1b_Thw','Ponte de Glúteo - Execução do Exercício','Alarcon Preparação Física','ponte de glúteo'],
+ 'Elevação pélvica no chão com peso no quadril':['LUlcIkIsdrQ','ELEVAÇÃO PÉLVICA NO SOLO COM PESO - O JEITO CERTO DE FAZER','Miqueias Alves Personal'],
+ 'Elevação pélvica sem carga':['Luvxb1b_Thw','Ponte de Glúteo - Execução do Exercício','Alarcon Preparação Física','ponte de glúteo'],
+ 'Elevação pélvica unilateral':['4AeXJJRhkMw','COMO REALIZAR ELEVAÇÃO PÉLVICA UNILATERAL - Fisioprev','Guilherme Stellbrink I FisioPrev'],
+ 'Empurrar a parede com força (isometria de peito)':['GjQRU1YWIi0','Exercício de ISOMETRIA PARA PEITORAL','Mestre Gym'],
+ 'Empurrar a parede com uma perna atrás':0,
+ 'Encolhimento com elevação (high pull)':['QG4dSWUrmWg','Dumbbell high pull','Zoe Gillings'],
+ 'Encolhimento com halteres':['YeILDnoeYEk','Encolhimento de Ombros com Halteres - Exercício para Trapézio','MyTrainingPRO'],
+ 'Encolhimento com kettlebell':['ghZp3bVVfEo','Encolhimentos de ombros com kettlebell','Dr Donald A Ozello DC, NSCA-CPT'],
+ 'Encolhimento na polia':['mkEH5jD_j08','ENCOLHIMENTO DE OMBROS NA POLIA - O JEITO CERTO DE FAZER','Miqueias Alves Personal'],
+ 'Equilíbrio em uma perna':['ILhR7_eDc20','EXERCÍCIO DE EQUILÍBRIO: Sobre uma perna','Alice Becker'],
+ 'Equilíbrio em uma perna com os olhos fechados':['cDnTke5lZPA','Tutorial de exercícios: Equilíbrio unipodal/em uma perna só com os olhos fechados','Travis Tarrant'],
+ 'Escada ou stepper':0,
+ 'Escalador cruzado':['bx4soY7cfQs','ESCALADOR CRUZADO','Miqueias Alves Personal'],
+ 'Extensora unilateral':['n_ePjmw-P_Q','Extensora Unilateral | Execução Correta','Henrique Guimarães Theodoro'],
+ 'Extensão de joelho sentada, sem peso':0,
+ 'Extensão de quadril de quatro com perna estendida':0,
+ 'Extensão de quadril na polia':['qHeY7yDu1fc','EXTENSÃO DE QUADRIL POLIA - O JEITO CERTO DE FAZER','Miqueias Alves Personal'],
+ 'Extensão de tronco em pé com elástico':0,
+ 'Extensão de tríceps com elástico na porta':0,
+ 'Extensão de tríceps deitada na polia':['oiE25Nr7nCU','(Tríceps|Triceps) Extensão deitado com cabo | Lying down cable extension','Tiago Abreu Personal Trainer'],
+ 'Extensão de tríceps sentada com halter':['TkbO_rJgHNw','Triceps Francês Bilateral com Halteres Sentado (Seated Dual DB French Tricep Extension) - ','Treinador Paulinho Gomes'],
+ 'Extensão de tríceps unilateral acima da cabeça':['uojIn8PbEsU','Extensão de tríceps unilateral acima da cabeça (Single-arm overhead triceps extension) | E','Tiago Rocha'],
+ 'Extensão lombar no chão com pausa':['vHEy5DDu3aM','Extensão do tronco no chão (lombar): como fazer [certo!] e benefícios 🏋🏻‍♂️','FISIculturismo.com.br','Extensão lombar no chão'],
+ 'Face pull':['jvwPfCguVQM','PULLFACE CORDA - DESCUBRA COMO FAZER','Miqueias Alves Personal'],
+ 'Face pull com elástico':['GjfwIHrfgSw','FACE PULL COM ELÁSTICO','BMDIAS Personal Trainer'],
+ 'Face pull com toalha':['8p2FrchTXX0','Exercício em casa: Como fazer Face Pull com Toalha | Exercise at home: How to Face Pull wi','Titanium TV - Titanium Gym | Body & Mind'],
+ 'Face pull na polia':['_HntOL1mlR8','Face Pull com Corda na Polia (Posterior de Ombro)','Anne Carletto Personal'],
+ 'Flexora em pé na máquina':['T--10UN1jKs','Flexora em Pé Unilateral na Máquina','FISIculturismo.com.br'],
+ 'Flexão aberta':['VSypSdznbD4','🔵 FLEXÃO ABERTA E FECHADA - COMO FAZER CORRETAMENTE? 💪 MB FITNESS CURITIBA','Personal Murilo Bonato'],
+ 'Flexão arqueira':['6lc7bntadS8','Como treina FLEXÃO ARQUEIRO','Douglas FwM'],
+ 'Flexão arqueiro':['6lc7bntadS8','Como treina FLEXÃO ARQUEIRO','Douglas FwM'],
+ 'Flexão arqueiro com apoio':['MxVbNel13Ek','Archer Push Ups Tutorial | With Progressions','Andrew Alinda'],
+ 'Flexão com apoio alternado na bola':0,
+ 'Flexão com apoio em um braço só':0,
+ 'Flexão com as mãos na escada ou degrau':['nSnckiq4R4s','Flexão de braços mãos na escada','fabio.bulgarianbag','Flexão com as mãos na escada'],
+ 'Flexão com as mãos no banco':['myjAGrJKcwA','PLATAFORMA PLACTO - EXERCÍCIO DE FLEXÃO DE BRAÇOS COM AS MÃOS NO BANCO BOX','Plataforma Placto'],
+ 'Flexão com elevação de braço':['6HRGWaOIsYE','FLEXÃO COM ELEVAÇÃO DE BRAÇO UNILATERAL - SECA30','SECA 30'],
+ 'Flexão com elástico nas costas':['ynumcEKbIrk','Como usar um elástico SuperBand para fazer barras e flexões corretamente.','Samuel Hohl / Brazil Calisthenics','Flexão com elástico'],
+ 'Flexão com joelho no chão':['EpmypyjPqdo','FLEXÃO / APOIO (com joelho no chão) - execução correta','Cristiano Michel Personal Trainer'],
+ 'Flexão com joelhos no chão':['SqCuXMsimvg','FLEXÃO BRAÇOS COM JOELHOS NO CHÃO (Exercício para peitoral e braços)','Fitclick'],
+ 'Flexão com mochila pesada':['0sYCE_siiXs','Flexão de braços com mochila - Execução correta','Tomaz Lima','Flexão com mochila'],
+ 'Flexão com mãos em diamante no joelho':0,
+ 'Flexão com os pés elevados':['WYxlec7vunY','Flexão com Pés Elevados','Guilherme Cantador (Cantador Consultoria'],
+ 'Flexão com pausa embaixo':0,
+ 'Flexão com pés elevados':['dm2jFiHgFCA','Flexão de braço com pés elevados','Thiago Scuciatto Gallardo'],
+ 'Flexão com pés elevados + mochila nas costas':['xGYMmdXcZlU','Backpack Decline Push UPS','Bryan Michelson - Revival Of The Fittest'],
+ 'Flexão com pés no TRX':['8_v4ZFpBaBU','Flexão de braço com os pés no TRX','Academia Juvevê Personal Emagrecimento P'],
+ 'Flexão com rotação':['dBYCs_vAM18','COMO FAZER FLEXÃO DE COTOVELO COM ROTAÇÃO DE TRONCO','Ademar Rodrigues Personal'],
+ 'Flexão de braço tradicional':['dHgoYiCraCw','Como fazer flexão de braço','Leandro Twin','Flexão de braço'],
+ 'Flexão de joelho em pé, segurando no apoio':0,
+ 'Flexão declinada (pés bem altos)':['bpjqDjXBv-M','Flexão de Braços Declinada','Adrenalina Training','Flexão declinada'],
+ 'Flexão diamante':['volumtR6pMg','Como treina FLEXÃO DIAMANTE','Douglas FwM'],
+ 'Flexão diamante (mãos juntas)':['volumtR6pMg','Como treina FLEXÃO DIAMANTE','Douglas FwM'],
+ 'Flexão diamante com pausa':['volumtR6pMg','Como treina FLEXÃO DIAMANTE','Douglas FwM','Flexão diamante'],
+ 'Flexão espartana':['UWokOZ3zYWk','Flexão como espartano ( Treinamento físico 300 )','P4P Brasil'],
+ 'Flexão explosiva':['xGB5n0zUuNY','Como Fazer Flexão Explosiva na Calistenia','Vitor Deorian'],
+ 'Flexão explosiva (mãos saem do chão)':['Y-uF4F3mQIs','HOW TO: Plyometric Push Up','Goodlife Health Clubs'],
+ 'Flexão fechada no banco':['FCEvn6PMEOg','EXERCÍCIO: Flexão de braços fechada no banco (como fazer)','Cleiton Duarte Trainer'],
+ 'Flexão hindu':['M2a5EiHUsYA','Como fazer a Flexão Onda (Push up Hindu)','PraxCalistenia'],
+ 'Flexão inclinada na mesa ou bancada':['_xSYGuvd19k','FLEXÃO DE BRAÇOS INCLINADO NA MESA','Matias Alvez de Oliveyra','Flexão inclinada na mesa'],
+ 'Flexão lenta (3 seg descendo)':['-8_ZegGKrbU','Como Fazer Flexão Braço Excêntrica','João Martins Personal Trainer'],
+ 'Flexão lenta (3 segundos descendo)':['-8_ZegGKrbU','Como Fazer Flexão Braço Excêntrica','João Martins Personal Trainer'],
+ 'Flexão lenta de 5 segundos na descida':0,
+ 'Flexão na parada de mão':['o9t_vAZ_pbo','Aprenda TUDO sobre a FLEXÃO na PARADA DE MÃOS [Handstand Push Up]','CaliScience - Brasil'],
+ 'Flexão na parede':['Yj_dzuNlsGE','Flexão de Braço na Parede','Hora do Treino'],
+ 'Flexão no TRX':['P9X2gD6ouXI','FLEXÃO DE BRAÇOS NO TRX - EXERCÍCIO- PERSONAL JULIO MORAES','JULIO MORAES- A CORRIDA INTELIGENTE'],
+ 'Flexão nórdica assistida':['3-4pKUhkzoQ','Nordic Hamstring Curls para Iniciantes (Em 1 Minuto!)','Movement Project PT','nordic curl'],
+ 'Flexão nórdica inversa':['BbU0w2lF8DQ','Flexão Nórdica Inversa - Execução Correta','Roberto Virgili Personal'],
+ 'Flexão pike':['niJaOQvRHJg','PIKE PUSH UP - TUTORIAL','Miqueias Alves Personal'],
+ 'Flexão pike com pés elevados':['3VR5ZRLRCuQ','Flexão Pike - Pés Elevados (Pike Push Up - High Feet)','Thiago Veríssimo (Verissimo Treinador)'],
+ 'Flexão plus (protração escapular)':['0GohkJdI_LE','PROTRAÇÃO ESCAPULAR NA PRANCHA BAIXA | Otto','Otto Leone Personal'],
+ 'Flexão pseudo-diamante na parede':0,
+ 'Flexão tradicional':['6mIHYmtRRa0','FLEXÃO TRADICIONAL','CALISTENIA CCF'],
+ 'Flexão tradicional lenta':['-8_ZegGKrbU','Como Fazer Flexão Braço Excêntrica','João Martins Personal Trainer'],
+ 'Flexão tradicional lenta (3 seg descendo)':['-8_ZegGKrbU','Como Fazer Flexão Braço Excêntrica','João Martins Personal Trainer'],
+ 'Front lever agrupado':['Z95X59jteHk','How to Tuck Front Lever (#Calisthenics)','Ashton Fitness'],
+ 'Front lever agrupado (isometria)':['Z95X59jteHk','How to Tuck Front Lever (#Calisthenics)','Ashton Fitness'],
+ 'Gato-camelo (coluna)':['pv69sGP4IdI','Exercício gato-camelo com progressão para zona lombar','Coastal Wellness Lisbon'],
+ 'HIIT na esteira ou bike':['bhmSvzaKMm4','Hiit na esteira: descubra como fazer | Smart Fit','Smart Fit','HIIT na esteira'],
+ 'HIIT: corrida parada + polichinelo + burpee':{partes:[['Corrida parada','sgHi6q8iHrw','Exercícios em casa: Corrida parada','Lotus Centro de Estética'],['Polichinelo','S2uqQ9zHZMc','Como fazer o exercício POLICHINELO | Glossário Smart Fit','Smart Fit'],['Burpee','Qdj4TraBDHA','BURPEE - 3 DICAS SIMPLES PARA FAZER CORRETAMENTE','Fit Nerdz']]},
+ 'Hidroginástica':0,
+ 'Hip thrust unilateral no banco':['Qz3UpBLTtLc','Elevação pélvica no banco unilateral (Single leg Hip thrust)','SKEL Treinamentos'],
+ 'Hiperextensão reversa':['EWPpc8TPyQY','EXERCÍCIO DE EXTENSÃO DO QUADRIL REVERSO + LOMBAR OU HIPEREXTENSÃO REVERSA VS HIPEREXTANSÃ','BIA WAGNER PERSONAL'],
+ 'Hollow hold':['9ryjFfS1WDA','Como fazer Hollow Hold (Posição de Canoinha)','Carlos Klein'],
+ 'Hollow hold + prancha lateral':{partes:[['Hollow hold','9ryjFfS1WDA','Como fazer Hollow Hold (Posição de Canoinha)','Carlos Klein'],['Prancha lateral','zt7PjySXWCw','COMO FAZER PRANCHA LATERAL - Fisioprev','Guilherme Stellbrink I FisioPrev']]},
+ 'Hollow rock':['5JOjofuLZWs','Hollow rock + ação dos braços','TREINO FUNDAMENTAL Armando Macedo'],
+ 'Isometria de ombro na parede':0,
+ 'Isometria de rosca a 90 graus':0,
+ 'Joelho alto no lugar':0,
+ 'L-sit':['FeiZ1cCxgkY','Como Fazer o L-Sit do Zero (Passo a Passo Iniciante)','Gabriel Macineli'],
+ 'L-sit com joelhos agrupados':['fEQg1Tr6LN4','How To Do Tuck L sit Hold','Calixpert'],
+ 'L-sit na paralela':0,
+ 'L-sit no chão':['VOYijuWzaWs','L-Sit no chão','Gustavo Rezende'],
+ 'Leg press 45 graus':['3KJKb1aN6HA','LEG Press Inclinado 45 Graus','Academia Brown Fit'],
+ 'Leg press 45°':['waAxlYvtCcI','Exercício Leg Press 45° -  Execução Correta','Treino Mestre'],
+ 'Leg press com pés altos':0,
+ 'Leg press com pés baixos':0,
+ 'Leg press na máquina horizontal':0,
+ 'Leg press unilateral':['BqvGYUKn_WY','COMO FAZER LEG PRESS SENTADO UNILATERAL - Fisioprev','Guilherme Stellbrink I FisioPrev'],
+ 'Levantamento terra':['50AkPBZwACQ','Como fazer levantamento terra','Leandro Twin'],
+ 'Levantamento terra com elástico':['wJF1EAfOec8','Levantamento Terra com elástico','Luiz Doretto Personal Trainer'],
+ 'Levantamento terra com kettlebell':['DCyJiVayTrw','Levantamento Terra com Kettlebell','Leandro Pires - Treino Novo'],
+ 'Levantamento terra convencional':['Cp1qyYZ-9pk','Levantamento Terra Convencional','Treinador Raul Würdig'],
+ 'Levantamento terra romeno':['jSomWOwLiGE','LEVANTAMENTO TERRA ROMENO - COMO FAZER?','Miqueias Alves Personal'],
+ 'Levantamento terra romeno com barra':['jSomWOwLiGE','LEVANTAMENTO TERRA ROMENO - COMO FAZER?','Miqueias Alves Personal'],
+ 'Levantamento terra romeno unilateral com mochila':['CKZVkXQitRU','Levantamento Terra Romeno (RDL) Unilateral  - COMO EXECUTAR E ERROS COMUNS','Pedro Almeida - Treinador de força & Pow','Levantamento terra romeno unilateral'],
+ 'Levantamento terra sumô':['D2XypMcD39I','LEVANTAMENTO TERRA SUMÔ- APRENDA COMO FAZER','Miqueias Alves Personal'],
+ 'Levantamento turco':['hSX77CE-h38','Levantamento Turco','Roberto Nogueira Trainer'],
+ 'Liberação com rolinho ou bolinha':['bV0vk0E3uMs','Como melhorar a dor nas costas com bolinha - Liberação de Ponto Gatilho - Fisioprev','Guilherme Stellbrink I FisioPrev','Liberação  com bolinha'],
+ 'Liberação de dorsal com rolinho':['a0NnZdtdjHs','Liberação dorsal com rolinho (prisioneiro)','Clair José MOV.'],
+ 'Liberação de glúteo com bolinha':['Tah0tZrhl6M','LIBERAÇÃO MIOFASCIAL DO GLÚTEO COM A BOLINHA','CIA da CORRIDA'],
+ 'Liberação de planta do pé com bolinha':['Krel9ksiZCI','Massagem nos Pés com Bolinha para Fascite Plantar - Liberação Miofascial','Six Plus'],
+ 'Liberação de quadríceps com rolinho':['fn3GawbyWX4','Liberação Miofascial de Quadriceps com o Rolinho de Massagem!','Treinador Diego Fernandes'],
+ 'Marcha deitada (toe tap)':['OUNSANbFwws','Supine Marches (Toe Taps)','Mike Grimm Fitness'],
+ 'Marcha no lugar com joelho alto':0,
+ 'Marcha sentada':['WjNRzdssCac','Marcha sentado','Entrenatusmovimientos'],
+ 'Mergulho assistido na máquina':0,
+ 'Mergulho de banco com peso no colo':0,
+ 'Mergulho entre cadeiras':['jjPBH4T0HMs','Dips on two Chairs','Infinit Health'],
+ 'Mergulho entre duas cadeiras':['jjPBH4T0HMs','Dips on two Chairs','Infinit Health'],
+ 'Mergulho lento (3 segundos descendo)':['jjPBH4T0HMs','Dips on two Chairs','Infinit Health','mergulho entre duas cadeiras'],
+ 'Mergulho na cadeira':['Q_K8C04cF6M','Tríceps Mergulho na Cadeira - Treino em Casa','Estilo Fit'],
+ 'Mergulho na cadeira com pés elevados':['4O0tyU6pXJE','How To Do A FEET ELEVATED BENCH DIP | Exercise Demonstration Video and Guide','Live Lean TV Daily Exercises'],
+ 'Mergulho nas paralelas':['OPyI6B68tHw','MERGULHO NAS PARALELAS','Clínica WA Saúde Integrada Waltão Abreu'],
+ 'Mergulho nas paralelas com tronco reto':0,
+ 'Mergulho no banco':['LdfpvZPnUSI','618 e 619. TRÍCEPS MERGULHO NO BANCO (JOELHOS FLEXIONADOS E ESTENDIDOS) - Treino Correto','Treino Correto'],
+ 'Mesa flexora na máquina':0,
+ 'Mesa flexora unilateral':['cv10Xk0Zc_I','💪 Mesa Flexora Unilateral - Execução Correta do Exercício - Personal Trainer Roberto Schio','Roberto Virgili Personal'],
+ 'Mobilidade de coluna gato e vaca':['40Y1rukJs4E','Postura do Gato/Vaca (Mobilidade de coluna)','Treino Mestre'],
+ 'Mobilidade de ombro (círculos)':['ndmSvkEdNQQ','Arm Circles - Shoulder Warm Up','Dr. Christy Lee','círculo de braço'],
+ 'Mobilidade de ombro com bastão':['UtNs-VBm3W4','Mobilidade de Ombro - Rotação com Bastão','Descomplicando a Musculação - NS Persona'],
+ 'Mobilidade de quadril 90/90':['fmc0mIj6Ewc','Mobilidade de Quadril 90/90 | Exercício de Mobilidade','Ricardo Fisiologista'],
+ 'Mobilidade de tornozelo na parede':['Ub3ppiLrNfs','Mobilidade de Tornozelo na Parede | Exercício de Mobilidade','Ricardo Fisiologista'],
+ 'Mobilidade torácica deitada de lado':['XO54M5vVf5E','Mobilidade torácica deitado de lado','Personal Trainer Nikolas Garcia'],
+ 'Mountain climber':['ZhiCSdOVJp0','Como fazer o exercício Mountain Climber corretamente - Ótimo exercício para o core para in','Fit Father Project - Fitness For Busy Fa'],
+ 'Mountain climber lento':['7LmA4zSitc4','Mountain climber lento','W10 Personal Training Gym'],
+ 'Natação':['gFmvq44tHUc','[PASSO A PASSO] APRENDA A NADAR DO ZERO-  AULA 1| NATAÇÃO PARA INICIANTES DE FORMA PRÁTICA','Nade com Bia e Edu'],
+ 'Nordic curl':['3-4pKUhkzoQ','Nordic Hamstring Curls para Iniciantes (Em 1 Minuto!)','Movement Project PT'],
+ 'Nordic curl assistido':['3-4pKUhkzoQ','Nordic Hamstring Curls para Iniciantes (Em 1 Minuto!)','Movement Project PT','nordic curl'],
+ 'Nordic curl assistido na cama':['3-4pKUhkzoQ','Nordic Hamstring Curls para Iniciantes (Em 1 Minuto!)','Movement Project PT','nordic curl'],
+ 'Pallof press com elástico':['y1fOBVtANdM','Como fazer um Pallof Press com Faixa em Pé','TurnFit - Vancouver Personal Trainers'],
+ 'Pallof press na polia':['Wez6pSiwfJg','Pallof Press na Polia','CT Powerfit'],
+ 'Panturrilha com pausa de 2 segundos no topo':0,
+ 'Panturrilha em pé':['nm4W5nJB7ZI','Panturrilha em pé na máquina','Dr Rafael Gaioso de Almeida'],
+ 'Panturrilha em pé com halteres':['9wf99TOtw6g','Panturrilha em pé com halteres ou barra','Focus Centro de Treinamento'],
+ 'Panturrilha na máquina em pé':['of5Z7yj-HqY','Panturrilha em pé na máquina – execução correta – Via Brasil Club','Via Brasil Club'],
+ 'Panturrilha no degrau':['AzMXI6-0VfI','Panturrilha no degrau','Suellen Oliveira Personal Trainer'],
+ 'Panturrilha no leg press':['_-RC9j1pZIU','Como fazer Panturrilha no Leg Press 45 (Execução Correta)','Renan Koiti - Personal Curitiba & Consul'],
+ 'Panturrilha sentada na máquina':['qpVKOlniMXo','Panturrilha sentada na máquina - Execução correta','RK Trainer - Risia Ketlen'],
+ 'Panturrilha sentada sem peso':0,
+ 'Panturrilha sentado':['qP9GavDpYmw','Como Fazer PANTURRILHA SENTADO do Jeito Certo (Aprenda em 1 Minuto)','Laércio Refundini - Aulas'],
+ 'Panturrilha unilateral':['Xb-nuSxLVSY','Panturrilha livre unilateral (em pé): como fazer [certo!] e benefícios 🏋🏼‍♀️','FISIculturismo.com.br'],
+ 'Panturrilha unilateral no degrau':['P21ap3jlKWM','PANTURRILHA UNILATERAL NO DEGRAU  - EXECUÇÃO CORRETA','Jr Vieira - Treinamento e Nutrição'],
+ 'Parada de mão na parede':['2v1YDTzMcO8','How To Do Wall Handstand Hold','Calixpert'],
+ 'Passada com barra nas costas':['vEzspvlxC1A','Passada com Barra nas Costas (Barbell Walking Lunges) - Execução','Treinador Paulinho Gomes'],
+ 'Peitoral na porta':['n5blyqxEX7c','Bem estar com a coluna: Alongamento do peitoral na porta','Quiro&Cia Centro de Quiropraxia'],
+ 'Pendurar na barra (dead hang)':['0r6xaOpKwuE','DEAD HANG | Demonstração de exercício','Coach Léo Marchioli'],
+ 'Pike push-up':['niJaOQvRHJg','PIKE PUSH UP - TUTORIAL','Miqueias Alves Personal'],
+ 'Pike push-up (quadril alto)':['niJaOQvRHJg','PIKE PUSH UP - TUTORIAL','Miqueias Alves Personal'],
+ 'Pike push-up com joelhos apoiados':['k_Ml_O3BxH0','How to Perform Pike Push-up (Bent Knee) ?','ValueFitness'],
+ 'Pike push-up com pés elevados':['3VR5ZRLRCuQ','Flexão Pike - Pés Elevados (Pike Push Up - High Feet)','Thiago Veríssimo (Verissimo Treinador)'],
+ 'Pistol squat apoiado':['hH6IyNI1XYw','PISTOL SQUAT: 5 PASSOS PARA APRENDER ESSE MOVIMENTO!','Bruno Marafon','Pistol squat'],
+ 'Pistol squat completo':['4JexmBoCD28','Pistol Squat - Como fazer? Tutorial e Progressões','Emy Oliveira'],
+ 'Ponte de glúteo':['Luvxb1b_Thw','Ponte de Glúteo - Execução do Exercício','Alarcon Preparação Física'],
+ 'Ponte de glúteo com elástico e pausa':0,
+ 'Ponte de glúteo com elástico nos joelhos':0,
+ 'Ponte de glúteo com os pés na parede':0,
+ 'Ponte de glúteo unilateral':['2qBIZo4ngpA','PONTE PARA GLUTEOS UNILATERAL','Clínica WA Saúde Integrada Waltão Abreu'],
+ 'Ponte de glúteo unilateral com pé elevado':['N2VGLEu0xWE','Foot Elevated Single-Leg Glute Bridge','Elite Performance Institute'],
+ 'Posterior de coxa sentado':['qa2f1niYaE0','Alongamento Posterior de Coxa Unilateral Sentado','Edu Thunder'],
+ 'Posterior no TRX':['TDbEP0GafFI','Posterior de coxas no TRX - explicando o exercício','Gustavo Sá personal trainer'],
+ 'Prancha com braço estendido':['QvPBSVANhYU','EXERCÍCIO: ABDOMINAL PRANCHA COM BRAÇO ESTENDIDO','VE Fit Academia'],
+ 'Prancha com carga':['tFXczQlRyns','Prancha abdominal com carga','Bruno Leal Online'],
+ 'Prancha com deslocamento lateral':['7xvBUZT02_8','Prancha (Abdominal) com Deslocamento Lateral - Treino Individual Personalizado','Professor Pedro Flores'],
+ 'Prancha com elevação de perna':['WtNcaAqtzfU','PRANCHA ALTA COM ELEVAÇÃO DE PERNAS: Como fritar o abdômen e o glúteo!','tblau personal trainning'],
+ 'Prancha com mochila':['xmN81wILo5I','Prancha com Mochila','roberto fiuza'],
+ 'Prancha com os joelhos no chão':['BOcCkGjIPo0','Prancha ventral com os joelhos no chão (Abdominal / Iniciante)','Liu Almeida Assessoria Esportiva'],
+ 'Prancha com os pés no TRX':['yTPqv-EpjPU','Abdominal prancha br flexionado pés no TRX','COG'],
+ 'Prancha com peso nas costas':['2eFETxxk3kE','Prancha Frontal com Peso Adicional: Nível Avançado de Fortalecimento do CORE #musculação #','Renato Dutra','Prancha com peso'],
+ 'Prancha com toque alternado no ombro':['XGBB4miuutI','Prancha com toque no ombro alternado | CONSULTORIA | APP','Wagner Queiroz | Shape com postura'],
+ 'Prancha com toque no ombro':['K3hS83PYXFU','Prancha toque no ombro (Shoulder tap)','SKEL Treinamentos'],
+ 'Prancha dinâmica (sobe e desce)':['r--iPxLre_s','Exercício: Prancha Frontal Dinâmica','Lucas Lima'],
+ 'Prancha em pé contra a parede':0,
+ 'Prancha frontal':['jh0z3gbljUM','EXERCÍCIO PRANCHA FRONTAL - DICAS DE COMO FAZER','CLÍNICA FORTIUS'],
+ 'Prancha frontal com pausa de 10 segundos a cada 30':['jh0z3gbljUM','EXERCÍCIO PRANCHA FRONTAL - DICAS DE COMO FAZER','CLÍNICA FORTIUS','Prancha frontal'],
+ 'Prancha invertida':['rTkZ0ps3xkA','Prancha invertida','Monikita Fit'],
+ 'Prancha isométrica':['zV0BHmqB2jw','Como fazer uma prancha isométrica?','CliSantiago'],
+ 'Prancha lateral':['zt7PjySXWCw','COMO FAZER PRANCHA LATERAL - Fisioprev','Guilherme Stellbrink I FisioPrev'],
+ 'Prancha lateral com elevação de quadril':['9fcbFlPaFGg','Prancha lateral com elevação do quadril','Victor Alves - Fisioterapia Esportiva'],
+ 'Prancha lateral com joelho apoiado':['gnSzKBEoPGo','Prancha Lateral Joelhos Apoiados','Cloud Gym'],
+ 'Prancha na bola':['MxwL0cuxcxo','EXERCÍCIO PRANCHA NA BOLA SUÍÇA - como executar corretamente','Junior Santé'],
+ 'Prancha no antebraço':['dOsGbZ9ZVvo','Prancha no antebraço: passo-a-passo; ativar core; variações','Juliana Berfield'],
+ 'Pressão de palmas (squeeze)':0,
+ 'Pseudo-planche push-up':['CKdvX0l8laE','How To Pseudo Planche Push Ups | Best Planche Push Up Progression For Beginners','Abdullah Ascends'],
+ 'Pular corda':['bB2BMeZTygg','Pular corda para iniciantes - Forma correta, erros comuns e progressões','PedroFelipeFit'],
+ 'Pular corda sem corda':['7Bhc6Mghrgs','Prof. Rodolfo – Como pular corda sem corda | Canal do Personal','Canal do Personal Tv'],
+ 'Pullover':['BjrwYZuyLd8','PULLOVER - EXECUÇÃO','Matheus Nascimento - Emagrecimento Femin'],
+ 'Pullover com garrafa deitado no chão':['YkuXdQVCQzM','PULLOVER COM GARRAFA','Europa Academy'],
+ 'Pullover com halter':['tN-QTbJt30Y','PULLOVER COM HALTER - APRENDA O JEITO CERTO DE FAZER','Miqueias Alves Personal'],
+ 'Pullover com mochila':['11iy8jlemVI','Pullover com mochila','RAFAEL TANAKA PERSONAL TRAINER'],
+ 'Pullover na polia alta':['F8SukAvJv-Q','PULLOVER NA POLIA ALTA','Filipe Franco'],
+ 'Pullover na polia com braços estendidos':0,
+ 'Push press com barra':['KvVbf9JdEgM','Como fazer um Push Press // Desenvolvimento de ombros com barra','Denvyr | Tall Girl Nutritionist'],
+ 'Push press com halteres':['ZUpujXKd5sU','Como fazer um push press com halteres por Wodstar','Wodstar'],
+ 'Puxada alta bem aberta':['94seKBQlxLk','Puxada Alta Aberta - Passo a passo para iniciantes','Descomplicando a Musculação - NS Persona'],
+ 'Puxada alta pegada supinada':['IFDUGxHRIKA','Puxada alta com pegada supinada (fechada) - Execução e dica importante!','Treino Mestre'],
+ 'Puxada atrás da nuca':['D64Y5TsmzhQ','Puxada alta atrás da nuca','Gean vernes'],
+ 'Puxada com corda atrás da cabeça':['3Sh_Fjf52eQ','Puxada atras da Cabeça Corda + Pullface - Henrique Personal','Henrique Ruske - Personal Trainer'],
+ 'Puxada com corda na polia alta':['mMO1HD4Lj3s','Puxada Alta na Polia com a Corda','Eli Personal Digital'],
+ 'Puxada com elástico':['fprA5prKcXA','Puxada alta com elástico','Lifestyle App'],
+ 'Puxada com elástico ajoelhada':['Wx6_JsfzmFw','Puxada Ajoelhado com Elástico','Lucas Rafaell'],
+ 'Puxada com elástico pesado':['fprA5prKcXA','Puxada alta com elástico','Lifestyle App','Puxada com elástico'],
+ 'Puxada com elástico preso em cima da porta':['94A3JVWqpdg','How to do a seated lat pull down with a band','Rehab My Patient'],
+ 'Puxada com elástico preso no alto':['u5eGF0r9dvw','Puxada alta com elástico preso na porta','Ariele Rigo','Puxada com elástico preso no'],
+ 'Puxada com elástico, pegada aberta':['6MVSQYNcjSw','Puxada Frente no Elástico ( pegada aberta pronada )','Coach Orlando'],
+ 'Puxada com elástico, pegada supinada':['3wpJlK2QB4M','Puxada Frente no Elástico ( pegada fechada Supinada )','Coach Orlando'],
+ 'Puxada com uma mão na polia':0,
+ 'Puxada de braço estendido com elástico':0,
+ 'Puxada escapular na polia':0,
+ 'Puxada frontal com pausa embaixo':['BOW9my4J_ek','Pulley frente: Puxada alta frontal com pegada aberta - Como fazer e postura','Treino Mestre','Puxada frontal'],
+ 'Puxada frontal na polia':['BOW9my4J_ek','Pulley frente: Puxada alta frontal com pegada aberta - Como fazer e postura','Treino Mestre'],
+ 'Puxada frontal pegada fechada':0,
+ 'Puxada na barra com joelhos apoiados':0,
+ 'Puxada neutra na polia':0,
+ 'Puxada pegada neutra':['outtdvM-9U8','Explicação Puxador pegada neutra','Adrenalina Training'],
+ 'Puxada supinada na polia':0,
+ 'Puxada unilateral com elástico':['PC0bxz96HUk','Puxada semi vertical unilateral semi ajoelhado com elástico','SKEL Treinamentos'],
+ 'Puxada unilateral na polia':['9tXa0ZZIjCQ','PUXADA UNILATERAL NO CROSS - COMO FAZER','Miqueias Alves Personal'],
+ 'Quadríceps em pé':['vrrUcPM7YN8','Alongamento Quadríceps Em Pé','Marcus Abade Personal'],
+ 'Remada Pendlay':['Weu9HMHdiDA','Como fazer: Remada Pendlay || CONSTRUA LARGAIS GRANDES!','ScottHermanFitness'],
+ 'Remada aberta (pegada pronada)':['IVUC76X7iOI','REMADA SENTADA PEGADA ABERTA - APRENDA COMO FAZER','Miqueias Alves Personal'],
+ 'Remada aberta com elástico':['TacCjhIyUVk','Remada aberta com elástico.','Gabriela Cunha'],
+ 'Remada alta com barra':['QZD6vq22qJg','Remada Alta com Barra (Ombros)','MyTrainingPRO'],
+ 'Remada alta com halteres':['S1SFzG1PsFY','REMADA ALTA COM HALTERES - APRENDA COMO FAZER CORRETAMENTE','Miqueias Alves Personal'],
+ 'Remada australiana alta (sob a mesa)':['jRwT8IcQTu0','Remada Australiana','VitalShape_Oficial','Remada australiana'],
+ 'Remada australiana com cotovelo aberto':['gMMJQvyiE0I','Wide Grip "Elbows Out" Inverted Rows','Ben Bruno'],
+ 'Remada australiana com pés elevados':['44W1JgF0lyQ','How To Do A FEET ELEVATED BARBELL INVERTED ROW | Exercise Demonstration Video and Guide','Live Lean TV Daily Exercises'],
+ 'Remada australiana pegada neutra':['GTRp9ryTKq4','Exercise: Neutral Grip Inverted Row','Pull Up Mate'],
+ 'Remada australiana pegada supinada':['qviRez3xzmY','Como fazer remada australiana pegada supinada?','Eduart Braga Personal Trainer'],
+ 'Remada baixa':['f8AVh4VBbos','Como Fazer a REMADA BAIXA (Aprenda em 1 Minuto)','Laércio Refundini - Aulas'],
+ 'Remada baixa com pausa de 2 segundos':['f8AVh4VBbos','Como Fazer a REMADA BAIXA (Aprenda em 1 Minuto)','Laércio Refundini - Aulas','Remada baixa'],
+ 'Remada baixa na polia':['KFRcLgKhiw8','Remada baixa na polia - Execução correta #treinofeminino #academia #dicasdetreino','RK Trainer - Risia Ketlen'],
+ 'Remada baixa pegada neutra':['1aH9OL4UTwo','REMADA BAIXA PEGADA NEUTRA #execução #costas','Jonathan Augusto Fit'],
+ 'Remada baixa sentado (triângulo)':['XNXITu7obRg','DICA DE TREINO PARA COSTAS REMADA BAIXA TRIÂNGULO | FABRICIO PACHOLOK','Fabricio Pacholok'],
+ 'Remada cavalinho':['hr5ma7i2ggE','Remada Cavalinho: Como fazer, músculos e técnica drop-set','Treino Mestre'],
+ 'Remada com elástico (ou mochila com livros)':['nbeUmDlFwe4','Remada com elástico | EXERCÍCIO PARA COSTAS','Personal Fábio Silva'],
+ 'Remada com elástico em pé':['kjc7U5eMaB0','REMADA COM ELÁSTICO EM PÉ - COMO FAZER CERTO','Fit Nerdz'],
+ 'Remada com elástico sentada':['zxndd6x_NL8','REMADA SENTADA COM ELÁSTICO','Rodrigo Peralta'],
+ 'Remada com kettlebell':['hd69URPfQ9Q','Como realizar a remada curvada bilateral com apenas um kettlebell.','Ceci Carvalho Kettlebell'],
+ 'Remada com mochila':['mFaqJdGHCR0','REMADA CURVADA COM MOCHILA - COMO FAZER','Miqueias Alves Personal'],
+ 'Remada com pegada neutra na máquina':['Nrn-zW-KqN4','Remada máquina pegada neutra','Thalles Kevin - Nutrição & Treinamento'],
+ 'Remada com toalha na porta':['a4Azu4ASP10','Remada c/ Toalha a Porta','ATHLON ESPORTES'],
+ 'Remada curvada com elástico':['eKmJqS7Gzvk','Remada curvada com elástico','Mais leve com a Jaque 🍃'],
+ 'Remada curvada com halteres':['Vk6c7CjtM14','Como fazer remada curvada halteres','Leandro Twin'],
+ 'Remada curvada com mochila':['mFaqJdGHCR0','REMADA CURVADA COM MOCHILA - COMO FAZER','Miqueias Alves Personal'],
+ 'Remada curvada com mochila bem carregada':['mFaqJdGHCR0','REMADA CURVADA COM MOCHILA - COMO FAZER','Miqueias Alves Personal','Remada curvada com mochila'],
+ 'Remada curvada com mochila máxima':['mFaqJdGHCR0','REMADA CURVADA COM MOCHILA - COMO FAZER','Miqueias Alves Personal','Remada curvada com mochila'],
+ 'Remada curvada com mochila pesada':['mFaqJdGHCR0','REMADA CURVADA COM MOCHILA - COMO FAZER','Miqueias Alves Personal','Remada curvada com mochila'],
+ 'Remada deitada no banco com halteres':['liUgHNHrM08','Bench row - Remada deitado no banco com halteres','The Trainers Brazil'],
+ 'Remada em pronação na máquina':0,
+ 'Remada invertida com pausa':['UYSAjUGcZLg','COMO FAZER REMADA INVERTIDA - Fisioprev','Guilherme Stellbrink I FisioPrev','Remada invertida'],
+ 'Remada invertida com pés elevados':['CB17bKduYw0','Remada Invertida Com Pés Elevados','Cloud Gym'],
+ 'Remada na máquina sentada':0,
+ 'Remada no TRX':['dgG2qvirq-8','COMO FAZER REMADA FECHADA NO TRX - Fisioprev','Guilherme Stellbrink I FisioPrev'],
+ 'Remada no banco a 45 graus':0,
+ 'Remada renegada':['njelWrWK0fE','Remada Renegada (Renegade Row) - Um Exercício que combina Força, Estabilidade e Mobilidade','Leandro Pires - Treino Novo'],
+ 'Remada sentada no chão com elástico':0,
+ 'Remada unilateral':['m4h4jT9patY','Como fazer remada halteres unilateral','Leandro Twin'],
+ 'Remada unilateral apoiado na cadeira':['m4h4jT9patY','Como fazer remada halteres unilateral','Leandro Twin','Remada unilateral'],
+ 'Remada unilateral com halter':['m4h4jT9patY','Como fazer remada halteres unilateral','Leandro Twin'],
+ 'Remada unilateral com halter (serrote)':['m4h4jT9patY','Como fazer remada halteres unilateral','Leandro Twin'],
+ 'Remada unilateral na polia baixa':['n_at3YBkFoI','Remada unilateral na polia baixa - 4personal','4Nutrition Oficial'],
+ 'Remo ergômetro':['jN1qGGiy1IQ','Remo Ergômetro - Execução e Ajustes mais eficazes','Treinador Léo Pádua'],
+ 'Respiração 360 graus deitada':0,
+ 'Retração escapular com elástico':['twX_g6UuPhE','Retração escapular com elástico - Como executar!','koach Team'],
+ 'Retração escapular na barra':['fxBXh3RUS64','Retração escapular na barra fixa | Como executar para o TAF','TAF Sem Limites'],
+ 'Rosca 21':['zpWEQK4LnuE','ROSCA 21 vs. ROSCA DIRETA: Saiba Escolher a Técnica Certa! | Muzy Explica','Muzy Explica'],
+ 'Rosca Scott na máquina':['JWRoHF7I2NQ','Rosca Scott na máquina – execução correta – Via Brasil Club','Via Brasil Club'],
+ 'Rosca Scott no banco':['pNIis9cPcFE','Rosca Scott unilateral banco','Nelinho Moura Fitness'],
+ 'Rosca alternada':['S1HAcTVQVYE','Como fazer rosca alternada','Leandro Twin'],
+ 'Rosca alternada com halteres':['i7-ItR0U2uY','ROSCA ALTERNADA EM PÉ COM HALTERES','Rafael Pedrobr'],
+ 'Rosca alternada sentada no banco':0,
+ 'Rosca com barra e pausa no topo':0,
+ 'Rosca com barra, descida de 4 segundos':0,
+ 'Rosca com elástico':['vdaOpsBYBYY','Rosca bíceps com elástico','Gabriela Cunha'],
+ 'Rosca com elástico sentada':['ig37EZr6K9c','Rosca direta com elástico sentada','adrianarrosa'],
+ 'Rosca com garrafa de água':0,
+ 'Rosca com halteres e supinação no meio':0,
+ 'Rosca com halteres no banco inclinado':['6mKr74cB7Cw','Rosca Com Halteres no Banco Inclinado (Incline Bench Biceps Curls) - Execução','Treinador Paulinho Gomes'],
+ 'Rosca com kettlebell':['OfgQrQCLJsk','Como fazer rosca direta com kettlebell','LIVESTRONG'],
+ 'Rosca com mochila':['Qz4JWzkyJek','ROSCA UNILATERAL COM MOCHILA - COMO FAZER?','Miqueias Alves Personal'],
+ 'Rosca com mochila ou garrafas':['Qz4JWzkyJek','ROSCA UNILATERAL COM MOCHILA - COMO FAZER?','Miqueias Alves Personal','Rosca com mochila'],
+ 'Rosca com pegada neutra na polia':['oVpR4OvJ4ow','ROSCA BÍCEPS PEGADA NEUTRA COM CORDA NO CROSS POLIA BAIXA','Gênesis Academia'],
+ 'Rosca com toalha ou mochila':['BWsLwbFBvK0','ROSCA DIRETA (TOALHA + MOCHILA)','BRUNO SANTIAGO PERSONAL'],
+ 'Rosca concentrada':['EEpvOQAAtRo','Como fazer rosca concentrada','Leandro Twin'],
+ 'Rosca de punho com halteres':['7ac_qmBjkFI','Como fazer rosca de punho com halteres','LIVESTRONG'],
+ 'Rosca de punho inversa':['61VzhnAMjuw','ROSCA PUNHO / ROSCA PUNHO INVERTIDO - como fazer?','Coach Bocca'],
+ 'Rosca direta com barra':['s4B8UW3BMqk','Rosca Direta com Barra Reta - Exercício para Bíceps - Baixe o App!','MyTrainingPRO'],
+ 'Rosca direta com barra W':['0R7V2FXfFyQ','Rosca direta barra W – execução correta – Via Brasil Club','Via Brasil Club'],
+ 'Rosca direta com halteres':['CoM9_wotATA','Como Fazer Rosca Direta Com Halteres','Pedro Henrique Treinador'],
+ 'Rosca drag com barra':['dZZUwGFr9d0','Barbell drag curl / Rosca Arrastada com Barra','RankFitnessBrasil'],
+ 'Rosca em pé com elástico sob os pés':0,
+ 'Rosca inversa':['jbSr9CzJPmA','Como fazer rosca inversa','Leandro Twin'],
+ 'Rosca inversa com barra':['BWo64PDpilg','ROSCA INVERTIDA COM BARRA W - COMO FAZER?','Miqueias Alves Personal'],
+ 'Rosca inversa com garrafas':['Pt7L-sihkMo','Rosca inversa c/ garrafa','Personal Milene'],
+ 'Rosca inversa com halteres':['m2GgKNjYxWU','ROSCA INVERTIDA COM HALTERES - COMO FAZER?','Miqueias Alves Personal'],
+ 'Rosca inversa com mochila':['PV--i03AH3I','ROSCA INVERSA COM MOCHILA - COMO FAZER?','Miqueias Alves Personal'],
+ 'Rosca isométrica com toalha':['e_cYNEaDZeg','Towel Isometric Bicep Curl','John Papp'],
+ 'Rosca martelo':['OnNmaG_tZM4','Aprenda em 1 Minuto Como fazer a Rosca Martelo','Laércio Refundini - Aulas'],
+ 'Rosca martelo com drop':['OnNmaG_tZM4','Aprenda em 1 Minuto Como fazer a Rosca Martelo','Laércio Refundini - Aulas','Rosca martelo'],
+ 'Rosca martelo com garrafas':['vaFjWCyaE3k','Rosca martelo com garrafa de água','Rodrigo Ramos'],
+ 'Rosca martelo cruzada':['b6nukmJH71k','Rosca martelo unilateral cruzada','Treinador Wesley Ricardo'],
+ 'Rosca martelo na corda':['pHfjOl6JUSg','ROSCA MARTELO COM CORDA - COMO FAZER?','Miqueias Alves Personal'],
+ 'Rosca na polia alta (duplo bíceps)':['owR_1o-YX4g','Rosca bíceps duplo na polia alta','Romero Bueno'],
+ 'Rosca na polia baixa':['zqklqTcOsbo','Rosca direta na polia baixa: Como Fazer, Dicas e Postura','Treino Mestre'],
+ 'Rosca no TRX':['RWVj3a2ML0g','ROSCA DIRETA NO TRX','Bira Personal Trainer'],
+ 'Rosca scott':['IOP_evjFaxQ','Como Fazer a Rosca Scott (Aprenda em 1 Minuto)','Laércio Refundini - Aulas'],
+ 'Rosca spider':['38jXJN6TRjk','Rosca spider com halteres - Exercício para bíceps','Amanda Pires - Treinadora & Atleta Welln'],
+ 'Rosca unilateral na polia':['2DoSCY7GdH4','ROSCA DIRETA UNILATERAL NA POLIA DE COSTAS - COMO FAZER','Miqueias Alves Personal'],
+ 'Rotação de ombro com bastão':['UtNs-VBm3W4','Mobilidade de Ombro - Rotação com Bastão','Descomplicando a Musculação - NS Persona'],
+ 'Rotação de tronco com elástico':['H05SsRdmY8w','Rotação de Tronco com Elástico','Luís Gustavo Morais'],
+ 'Rotação de tronco em pé':['zVfrEmjNJLQ','Exercício ativo de rotação de tronco em pé - Neovita Fisioterapia Domiciliar','Profa. MSc. Claudia Moya'],
+ 'Rotação de tronco na polia (wood chop)':['gcGNypjIQDo','Cable Woodchop (High to Low) | Best Exercise for Core | Rotational Movement Patterns','Rob Morgan'],
+ 'Rotação externa a 90 graus com elástico':['c6yyS2VLbqE','Rotação externa de ombros 90 graus elástico','Bruno Leal Online'],
+ 'Rotação externa deitada de lado com halter':['20v3G-odF5c','Rotação Externa de Ombro deitado de lado com Halter','Release Physical Therapy Washington DC'],
+ 'Rotação russa com peso':['gP5Iv9yVxaI','Bodyweight russian twist / Rotação Russa com Peso Corporal','RankFitnessBrasil'],
+ 'Rotação russa sentada':['V94UDjkJy5k','Rotação russa sentado com bola medicinal, exercícios abdominais, dicas de fitness','PS Fit'],
+ 'Salto lateral (skater)':['wvrb9Wi35SM','Domine o salto lateral do patinador em 4 passos','Saguaro Shoes'],
+ 'Salto no caixote':['ZBM-CGQrXFQ','Exercício: Salto em Caixote.','Rodrigo Gonçalves'],
+ 'Scapular pull':['2f97pFlCLQk','Tactical Pull Up (Ativação Escapular) - Lapidando sua barra fixa!','BPro Treinamento'],
+ 'Scapular pull (só as escápulas, na barra)':['pE8PJsWEV7k','Scapular Pull Ups','Functional Bodybuilding'],
+ 'Shadow boxing':['J4j3AOVWuHE','Tutorial Rápido de Shadow Boxing com um Olímpico','Tony Jeffries'],
+ 'Sissy squat apoiado':['q4C9vgdUHf0','Aprenda a fazer o Agachamento Sissy Squat','Rodrigo Zonta Personal Online','Sissy squat'],
+ 'Sit-up com peso no peito':0,
+ 'Sit-up completo':0,
+ 'Skater jump (salto lateral)':['seGBnfk0Ce4','Skater Jump — How-to | Plyometric exercise #power #lowerbody #workout','Fitabolic'],
+ 'Skater lateral':['4bkS2J84qMA','Exercício para pernas: skater jumps laterais','Vida Ativa'],
+ 'Stiff com elástico':['TduzRcdEIAQ','STIFF COM ELÁSTICO - EXECUÇÃO','Matheus Nascimento - Emagrecimento Femin'],
+ 'Stiff com mochila':['UAs7D9Caz_o','STIFF COM MOCHILA - COMO FAZER','Miqueias Alves Personal'],
+ 'Stiff na polia baixa':['Bi-KNqg8B_8','COMO FAZER STIFF NA POLIA BAIXA CORRETAMENTE','Ademar Rodrigues Personal'],
+ 'Stiff unilateral':['Pj9dbkj9Wsc','Stiff unilateral com halteres: para que serve, como fazer e músculos solicitados','Treino Mestre'],
+ 'Stiff unilateral com halter':['Pj9dbkj9Wsc','Stiff unilateral com halteres: para que serve, como fazer e músculos solicitados','Treino Mestre'],
+ 'Stiff unilateral com mochila':['Pj9dbkj9Wsc','Stiff unilateral com halteres: para que serve, como fazer e músculos solicitados','Treino Mestre','Stiff unilateral'],
+ 'Stiff unilateral com pausa embaixo':['Pj9dbkj9Wsc','Stiff unilateral com halteres: para que serve, como fazer e músculos solicitados','Treino Mestre','Stiff unilateral'],
+ 'Stiff unilateral só com o peso do corpo':['kJZGK8dYD_U','Stiff Unilateral com o Peso Corporal','TALLES SUCESSO'],
+ 'Subida lateral no banco':0,
+ 'Subida no banco (step-up)':['UU4IdhzZA5w','Subida no step up - caixote (COMO FAZER)','Italo'],
+ 'Subida no banco com halteres':0,
+ 'Subir e descer escada':0,
+ 'Subir escada':0,
+ 'Superman':['17ElZ1pYuJE','Como fortalecer a lombar  - Superman deitado - Ativação lombar','Guilherme Stellbrink I FisioPrev'],
+ 'Superman (lombar)':['17ElZ1pYuJE','Como fortalecer a lombar  - Superman deitado - Ativação lombar','Guilherme Stellbrink I FisioPrev'],
+ 'Superman alternado':['ep3yBt7KAA0','SUPERMAN ALTERNADO | Otto','Otto Leone Personal'],
+ 'Superman no chão':['yKbU9MVi6zU','SUPERMAN NO CHÃO EM ISOMETRIA','Grupo Upper Life'],
+ 'Supino com barra e pegada larga':0,
+ 'Supino com elástico deitada':['bDwRMGzh72U','Supino Reto Deitado Solo com Elástico','Shirlen Personal'],
+ 'Supino com halteres e pegada neutra':['y0UsxH8bKgg','Supino reto com halteres pegada neutra','TREINADOR MARCOS'],
+ 'Supino com halteres no chão (floor press)':['u9CCVevEkuY','Supino Reto no Chão com Halteres: Execução Correta e Dicas','Personal Krueger'],
+ 'Supino com pausa no peito':0,
+ 'Supino com pegada fechada':['Q74ZvpW5PE8','Tríceps no Supino Reto (Pegada Fechada)','MyTrainingPRO'],
+ 'Supino declinado com barra':['ifWEwZDWMAw','Supino Declinado com Barra - Exercício para Peito','MyTrainingPRO'],
+ 'Supino declinado com halteres':['5oUAqXhViSg','Supino Declinado com Halteres - Exercício para Peito','MyTrainingPRO'],
+ 'Supino fechado com halteres':['Txn50RYy0w4','SUPINO FECHADO COM HALTERES: EXERCÍCIO PARA GANHAR + BRAÇOS E CONSTRUIR MÚSCULOS NA ACADEM','Personal Trainer Fabio Lima'],
+ 'Supino guiado com pausa':['QCXaDIbPdSM','SUPINO RETO GUIADO - COMO FAZER EXECUÇÃO DO EXERCÍCIO','MF Consultoria - Execução de Exercícios','Supino guiado'],
+ 'Supino inclinado com barra':['d5XTN6a9MxQ','SUPINO INCLINADO COM BARRA - APRENDA COMO FAZER','Miqueias Alves Personal'],
+ 'Supino inclinado com halteres':['RGeSgQmO1EU','SUPINO INCLINADO HALTER - APRENDA COMO FAZER','Miqueias Alves Personal'],
+ 'Supino inclinado na máquina':['s20MPQbKIHQ','SUPINO INCLINADO MÁQUINA: como fazer corretamente - EXECUÇÃO','LELEO MONTEIRO'],
+ 'Supino na máquina':['M4Iagnqx4cg','Como executar o Supino Reto na maquina','Danilo Heraclio'],
+ 'Supino no Smith':['z1Oao5-R-k4','Supino Reto no Smith - Exercício para Peito','MyTrainingPRO'],
+ 'Supino reto com halteres':['Cjh2fIMQHk0','Como Fazer o Supino Reto Com Halteres (Aprenda em 1 Minuto)','Laércio Refundini - Aulas'],
+ 'Supino reto com kettlebell':['VBONVyw7Dmk','Supino reto com kettlebell banco','Ecotrainer'],
+ 'Supino reto na máquina':['M4Iagnqx4cg','Como executar o Supino Reto na maquina','Danilo Heraclio'],
+ 'Supino unilateral com halter':['zLKwjOAIT4g','SUPINO UNILATERAL COM HALTER NO BANCO INCLINADO - EXERCÍCIO DE PEITORAL.','Personal Trainer Fabio Lima'],
+ 'Swing com kettlebell':['1cVT3ee9mgU','Kettlebell Swing','StrongFirst'],
+ 'Swing com kettlebell com uma mão':['IfAM52mNvVM','KETTLEBELL SWING (UMA MÃO)','The Strength Clinic'],
+ 'Tiros de 30 segundos':0,
+ 'Toque no calcanhar deitada':['fIqwcraWLEE','Abdominal Oblíquo Deitada com Toque no Calcanhar','Aline Rodrigues Personal Trainer Interna'],
+ 'Tríceps JM press':['sBCpjnJ1YKI','TRÍCEPS: UM DOS MELHORES EXERCÍCIOS JM PRESS','Ricardo Wesley'],
+ 'Tríceps banco':['V8nX8nsjpws','Triceps banco - 4personal','4Nutrition Oficial'],
+ 'Tríceps coice':['PyKv23F-fVM','Como fazer tríceps coice','Leandro Twin'],
+ 'Tríceps coice com elástico':['ifo_D2PUWnM','Tríceps Coice Com Elástico','Cloud Gym'],
+ 'Tríceps coice com garrafa':['F_DlIi50rBE','Triceps coice garrafa pet - Equipe Universo Work','Universo Work'],
+ 'Tríceps coice com halter':['DXGH9_WAP50','TRICEPS COICE COM HALTERES - COMO FAZER?','Miqueias Alves Personal'],
+ 'Tríceps coice na polia':['qFf5BblC8wo','TRÍCEPS COICE NA POLIA - como fazer?','Coach Bocca'],
+ 'Tríceps com barra atrás do corpo':0,
+ 'Tríceps com corda acima da cabeça':0,
+ 'Tríceps com elástico sobre a cabeça':0,
+ 'Tríceps com garrafa de água':['_jLQirVOpao','Exercício em casa (Tríceps com garrafa de água)','Karla Laleska'],
+ 'Tríceps com pausa de 2 segundos na extensão':0,
+ 'Tríceps francês':['PlQOxSm_ZWI','TRÍCEPS FRANCÊS CORDA - COMO FAZER CORRRETAMENTE','Miqueias Alves Personal'],
+ 'Tríceps francês com barra':['hmfbXrXH2tM','TRÍCEPS FRANCÊS COM BARRA - COMO FAZER CORRETAMENTE','Miqueias Alves Personal'],
+ 'Tríceps francês com halter':['qLnV4qPXeSw','Triceps frances c/ halter - 4personal','4Nutrition Oficial'],
+ 'Tríceps francês com mochila':['1BwRyjkU70Y','Tríceps francês com mochila','RAFAEL TANAKA PERSONAL TRAINER'],
+ 'Tríceps francês deitada no banco':0,
+ 'Tríceps francês unilateral':['j3u5oD9SU88','TRÍCEPS FRANCÊS UNILATERAL NA POLIA - como fazer?','Coach Bocca'],
+ 'Tríceps kickback duplo com elástico':0,
+ 'Tríceps na barra com pegada fechada':['pIn5iauIWbM','Tríceps na polia barra W pegada fechada','Joedes Fernandes Treinador'],
+ 'Tríceps na máquina':0,
+ 'Tríceps na máquina sentada':['iZEN4DK5BFM','TRÍCEPS BILATERAL SENTADO MÁQUINA','Filipe Franco'],
+ 'Tríceps na polia com barra':['iioOkPqsVr0','PULLEY TRÍCEPS BARRA NA POLIA - MELHOR FORMA DE EXECUTAR','Miqueias Alves Personal'],
+ 'Tríceps na polia com descida lenta':0,
+ 'Tríceps na polia com pegada inversa':['U60jIm3vGFs','Tríceps na Polia com Pegada Invertida','TREINADOR | Hugo Xavier'],
+ 'Tríceps no TRX':['dK45ATv3YWY','Como fazer uma extensão de tríceps com TRX para esculpir braços fortes','Fitness Freedom Athletes'],
+ 'Tríceps no banco (mergulho de banco)':['C0ZSR8ZL_Ug','Tríceps mergulho no banco','Xtreino App'],
+ 'Tríceps no banco (mãos atrás, no sofá)':['aXQhnvVfzWU','Exercício: Tríceps no Banco','Trail Life Assessoria Esportiva'],
+ 'Tríceps no banco com pés elevados':['tuB-dVkxLjQ','Tríceps no banco com pés elevados','Academia Juvevê Personal Emagrecimento P'],
+ 'Tríceps testa com barra W':['-zCw46DgI5M','COMO FAZER TRÍCEPS TESTA COM BARRA W - Fisioprev','Guilherme Stellbrink I FisioPrev'],
+ 'Tríceps testa com halteres':['VakpIeaaeXA','Como fazer o  Tríceps Testa com Halteres (Aprenda em 1 Minuto)','Laércio Refundini - Aulas'],
+ 'Tríceps testa com kettlebell':['-ynzqTT8S28','Kettlebell Horn Tricep Extensions (Tríceps testa com kettlebell)','Alta Personal'],
+ 'Tríceps testa no chão com halteres':['5U8kWohXI2M','TRICEPS TESTA COM HALTERES NO CHÃO','Grupo Upper Life'],
+ 'Tríceps unilateral na polia':['nTTTjbA0TSU','Como fazer tríceps pulley unilateral','Leandro Twin'],
+ 'Vacuum abdominal':0
+};
+function minSeg(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tituloDoVideo(id){
+ for(const k in EXVID){const v=EXVID[k].find(x=>x[1]===id);if(v)return v[0]}
+ return 'Demonstração';
+}
+
 /* A demonstração de cada movimento é o vídeo de uma pessoa executando,
    tocado dentro da própria página. */
-function demoPrincipal(mov){
- const v=(EXVID[mov.k]||[])[0];
- if(!v)return '<p class="tiny muted" style="margin-bottom:12px">Trabalha: '+esc(mov.m)+'</p>';
- return cardVideo(v[0],v[1])+
-  '<p class="xtiny muted" style="text-align:center;margin:9px 0 15px">'+
-  'Toque para assistir · trabalha '+esc(mov.m)+'</p>';
+/* o vídeo que vale para este exercício: o ponto marcado, o vídeo próprio,
+   ou nada — e aí fica o do grupo */
+function videoDoNome(nome){
+ const p=nome?VIDEO_NO_PONTO[nome]:null;
+ if(p)return {id:p[0],t:tituloDoVideo(p[0]),ini:p[1],nota:'<b>Começa em '+minSeg(p[1])+':</b> '+esc(p[2])+'.'};
+ const e=nome?VIDEO_DO_EXERCICIO[nome]:null;
+ if(e&&e.partes)return {id:e.partes[0][1],partes:e.partes,ini:0};
+ if(e)return {id:e[0],t:e[1],ini:0,nota:e[3]
+   ?'Vídeo de <b>'+esc(e[3].toLowerCase())+'</b>, sem a variação do nome. Canal '+esc(e[2])+'.'
+   :'Vídeo com o nome deste exercício, do canal '+esc(e[2])+'.'};
+ return null;
 }
-function blocoTecnica(mov){
- return demoPrincipal(mov)+
+function demoPrincipal(mov,nome){
+ const u=videoDoNome(nome);
+ /* bi-set e circuito: um vídeo para cada exercício, na ordem */
+ if(u&&u.partes)return u.partes.map(function(x,i){
+  return '<div class="lbl" style="margin:0 0 6px">'+(i+1)+'º · '+esc(x[0])+'</div>'+cardVideo(x[2],x[1],x[4]||0)+
+   '<p class="xtiny muted" style="text-align:center;margin:6px 0 14px">'+
+   (x[4]?'<b>Começa em '+minSeg(x[4])+'.</b> ':'')+'Canal '+esc(x[3])+'</p>';
+ }).join('');
+ const v=u?[u.t,u.id]:(EXVID[mov.k]||[])[0];
+ if(!v)return '<p class="tiny muted" style="margin-bottom:12px">Trabalha: '+esc(mov.m)+'</p>';
+ const nota=u?u.nota
+  :nome&&VIDEO_DO_EXERCICIO[nome]===0?'<b>Não achei vídeo com este nome.</b> O de cima mostra um movimento parecido.'
+  :'Toque para assistir';
+ return cardVideo(v[0],v[1],u?u.ini:0)+
+  '<p class="xtiny muted" style="text-align:center;margin:9px 0 15px">'+
+  nota+' · trabalha '+esc(mov.m)+'</p>';
+}
+function blocoTecnica(mov,nome){
+ return demoPrincipal(mov,nome)+
   '<div class="lbl" style="margin-bottom:8px">Como executar</div>'+
   '<div class="stack" style="gap:9px;margin-bottom:14px">'+mov.passos.map((t,i)=>
    '<div class="row top" style="gap:10px"><div class="idx">'+(i+1)+'</div>'+
@@ -10360,13 +11314,15 @@ function blocoTecnica(mov){
   '<div class="stack" style="gap:6px">'+mov.erros.map(t=>
    '<div class="row top" style="gap:8px"><span class="tag a">'+ic('x')+'</span>'+
    '<span class="grow tiny" style="line-height:1.5">'+esc(t)+'</span></div>').join('')+'</div>'+
-  videosDoMovimento(mov.k,1);
+  videosDoMovimento(mov.k,1,videoDoNome(nome));
 }
 /* os demais vídeos do movimento; `pular` omite os já mostrados acima */
-function videosDoMovimento(k,pular){
- const v=(EXVID[k]||[]).slice(pular||0);
+function videosDoMovimento(k,pular,usado){
+ /* com um vídeo próprio no alto, o principal do grupo desce para a lista */
+ const usados=usado?(usado.partes?usado.partes.map(p=>p[1]):[usado.id]):[];
+ const v=usado?(EXVID[k]||[]).filter(x=>usados.indexOf(x[1])<0):(EXVID[k]||[]).slice(pular||0);
  if(!v.length)return '';
- return '<hr class="sep"><div class="lbl" style="margin-bottom:4px">Outros ângulos e explicações</div>'+
+ return '<hr class="sep"><div class="lbl" style="margin-bottom:4px">'+(usado?'Outros vídeos do mesmo grupo':'Outros ângulos e explicações')+'</div>'+
   '<p class="xtiny muted" style="margin-bottom:10px">Tocam aqui mesmo, sem sair do app.</p>'+
   '<div class="stack" style="gap:10px">'+v.map(([t,id])=>cardVideo(t,id)).join('')+'</div>';
 }
@@ -10383,10 +11339,11 @@ function listaVideos(arr){
    ' · canal <b>'+esc(v[2])+'</b></p></div>';
  }).join('')+'</div>';
 }
-function cardVideo(t,id){
+function cardVideo(t,id,ini){
  return '<div class="vcard">'+
   '<button class="vthumb" data-a="play-video" data-id="'+esc(id)+'" data-t="'+esc(t)+'" '+
-   'aria-label="Reproduzir: '+esc(t)+'">'+
+   (ini?'data-ini="'+ini+'" ':'')+
+   'aria-label="Reproduzir: '+esc(t)+(ini?', a partir de '+minSeg(ini):'')+'">'+
    '<img src="https://i.ytimg.com/vi/'+esc(id)+'/hqdefault.jpg" alt="" loading="lazy" '+
     'onerror="this.style.visibility=\'hidden\'">'+
    '<span class="vplay">'+ic('play')+'</span></button>'+
@@ -10454,7 +11411,7 @@ function sheetEx(nome){
  const mov=movDe(nome);
  const carga=usaCarga(nome);
  sheet(nome,
-  (mov?blocoTecnica(mov)+'<hr class="sep">':'')+
+  (mov?blocoTecnica(mov,nome)+'<hr class="sep">':'')+
   (!carga?'':(oculto('graficos')?''
    :'<div class="g3" style="margin-bottom:12px">'+
    tile('Último',reg.length?n1(reg[reg.length-1].kg)+' kg':'—','registro')+
@@ -10499,7 +11456,7 @@ function stAgenda(){
    '<div class="cal" style="margin-bottom:6px">'+['D','S','T','Q','Q','S','S'].map(x=>'<div class="dow">'+x+'</div>').join('')+'</div>'+
    '<div class="cal">'+cells+'</div>'+
    '<div class="row wrap" style="gap:11px;margin-top:12px">'+
-    [['Treino','var(--pink)'],['Descanso ativo','var(--ok)'],['Descanso total','var(--warn)']].map(([t,c])=>
+    [['Treino','var(--pink)'],['Descanso ativo','var(--ok)'],['Descanso total','var(--lilac)']].map(([t,c])=>
     '<span class="row xtiny" style="gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:'+c+';display:inline-block"></span>'+t+'</span>').join('')+
     '<span class="row xtiny" style="gap:5px"><span style="width:8px;height:8px;border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--ok);display:inline-block"></span>concluído</span>'+
    '</div></div>'+
@@ -11591,7 +12548,7 @@ const REFS_MICRO=[
 
 function totalMicro(d){
  let fib=0,na=0,fe=0,ca=0,com=0,sem=0;
- MEALS.forEach(function(m){
+ MEALS_TODAS.forEach(function(m){
   ((diaRO(d).ref||{})[m.k]||[]).forEach(function(x){
    if(x.fib!=null||x.na!=null||x.fe!=null||x.ca!=null){
     com++;fib+=x.fib||0;na+=x.na||0;fe+=x.fe||0;ca+=x.ca||0;
@@ -11734,7 +12691,7 @@ function stDiario(){
   '</div>'+
   (oculto('kcal')
    ?'<div class="card hero">'+chTtl('book',fmtLonga(d).split(',')[0],
-     '<span class="tag o">'+MEALS.filter(r=>(x.ref[r.k]||[]).length).length+' de '+MEALS.length+' refeições</span>')+
+     '<span class="tag o">'+refsDoDia(d).filter(r=>(x.ref[r.k]||[]).length).length+' de '+refsDoDia(d).length+' refeições</span>')+
      '<p class="tiny muted" style="line-height:1.65">Você escolheu não ver calorias nem macros. '+
      'Continue registrando o que comeu: o app guarda tudo igual, só não devolve o número para a tela.</p>'+
      avisoOculto('Dá para voltar a ver quando quiser.')+'</div>'
@@ -11751,7 +12708,7 @@ function stDiario(){
     ' kcal para o superávit do dia. Treino sem comida suficiente não vira músculo: um lanche com proteína e carboidrato resolve.</p>':'')+
   '</div>')+
   avisoComida()+dietaFora+
-  MEALS.map(r=>{
+  refsDoDia(d).map(r=>{
    const it=(x.ref[r.k]||[]),tt=totalRef(d,r.k),alvo=Math.round(m.kcal*r.pct/10)*10;
    const ontem=(diaRO(addDias(d,-1)).ref||{})[r.k]||[];
    return '<div class="card">'+
@@ -11783,18 +12740,7 @@ function stDiario(){
 
 function stCardapio(){
  const m=metas(), ja=comidoHoje(), d=hoje();
- /* Remonta quando o dia virou ou quando o diário mudou desde a última
-    montagem. Sem isto o cardápio continuaria falando de um dia que já
-    passou, ou de um almoço que você já comeu. */
- const c0=S.ui.cardapio;
- /* Virou o dia: guardo o que foi sugerido ontem para o cardápio de hoje
-    não ser o mesmo. É o que a pessoa nota primeiro — dois dias seguidos
-    com o mesmo café não parecem um app que tem 495 receitas. */
- if(c0&&c0.dia&&c0.dia!==d)
-  S.ui.cardOntem=MEALS.map(function(r){return c0.itens[r.k]}).filter(Boolean);
- if(!c0||c0.dia!==d||c0.comido!==ja.kcal)
-  S.ui.cardapio=gerarCardapio(c0&&c0.dia===d?c0.sem:undefined,S.ui.cardOntem);
- const c=S.ui.cardapio;
+ const c=cardapioDeHoje();
 
  let sug={kcal:0,p:0,c:0,g:0};
  MEALS.forEach(r=>{const rec=RECIPES.find(z=>z.id===c.itens[r.k]);
@@ -11883,7 +12829,7 @@ function stCardapio(){
      '<b>'+Math.round(faltaK)+' kcal abaixo da sua meta.</b> '+
      (t&&t.kcal&&ja.kcal+t.kcal<m.kcal
       ?'Somando a receita mais calórica de cada refeição que passa no que você marcou, o dia daria perto de '+
-       Math.round(ja.kcal+t.kcal)+' kcal: a sua meta é maior do que cabe em seis refeições daqui. '+
+       Math.round(ja.kcal+t.kcal)+' kcal: a sua meta é maior do que cabe em '+MEALS.length+' refeições daqui. '+
        'Uma porção maior ou uma refeição repetida fecha — o app não faz isso sozinho.'
       :'O app não achou combinação que fechasse. Toque em "outro" para ele tentar de novo.'));
     if(faltaP>m.prot*0.15)linhas.push(
@@ -12516,7 +13462,7 @@ function stReceitas(){
    'placeholder="Buscar por nome ou ingrediente" value="'+esc(S.ui.buscaRef||'')+'"></div>'+
   '<div class="row wrap" style="gap:5px;margin-top:9px">'+
    [['todas','Todas'],['agora',ic('check')+' Dá pra fazer agora'],['poucos','Até 5 ingredientes'],
-    ['favs',ic('star')+' Favoritas'],['bebida',ic('drop')+' Bebidas'],...MEALS.map(m=>[m.k,m.n])].map(([k,n])=>
+    ['favs',ic('star')+' Favoritas'],['bebida',ic('drop')+' Bebidas'],...MEALS_TODAS.map(m=>[m.k,m.n])].map(([k,n])=>
    '<button class="chip xs '+(f===k?'on':'')+'" data-a="filtro-ref" data-v="'+k+'">'+n+'</button>').join('')+'</div></div>'+
   blocoVideosTocam('Técnicas que fazem a comida dar certo',[
  ['Buli-hyLfU4','MARMITAS FIT PRA SEMANA | CARDÁPIO COMPLETO, SIMPLES, FÁCIL E DELICIOSO','Menino Prendado','Montar as refeições de uma vez e guardar sem estragar'],
@@ -12742,7 +13688,7 @@ let addMeal='cafe',addMode='receitas',addBusca='';
    muda quando a pessoa digita na busca — e separá-lo é o que permite
    trocar só ele, em vez de refazer a folha inteira a cada letra. */
 function addCorpo(meal){
- const nome=(MEALS.find(m=>m.k===meal)||MEALS[0]).n;
+ const nome=(MEALS_TODAS.find(m=>m.k===meal)||MEALS[0]).n;
  const q=nrm(addBusca);
  let corpo='';
  if(addMode==='receitas'){
@@ -12846,7 +13792,7 @@ function addTroca(modo){
 }
 function sheetAdd(meal){
  addMeal=meal;
- const nome=(MEALS.find(m=>m.k===meal)||MEALS[0]).n;
+ const nome=(MEALS_TODAS.find(m=>m.k===meal)||MEALS[0]).n;
  const d=diaFoco();
  sheet('Adicionar em '+nome,'<div id="addBody">'+addCabeca(meal)+'</div>',
   d!==hoje()?'Vai para '+fmtData(d)+', não para hoje':undefined);
@@ -12961,12 +13907,9 @@ function sheetSemana(){
     anteriores já usaram. Antes os sete eram montados independentes e a
     semana inteira cabia em vinte e poucas receitas — numa tela que
     existe justamente para mostrar sete dias diferentes. */
- const jaUsadas=[];
  for(let i=0;i<7;i++){
   const d=addDias(hoje(),i);
-  const c=gerarCardapio(1000+i*37,jaUsadas);
-  MEALS.forEach(function(r){if(c.itens[r.k])jaUsadas.push(c.itens[r.k])});
-  dias.push({d,c:c});
+  dias.push({d,c:i?semanaDoCardapio(d).c:cardapioDeHoje()});
  }
  S.ui.semana=dias;
  const falta={};
@@ -13002,7 +13945,7 @@ function sheetSemana(){
 function sheetEditarItem(meal,idx){
  const d=diaFoco(),it=(dia(d).ref[meal]||[])[idx];
  if(!it)return;
- const ref=MEALS.find(m=>m.k===meal)||{};
+ const ref=MEALS_TODAS.find(m=>m.k===meal)||{};
  sheet('Editar item',
   '<div class="stack" style="gap:10px">'+
   '<label class="fld">Nome<input type="text" id="edNome" value="'+esc(it.n)+'"></label>'+
@@ -13019,7 +13962,7 @@ function sheetEditarItem(meal,idx){
 function sheetSalvarRef(meal){
  const itens=(dia(diaFoco()).ref[meal]||[]);
  if(!itens.length)return toast('Registre algo nesta refeição primeiro');
- const nome=(MEALS.find(m=>m.k===meal)||{}).n||'Refeição';
+ const nome=(MEALS_TODAS.find(m=>m.k===meal)||{}).n||'Refeição';
  sheet('Salvar como modelo',
   '<p class="tiny muted" style="margin-bottom:12px">Guarda os '+itens.length+
   ' itens desta refeição com um nome. Depois você registra tudo com um toque, '+
@@ -16252,7 +17195,7 @@ function aplicaIdentidade(){
       outro app, que não tem tema. */
    const escuro=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches;
    const tm=S.ui.tema;
-   const fundoNorte=(tm==='dark'||(tm!=='light'&&escuro))?'#0a121c':'#f5f9fd';
+   const fundoNorte=(tm==='dark'||(tm!=='light'&&escuro))?'#0e0b16':'#f6f3f8';
    /* ABSOLUTO, e não relativo. Este manifesto não é um arquivo: ele vira
       uma URL blob:, e caminho relativo dentro de um manifesto é resolvido
       contra a URL DELE. URL blob: é um caminho opaco — não dá para
@@ -16573,8 +17516,131 @@ function defineTrilha(id){
  S.ui.sub.cuidados=null;S.ui.cardapio=null;S.ui.sub.treino='hoje';
  return mud;
 }
-let passoPrimeira=0;
-function precisaPrimeira(){return !S.perfil.viuOcultar}
+let passoPrimeira=0,refazendo=false,passoEntrada=0;
+const ULTIMO_PASSO=9;
+function precisaPrimeira(){return refazendo||!S.perfil.viuOcultar}
+function abrePrimeira(passo){refazendo=true;passoPrimeira=passoEntrada=passo;telaPrimeira();
+ const pv=$('#primeira');if(pv)pv.scrollTop=0}
+/* ----------------------------------------------------------------------
+   Os pedaços de pergunta servem ao assistente e ao Perfil. */
+function chipCfg(on,acao,v,texto){
+ return '<button class="chip xs '+(on?'on':'')+'" data-a="'+acao+'" data-v="'+v+'" aria-pressed="'+(on?'true':'false')+'">'+texto+'</button>';
+}
+function linhaCfg(rot,chips){
+ return '<div class="lbl" style="margin:14px 0 7px">'+rot+'</div><div class="row wrap" style="gap:6px">'+chips+'</div>';
+}
+function cfgRefCalc(){
+ return linhaCfg('Qual referência entra nas contas',REFS_CALC.map(function(r){
+  return chipCfg(S.perfil.sexo===r.id,'cfg-sexo',r.id,esc(r.n))}).join(''))+
+  '<p class="xtiny muted" style="margin-top:7px;line-height:1.6">É sobre fisiologia, para a conta de caloria. Não é sobre quem você é.</p>';
+}
+function cfgTreino(){
+ const p=S.perfil,dias=diasDeTreino();
+ return linhaCfg('Já treinou antes?',NIVEIS_TREINO.map(function(n){
+   return chipCfg(p.nivel===n[0],'cfg-nivel',n[0],esc(n[1]))}).join(''))+
+  linhaCfg('Em quais dias pode treinar?',ORDEM_SEMANA.map(function(w){
+   return chipCfg(dias.indexOf(w)>=0,'cfg-dia',w,ROT_CURTO[w])}).join(''))+
+  '<p class="xtiny muted" style="margin-top:7px;line-height:1.6">'+(dias.length
+   ?'Os treinos do plano entram nesses dias, em ordem. Os outros são descanso.'
+   :'Sem marcar, vale a semana padrão do plano.')+'</p>'+
+  linhaCfg('Quanto tempo por treino?',TEMPOS_TREINO.map(function(t){
+   return chipCfg(p.tempoTreino===t[0],'cfg-tempo',t[0],t[1])}).join(''));
+}
+function cfgRefeicoes(){
+ const p=S.perfil,fora=p.refOff||[],hs=p.refHoras||{};
+ return '<div class="lbl" style="margin:14px 0 7px">Quais refeições você faz, e a que horas?</div>'+
+  '<div class="stack" style="gap:6px">'+MEALS_TODAS.map(function(m){
+   const on=fora.indexOf(m.k)<0;
+   return '<div class="row" style="gap:8px;align-items:center">'+
+    '<div class="grow">'+chipCfg(on,'cfg-ref',m.k,esc(m.n))+'</div>'+
+    (on?'<input type="time" id="cf_h_'+m.k+'" value="'+(hhmmOk(hs[m.k])?hs[m.k]:m.h)+'" aria-label="Horário: '+esc(m.n)+'" style="width:110px;flex:none">':'')+
+    '</div>';
+  }).join('')+'</div>'+
+  linhaCfg('Quanto tempo para cozinhar?',TEMPOS_COZINHA.map(function(t){
+   return chipCfg(p.cozinha===t[0],'cfg-cozinha',t[0],t[1])}).join(''))+
+  linhaCfg('Custo',chipCfg(!!p.barato,'cfg-barato','1','só comida barata'))+
+  '<p class="xtiny muted" style="margin-top:7px;line-height:1.6">"Barata" tira receitas com salmão, camarão, bacalhau, whey, castanhas, quinoa, cottage e cortes nobres.</p>';
+}
+function cfgRotina(){
+ return linhaCfg('O que você quer na sua rotina?',ROTINA_ITENS.filter(function(x){
+   return x[0]!=='voz'||S.perfil.vozAlvo!=='off';
+  }).map(function(x){return chipCfg(acompanha(x[0]),'cfg-rotina',x[0],x[1])}).join(''))+
+  '<p class="xtiny muted" style="margin-top:7px;line-height:1.6">O que ficar apagado não aparece na rotina.</p>';
+}
+function cfgHabitos(){
+ return linhaCfg('Quer começar algum hábito?',HABITS.filter(function(h){return habVale(h[0])}).map(function(h){
+   return chipCfg((S.habApp||[]).indexOf(h[0])>=0,'cfg-hab',h[0],h[1])}).join(''))+
+  '<p class="xtiny muted" style="margin-top:7px;line-height:1.6">Pode ser nenhum. Um ou dois rendem mais que todos.</p>';
+}
+function cfgHorarios(){
+ const p=S.perfil,o=p.ocupado||{dias:[]};
+ const campo=function(id,rot,v){return '<label class="fld grow">'+rot+'<input type="time" id="'+id+'" value="'+esc(v||'')+'"></label>'};
+ return '<div class="row" style="gap:9px;margin-top:12px">'+
+   campo('cf_acordar','Acorda às',p.acordar||'07:00')+campo('cf_dormir','Dorme às',p.dormir||'23:00')+'</div>'+
+  '<div class="row" style="gap:9px;margin-top:9px">'+campo('cf_treinar','Treina às',p.horaTreino||'18:00')+'</div>'+
+  linhaCfg('Trabalha ou estuda em algum horário?',
+   chipCfg(o.o!=='estudo','cfg-ocu-tipo','trabalho','trabalho')+chipCfg(o.o==='estudo','cfg-ocu-tipo','estudo','estudo'))+
+  '<div class="row wrap" style="gap:6px;margin-top:7px">'+ORDEM_SEMANA.map(function(w){
+   return chipCfg((o.dias||[]).indexOf(w)>=0,'cfg-ocu-dia',w,ROT_CURTO[w])}).join('')+'</div>'+
+  '<div class="row" style="gap:9px;margin-top:9px">'+campo('cf_oc_ini','Das',o.ini)+campo('cf_oc_fim','Até',o.fim)+'</div>'+
+  '<p class="xtiny muted" style="margin-top:7px;line-height:1.6">Serve para o app encaixar os seus hábitos no tempo que sobra.</p>';
+}
+/* Lê os campos de texto do pedaço que está na tela. Os botões já gravam
+   sozinhos; hora digitada precisa ser lida antes de qualquer redesenho. */
+function lerCampos(raiz){
+ if(!raiz)return;
+ const p=S.perfil,v=function(id){const e=raiz.querySelector('#'+id);return e?String(e.value||''):null};
+ MEALS_TODAS.forEach(function(m){
+  const h=v('cf_h_'+m.k);
+  if(h!==null&&hhmmOk(h)){
+   if(h===m.h)delete p.refHoras[m.k];else p.refHoras[m.k]=h;
+  }
+ });
+ [['cf_acordar','acordar'],['cf_dormir','dormir'],['cf_treinar','horaTreino']].forEach(function(x){
+  const h=v(x[0]);if(h!==null&&hhmmOk(h))p[x[1]]=h;
+ });
+ const a=v('cf_oc_ini'),b=v('cf_oc_fim');
+ if(a!==null){p.ocupado.ini=hhmmOk(a)?a:'';p.ocupado.fim=hhmmOk(b)?b:'';aplicaOcupado()}
+ const th=v('cf_th');
+ if(th!==null)p.thIni=/^\d{4}-\d{2}-\d{2}$/.test(th)&&th<=hoje()?th:'';
+}
+/* O horário ocupado vira bloco em "Minha semana". Só os blocos criados aqui
+   são trocados; o que a pessoa pôs à mão na agenda fica. */
+function aplicaOcupado(){
+ const o=S.perfil.ocupado||{dias:[]},vale=hhmmOk(o.ini)&&hhmmOk(o.fim)&&emMin(o.fim)>emMin(o.ini);
+ ORDEM_SEMANA.forEach(function(w){
+  const l=(S.agenda[String(w)]||[]).filter(function(b){return String(b.id).indexOf('cfg')!==0});
+  if(vale&&(o.dias||[]).indexOf(w)>=0)l.push({id:'cfg'+w,ini:o.ini,fim:o.fim,o:o.o});
+  if(l.length)S.agenda[String(w)]=l.slice(0,12);else delete S.agenda[String(w)];
+ });
+}
+function alternaEm(lista,v){const i=lista.indexOf(v);if(i<0)lista.push(v);else lista.splice(i,1);return lista}
+function cfgToque(a,v){
+ const p=S.perfil;
+ if(a==='cfg-sexo')p.sexo=v;
+ else if(a==='cfg-nivel')p.nivel=v;
+ else if(a==='cfg-dia')alternaEm(p.diasTreino,Number(v));
+ else if(a==='cfg-tempo'){p.tempoTreino=p.tempoTreino===Number(v)?0:Number(v);p.diaCheio=p.tempoTreino===20}
+ else if(a==='cfg-ref'){
+  if(p.refOff.indexOf(v)<0&&p.refOff.length>=MEALS_TODAS.length-1){toast('Fica pelo menos uma refeição');return}
+  alternaEm(p.refOff,v);
+ }
+ else if(a==='cfg-cozinha')p.cozinha=Number(v);
+ else if(a==='cfg-barato')p.barato=!p.barato;
+ else if(a==='cfg-rotina')alternaEm(p.rotina,v);
+ else if(a==='cfg-hab')alternaEm(S.habApp,v);
+ else if(a==='cfg-ocu-tipo'){p.ocupado.o=v;aplicaOcupado()}
+ else if(a==='cfg-ocu-dia'){alternaEm(p.ocupado.dias,Number(v));aplicaOcupado()}
+}
+/* ---------------------------------------------------------------- Perfil */
+function cartaoCfg(icone,titulo,corpo,salvar){
+ return '<div class="card">'+chTtl(icone,titulo)+corpo+
+  (salvar?'<button class="btn acc bl sm" style="margin-top:12px" data-a="cfg-guardar">Guardar horários</button>':'')+'</div>';
+}
+function pf_rotina(){return cartaoCfg('check','O que aparece na rotina',cfgRotina())}
+function pf_semana(){return cartaoCfg('dumb','Dias e tempo de treino',cfgTreino())}
+function pf_refeicoes(){return cartaoCfg('leaf','Refeições e cozinha',cfgRefeicoes(),true)}
+function pf_horarios(){return cartaoCfg('clock','Seus horários',cfgHorarios(),true)}
 /* Toda escolha nesta camada redesenha o cartão inteiro, e o campo do
    nome ia junto: quem escrevia o nome e TOCAVA NO PRONOME em seguida
    perdia o que tinha escrito, sem aviso. O nome é lido antes de
@@ -16587,6 +17653,7 @@ function precisaPrimeira(){return !S.perfil.viuOcultar}
    que a pessoa escreveu e lido aqui, antes de qualquer redesenho, e os
    treze lugares que ja chamavam esta funcao ganham isso de graca. */
 function guardaPrimeira(){
+ lerCampos($('#primeira'));
  const el=$('#pv_nome');
  if(el)S.perfil.nome=String(el.value||'').trim().slice(0,40);
  const p=S.perfil,vv=function(k){const e=$('#pv_'+k);return e?String(e.value||'').trim():''};
@@ -16609,6 +17676,7 @@ function guardaPrimeira(){
  }
 }
 function fechaPrimeira(){
+ refazendo=false;
  const box=$('#primeira');
  if(box){box.hidden=true;box.innerHTML=''}
  document.body.style.overflow='';
@@ -16622,13 +17690,13 @@ const ARTE_ABRE=(function(){
  for(let i=0;i<24;i++){const r=i%2?25:35,a=Math.PI*i/12-Math.PI/2;
   pts+=(i?' ':'')+(132+r*Math.cos(a)).toFixed(1)+','+(64+r*Math.sin(a)).toFixed(1)}
  return '<svg class="arte-abre" viewBox="0 0 260 170" aria-hidden="true">'+
-  '<path d="M76 64a56 56 0 0 1 112 0z" fill="#12233a"/><path d="M76 64a56 56 0 0 0 112 0z" fill="#12233a"/>'+
-  '<polygon points="'+pts+'" fill="#fff"/><circle cx="132" cy="64" r="20" fill="#12233a"/><circle cx="132" cy="64" r="15" fill="#fff"/>'+
+  '<path d="M76 64a56 56 0 0 1 112 0z" fill="#1c1730"/><path d="M76 64a56 56 0 0 0 112 0z" fill="#1c1730"/>'+
+  '<polygon points="'+pts+'" fill="#fff"/><circle cx="132" cy="64" r="20" fill="#1c1730"/><circle cx="132" cy="64" r="15" fill="#fff"/>'+
   '<path d="M24 162a54 54 0 0 1 108 0z" fill="#5BCEFA"/>'+
   '<path d="M138 108h98a49 49 0 0 1-98 0z" fill="#F5A9B8"/>'+
-  '<path d="M150 162a34 34 0 0 1 68 0z" fill="#12233a"/>'+
-  '<circle cx="44" cy="44" r="9" fill="#F5A9B8"/><circle cx="222" cy="40" r="12" fill="#5BCEFA"/>'+
-  '<circle cx="52" cy="90" r="6" fill="#12233a"/></svg>';
+  '<path d="M150 162a34 34 0 0 1 68 0z" fill="#1c1730"/>'+
+  '<circle cx="44" cy="44" r="9" fill="#F5A9B8"/><circle cx="222" cy="40" r="12" fill="#b49bf5"/>'+
+  '<circle cx="52" cy="90" r="6" fill="#1c1730"/></svg>';
 })();
 function telaPrimeira(){
  /* Nem esta: ela é a tela que diz, com todas as letras, para quem o app
@@ -16645,7 +17713,7 @@ function telaPrimeira(){
   if(el){el.setAttribute('inert','');el.setAttribute('aria-hidden','true')}
  });
  const p=S.perfil;
- const pontos='<div class="passos" aria-hidden="true">'+[0,1,2,3,4,5,6,7].map(function(i){
+ const pontos='<div class="passos" aria-hidden="true">'+[0,1,2,3,4,5,6,7,8,9].map(function(i){
   return '<span class="'+(i<=passoPrimeira?'on':'')+'"></span>';}).join('')+'</div>';
  const segue=function(rot,extra){
   return '<button class="btn acc bl" style="margin-top:14px" data-a="pv-seguir">'+esc(rot)+'</button>'+
@@ -16736,6 +17804,7 @@ function telaPrimeira(){
    '<label class="fld" style="grid-column:1/-1">Peso que quer alcançar, em kg (opcional)'+
     '<input type="number" step="0.1" inputmode="decimal" id="pv_meta" value="'+(p.meta>0?p.meta:'')+'" '+
     'placeholder="pode deixar em branco"></label></div>'+
+   cfgRefCalc()+
    '<button class="btn acc bl" style="margin-top:14px" data-a="pv-seguir">Seguir</button>'+
    '<button class="btn gh bl sm" style="margin-top:8px" data-a="pv-pular">Agora não</button>'+
    '</div>';
@@ -16743,7 +17812,7 @@ function telaPrimeira(){
   /* Onde treina decide o plano inteiro: cada sessao tem versao de casa,
      de academia e de calistenia. Perguntar depois significa a pessoa
      abrir o app e ver halter que ela nao tem. */
-  c='<div class="card">'+chTtl('dumb','Onde você treina')+
+  c='<div class="card">'+chTtl('dumb','Seu treino')+
    '<p class="tiny" style="line-height:1.7">O plano inteiro muda com isto: cada treino tem versão '+
    'de casa, de academia e de calistenia. O plano de casa é completo, não é a versão reduzida.</p>'+
    '<div class="stack" style="gap:7px;margin-top:12px">'+LOCAIS.map(function(l){
@@ -16756,11 +17825,12 @@ function telaPrimeira(){
    }).join('')+'</div>'+
    '<p class="xtiny muted" style="margin-top:9px;line-height:1.6">Dá para trocar a qualquer momento, '+
    'no topo da tela de Treino — inclusive em dia que você foi para outro lugar.</p>'+
+   cfgTreino()+
    segue('Seguir')+'</div>';
  }else if(passoPrimeira===6){
   /* Restricao e alergia filtram as 495 receitas. Perguntadas aqui, a
      primeira lista que a pessoa ve ja e a dela. */
-  c='<div class="card">'+chTtl('leaf','O que você não come')+
+  c='<div class="card">'+chTtl('leaf','Sua comida')+
    '<p class="tiny" style="line-height:1.7">Isto filtra as receitas, o cardápio e a lista de compras. '+
    'Sem marcar nada, você vê tudo.</p>'+
    '<div class="lbl" style="margin-top:13px">Por escolha</div>'+
@@ -16775,6 +17845,7 @@ function telaPrimeira(){
     return '<button class="chip xs '+((S.perfil.alergias||[]).indexOf(a.id)>=0?'on':'')+'" '+
      'data-a="pv-alerg" data-v="'+a.id+'">'+esc(a.n)+'</button>';
    }).join('')+'</div>'+
+   cfgRefeicoes()+
    segue('Seguir')+'</div>';
  }else if(passoPrimeira===7){
   /* Limitacao tira o exercicio do plano, do aquecimento e do
@@ -16789,12 +17860,24 @@ function telaPrimeira(){
    }).join('')+'</div>'+
    '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">Dor que não passa é consulta, '+
    'não é ajuste de treino. Isto aqui só evita que o app insista no que te machuca.</p>'+
+   (p.trilha==='bem'?''
+    :'<label class="fld" style="margin-top:14px">Usa hormônio? Desde quando (opcional)'+
+     '<input type="date" id="cf_th" max="'+hoje()+'" value="'+esc(p.thIni||'')+'"></label>')+
+   segue('Seguir')+'</div>';
+ }else if(passoPrimeira===8){
+  c='<div class="card">'+chTtl('check','Sua rotina')+
+   '<p class="tiny muted" style="line-height:1.65">A rotina do Início começa vazia. Marque o que você quer nela.</p>'+
+   cfgRotina()+cfgHabitos()+segue('Seguir')+'</div>';
+ }else if(passoPrimeira===9){
+  c='<div class="card">'+chTtl('clock','Seus horários')+
+   '<p class="tiny muted" style="line-height:1.65">Com eles o app põe cada coisa na hora certa do seu dia.</p>'+
+   cfgHorarios()+
    '<button class="btn acc bl" style="margin-top:14px" data-a="pv-fim">Terminar</button>'+
    '<button class="btn gh bl sm" style="margin-top:8px" data-a="pv-pular">Agora não</button>'+
    '</div>';
  }
  box.innerHTML='<div class="pv">'+pontos+c+
-  (passoPrimeira>0&&passoPrimeira<7
+  (passoPrimeira>0&&passoPrimeira<ULTIMO_PASSO
    ?'<div style="text-align:center;margin-top:11px">'+
     '<button class="btn gh xs" data-a="pv-voltar">Voltar</button> '+
     '<button class="btn gh xs" data-a="pv-pular">Pular</button></div>'
@@ -17686,7 +18769,7 @@ const CONTADORES=[
 ];
 function diasAtivosMes(){
  const vivo=z=>{const x=S.dias[z];return !!(x&&(((x.treino||{}).feito)||(x.agua||0)>0||((x.voz||{}).feito)||
-  ((x.pele||{}).manha)||Object.values(x.hig||{}).some(v=>v>0)||MEALS.some(m=>((x.ref||{})[m.k]||[]).length)))};
+  ((x.pele||{}).manha)||Object.values(x.hig||{}).some(v=>v>0)||MEALS_TODAS.some(m=>((x.ref||{})[m.k]||[]).length)))};
  let n=0;
  for(let i=0;i<30;i++)if(vivo(addDias(hoje(),-i)))n++;
  return n;
@@ -18860,8 +19943,6 @@ const NAO_SAI=[
 
 function stPrivacidade(){
  $('#privBox').innerHTML=
-  '<button class="btn gh sm" data-a="go" data-tab="perfil" style="align-self:flex-start">'+ic('left')+' Perfil</button>'+
-
   '<div class="card hero">'+chTtl('info','Privacidade e termos')+
    '<p class="tiny" style="line-height:1.7">Resumo honesto: <b>tudo que você registra fica neste aparelho</b>. '+
    'Mas o app não é uma ilha — algumas coisas saem, e estão listadas abaixo.</p></div>'+
@@ -19200,7 +20281,7 @@ function renderCuidados(){
   return;
  }
  S.ui.sub.cuidados=b[0];
- $('#cuidTopo').innerHTML='<button class="voltar" data-a="cuid-hub">'+ic('left')+'Cuidados</button>';
+ $('#cuidTopo').innerHTML='';
  dentro.forEach(k=>CU_RENDER[k]());
 }
 
@@ -19694,7 +20775,7 @@ function blocoTendencia(){
  const comer=[],prot=[],agua=[],const_=[];
  sem.forEach(function(s2){
   const comReg=s2.dias.filter(function(d){
-   return MEALS.some(function(x){return ((diaRO(d).ref||{})[x.k]||[]).length})});
+   return MEALS_TODAS.some(function(x){return ((diaRO(d).ref||{})[x.k]||[]).length})});
   if(comReg.length){
    comer.push({x:s2.rot,y:Math.round(comReg.reduce(function(a,d){return a+totalDia(d).kcal},0)/comReg.length)});
    prot.push({x:s2.rot,y:Math.round(comReg.reduce(function(a,d){return a+totalDia(d).p},0)/comReg.length)});
@@ -19741,7 +20822,7 @@ function blocoTendencia(){
 function stResumo(){
  const dias=[];for(let i=29;i>=0;i--)dias.push(addDias(hoje(),-i));
  const m=metas();
- const comReg=dias.filter(d=>MEALS.some(x=>((diaRO(d).ref||{})[x.k]||[]).length));
+ const comReg=dias.filter(d=>MEALS_TODAS.some(x=>((diaRO(d).ref||{})[x.k]||[]).length));
  const med=(f,arr)=>arr.length?Math.round(arr.reduce((a,d)=>a+f(d),0)/arr.length):0;
  const mediaK=med(d=>totalDia(d).kcal,comReg),mediaP=med(d=>totalDia(d).p,comReg);
  const comAgua=dias.filter(d=>diaRO(d).agua);
@@ -19815,7 +20896,7 @@ function leitura(ades,k,p,m,ps,vozes){
 }
 function conquistas(){
  const treinos=Object.values(S.dias).filter(x=>(x.treino||{}).feito).length;
- const refs=Object.values(S.dias).reduce((a,x)=>a+MEALS.reduce((b,m)=>b+((x.ref||{})[m.k]||[]).length,0),0);
+ const refs=Object.values(S.dias).reduce((a,x)=>a+MEALS_TODAS.reduce((b,m)=>b+((x.ref||{})[m.k]||[]).length,0),0);
  const m=metas();
  const diasAgua=Object.values(S.dias).filter(x=>(x.agua||0)>=m.agua).length;
  const vozes=Object.values(S.dias).filter(x=>(x.voz||{}).feito).length;
@@ -19920,8 +21001,13 @@ function stHabitos(){
    '<button class="btn acc bl sm" style="margin-top:11px" data-a="hab-novo">'+ic('plus')+' Novo hábito</button>'+
    '</div>';
 
+ if(recomendadosHab().length)
+  h+='<div class="card">'+chTtl('check','Recomendados')+
+   '<p class="tiny muted" style="line-height:1.65;margin-bottom:6px">O que você adicionar aparece em '+
+   '<b>Hábitos de hoje</b>, no Início.</p>'+blocoRecomendados()+'</div>';
+
  if(!S.habitos.length){
-  h+='<div class="card"><p class="tiny muted" style="line-height:1.7">Nenhum hábito ainda. '+
+  h+='<div class="card"><p class="tiny muted" style="line-height:1.7">Nenhum hábito seu ainda. '+
    'Comece por um só: hábito demais de uma vez é a forma mais comum de não manter nenhum.</p></div>';
   $('#st-habitos').innerHTML=h; return;
  }
@@ -20673,6 +21759,7 @@ function pf_avisoFinal(){
 const PF_GRUPOS=[
  ['voce',     'Você',           'user',    'corpo, identidade e o que entra na conta'],
  ['metas',    'Suas metas',     'target',  'caloria, corpo, nível de treino e limitações'],
+ ['rotina',   'Sua rotina',     'clock',   'o que aparece, dias de treino, refeições e horários'],
  ['ver',      'O que você vê',  'face',    'números travados, comida, contador e tema'],
  ['lembrete', 'Lembretes',      'bell',    'água e os horários do dia'],
  ['privado',  'Privacidade',    'check',   'disfarce, senha e onde os seus dados ficam'],
@@ -20681,6 +21768,7 @@ const PF_GRUPOS=[
 const PF_BLOCOS={
  voce:[pf_dados,pf_identidade,pf_refCalc],
  metas:[pf_metas,pf_metaCorpo,pf_transicao,pf_nivel,pf_ritmo,pf_limites,pf_externo,pf_diaCheio],
+ rotina:[pf_rotina,pf_semana,pf_refeicoes,pf_horarios],
  ver:[pf_comida,pf_ocultar,pf_contador,pf_tema],
  lembrete:[pf_notifica,pf_lembAgua,pf_lembretes],
  privado:[pf_disfarce,pf_senha,pf_guardar,pf_avisosAqui,pf_avisosDano],
@@ -20705,7 +21793,6 @@ function renderPerfil(){
   return;
  }
  $('#perfilBox').innerHTML=
-  '<button class="voltar" data-a="perfil-hub">'+ic('left')+'Perfil</button>'+
   '<div class="pfsep">'+ic(g[2])+'<span>'+esc(g[1])+'</span></div>'+
   (PF_BLOCOS[g[0]]||[]).map(function(f){return f()}).join('');
 }
@@ -21334,7 +22421,6 @@ function viewFatos(){
 function renderCiencia(){
  const vista=S.ui.cienciaV==='base'?'base':'fatos';
  $('#cienciaBox').innerHTML=
-  '<button class="btn gh sm" data-a="go" data-tab="inicio" style="align-self:flex-start">'+ic('left')+' Início</button>'+
   '<div class="row" style="gap:6px">'+
    [['fatos','Fatos'],['base','Em que o app se baseia']].map(function(x){
     return '<button class="chip'+(vista===x[0]?' on':'')+'" data-a="ciencia-v" data-v="'+x[0]+
@@ -21385,6 +22471,7 @@ function limpaPorBaixo(){
 }
 function render(){
  if(!S.perfil.inicio)S.perfil.inicio=hoje();
+ aplicaRefeicoes();
  /* Com o disfarce ou a trava na frente, o Norte não é montado.
     Antes ele era: por baixo da camada ficavam 28 mil caracteres de HTML
     e 2.488 de texto — "TREINO DE HOJE", "Treino A — Corpo Inteiro",
@@ -21508,7 +22595,7 @@ function aplicaTema(){
  else document.documentElement.setAttribute('data-theme',t);
 }
 function sheetTrocar(meal){
- const ref=MEALS.find(m=>m.k===meal);
+ const ref=MEALS_TODAS.find(m=>m.k===meal);
  /* Este era o último ponto que listava RECIPES direto e passava por cima
     da restrição alimentar. */
  const lista=filtraRestr(RECIPES).filter(r=>r.ref.includes(meal));
@@ -21541,6 +22628,7 @@ document.addEventListener('click',ev=>{
  switch(a){
   /* navegação */
   case 'go':
+   if($('#sheetBox'))closeSheet();
    S.ui.tab=d.tab;
    /* Cuidados é um hub, e o botão da barra tem de cair nele. Como a
       sub-aba fica guardada, tocar em Cuidados reabria o bloco da última
@@ -21556,6 +22644,7 @@ document.addEventListener('click',ev=>{
   case 'ex-g':S.ui.exG=d.v||'';render();break;
   case 'ex-eq':S.ui.exEq=d.v||'';render();break;
   case 'go-sub':{const tb=d.tab,st=d.st||(d.v||'').split('|')[1];
+   if($('#sheetBox'))closeSheet();
    S.ui.tab=tb;if(st)S.ui.sub[tb]=st;
    /* data-ref abre a lista ja filtrada: e o que leva da aba Bebidas
       direto para as cem bebidas, sem ter que achar o chip na tela. */
@@ -21565,7 +22654,11 @@ document.addEventListener('click',ev=>{
    if(d.restr&&(S.perfil.restricoes||[]).indexOf(d.restr)<0){
     S.perfil.restricoes=(S.perfil.restricoes||[]).concat(d.restr);save('base');
     toast('Filtro "sem açúcar de adição" ligado')}
-   window.scrollTo(0,0);render();break}
+   window.scrollTo(0,0);render();
+   const bl=tb==='cuidados'&&st?cuBloco(st):null;
+   if(bl&&bl[4].indexOf(st)>0){const el=$('#st-'+st);
+    if(el){el.style.scrollMarginTop='96px';el.scrollIntoView({block:'start'})}}
+   break}
   case 'close':case 'close-ovl':closeSheet();break;
   case 'micro-ficha':sheetMicro();break;
   case 'evid':sheetEvid(d.id);break;
@@ -21734,7 +22827,9 @@ document.addEventListener('click',ev=>{
    closeSheet();break}
   case 'nivel':S.perfil.nivel=d.v;save('base');render();
    toast('Nível ajustado. O plano já mudou.');break;
-  case 'dia-cheio':S.perfil.diaCheio=!S.perfil.diaCheio;save('base');render();
+  case 'dia-cheio':S.perfil.diaCheio=!S.perfil.diaCheio;
+   if(S.perfil.diaCheio)S.perfil.tempoTreino=20;else if(S.perfil.tempoTreino===20)S.perfil.tempoTreino=0;
+   save('base');render();
    toast(S.perfil.diaCheio?'Treinos abrem na versão curta':'Treinos abrem completos');break;
   case 'ocultar':{
    /* número travado não liga por toque: abre a tela que explica a trava */
@@ -21758,7 +22853,17 @@ document.addEventListener('click',ev=>{
    toast('Desligados de novo.');break}
 
   /* configuração */
-  case 'onboard':closeSheet();sheetOnboard();break;
+  case 'onboard':closeSheet();abrePrimeira(1);break;
+  case 'montar-rotina':abrePrimeira(8);break;
+  case 'cfg-guardar':lerCampos($('#perfilBox'));S.ui.cardapio=null;save('base');render();toast('Guardado');break;
+  case 'cfg-sexo':case 'cfg-nivel':case 'cfg-dia':case 'cfg-tempo':case 'cfg-ref':case 'cfg-cozinha':
+  case 'cfg-barato':case 'cfg-rotina':case 'cfg-hab':case 'cfg-ocu-tipo':case 'cfg-ocu-dia':{
+   const pv=$('#primeira'),noAssistente=!!(pv&&!pv.hidden);
+   if(noAssistente)guardaPrimeira();else lerCampos($('#perfilBox'));
+   cfgToque(a,d.v);
+   aplicaRefeicoes();S.ui.cardapio=null;save('base');
+   if(noAssistente){const y=pv.scrollTop;telaPrimeira();pv.scrollTop=y}else render();
+   break}
   case 'pular-onboard':S.perfil.onboard=true;save('base');render();break;
   case 'salvar-perfil':{const pr=d.pref||'pf_',p=S.perfil,g=k=>$('#'+pr+k);
    if(!g('nome'))return;
@@ -21885,10 +22990,12 @@ document.addEventListener('click',ev=>{
   /* ---- primeiro uso ---- */
   case 'pv-seguir':{
    guardaPrimeira();save('base');
-   passoPrimeira=Math.min(7,passoPrimeira+1);telaPrimeira();break}
+   passoPrimeira=Math.min(ULTIMO_PASSO,passoPrimeira+1);telaPrimeira();
+   const pv=$('#primeira');if(pv)pv.scrollTop=0;break}
   case 'pv-voltar':{
    guardaPrimeira();save('base');
-   passoPrimeira=Math.max(0,passoPrimeira-1);telaPrimeira();break}
+   passoPrimeira=Math.max(0,passoPrimeira-1);telaPrimeira();
+   const pv=$('#primeira');if(pv)pv.scrollTop=0;break}
   case 'pv-trilha':{guardaPrimeira();defineTrilha(d.v);save('base');telaPrimeira();break}
   case 'pv-pron':{guardaPrimeira();
    S.perfil.pronome=(S.perfil.pronome===d.v?'':d.v);save('base');telaPrimeira();break}
@@ -21927,6 +23034,7 @@ document.addEventListener('click',ev=>{
    guardaPrimeira();
    const pp=S.perfil;
    pp.viuOcultar=true;pp.onboard=true;
+   aplicaRefeicoes();
    S.ui.tab='inicio';S.ui.cardapio=null;
    const fora2=normalizaTudo();
    save('base');fechaPrimeira();render();
@@ -22110,6 +23218,7 @@ document.addEventListener('click',ev=>{
   case 'perfil-hub':{S.ui.sub.perfil=null;window.scrollTo(0,0);render();break}
   case 'cuid-ir':{S.ui.sub.cuidados=d.v;window.scrollTo(0,0);render();break}
   case 'cuid-hub':{S.ui.sub.cuidados=null;window.scrollTo(0,0);render();break}
+  case 'rotina-tudo':{S.ui.rotinaTudo=!S.ui.rotinaTudo;render();break}
   case 'dobra':{const L=S.ui.dobras=Array.isArray(S.ui.dobras)?S.ui.dobras:[];
    const i=L.indexOf(d.id); if(i>=0)L.splice(i,1); else L.push(d.id);
    save();render();break}
@@ -22182,6 +23291,7 @@ document.addEventListener('click',ev=>{
    const org=(location.origin&&location.origin!=='null')?location.origin:'';
    const src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.id)+
     '?autoplay=1&rel=0&modestbranding=1&playsinline=1'+
+    (Number(d.ini)>0?'&start='+Math.floor(Number(d.ini)):'')+
     (org?'&origin='+encodeURIComponent(org):'');
    const w=document.createElement('div');w.className='vframe';
    w.innerHTML='<iframe src="'+esc(src)+'" title="'+esc(d.t||'')+'" '+
@@ -22192,14 +23302,24 @@ document.addEventListener('click',ev=>{
       Sem isto, o cartão de erro do YouTube virava o fim da linha. */
    if(c&&!c.querySelector('.vfora')){
     const a2=document.createElement('a');a2.className='vfora';
-    a2.href='https://www.youtube.com/watch?v='+encodeURIComponent(d.id);
+    a2.href='https://www.youtube.com/watch?v='+encodeURIComponent(d.id)+
+     (Number(d.ini)>0?'&t='+Math.floor(Number(d.ini))+'s':'');
     a2.target='_blank';a2.rel='noopener';
     a2.textContent='Não tocou? Abrir no YouTube';
     c.appendChild(a2);
    }
    break}
-  case 'open-dia':S.ui.diaSel=(d.d===hoje()?null:d.d);S.ui.sub.treino='hoje';S.ui.tab='treino';
+  case 'open-dia':
+   if(S.ui.tab==='inicio'&&!dietaDeFora()){S.ui.diaInicio=(d.d===hoje()?null:d.d);window.scrollTo(0,0);render();break}
+   S.ui.diaSel=(d.d===hoje()?null:d.d);S.ui.sub.treino='hoje';S.ui.tab='treino';
    window.scrollTo(0,0);render();break;
+  case 'dia-inicio':S.ui.diaInicio=null;render();break;
+  case 'ver-treino-dia':S.ui.diaSel=(d.d===hoje()?null:d.d);S.ui.sub.treino='hoje';S.ui.tab='treino';
+   window.scrollTo(0,0);render();break;
+  /* do Início, o registro é sempre no dia de hoje, mesmo com o diário parado noutra data */
+  case 'ver-receita-ini':S.ui.diaDiario=null;sheetReceita(d.id);break;
+  case 'comi-hoje':{const r=RECIPES.find(z=>z.id===d.id);S.ui.diaDiario=null;
+   addItem(hj,d.m,{n:r.nome,q:r.rende,kcal:r.kcal,p:r.p,c:r.c,g:r.g});break}
   case 'dia-hoje':S.ui.diaSel=null;render();break;
   case 'mes':{const base=S.ui.calMes||hj.slice(0,7)+'-01',dt=parseYmd(base);
    dt.setMonth(dt.getMonth()+Number(d.v));S.ui.calMes=ymd(dt).slice(0,7)+'-01';render();break}
@@ -22362,6 +23482,11 @@ document.addEventListener('click',ev=>{
    if(x.agua>=metas().agua)x.hab.agua=true;
    save('dia',hj);render();if(Number(d.v)>0)toast('+'+d.v+' ml · total '+(x.agua/1000).toFixed(2)+' L');break}
   case 'hab':x.hab[d.k]=!x.hab[d.k];save('dia',hj);render();break;
+  case 'hab-add':S.habApp=(S.habApp||[]).filter(z=>z!==d.k).concat(d.k);S.ui.recAberto=true;
+   save('base');render();toast('Adicionado aos hábitos de hoje');break;
+  case 'hab-tirar':S.habApp=(S.habApp||[]).filter(z=>z!==d.k);save('base');render();break;
+  case 'hab-editar':S.ui.habEditar=!S.ui.habEditar;render();break;
+  case 'hab-rec':S.ui.recAberto=d.v==='1';render();break;
 
   /* nutrição */
   case 'add-food':addMode='receitas';addBusca='';sheetAdd(d.m);break;
@@ -22661,6 +23786,8 @@ document.addEventListener('click',ev=>{
     A barra é o caminho de voltar ao começo de cada aba — por isso
     vale também quando ela já está aberta. */
  if(b.dataset.tab==='cuidados')S.ui.sub.cuidados=null;
+ if(b.dataset.tab==='perfil')S.ui.sub.perfil=null;
+ if(b.dataset.tab==='inicio')S.ui.diaInicio=null;
  S.ui.tab=b.dataset.tab;window.scrollTo(0,0);render();
 });
 document.addEventListener('keydown',ev=>{
@@ -22678,7 +23805,7 @@ lsLoad();
 /* O dia passado que ela estava olhando não sobrevive a fechar o app:
    reabria dias depois ainda nele, e o café de hoje ia para a semana
    passada. */
-S.ui.diaDiario=null;S.ui.diaSel=null;
+S.ui.diaDiario=null;S.ui.diaSel=null;S.ui.diaInicio=null;S.ui.habEditar=false;S.ui.recAberto=null;
 /* garante que as listas novas existam e sejam próprias deste estado,
    mesmo em dados salvos por uma versão anterior */
 S.salvos=Array.isArray(S.salvos)?S.salvos.slice():[];
@@ -22756,6 +23883,63 @@ window.addEventListener('hashchange',function(){
 });
 render();
 telaDisfarce();
+/* ---------------------------------------------------------------------
+   O VOLTAR DO CELULAR
+   O app é uma página só, e para o sistema "voltar" era sair dele: com uma
+   folha aberta, dentro de Cuidados ou no meio do cadastro, o gesto fechava
+   tudo. Agora cada nível de dentro guarda uma entrada no histórico, e
+   voltar desfaz um nível de cada vez. No Início, sem nada aberto, volta a
+   sair, como antes.
+
+   As entradas são criadas depois de um toque da pessoa: o navegador
+   ignora as que a página inventa sozinha. */
+function nivelApp(){
+ if(emDisfarce()||precisaDestravar())return 0;
+ const t=S.ui.tab,pv=$('#primeira');
+ let n=0;
+ if(t!=='inicio'){
+  n=1;
+  if((t==='cuidados'&&cuBloco(S.ui.sub.cuidados||''))||(t==='perfil'&&pfGrupo(S.ui.sub.perfil||''))||t==='privacidade')n=2;
+ }
+ if(pv&&!pv.hidden)n+=refazendo?Math.max(0,passoPrimeira-passoEntrada)+1:passoPrimeira;
+ else if($('#sheetBox'))n+=1;
+ return n;
+}
+function voltaUm(){
+ const pv=$('#primeira');
+ if(pv&&!pv.hidden){
+  guardaPrimeira();save('base');
+  if(refazendo&&passoPrimeira<=passoEntrada){fechaPrimeira();render()}
+  else if(passoPrimeira>0){passoPrimeira--;telaPrimeira();pv.scrollTop=0}
+  return;
+ }
+ if($('#sheetBox')){closeSheet();return}
+ const t=S.ui.tab;
+ if(t==='cuidados'&&cuBloco(S.ui.sub.cuidados||''))S.ui.sub.cuidados=null;
+ else if(t==='perfil'&&pfGrupo(S.ui.sub.perfil||''))S.ui.sub.perfil=null;
+ else if(t==='privacidade')S.ui.tab='perfil';
+ else if(t!=='inicio')S.ui.tab='inicio';
+ else return;
+ window.scrollTo(0,0);render();
+}
+let voltandoSozinho=false;
+function nivelNoHistorico(e){return (e&&e.nivel)||0}
+function sincronizaVoltar(){
+ if(voltandoSozinho)return;
+ const a=nivelApp(),h=nivelNoHistorico(history.state);
+ try{
+  if(a>h){for(let i=h+1;i<=a;i++)history.pushState({nivel:i},'')}
+  else if(a<h){voltandoSozinho=true;history.go(a-h)}
+ }catch(e){voltandoSozinho=false}
+}
+window.addEventListener('popstate',function(ev){
+ if(voltandoSozinho){voltandoSozinho=false;sincronizaVoltar();return}
+ if(location.hash)return;   /* atalho do ícone, tratado no hashchange */
+ if(nivelApp()>nivelNoHistorico(ev.state))voltaUm();
+ sincronizaVoltar();
+});
+document.addEventListener('click',function(){setTimeout(sincronizaVoltar,0)});
+document.addEventListener('keydown',function(){setTimeout(sincronizaVoltar,0)});
 /* Antes de tudo que pode escrever: se o guardado não abriu, a pessoa
    precisa saber disso antes de encostar no app. */
 telaDadoQuebrado();
@@ -22791,7 +23975,7 @@ setInterval(()=>{if(S.ui.tab==='inicio'&&$('#inicioBox')&&!$('#sheetBox'))render
 let diaDoApp=hoje();
 function viraODia(){
  if(gravacaoTrancada||hoje()===diaDoApp||abaOcupada())return;
- diaDoApp=hoje();S.ui.diaDiario=null;S.ui.diaSel=null;render();
+ diaDoApp=hoje();S.ui.diaDiario=null;S.ui.diaSel=null;S.ui.diaInicio=null;render();
 }
 setInterval(viraODia,60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)viraODia()});

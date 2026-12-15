@@ -33,7 +33,8 @@
    app (o ramo da página guardava sem conferir se a resposta deu certo).
    Cache velho só sai quando o nome muda, então quem já abriu o app
    continuaria com a página de erro lá dentro para sempre. */
-const VERSAO = 'norte-v4';
+/* v5: paleta nova — o manifesto mudou de cor. */
+const VERSAO = 'norte-v5';
 const CASCA = VERSAO + '-casca';
 /* As miniaturas NÃO levam a versão no nome, de propósito. Elas não têm
    nada a ver com a versão do app, e amarrar as duas jogaria fora até 220
