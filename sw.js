@@ -35,7 +35,9 @@
    continuaria com a página de erro lá dentro para sempre. */
 /* v5: paleta nova — o manifesto mudou de cor. */
 /* v6: ícones opacos para a tela inicial do iPhone. */
-const VERSAO = 'norte-v6';
+/* v7: abrir outro arquivo do app (um ícone, o manifesto) gravava esse
+   arquivo por cima da cópia offline da página. */
+const VERSAO = 'norte-v7';
 const CASCA = VERSAO + '-casca';
 /* As miniaturas NÃO levam a versão no nome, de propósito. Elas não têm
    nada a ver com a versão do app, e amarrar as duas jogaria fora até 220
@@ -126,7 +128,12 @@ self.addEventListener('fetch', function (ev) {
            sozinho: é esta entrada que o ramo offline logo abaixo lê.
            O ramo dos outros arquivos já conferia; era só a página que
            não. */
-        if (r && r.ok) {
+        /* E só se for mesmo a página: a raiz ou o index.html, em HTML. */
+        const caminho = url.split(/[?#]/)[0];
+        const ehPagina = (caminho === self.registration.scope ||
+          caminho === self.registration.scope + 'index.html') &&
+          /text\/html/i.test((r && r.headers.get('content-type')) || '');
+        if (r && r.ok && ehPagina) {
           const copia = r.clone();
           caches.open(CASCA).then(function (c) { c.put('./index.html', copia); });
         }

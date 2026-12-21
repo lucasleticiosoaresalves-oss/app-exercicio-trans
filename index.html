@@ -758,7 +758,7 @@ details.mais>summary::-webkit-details-marker{display:none}
 .xtiny{font-size:13px;line-height:1.55}
 .row{display:flex;flex-direction:row;align-items:center;gap:9px}
 .row.wrap{flex-wrap:wrap}.row.top{align-items:flex-start}
-.spread{justify-content:space-between}.grow{flex:1;min-width:0}
+.spread{justify-content:space-between}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
 .stack{display:flex;flex-direction:column;gap:var(--s2)}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
@@ -901,6 +901,9 @@ textarea{min-height:66px;resize:vertical}
 .li:last-child{border-bottom:0}
 .li:first-child{padding-top:2px}
 .li .ttl{font-size:14px;font-weight:600;line-height:1.4}
+/* nome ou anotação comprida sem espaço estourava a tela estreita */
+body{overflow-wrap:break-word}
+.li .ttl,.li .sub{overflow-wrap:anywhere}
 .li .sub{font-size:13px;color:var(--ink-2);margin-top:2px;line-height:1.55}
 button.li{transition:opacity .14s}button.li:hover{opacity:.78}
 /* 22x22 ficava abaixo do mínimo de 24x24 da WCAG 2.2 AA */
@@ -1098,6 +1101,8 @@ button.cday:active{transform:scale(.94)}
   position:sticky;top:0;background:var(--surface);padding-block:4px 10px;z-index:2}
 .sh-h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
 .sh-h h3{font-size:17.5px;line-height:1.25}
+.sh-h>div{min-width:0;overflow-wrap:anywhere}
+.ttl h2,.ttl h3{min-width:0;overflow-wrap:anywhere}
 .x{width:32px;height:32px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;
   color:var(--ink-2);flex:none;transition:background .16s,color .16s}
 .x:hover{background:var(--surface-3);color:var(--ink)}
@@ -7911,6 +7916,19 @@ function normalizaTudo(){
     agora ha conferencia acontecendo antes do fim desta funcao. */
  _jogado={pesos:0,dias:0,itens:0,medidas:0,datas:0};
  const p=S.perfil;
+ /* Um backup mexido podia trazer código escondido num id, numa data ou
+    num horário, e esses três vão para dentro do HTML sem escapar. */
+ (function limpaIds(o){
+  if(!o||typeof o!=='object')return;
+  Object.keys(o).forEach(function(k){
+   if(k==='id'&&typeof o[k]==='string')o[k]=o[k].replace(/[^\w:.\-]/g,'').slice(0,60);
+   else limpaIds(o[k]);
+  });
+ })(S);
+ ['inicio','thIni'].forEach(function(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(p[k]))p[k]=''});
+ ['acordar','dormir','horaTreino'].forEach(function(k){if(!hhmmOk(p[k]))p[k]=DEF.perfil[k]});
+ p.alarmes=(Array.isArray(p.alarmes)?p.alarmes:[]).filter(function(a){
+  return a&&hhmmOk(a.h)&&typeof a.t==='string'});
  p.ocultar=Array.isArray(p.ocultar)?p.ocultar.filter(x=>OCULTAVEIS.some(o=>o[0]===x)):[];
  p.higOff=Array.isArray(p.higOff)?p.higOff:[];
  p.atalhos=Array.isArray(p.atalhos)?p.atalhos.filter(function(k,i,L){
@@ -8060,6 +8078,19 @@ function normalizaTudo(){
   Object.keys(S.trocas).forEach(function(k){if(S.trocas[k]===v)S.trocas[k]=n});
  });
  S.cargas=(S.cargas&&typeof S.cargas==='object'&&!Array.isArray(S.cargas))?S.cargas:{};
+ /* carga e plano de fora com o tipo errado derrubavam a tela inicial */
+ const objeto=function(v){return !!v&&typeof v==='object'&&!Array.isArray(v)};
+ const linhas=function(l){return (Array.isArray(l)?l:[]).filter(objeto)};
+ Object.keys(S.cargas).forEach(function(k){
+  const l=linhas(S.cargas[k]);
+  if(l.length)S.cargas[k]=l;else delete S.cargas[k];
+ });
+ const fora=objeto(S.externo)?S.externo:{},planoFora={};
+ if(objeto(fora.treino))Object.keys(fora.treino).forEach(function(k){
+  const l=linhas(fora.treino[k]);if(l.length)planoFora[k]=l;
+ });
+ S.externo=Object.assign({},fora,{ativo:!!fora.ativo,fonte:typeof fora.fonte==='string'?fora.fonte:'',
+  treino:planoFora,dieta:linhas(fora.dieta)});
  const valoresTortos=sanearDias();
  const m=sanearPerfil();
  if(valoresTortos)m.push('números do diário');
@@ -9050,12 +9081,15 @@ function aplicaLimites(lista){
  if(!(S.perfil.limites||[]).length)return lista;
  const bloq=movsBloqueados(),usados={},fora=[];
  const out=[];
+ /* quem já está no treino entra na conta antes: sem isto o substituto
+    repetia um exercício que vinha mais abaixo na lista */
+ lista.forEach(ex=>{const m=movDe(ex.n);if(!(m&&bloq[m.k]))usados[ex.n]=1});
  lista.forEach(ex=>{
   const m=movDe(ex.n);
-  if(!(m&&bloq[m.k])){out.push(ex);usados[ex.n]=1;return}
-  const sb=substitutoDe(ex.n);
+  if(!(m&&bloq[m.k])){out.push(ex);return}
+  const sb=substitutoDe(ex.n,usados);
   fora.push(ex.n);
-  if(sb&&!usados[sb]){usados[sb]=1;out.push(Object.assign({},ex,{n:sb,noLugarDe:ex.n}))}
+  if(sb){usados[sb]=1;out.push(Object.assign({},ex,{n:sb,noLugarDe:ex.n}))}
  });
  if(fora.length)out.fora=fora;
  return out;
@@ -10056,6 +10090,18 @@ function ic(n,st){return '<svg class="ic" aria-hidden="true" focusable="false"'+
 /* Com 'desfaz', o aviso ganha um botão e dura mais. Apagar continua
    sendo um toque, sem pergunta; o que faltava era a volta. */
 let desfazerFn=null;
+/* apaga um item de uma lista e deixa voltar atrás: um toque errado levava
+   embora exame, remédio ou anotação de ciclo sem pergunta nenhuma */
+function apagaComVolta(lista,acha,aviso,aoVoltar){
+ const L=lista(),i=L.findIndex(acha);
+ if(i<0)return;
+ const fora=L.splice(i,1)[0];
+ save('base');render();
+ toast(aviso,function(){
+  const atual=lista();atual.splice(Math.min(i,atual.length),0,fora);
+  if(aoVoltar)aoVoltar();
+ });
+}
 function toast(t,desfaz){const r=$('#toastRoot');desfazerFn=desfaz||null;
  r.innerHTML='<div class="toast">'+esc(t)+
   (desfaz?' <button type="button" class="toast-btn" data-a="desfazer">Desfazer</button>':'')+'</div>';
@@ -11080,14 +11126,14 @@ function exBloqueado(nome){
  return !!(m&&movsBloqueados()[m.k]);
 }
 /* Substituto do mesmo grupo muscular que não esbarre em nenhuma limitação. */
-function substitutoDe(nome){
+function substitutoDe(nome,ja){
  const g=grupoDe(nome),bloq=movsBloqueados(),vistos={};
  /* Só vale o que o plano ofereceria a esta pessoa: quem marcou calistenia
     não recebe exercício com elástico nem máquina de academia. Quando não
     existe substituto possível, o exercício simplesmente sai. */
  for(const k of Object.keys(W)){
   for(const ex of (listaBase(k)||[])){
-   if(vistos[ex.n]||ex.n===nome)continue;
+   if(vistos[ex.n]||ex.n===nome||(ja&&ja[ex.n]))continue;
    vistos[ex.n]=1;
    if(grupoDe(ex.n)!==g)continue;
    const m=movDe(ex.n);
@@ -24808,7 +24854,7 @@ document.addEventListener('click',ev=>{
   case 'regra-hoje':{const R=S.ciclo.regras||[];
    if(R.indexOf(hj)<0)R.push(hj);
    R.sort();S.ciclo.regras=R;save();render();toast('Registrado');break}
-  case 'regra-rm':S.ciclo.regras=(S.ciclo.regras||[]).filter(x=>x!==d.d);save();render();break;
+  case 'regra-rm':apagaComVolta(()=>S.ciclo.regras,x=>x===d.d,'Data apagada');break;
   case 'sintoma':{const sd=S.ciclo.sintomas[hj]||{};
    sd[d.k]=Number(d.v);S.ciclo.sintomas[hj]=sd;save();render();break}
   case 'ficha':sheetFicha(d.key,Number(d.i));break;
@@ -24995,8 +25041,10 @@ document.addEventListener('click',ev=>{
    const q=$('#higQ')?$('#higQ').querySelector('.chip.on'):null;
    S.higMeus.push({id:'h'+Date.now(),n:n.slice(0,40),per:q?q.dataset.q:'qualquer',niveis:niveis});
    save();closeSheet();render();toast('Está na lista');break}
-  case 'hig-meu-rm':{S.higMeus=(S.higMeus||[]).filter(m=>m.id!==d.id);
-   S.perfil.higMin=(S.perfil.higMin||[]).filter(x=>x!==d.id);save();render();toast('Apagado');break}
+  case 'hig-meu-rm':{const estava=(S.perfil.higMin||[]).indexOf(d.id)>=0;
+   S.perfil.higMin=(S.perfil.higMin||[]).filter(x=>x!==d.id);
+   apagaComVolta(()=>S.higMeus,m=>m.id===d.id,'Apagado',
+    ()=>{if(estava)S.perfil.higMin.push(d.id)});break}
   case 'meu-minimo':sheetMeuMinimo();break;
   case 'hig-min':{const L=S.perfil.higMin||[],i=L.indexOf(d.id);
    if(i>=0)L.splice(i,1);else L.push(d.id);
@@ -25233,8 +25281,7 @@ document.addEventListener('click',ev=>{
     d:(($('#exD')||{}).value||hj),
     obs:(($('#exObs')||{}).value||'').trim().slice(0,60)});
    save('base');closeSheet();render();toast('Guardado');break}
-  case 'exame-rm':{S.exames=(S.exames||[]).filter(x=>x.id!==d.id);save('base');render();
-   toast('Apagado');break}
+  case 'exame-rm':apagaComVolta(()=>S.exames,x=>x.id===d.id,'Exame apagado');break;
   case 'ref-calc':{S.perfil.sexo=d.v;S.ui.cardapio=null;save('base');render();
    toast('Conta refeita: '+metas().kcal+' kcal por dia');break}
   case 'pronome':{S.perfil.pronome=(S.perfil.pronome===d.v?'':d.v);save('base');render();
@@ -25294,7 +25341,7 @@ document.addEventListener('click',ev=>{
    const q=($('#medQ')||{}).querySelector?$('#medQ').querySelector('.chip.on'):null;
    S.meds.push({id:'m'+Date.now(),n:n.trim().slice(0,40),quando:q?q.dataset.q:'qualquer'});
    save();closeSheet();render();toast('Na lista');break}
-  case 'med-rm':{S.meds=(S.meds||[]).filter(m=>m.id!==d.id);save();render();toast('Tirado da lista');break}
+  case 'med-rm':apagaComVolta(()=>S.meds,m=>m.id===d.id,'Tirado da lista');break;
   case 'med-ok':{marcarMed(hj,d.id);render();break}
   /* Estes três marcam uma coisa do dia e só precisam redesenhar a lista
      de marcações. sheetDiaSaude() aqui refazia a folha: a rolagem voltava
@@ -25421,8 +25468,7 @@ document.addEventListener('click',ev=>{
    save('base');closeSheet();render();toast('Marcado');break}
   case 'ag-rm':{
    const w=String(+d.w);
-   S.agenda[w]=(S.agenda[w]||[]).filter(function(b){return b.id!==d.id});
-   save('base');render();toast('Tirado');break}
+   apagaComVolta(()=>S.agenda[w]||(S.agenda[w]=[]),b=>b.id===d.id,'Tirado');break}
   case 'ag-copiar':{
    const w=+d.w, bs=blocosDoDia(w);
    if(!bs.length)return toast('Esse dia não tem nada marcado');
@@ -25790,12 +25836,15 @@ document.addEventListener('click',ev=>{
    if(ja)ja.ok=false;else S.compras.push({t:v,ok:false});
    save('base');render();break}
   case 'comp-tog':S.compras[Number(d.i)].ok=!S.compras[Number(d.i)].ok;save('base');render();break;
-  case 'comp-rm':S.compras.splice(Number(d.i),1);save('base');render();break;
+  case 'comp-rm':apagaComVolta(()=>S.compras,(c,i)=>i===Number(d.i),'Tirado da lista');break;
   case 'compras-limpa':S.compras=S.compras.filter(c=>!c.ok);save('base');render();toast('Marcados removidos');break;
   case 'copiar-compras':copiar(S.compras.filter(c=>!c.ok).map(c=>'- '+c.t).join('\n'),'Lista copiada');break;
 
   /* progresso */
-  case 'add-peso':{const v=Number($('#pesoIn').value);if(!v)return toast('Digite o peso');
+  case 'add-peso':{
+   const v=lerNum('pesoIn',LIMITES_NUM.peso[0],LIMITES_NUM.peso[1],'Peso em quilos');
+   if(v===false)break;
+   if(v===null)return toast('Digite o peso');
    S.pesos=S.pesos.filter(p=>p.d!==hj);S.pesos.push({d:hj,v});S.pesos.sort((a2,b2)=>a2.d<b2.d?-1:1);
    S.perfil.peso=v;save('base');render();toast('Peso registrado');break}
   case 'rm-peso':{const fora=S.pesos.filter(p=>p.d===d.d);
