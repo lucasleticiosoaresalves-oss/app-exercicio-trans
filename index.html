@@ -1274,6 +1274,12 @@ nav.tabbar button.on,nav.tabbar button.on:hover{background:var(--lime);color:#14
   font:800 18px/1 var(--f-d);color:#140f20;box-shadow:0 0 0 3px var(--surface);
   background:var(--faixa-v)}
 .hava.neutro{background:var(--lime)}
+.atalhos{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.atalho{display:block;text-align:left;min-height:80px;padding:11px 12px;border-radius:var(--r-s);
+  border:0;background:var(--surface-2);color:var(--ink);min-width:0}
+.atalho .ic{font-size:19px;color:var(--area);display:block;margin-bottom:6px}
+.atalho .an{display:block;font:700 14px/1.25 var(--f-d);overflow-wrap:anywhere}
+.atalho .as{display:block;font-size:12px;line-height:1.4;color:var(--ink-2);margin-top:2px}
 .hava.grande{width:76px;height:76px;font-size:28px}
 /* com foto, a bandeira vira a moldura */
 html .hava.com-foto:not(.neutro){padding:3px;
@@ -7100,7 +7106,7 @@ function progHabitos(d){
  return{f:hs.filter(function(h){return habFeito(h,d)}).length,t:hs.length};
 }
 const DEF={
- perfil:{nome:'',foto:'',sexo:'naosei',idade:28,altura:172,peso:70,meta:0,ativ:1.375,obj:'ganhar',
+ perfil:{nome:'',foto:'',inicioOff:[],atalhos:[],sexo:'naosei',idade:28,altura:172,peso:70,meta:0,ativ:1.375,obj:'ganhar',
    inicio:'',local:'casa',thIni:'',onboard:false,manual:null,mig:0,trilha:'masc',higOff:[],
    vozAlvo:'masc',pele:'oleosa',horaTreino:'18:00',acordar:'07:00',dormir:'23:00',
    lembretes:['09:00','11:00','14:00','16:30','19:00','21:00'],ocultar:[],alarmes:[],notifica:false,
@@ -7357,6 +7363,10 @@ function normalizaTudo(){
  const p=S.perfil;
  p.ocultar=Array.isArray(p.ocultar)?p.ocultar.filter(x=>OCULTAVEIS.some(o=>o[0]===x)):[];
  p.higOff=Array.isArray(p.higOff)?p.higOff:[];
+ p.atalhos=Array.isArray(p.atalhos)?p.atalhos.filter(function(k,i,L){
+  return typeof k==='string'&&/^(cuidados|nutri|prog):[a-z]+$/.test(k)&&L.indexOf(k)===i}).slice(0,30):[];
+ p.inicioOff=Array.isArray(p.inicioOff)?p.inicioOff.filter(function(k){
+  return ['treino','cardapio','rotina','agua','habitos'].indexOf(k)>=0}):[];
  p.avisosOff=Array.isArray(p.avisosOff)?p.avisosOff:[];
  p.higMin=Array.isArray(p.higMin)?p.higMin:[];
  p.lembretes=Array.isArray(p.lembretes)?p.lembretes.filter(x=>/^\d{1,2}:\d{2}$/.test(x)):[];
@@ -10164,13 +10174,84 @@ function blocoMeusHabitos(){
 }
 
 
+/* os cartões do Início, na ordem em que aparecem */
+const INICIO_ITENS=[['treino','Treino de hoje'],['cardapio','Cardápio'],['rotina','Rotina do dia'],
+ ['agua','Água'],['habitos','Hábitos']];
+/* a água só aparece se também for acompanhada */
+function noInicio(k){
+ return (S.perfil.inicioOff||[]).indexOf(k)<0&&(k!=='agua'||acompanha('agua'));
+}
+/* ---------- atalhos para as áreas ----------
+   Cada um leva à área e, quando há o que lembrar, diz como ela está hoje.
+   Começam todos desligados: quem escolhe o que quer ver é a pessoa. */
+function haDias(d){const n=diffDias(d,hoje());return n<=0?'hoje':n===1?'ontem':'há '+n+' dias'}
+function emDias(n){return n===0?'hoje':n===1?'amanhã':'em '+n+' dias'}
+function ultimoDe(lista){
+ return (lista||[]).map(function(z){return z&&z.d}).filter(Boolean).sort().pop()||null;
+}
+const STATUS_ATALHO={
+ 'cuidados:pele':function(){const x=diaRO(hoje()).pele||{};
+  return x.manha&&x.noite?'feita hoje':x.manha?'falta a da noite':x.noite?'falta a da manhã':'rotina de hoje por fazer'},
+ 'cuidados:cabelo':function(){const u=ultimaHig('cabelo',hoje());
+  if(!u)return 'marque quando lavar';
+  const f=diffDias(hoje(),addDias(u,cabIntervalo()));
+  return f>0?'lavar '+emDias(f):f===0?'dia de lavar':'lavagem passou do dia'},
+ 'cuidados:voz':function(){return (diaRO(hoje()).voz||{}).feito?'treino feito hoje':'treino de hoje'},
+ 'cuidados:higiene':function(){const p=progHig(hoje());return p.f+' de '+p.t+' hoje'},
+ 'cuidados:humor':function(){return diaRO(hoje()).humor>0?'registrado hoje':'como você está hoje?'},
+ 'cuidados:hormonio':function(){if(ehMenor())return 'a partir dos 18 anos';const h=((S.th||{}).hist||[]).slice().sort(),u=h[h.length-1];
+  if(!u)return 'agenda e guia';
+  const f=diffDias(hoje(),addDias(u,(S.th.freq||14)));
+  return f>0?'aplicação '+emDias(f):f===0?'aplicação hoje':'aplicação passou do dia'},
+ 'cuidados:ciclo':function(){return 'calendário e remédios'},
+ 'cuidados:corpo':function(){return 'binder, postura e limites'},
+ 'cuidados:pratica':function(){return 'o que comprar e quanto custa'},
+ 'cuidados:servicos':function(){return 'SUS, documentos, ajuda'},
+ 'nutri:receitas':function(){return 'receitas'},
+ 'nutri:compras':function(){return 'sua lista'},
+ 'prog:peso':function(){const u=ultimoDe(S.pesos);return u?'pesagem '+haDias(u):'nenhuma pesagem'},
+ 'prog:medidas':function(){const u=ultimoDe(S.medidas);return u?'medidas '+haDias(u):'nenhuma medida'},
+ 'prog:exames':function(){const u=ultimoDe(S.exames);return u?'último '+haDias(u):'guardar resultados'},
+ 'prog:semana':function(){return 'trabalho e estudo'},
+ 'prog:resumo':function(){return 'como foi o período'},
+ 'prog:notas':function(){return 'escrever o que quiser'}
+};
+/* as áreas que dá para pôr no Início, por assunto; Cuidados segue a trilha */
+function areasAtalho(){
+ const cu=cuBlocos(),pega=function(id){const b=cu.find(function(x){return x[0]===id});
+  return b?['cuidados:'+id,b[1],b[2]]:null};
+ return CU_ASSUNTOS.map(function(a){return [a[0],a[2].map(pega).filter(Boolean)]})
+  .concat([
+   ['Comida',[['nutri:receitas','O que comer','book'],['nutri:compras','Compras','cart']]],
+   ['Progresso',[['prog:peso','Peso','chart'],['prog:medidas','Medidas','ruler'],['prog:exames','Exames','book'],
+    ['prog:semana','Minha semana','cal'],['prog:resumo','Resumo','chart'],['prog:notas','Anotações','list']]]
+  ]).filter(function(g){return g[1].length});
+}
+function cardAtalhos(){
+ const meus=[];
+ areasAtalho().forEach(function(g){g[1].forEach(function(a){
+  if((S.perfil.atalhos||[]).indexOf(a[0])>=0)meus.push(a)})});
+ if(!meus.length)return '';
+ return '<div class="card">'+chTtl('sparkle','Seus atalhos')+
+  '<div class="atalhos">'+meus.map(function(a){
+   const par=a[0].split(':'),st=STATUS_ATALHO[a[0]];
+   return '<button class="atalho" data-a="go-sub" data-tab="'+par[0]+'" data-st="'+par[1]+'">'+
+    ic(a[2]==='list'?'check':a[2])+'<span class="an">'+esc(a[1])+'</span>'+
+    '<span class="as">'+esc(st?st():'')+'</span></button>';
+  }).join('')+'</div></div>';
+}
 function renderInicio(){
- /* A rotina do dia já lista voz e pele com marcação própria, então os
-    cartões separados dos dois saíram daqui: viravam repetição. */
- /* cada coisa uma vez: o resumo do que foi comido está no cardápio, a semana
-    em Progresso e os caminhos em Cuidados */
- $('#inicioBox').innerHTML=(S.perfil.onboard?'':cardOnboard())+cardCardapioDia()+cardHero()+cardRotina()+
-  (dietaDeFora()?cardMacros():'')+(acompanha('agua')?cardAgua():'')+cardHabitos();
+ /* cada coisa uma vez: a rotina já marca voz e pele, o resumo do que foi
+    comido está no cardápio, a semana em Progresso e os caminhos em Cuidados */
+ const cartao={treino:cardHero,rotina:cardRotina,agua:cardAgua,habitos:cardHabitos,
+  cardapio:function(){return cardCardapioDia()+(dietaDeFora()?cardMacros():'')}};
+ const meus=INICIO_ITENS.filter(function(x){return noInicio(x[0])});
+ $('#inicioBox').innerHTML=(S.perfil.onboard?'':cardOnboard())+
+  meus.map(function(x){return cartao[x[0]]()}).join('')+
+  cardAtalhos()+
+  (meus.length||(S.perfil.atalhos||[]).length?'':'<div class="card"><p class="tiny muted" style="line-height:1.65">Você escondeu todos os cartões do Início.</p></div>')+
+  '<button class="btn gh bl sm" data-a="go-sub" data-tab="perfil" data-st="rotina">'+ic('check')+
+   ((S.perfil.atalhos||[]).length?' Escolher o que aparece aqui':' Escolher cartões e atalhos daqui')+'</button>';
 }
 
 /* =====================================================================
@@ -13712,7 +13793,7 @@ const REC_NUTRI=[
  {t:'Na cozinha com as frutas, legumes e verduras',
   q:'Ministério da Saúde com a UFMG, 116 páginas',
   d:'Receitas organizadas por alimento, com a época de safra, como escolher e como guardar cada um. Os créditos trazem a Coordenação-Geral de Alimentação e Nutrição do Ministério e pesquisadoras de nutrição da UFMG.',
-  u:'https://repositorio.ufmg.br/server/api/core/bitstreams/0aff4271-d5d9-4216-b27c-0784d3385727/content'},
+  u:'https://bvsms.saude.gov.br/bvs/publicacoes/cozinha_frutas_legumes_verduras.pdf'},
  {t:'Melhores Receitas da Alimentação Escolar',
   q:'FNDE, resultado de concurso nacional',
   d:'Receitas de merenda que já rodam em escola pública. Para concorrer, a escola precisava ter nutricionista responsável técnico cadastrado no FNDE — então vêm de cozinha com nutricionista atrás. Rendem 10 porções: bom para quem cozinha para a casa toda.',
@@ -13720,7 +13801,7 @@ const REC_NUTRI=[
  {t:'Receitas Mesa Brasil 2018',
   q:'Sesc São Paulo',
   d:'Programa de banco de alimentos, com foco em aproveitamento integral: casca, talo e folha que costumam ir para o lixo. O Sesc do Rio Grande do Sul diz que as receitas do programa são desenvolvidas pelas nutricionistas dele; o PDF em si não traz essa linha, então fica dito assim.',
-  u:'https://cdnsesc.azureedge.net/assets/2023/11/livro_receitas_2018.pdf'},
+  u:'https://sescmesabrasil.sescsp.org.br/media/2295/livro_receitas_2018.pdf'},
  {t:'Pensando dentro e fora da casca',
   q:'Sesc Rio de Janeiro, 2023',
   d:'Salgados, doces e bebidas usando a parte do alimento que quase todo mundo descarta. É o mais recente dos quatro.',
@@ -15747,7 +15828,7 @@ function blocoMesDiag(ch){
    '<div class="stack" style="gap:8px">'+rec.slice(0,8).map(function(x){
     return cardReceita(x.r,null)}).join('')+'</div>'+
    (rec.length>8?'<p class="xtiny muted" style="margin-top:9px">E mais '+(rec.length-8)+
-    ' na aba de Receitas.</p>':'')+'</div>';
+    ' na aba O que comer.</p>':'')+'</div>';
  }
 
  if(d.ultra||d.livres.length){
@@ -16986,7 +17067,7 @@ const CORPO_ANDRO=[
  ['Os dois acessórios que saem','Elevação lateral, que é o que mais alarga o ombro visto de frente, e o volume extra de glúteo, que é o que mais marca o quadril de lado. Os dois saem do plano desta trilha. Os movimentos grandes continuam todos.'],
  ['Cintura: firme, sem mexer na largura','Prancha e core isométrico sustentam o tronco sem engrossar os oblíquos. Abdominal com carga pesada e flexão lateral engrossam; dieta agressiva para afinar cobra caro. Nenhum dos dois entra aqui.'],
  ['O que não tem leitura de gênero','Força, fôlego, mobilidade e sono. É onde dá para investir à vontade sem que isso mexa em como você é lido ou lida. E é o que mais muda a vida prática.'],
- ['Roupa muda mais rápido que treino','Corte, caimento e camadas deslocam a proporção percebida em segundos, e treino leva meses. As duas coisas se somam, e a aba de Aparência cuida da primeira.'],
+ ['Roupa muda mais rápido que treino','Corte, caimento e camadas deslocam a proporção percebida em segundos, e treino leva meses. As duas coisas se somam, e a área de Pele e maquiagem cuida da primeira.'],
  ['Honestidade sobre a evidência','Não existe estudo sobre "treinar para androginia". O que existe é a evidência de treino de força, que é a mesma das outras trilhas, aplicada com outra ênfase. A parte da proporção vem dos estudos de percepção de gênero, e esses são de laboratório, com amostra pequena.']
 ];
 function stCorpoAndro(){
@@ -18166,6 +18247,19 @@ function cfgToque(a,v){
  else if(a==='cfg-cozinha')p.cozinha=Number(v);
  else if(a==='cfg-barato')p.barato=!p.barato;
  else if(a==='cfg-rotina')alternaEm(p.rotina,v);
+ else if(a==='cfg-atalho'){
+  if(v==='*'){
+   const tudo=todosAtalhos();p.atalhos=[];
+   if(!tudo)areasAtalho().forEach(function(g){g[1].forEach(function(x){p.atalhos.push(x[0])})});
+  }else alternaEm(p.atalhos,v);
+ }
+ else if(a==='cfg-inicio'){
+  if(noInicio(v))p.inicioOff.push(v);
+  else{
+   p.inicioOff=p.inicioOff.filter(function(k){return k!==v});
+   if(v==='agua'&&!acompanha('agua'))p.rotina.push('agua');
+  }
+ }
  else if(a==='cfg-hab')alternaEm(S.habApp,v);
  else if(a==='cfg-ocu-tipo'){p.ocupado.o=v;aplicaOcupado()}
  else if(a==='cfg-ocu-dia'){alternaEm(p.ocupado.dias,Number(v));aplicaOcupado()}
@@ -18175,7 +18269,26 @@ function cartaoCfg(icone,titulo,corpo,salvar){
  return '<div class="card">'+chTtl(icone,titulo)+corpo+
   (salvar?'<button class="btn acc bl sm" style="margin-top:12px" data-a="cfg-guardar">Guardar horários</button>':'')+'</div>';
 }
-function pf_rotina(){return cartaoCfg('check','O que aparece na rotina',cfgRotina())}
+function pf_inicio(){
+ return cartaoCfg('check','O que aparece no Início',
+  linhaCfg('O que você quer na página principal?',INICIO_ITENS.map(function(x){
+   return chipCfg(noInicio(x[0]),'cfg-inicio',x[0],x[1])}).join(''))+
+  '<p class="xtiny muted" style="margin-top:7px;line-height:1.6">O que ficar apagado some só do Início. '+
+  'Nada é apagado: continua nas abas de baixo.</p>'+
+  '<hr class="sep"><div class="lbl" style="margin-bottom:3px">Atalhos para as áreas</div>'+
+  '<p class="xtiny muted" style="line-height:1.6">Para lembrar de usar: toque nas que você quer no Início.</p>'+
+  areasAtalho().map(function(g){
+   return linhaCfg(g[0],g[1].map(function(a){
+    return chipCfg((S.perfil.atalhos||[]).indexOf(a[0])>=0,'cfg-atalho',a[0],esc(a[1]))}).join(''));
+  }).join('')+
+  '<button class="btn gh bl sm" style="margin-top:13px" data-a="cfg-atalho" data-v="*">'+
+   (todosAtalhos()?'Tirar todos os atalhos':'Colocar todos os atalhos')+'</button>');
+}
+function todosAtalhos(){
+ return areasAtalho().every(function(g){return g[1].every(function(a){
+  return (S.perfil.atalhos||[]).indexOf(a[0])>=0})});
+}
+function pf_rotina(){return cartaoCfg('clock','O que aparece na rotina',cfgRotina())}
 function pf_semana(){
  return cartaoCfg('dumb','Onde, quando e quanto treina',
   linhaCfg('Onde você treina?',LOCAIS.map(function(l){return chipCfg(S.perfil.local===l[0],'cfg-local',l[0],l[1])}).join(''))+
@@ -19960,7 +20073,7 @@ function blocoPeleTom(){
    'As de mancha e de pelo encravado têm revisão por trás, e a revisão é honesta: nenhum tratamento mostrou eficácia robusta. '+
    'Mancha que não melhora é dermatologista, não ativo comprado por conta. '+selo('pele_cor','O que os estudos dizem')+'</p>'+
    '<button class="btn gh bl sm" style="margin-top:11px" data-a="cuid-ir" data-v="pele">'+
-   ic('sparkle')+' Os ativos que a revisão cita estão na aba de Pele</button></div>';
+   ic('sparkle')+' Os ativos que a revisão cita estão em Qual ativo serve para quê</button></div>';
  });
 }
 
@@ -22588,7 +22701,7 @@ const PF_GRUPOS=[
  ['voce',     'Você',           'user',    'seus dados, identidade e hormônio'],
  ['metas',    'Suas metas',     'target',  'caloria, proteína e o corpo que você quer'],
  ['treino',   'Treino e plano', 'dumb',    'onde e quando treina, limitações e plano de profissional'],
- ['rotina',   'Sua rotina',     'clock',   'o que aparece no dia, refeições e horários'],
+ ['rotina',   'Sua rotina',     'clock',   'o que aparece no Início e na rotina, refeições e horários'],
  ['lembrete', 'Lembretes',      'bell',    'água e os horários do dia'],
  ['cores',    'Cores e tema',   'sparkle', 'claro, escuro e a sua bandeira'],
  ['ver',      'O que você vê',  'face',    'números, comida, contador e avisos escondidos'],
@@ -22599,7 +22712,7 @@ const PF_BLOCOS={
  voce:[pf_dados,pf_identidade,pf_refCalc,pf_transicao],
  metas:[pf_metas,pf_metaCorpo],
  treino:[pf_semana,pf_ritmo,pf_limites,pf_externo],
- rotina:[pf_rotina,pf_refeicoes,pf_horarios],
+ rotina:[pf_inicio,pf_rotina,pf_refeicoes,pf_horarios],
  lembrete:[pf_notifica,pf_lembAgua,pf_lembretes],
  cores:[pf_tema],
  ver:[pf_comida,pf_ocultar,pf_contador,pf_avisosDano],
@@ -22642,7 +22755,7 @@ function temTH(d){const n=diffDias(d,hoje());if(n<0)return '—';
    ===================================================================== */
 const FONTES={
  aad_pele_basico:{r:'Academia Americana de Dermatologia: o que dermatologistas fazem na própria pele. Rotina de limpeza suave, hidratante e protetor solar, e "menos é mais": produtos demais irritam',
-  u:'https://www.aad.org/skin-care-basics/skin-care-tips-dermatologists-use'},
+  u:'https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-tips-dermatologists-use'},
  aad_filtro:{r:'Academia Americana de Dermatologia: como aplicar protetor solar. FPS 30 ou mais, amplo espectro, resistente à água; pelo menos uma colher de chá no rosto; aplicar 15 minutos antes e reaplicar a cada 2 horas ao ar livre',
   u:'https://www.aad.org/sun-protection/how-to-apply-sunscreen'},
  aad_cabelo:{r:'Academia Americana de Dermatologia: cuidados com o cabelo. Shampoo no couro, frequência conforme a oleosidade (fio seco ou cacheado pode passar 2 a 3 semanas), condicionador, desembaraço com o fio molhado e pouco calor',
@@ -23005,7 +23118,7 @@ const EVID=[
   fontes:['niacin_melasma','cochrane_acne']},
  {id:'pele_cor',area:'Pele',af:'Mancha escura depois de espinha e de pelo encravado é mais comum e mais difícil de tirar em pele parda e negra',forca:'media',
   por:'A mancha escura que fica depois que a inflamação passa acontece em qualquer pele, mas tem predileção clara por tons mais escuros, e nas revisões aparece como um dos motivos mais frequentes de busca por dermatologista entre pessoas negras. A revisão sistemática de 2024 reuniu 48 estudos e 1.356 pessoas de pele parda e negra — 70% negras — e mediu o que funciona: retinoide tópico foi a intervenção mais estudada e deu melhora PARCIAL em 85%; laser deu melhora parcial em 66% e resolução completa em 26% de um subgrupo, mas com casos relatados de PIORA da mancha depois do tratamento. Peeling químico e hidroquinona saíram pior. A conclusão dos autores é dura e honesta: nenhuma modalidade mostrou eficácia robusta. A revisão mais antiga, que é a que organiza o tratamento, põe duas coisas em primeiro lugar — tratar a inflamação que está causando, e protetor solar — e lista como clareadores com alguma evidência o ácido azelaico, a niacinamida, os retinoides e a vitamina C, que são justamente os ativos que este app já tinha. Sobre o pelo encravado da barba, a revisão de 2023 diz que a condição atinge predominantemente pessoas de pele negra, que o tratamento de base é tópico, e que laser aparece como a opção de longo prazo.',
-  no:'Entrou um bloco de pele parda e negra na aba de Aparência, e ele corrige coisas que o app vinha dizendo errado: o corretivo que neutraliza sombra de barba é alaranjado em pele clara e avermelhado ou cor de tijolo em pele escura, e "um tom abaixo da sua pele" para contorno não funciona igual em todo tom. O bloco também diz por que filtro solar mineral deixa a pele acinzentada e o que usar no lugar. O passo de pelo encravado da barba ganhou fonte.',
+  no:'Entrou um bloco de pele parda e negra na área de Pele e maquiagem, e ele corrige coisas que o app vinha dizendo errado: o corretivo que neutraliza sombra de barba é alaranjado em pele clara e avermelhado ou cor de tijolo em pele escura, e "um tom abaixo da sua pele" para contorno não funciona igual em todo tom. O bloco também diz por que filtro solar mineral deixa a pele acinzentada e o que usar no lugar. O passo de pelo encravado da barba ganhou fonte.',
   masnao:'Não prova que existe tratamento bom. Prova o contrário: a própria revisão diz que falta eficácia robusta em todas as modalidades, e que laser pode piorar. Nada aqui é indicação de procedimento, e mancha que não melhora é consulta com dermatologista, não ativo de farmácia comprado por conta. Os estudos também são quase todos de amostra de consultório, com 78% de mulheres, e nenhum foi feito em pessoas trans.',
   fontes:['pih_rev','pih_davis','pfb_rev']},
  {id:'comida_humor',area:'Comida',af:'Mudar a alimentação reduziu sintomas de depressão num ensaio feito para testar isso',forca:'media',
@@ -23056,11 +23169,11 @@ const EVID=[
   fontes:['menstrual']},
  {id:'rosto',area:'Aparência',af:'Sobrancelha, mandíbula e contraste são o que o olho usa para atribuir gênero a um rosto',forca:'media',
   por:'Um estudo clássico que trocava traços entre rostos encontrou mandíbula, sobrancelha e olhos, e queixo como os que mais mudam o gênero percebido. Uma análise com 922 pessoas colocou espessura de sobrancelha, proeminência da mandíbula e altura do rosto como os traços de maior peso para masculinidade, com efeitos de tamanho pequeno a moderado. E um terceiro estudo mostrou que a sombra em volta dos olhos e da boca sustenta a identificação rápida de gênero. São amostras controladas e pequenas, então a ordem exata dos traços não necessariamente vale fora do laboratório.',
-  no:'É a lógica de toda a aba de Aparência. Maquiagem feminilizante aumenta o contraste em volta dos olhos e da boca e afina a sobrancelha; a masculinizante faz o contrário, engrossa a sobrancelha e marca o ângulo do maxilar. As dicas de roupa não vêm daqui: são convenção de alfaiataria, e isso está escrito na própria tela.',
+  no:'É a lógica de toda a área de Pele e maquiagem. Maquiagem feminilizante aumenta o contraste em volta dos olhos e da boca e afina a sobrancelha; a masculinizante faz o contrário, engrossa a sobrancelha e marca o ângulo do maxilar. As dicas de roupa não vêm daqui: são convenção de alfaiataria, e isso está escrito na própria tela.',
   fontes:['brownperrett93','rosto18','luminancia09']},
  {id:'passar',area:'Aparência',af:'Ser lida ou lido como você é tem relação com ansiedade e depressão',forca:'fraca',
   por:'Na coorte STRONG, ser percebida ou percebido conforme o gênero afirmado apareceu associado a menos ansiedade e depressão, e era mais comum em quem relatava mais aceitação e orgulho da própria identidade. O estudo é transversal: mostra que as coisas andam juntas, não que uma causa a outra, e os próprios autores pedem estudos prospectivos. Do outro lado, o que aparece com força como determinante de saúde mental é estigma — assédio, violência e discriminação —, em pesquisa com 1.178 pessoas trans.',
-  no:'A aba de Aparência abre dizendo que é caixa de ferramentas e não lista de obrigações, e logo acima dela fica o aviso de que esta evidência é de associação e não de causa, de que o que mais pesa na saúde mental é estigma e não aparência, e de que não passar não é falha de ninguém. Nenhuma tela do app mede passabilidade, dá nota nem compara você com ninguém.',
+  no:'A área de Pele e maquiagem abre dizendo que é caixa de ferramentas e não lista de obrigações, e logo acima dela fica o aviso de que esta evidência é de associação e não de causa, de que o que mais pesa na saúde mental é estigma e não aparência, e de que não passar não é falha de ninguém. Nenhuma tela do app mede passabilidade, dá nota nem compara você com ninguém.',
   fontes:['to20','estigma_nz']},
  {id:'binder',area:'Corpo',af:'Binder tem risco físico real, e dia de folga importa',forca:'media',
   por:'No maior estudo sobre o assunto, com 1.800 pessoas, mais de 97% relataram pelo menos um efeito negativo: dor, calor excessivo, falta de ar. Cinquenta pessoas relataram fratura de costela. Curiosamente, binder comercial apareceu associado a mais desfechos que improviso, o que os autores não conseguiram explicar e levantaram como possível uso errado, tipo sobrepor dois ou usar um número abaixo. É autorrelato e transversal, então mostra associação. O que não está em dúvida: faixa, atadura, plástico filme e fita adesiva são os piores caminhos.',
@@ -23765,7 +23878,7 @@ document.addEventListener('click',ev=>{
   case 'montar-rotina':abrePrimeira(8);break;
   case 'cfg-guardar':lerCampos($('#perfilBox'));S.ui.cardapio=null;save('base');render();toast('Guardado');break;
   case 'cfg-sexo':case 'cfg-nivel':case 'cfg-dia':case 'cfg-tempo':case 'cfg-ref':case 'cfg-cozinha':
-  case 'cfg-barato':case 'cfg-ativ':case 'cfg-local':case 'cfg-rotina':case 'cfg-hab':case 'cfg-ocu-tipo':case 'cfg-ocu-dia':{
+  case 'cfg-barato':case 'cfg-ativ':case 'cfg-local':case 'cfg-rotina':case 'cfg-inicio':case 'cfg-atalho':case 'cfg-hab':case 'cfg-ocu-tipo':case 'cfg-ocu-dia':{
    const pv=$('#primeira'),noAssistente=!!(pv&&!pv.hidden);
    if(noAssistente)guardaPrimeira();else lerCampos($('#perfilBox'));
    cfgToque(a,d.v);
