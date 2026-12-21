@@ -1280,6 +1280,20 @@ nav.tabbar button.on,nav.tabbar button.on:hover{background:var(--lime);color:#14
 .atalho .ic{font-size:19px;color:var(--area);display:block;margin-bottom:6px}
 .atalho .an{display:block;font:700 14px/1.25 var(--f-d);overflow-wrap:anywhere}
 .atalho .as{display:block;font-size:12px;line-height:1.4;color:var(--ink-2);margin-top:2px}
+.hbusca{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;
+  padding:0;background:var(--hdr-chip);color:var(--hdr-fg);cursor:pointer}
+.hbusca .ic{font-size:19px}
+.hdr h1{overflow-wrap:break-word}
+@media (max-width:419px){.so-largo{display:none}}
+/* celular estreito: bolinha menor para o nome não partir no meio */
+@media (max-width:359px){.hdr .hava{width:36px;height:36px;font-size:15px}
+  .hdr .htop{gap:8px}.hdr h1{font-size:20px}}
+.ex.higl{padding:2px 10px 2px 4px}
+.higchk{width:44px;height:44px;flex:none;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+.hignm{display:flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;padding:4px 0;
+  text-align:left;color:inherit;font:inherit;cursor:pointer;min-width:0}
+.hignm .nm{display:block}
+.higfeito{display:block;font-size:12px;line-height:1.35;color:var(--ink-2)}
 .hava.grande{width:76px;height:76px;font-size:28px}
 /* com foto, a bandeira vira a moldura */
 html .hava.com-foto:not(.neutro){padding:3px;
@@ -1420,7 +1434,10 @@ html .hava.com-foto:not(.neutro){padding:3px;
    </button>
    <div class="stack" style="gap:5px;align-items:flex-end">
     <span class="hpill" id="hdrDay">Dia <b>—</b></span>
-    <span class="hpill" id="hdrStreak"><svg class="ic"><use href="#i-flame"/></svg><b>0</b></span>
+    <div class="row" style="gap:6px;align-items:center">
+     <button class="hbusca" data-a="onde" aria-label="Onde fica? Procurar no app" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+     <span class="hpill" id="hdrStreak"><svg class="ic"><use href="#i-flame"/></svg><b>0</b></span>
+    </div>
    </div>
   </div>
   <div class="wstrip" id="wstrip"></div>
@@ -9630,7 +9647,7 @@ function dobrado(id){return (S.ui.dobras||[]).indexOf(id)>=0}
    e exame de osso. Limpar a tela escondendo esses seria tirar da frente
    justamente o que protege alguem. O resto e informacao, e informacao
    pode sair da frente depois de lida. */
-const SEM_SUMIR=['pele:sugerida','cabelo:queda','cabelo:presos','cabelo:quimica','voz:seguranca','voz:cirurgia','ap:socorro','nutri:alergia','nutri:seming',
+const SEM_SUMIR=['hig:itens','pele:sugerida','cabelo:queda','cabelo:presos','cabelo:quimica','voz:seguranca','voz:cirurgia','ap:socorro','nutri:alergia','nutri:seming',
  'pele:antes','beb:alcool','ciclo:horm','exames:osso'];
 function podeSumir(id){return SEM_SUMIR.indexOf(id)<0}
 /* Texto de apoio some de vez quando a pessoa diz que leu. Usa a mesma
@@ -9860,7 +9877,7 @@ function renderHeader(){
  $('#hdrDay').innerHTML=(disf||semDia)?'':(n>0?'Dia <b>'+n+'</b> · '+esc(se.externo?'seu plano':se.fase.nome.split('—')[0].trim()):'Começa em <b>'+Math.abs(n-1)+'</b>d');
  const mct=modoContador();
  $('#hdrStreak').innerHTML=(disf||semDia||mct==='off')?''
-  :(mct==='mes'?ic('check')+'<b>'+diasAtivosMes()+'</b><span class="xtiny" style="opacity:.7">/30 dias</span>'
+  :(mct==='mes'?ic('check')+'<b>'+diasAtivosMes()+'</b><span class="xtiny" style="opacity:.7">/30<span class="so-largo"> dias</span></span>'
    :ic('flame')+'<b>'+streak()+'</b>');
  /* no Início o contador já tem cartão próprio */
  $('#hdrStreak').style.display=(disf||semDia||mct==='off')?'none':'';
@@ -10205,6 +10222,7 @@ const STATUS_ATALHO={
   return f>0?'aplicação '+emDias(f):f===0?'aplicação hoje':'aplicação passou do dia'},
  'cuidados:ciclo':function(){return 'calendário e remédios'},
  'cuidados:corpo':function(){return 'binder, postura e limites'},
+ 'cuidados:aparencia':function(){return 'maquiagem, roupa e barba'},
  'cuidados:pratica':function(){return 'o que comprar e quanto custa'},
  'cuidados:servicos':function(){return 'SUS, documentos, ajuda'},
  'nutri:receitas':function(){return 'receitas'},
@@ -12897,7 +12915,10 @@ function stExercicios(){
   if(pa!==pb)return pa-pb;
   return (b.pri?1:0)-(a.pri?1:0);
  });
- const TETO=70;
+ /* outro filtro, a lista recomeça do topo */
+ const chave=g+'|'+lugar+'|'+q;
+ if(S.ui.exChave!==chave){S.ui.exChave=chave;S.ui.exMais=0}
+ const TETO=20+(S.ui.exMais||0);
  const most=lista.slice(0,TETO);
  const nvT=['','básico','intermediário','avançado'];
  let h='<div class="card hero">'+chTtl('dumb','Todos os exercícios',
@@ -12945,8 +12966,8 @@ function stExercicios(){
      (x.o?'<br>'+esc(x.o):'')+'</div></div>'+marca+'</div>';
    }).join('')+'</div>'+
    (lista.length>TETO
-    ?'<p class="xtiny muted" style="margin-top:10px;line-height:1.6">Tem mais '+(lista.length-TETO)+
-     '. Use a busca ou escolha um grupo para chegar neles.</p>'
+    ?'<button class="btn gh bl sm" style="margin-top:11px" data-a="ex-mais">Mostrar mais '+Math.min(20,lista.length-TETO)+'</button>'+
+     '<p class="xtiny muted" style="margin-top:8px;line-height:1.6">Ou use a busca e o grupo para achar mais rápido.</p>'
     :'')+'</div>';
  }
  $('#st-exercicios').innerHTML=h;
@@ -17067,7 +17088,7 @@ const CORPO_ANDRO=[
  ['Os dois acessórios que saem','Elevação lateral, que é o que mais alarga o ombro visto de frente, e o volume extra de glúteo, que é o que mais marca o quadril de lado. Os dois saem do plano desta trilha. Os movimentos grandes continuam todos.'],
  ['Cintura: firme, sem mexer na largura','Prancha e core isométrico sustentam o tronco sem engrossar os oblíquos. Abdominal com carga pesada e flexão lateral engrossam; dieta agressiva para afinar cobra caro. Nenhum dos dois entra aqui.'],
  ['O que não tem leitura de gênero','Força, fôlego, mobilidade e sono. É onde dá para investir à vontade sem que isso mexa em como você é lido ou lida. E é o que mais muda a vida prática.'],
- ['Roupa muda mais rápido que treino','Corte, caimento e camadas deslocam a proporção percebida em segundos, e treino leva meses. As duas coisas se somam, e a área de Pele e maquiagem cuida da primeira.'],
+ ['Roupa muda mais rápido que treino','Corte, caimento e camadas deslocam a proporção percebida em segundos, e treino leva meses. As duas coisas se somam, e a área de Maquiagem e roupa cuida da primeira.'],
  ['Honestidade sobre a evidência','Não existe estudo sobre "treinar para androginia". O que existe é a evidência de treino de força, que é a mesma das outras trilhas, aplicada com outra ênfase. A parte da proporção vem dos estudos de percepção de gênero, e esses são de laboratório, com amostra pequena.']
 ];
 function stCorpoAndro(){
@@ -19484,24 +19505,31 @@ function stHigiene(){
  const pr={f:lista.filter(t=>t.nivel>0).length,t:lista.length};
  const seq=sequenciaHig();
  const grupos=[['manha','De manhã','sun'],['qualquer','Em algum momento do dia','clock'],['noite','À noite','moon']];
- const cartao=t=>'<div class="ex '+(t.nivel?'done':'')+'">'+
-  '<div class="row top" style="gap:10px">'+
-   ic(t.ic,'font-size:17px;color:'+(t.nivel?'var(--ok)':'var(--ink-3)')+';margin-top:2px')+
-   '<div class="grow"><div class="nm">'+esc(t.n)+'</div>'+
-   (t.nivel?'<div class="meta" style="color:var(--ok);font-family:var(--f-b);font-size:13px">'+
-     esc(t.niveis[t.nivel-1])+'</div>'
-    :'<div class="meta" style="font-family:var(--f-b);font-size:13px">escolha o que couber hoje</div>')+'</div>'+
-   '<button class="btn gh xs" data-a="hig-porque" data-id="'+t.id+'" aria-label="Por quê">'+ic('info')+'</button>'+
-  '</div>'+
-  '<div class="row wrap" style="gap:5px;margin-top:9px">'+t.niveis.map((lab,i)=>
-   '<button class="chip xs '+(t.nivel===i+1?'on':'')+'" data-a="hig" data-id="'+t.id+'" data-n="'+(i+1)+'">'+
-   esc(lab)+'</button>').join('')+'</div></div>';
+ /* uma linha por item: o círculo marca na hora, o nome abre os três níveis */
+ const cartao=t=>{
+  const aberto=S.ui.higAberto===t.id;
+  const q=t.nivel||(ruim?1:Math.min(2,t.niveis.length));
+  return '<div class="ex higl'+(t.nivel?' done':'')+'">'+
+   '<div class="row" style="gap:4px">'+
+    '<button class="higchk" data-a="hig" data-id="'+t.id+'" data-n="'+q+'" aria-pressed="'+(t.nivel?'true':'false')+'" '+
+     'aria-label="'+(t.nivel?'Desmarcar ':'Marcar ')+esc(t.n)+'"><span class="chk'+(t.nivel?' on':'')+'">'+ic('check')+'</span></button>'+
+    '<button class="hignm grow" data-a="hig-abrir" data-id="'+t.id+'" aria-expanded="'+(aberto?'true':'false')+'">'+
+     '<span class="grow" style="min-width:0"><span class="nm">'+esc(t.n)+'</span>'+
+      (t.nivel?'<span class="higfeito">'+esc(t.niveis[t.nivel-1])+'</span>':'')+'</span>'+
+     ic('right','color:var(--ink-3);flex:none'+(aberto?';transform:rotate(90deg)':''))+'</button>'+
+   '</div>'+
+   (aberto?'<div class="row wrap" style="gap:5px;margin:4px 0 8px">'+t.niveis.map((lab,i)=>
+     '<button class="chip xs '+(t.nivel===i+1?'on':'')+'" data-a="hig" data-id="'+t.id+'" data-n="'+(i+1)+'">'+
+     esc(lab)+'</button>').join('')+
+     '<button class="chip xs" data-a="hig-porque" data-id="'+t.id+'">'+ic('info')+' Por quê</button></div>':'')+
+   '</div>';
+ };
  $('#st-higiene').innerHTML=
   '<div class="card hero">'+chTtl('sparkle','Higiene de hoje',
    '<span class="tag '+(pr.f?'o':'n')+'">'+pr.f+'/'+pr.t+'</span>')+
    '<div style="margin-bottom:11px">'+barra(pr.f,pr.t,'var(--ok)')+'</div>'+
    '<p class="tiny muted">'+(pr.f===0
-    ?'Nada marcado ainda. Comece pelo que for mais fácil — não precisa ser na ordem.'
+    ?'Nada marcado ainda. O círculo marca na hora; o nome abre os outros níveis.'
     :pr.f===pr.t?'Tudo que estava na lista de hoje, você fez.'
     :'Você já fez '+pr.f+(pr.f===1?' coisa':' coisas')+' hoje. Isso já conta.')+'</p>'+
    (modoContador()==='off'?''
@@ -19524,7 +19552,7 @@ function stHigiene(){
    const t=lista.filter(z=>z.per===per);
    return t.length?'<div class="card">'+chTtl(icone,tit,'<span class="tag n">'+
     t.filter(z=>z.nivel>0).length+'/'+t.length+'</span>')+
-    '<div class="stack" style="gap:9px">'+t.map(cartao).join('')+'</div></div>':'';
+    '<div class="stack" style="gap:6px">'+t.map(cartao).join('')+'</div></div>':'';
   }).join('')+
   /* Explicação de como a lista funciona: lê-se uma vez. As três listas
      do dia, que são o que se marca hoje, continuam abertas. */
@@ -19548,7 +19576,9 @@ function stHigiene(){
  ['VGnH5iZFOVw','BURLANDO A DEPRESSÃO: TRUQUES PARA ACABAR COM O CICLO DA INÉRCIA','CAMILLA IMPERA','Dividir em partes, sentar, água morna'],
  ['','Escovar os dentes com baixa energia','escovar dentes depressao estrategias minimo','O mínimo também protege a boca']
   ],'Vídeo não resolve e não é terapia. Mas ver alguém dizendo em voz alta que isso acontece já tira parte do peso.')+
-  '<div class="card">'+chTtl('check','Itens da sua lista')+
+  dobra('hig:itens','Itens da sua lista','check',
+   'criar, desligar e escolher o seu mínimo',function(){
+  return '<div class="card">'+chTtl('check','Itens da sua lista')+
    '<p class="tiny muted" style="margin-bottom:10px">Desmarque o que não se aplica a você. '+
    'E se faltar alguma coisa que é sua, crie: a lista é para caber na sua vida, não ao contrário.</p>'+
    '<div class="row wrap" style="gap:7px;margin-bottom:12px">'+
@@ -19562,7 +19592,8 @@ function stHigiene(){
     '</div>':'')+
    '<div class="row wrap" style="gap:5px">'+HIG.map(t=>
     '<button class="chip xs '+((S.perfil.higOff||[]).indexOf(t.id)<0?'on':'')+'" '+
-    'data-a="hig-toggle" data-id="'+t.id+'">'+esc(t.n)+'</button>').join('')+'</div></div>'+
+    'data-a="hig-toggle" data-id="'+t.id+'">'+esc(t.n)+'</button>').join('')+'</div></div>';
+  })+
   '<div class="card">'+chTtl('heart','Se estiver pesado demais')+
    '<p class="tiny muted" style="line-height:1.65">Esta lista ajuda a atravessar o dia, mas não trata depressão. '+
    'Se os dias ruins estão virando a regra, vale procurar acompanhamento — psicólogo, psiquiatra, ou o CAPS da sua cidade, '+
@@ -20883,11 +20914,11 @@ function sheetPratoPronto(meal){
   'Sem balança, sem culpa');
 }
 
-/* Os seis blocos. O ultimo campo diz quais secoes entram no bloco: e por isso
-   que "Pele e maquiagem" mostra duas de uma vez. */
+/* Os blocos de Cuidados. O ultimo campo diz quais secoes entram no bloco. */
 const CU_BLOCOS=[
  ['voz',      'Voz',                 'mic',    'treino diário, medir a frequência e segurança vocal', ['voz']],
- ['pele',     'Pele e maquiagem',    'sparkle','rotina de pele, produtos, maquiagem e roupa',         ['pele','aparencia']],
+ ['pele',     'Pele',                'sparkle','a sua rotina, os seus produtos e cada ativo',         ['pele']],
+ ['aparencia','Maquiagem e roupa',   'face',   'passo a passo, roupa que muda a silhueta e barba',    ['aparencia']],
  ['cabelo',   'Cabelo',              'comb',   'lavagem no seu ritmo, queda, cortes e química segura', ['cabelo']],
  ['corpo',    'Corpo',               'ruler',  'binder, tucking e postura, com os limites de uso',    ['corpo']],
  ['pratica',  'Na prática',          'wand',   'o que comprar, quanto custa e o que fazer sem poder comprar',['pratica']],
@@ -20899,7 +20930,7 @@ const CU_BLOCOS=[
 ];
 /* a ordem em que aparecem: o que é parecido fica junto */
 const CU_ASSUNTOS=[
- ['Aparência e voz','sparkle',['pele','cabelo','corpo','voz','pratica']],
+ ['Aparência e voz','sparkle',['pele','aparencia','cabelo','corpo','voz','pratica']],
  ['Hormônio','book',['hormonio','ciclo']],
  ['Cabeça e dia a dia','heart',['humor','higiene']],
  ['Direitos','check',['servicos']]
@@ -21164,6 +21195,137 @@ function stCabelo(){
   blocoVideos('Vídeos sobre cabelo',CAB_VIDEOS.filter(function(v){
    return (!v[4]||tr===v[4]||tr==='andro')&&!(v[5]&&ehMenor())}));
 }
+/* =====================================================================
+   ONDE FICA?
+   Uma lista de tudo o que o app tem, com as palavras que a pessoa usaria.
+   [nome, caminho, aba, tela, palavras, título do cartão a mostrar]
+   ===================================================================== */
+const ONDE=[
+ ['Treino de hoje','Treino, Hoje','treino','hoje','malhar academia exercicio serie carga aquecimento alongamento'],
+ ['Calendário de treinos','Treino, Calendário','treino','agenda','agenda dias semana mes'],
+ ['Evolução do treino','Treino, Evolução','treino','evolucao','carga forca progresso recorde'],
+ ['Plano de treino','Treino, Plano','treino','plano','fase programa'],
+ ['Todos os exercícios','Treino, Exercícios','treino','exercicios','agachamento supino remada prancha lista'],
+ ['O que comi','Comida, O que comi','nutri','diario','diario caloria proteina registrar refeicao almoco jantar'],
+ ['Cardápio de hoje','Início','inicio','','menu refeicao trocar comida'],
+ ['Receitas','Comida, O que comer','nutri','receitas','cozinhar o que comer prato'],
+ ['Alergia e o que você não come','Comida, O que comer','nutri','receitas','restricao vegano vegetariano lactose gluten','O que você não come'],
+ ['Suplementos','Comida, O que comer','nutri','receitas','creatina whey vitamina biotina','Suplementos'],
+ ['Lista de compras','Comida, Compras','nutri','compras','mercado feira'],
+ ['Água','Comida, Água','nutri','agua','copo hidratacao beber'],
+ ['Bebidas','Comida, Bebidas','nutri','bebidas','cha cafe alcool refrigerante suco'],
+ ['Peso','Progresso, Peso','prog','peso','balanca pesagem emagrecer'],
+ ['Medidas e fotos do corpo','Progresso, Medidas','prog','medidas','cintura quadril ombro gordura foto evolucao antes depois'],
+ ['Exames','Progresso, Exames','prog','exames','sangue testosterona estradiol hemograma resultado'],
+ ['Hábitos','Progresso, Hábitos','prog','habitos','rotina costume'],
+ ['Minha semana','Progresso, Minha semana','prog','semana','trabalho estudo escola horario ocupado'],
+ ['Resumo','Progresso, Resumo','prog','resumo','relatorio balanco'],
+ ['Anotações','Progresso, Anotações','prog','notas','nota escrever bloco'],
+ ['Pele','Cuidados, Pele','cuidados','pele','skincare acne espinha protetor solar retinoide hidratante mancha'],
+ ['Maquiagem e roupa','Cuidados, Maquiagem e roupa','cuidados','aparencia','base corretivo batom delineador silhueta vestir'],
+ ['Barba: como raspar','Cuidados, Maquiagem e roupa','cuidados','aparencia','barbear gilete pelo encravado lamina','Como raspar'],
+ ['Cabelo','Cuidados, Cabelo','cuidados','cabelo','queda calvicie lavar corte finasterida minoxidil tintura alisamento cacho peruca'],
+ ['Corpo','Cuidados, Corpo','cuidados','corpo','binder peito achatar postura tucking pelos'],
+ ['Voz','Cuidados, Voz','cuidados','voz','falar agudo grave fonoaudiologia tom'],
+ ['Na prática: o que comprar','Cuidados, Na prática','cuidados','pratica','preco volume packer pronome loja barato'],
+ ['Higiene','Cuidados, Higiene','cuidados','higiene','banho dente escovar desodorante unha'],
+ ['Ciclo e remédios','Cuidados, Ciclo e remédios','cuidados','ciclo','menstruacao colica remedio ferro comprimido'],
+ ['Terapia hormonal','Cuidados, Terapia hormonal','cuidados','hormonio','hormonio testosterona estrogenio estradiol aplicacao injecao guia hrt'],
+ ['Humor e cabeça','Cuidados, Humor e cabeça','cuidados','humor','ansiedade depressao disforia triste crise sentimento'],
+ ['Direitos e serviços','Cuidados, Direitos e serviços','cuidados','servicos','sus retificar nome social cpf cirurgia ambulatorio profissional psicologo endocrinologista'],
+ ['Pedir ajuda agora','Cuidados, Direitos e serviços','cuidados','servicos','cvv 188 suicidio crise emergencia socorro violencia','Onde pedir ajuda'],
+ ['Foto de perfil','Perfil','perfil','','bolinha avatar imagem'],
+ ['Cores e bandeira','Perfil, Cores e tema','perfil','cores','tema escuro claro aparencia visual nao binarie'],
+ ['Seus dados e pronome','Perfil, Você','perfil','voce','nome idade altura peso identidade inicio do hormonio'],
+ ['Metas','Perfil, Suas metas','perfil','metas','caloria proteina ganhar massa perder gordura objetivo'],
+ ['Onde e quando treina, limitações','Perfil, Treino e plano','perfil','treino','limitacao dor casa academia calistenia dias nutricionista personal'],
+ ['O que aparece no Início','Perfil, Sua rotina','perfil','rotina','atalhos cartoes personalizar pagina principal esconder','O que aparece no Início'],
+ ['Horários e refeições','Perfil, Sua rotina','perfil','rotina','acordar dormir cozinha cafe da manha','Seus horários'],
+ ['Lembretes','Perfil, Lembretes','perfil','lembrete','notificacao alarme avisar'],
+ ['Esconder números','Perfil, O que você vê','perfil','ver','ocultar caloria peso transtorno alimentar contador'],
+ ['Disfarce e senha','Perfil, Privacidade','perfil','privado','esconder calculadora bloquear trancar'],
+ ['Cópia dos seus dados','Perfil, Privacidade','perfil','privado','backup exportar importar apagar celular novo','Onde os seus dados'],
+ ['Sobre o app','Perfil, Sobre o app','perfil','sobre','creditos contato'],
+ ['Privacidade e termos','Privacidade e termos','privacidade','','lei lgpd idade'],
+ ['Estudos e fontes','Ciência','ciencia','','evidencia artigo pesquisa referencia']
+];
+const ONDE_COMUNS=['Foto de perfil','Cores e bandeira','Peso','Receitas','Cabelo','Lembretes','Cópia dos seus dados'];
+/* o que a trilha da pessoa não tem, a busca não oferece */
+function ondeVale(e){
+ if(e[2]!=='cuidados')return true;
+ return cuBlocos().some(function(b){return b[0]===e[3]});
+}
+function ondeAcha(q){
+ const palavras=nrm(q).split(/\s+/).filter(Boolean);
+ const todas=ONDE.filter(ondeVale);
+ if(!palavras.length)return todas.filter(function(e){return ONDE_COMUNS.indexOf(e[0])>=0});
+ /* palavra inteira vale mais que começo, e o nome mais que as palavras-chave:
+    "cor" acha Cores antes de Corpo */
+ const nota=function(texto,p){
+  const t=texto.split(/[^a-z0-9]+/);
+  if(t.some(function(w){return w===p||w===p+'s'||w===p+'es'}))return 0;
+  return t.some(function(w){return w.indexOf(p)===0})?1:texto.indexOf(p)>=0?2:-1;
+ };
+ return todas.map(function(e){
+  const nome=nrm(e[0]),resto=nrm(e[1])+' '+nrm(e[4]);
+  let soma=0;
+  for(let i=0;i<palavras.length;i++){
+   const n=nota(nome,palavras[i]),r=nota(resto,palavras[i]);
+   if(n<0&&r<0)return null;
+   soma+=Math.min(n<0?9:n*2,r<0?9:r*2+1);
+  }
+  return [soma,e[0].length,e];
+ }).filter(Boolean).sort(function(x,y){return x[0]-y[0]||x[1]-y[1]}).map(function(x){return x[2]}).slice(0,12);
+}
+function ondeLista(q){
+ const r=ondeAcha(q);
+ if(!r.length)return '<p class="tiny muted" style="line-height:1.65">Não achei. Tente outra palavra, como “peso”, “cor” ou “senha”.</p>';
+ return (nrm(q).trim()?'':'<div class="lbl" style="margin-bottom:6px">Os mais procurados</div>')+
+  '<div class="stack" style="gap:6px">'+r.map(function(e){
+   return '<button class="hubc" data-a="onde-ir" data-i="'+ONDE.indexOf(e)+'">'+
+    '<span class="grow" style="min-width:0"><span class="ht">'+esc(e[0])+'</span>'+
+    '<span class="hs">'+esc(e[1])+'</span></span>'+ic('right','color:var(--ink-3);flex:none')+'</button>';
+  }).join('')+'</div>';
+}
+function sheetOnde(){
+ sheet('Onde fica?',
+  '<label class="fld">Escreva o que procura<input type="text" id="ondeQ" autocomplete="off" enterkeyhint="go" '+
+  'placeholder="foto, cor, cabelo, senha..."></label>'+
+  '<div id="ondeR" style="margin-top:12px" aria-live="polite">'+ondeLista('')+'</div>');
+ const i=$('#ondeQ');if(i)i.focus();
+}
+function ondeIr(n){
+ const e=ONDE[n];if(!e)return;
+ closeSheet();
+ S.ui.tab=e[2];
+ if(e[2]==='cuidados'||e[2]==='perfil')S.ui.sub[e[2]]=e[3]||null;
+ else if(e[3])S.ui.sub[e[2]]=e[3];
+ window.scrollTo({top:0,behavior:'instant'});render();
+ if(!e[5])return;
+ /* desce até o cartão certo e, se ele estiver recolhido, abre */
+ const acha=function(){
+  return [].slice.call(document.querySelectorAll('#tab-'+e[2]+' .dobra, #tab-'+e[2]+' .card')).find(function(c){
+   const t=c.querySelector('.dt,h2,h3,.ch');
+   return c.getBoundingClientRect().height>0&&t&&t.textContent.indexOf(e[5])>=0;
+  });
+ };
+ let el=acha();if(!el)return;
+ const fechada=el.querySelector('[data-a="dobra"][aria-expanded="false"]');
+ if(fechada)fechada.click();
+ /* fechar a folha mexe no histórico, e o navegador devolve a rolagem antiga */
+ setTimeout(function(){
+  const c=acha();
+  if(c)window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-110,behavior:'instant'});
+ },120);
+}
+document.addEventListener('input',function(ev){
+ if(ev.target&&ev.target.id==='ondeQ')$('#ondeR').innerHTML=ondeLista(ev.target.value);
+});
+document.addEventListener('keydown',function(ev){
+ if(ev.key!=='Enter'||!ev.target||ev.target.id!=='ondeQ')return;
+ const b=document.querySelector('#ondeR [data-a="onde-ir"]');
+ if(b&&ev.target.value.trim()){ev.preventDefault();b.click()}
+});
 const CU_RENDER={cabelo:stCabelo,hormonio:stHormonio,higiene:stHigiene,corpo:stCorpo,ciclo:stCiclo,voz:stVoz,aparencia:stAparencia,
   pele:stPele,pratica:stPratica,profissionais:stProfissionais,guias:stGuias,humor:stHumor};
 
@@ -21429,13 +21591,17 @@ function stPeso(){
     'Oscilações de até 1 kg entre dias são água e intestino — é a tracejada que mostra para onde você está indo.</p>'
     :ps.length>1?'<p class="xtiny muted" style="margin-top:7px">Com mais algumas pesagens aparece também a linha de tendência, que ignora a oscilação do dia a dia.</p>':'')+'</div>'+
   (ps.length?'<div class="card">'+chTtl('clock','Histórico')+'<div class="stack" style="gap:0">'+
-   ps.slice().reverse().slice(0,24).map((p,i,arr)=>{const ant=arr[i+1],dl=ant?p.v-ant.v:0;
+   ps.slice().reverse().slice(0,S.ui.pesoTudo?ps.length:8).map((p,i)=>{
+    /* a anterior sai da lista inteira: senão a última visível virava "início" */
+    const ant=ps[ps.length-2-i],dl=ant?p.v-ant.v:0;
     return '<div class="li"><div class="grow"><div class="ttl num">'+n1(p.v)+' kg</div>'+
     '<div class="sub">'+fmtData(p.d)+'</div></div>'+
     (ant?'<span class="tag '+(dl<0?'o':dl>0?'w':'n')+'">'+(dl>0?'+':'')+n1(dl)+'</span>':'<span class="tag n">início</span>')+
     '<button class="chip rm" data-a="rm-peso" data-d="'+p.d+'" '+
     'aria-label="Remover a pesagem de '+esc(fmtData(p.d))+', '+n1(p.v)+' kg">'+ic('x')+'</button></div>';
-   }).join('')+'</div></div>':'');
+   }).join('')+'</div>'+
+   (ps.length>8?'<button class="btn gh bl sm" style="margin-top:11px" data-a="peso-tudo">'+
+     (S.ui.pesoTudo?'Mostrar só as últimas':'Ver as '+ps.length+' pesagens')+'</button>':'')+'</div>':'');
 }
 const CAMPOS=[['ombro','Ombro'],['torax','Tórax'],['cintura','Cintura'],['quadril','Quadril'],
  ['pescoco','Pescoço'],['braco','Braço'],['coxa','Coxa'],['pant','Panturrilha']];
@@ -23118,7 +23284,7 @@ const EVID=[
   fontes:['niacin_melasma','cochrane_acne']},
  {id:'pele_cor',area:'Pele',af:'Mancha escura depois de espinha e de pelo encravado é mais comum e mais difícil de tirar em pele parda e negra',forca:'media',
   por:'A mancha escura que fica depois que a inflamação passa acontece em qualquer pele, mas tem predileção clara por tons mais escuros, e nas revisões aparece como um dos motivos mais frequentes de busca por dermatologista entre pessoas negras. A revisão sistemática de 2024 reuniu 48 estudos e 1.356 pessoas de pele parda e negra — 70% negras — e mediu o que funciona: retinoide tópico foi a intervenção mais estudada e deu melhora PARCIAL em 85%; laser deu melhora parcial em 66% e resolução completa em 26% de um subgrupo, mas com casos relatados de PIORA da mancha depois do tratamento. Peeling químico e hidroquinona saíram pior. A conclusão dos autores é dura e honesta: nenhuma modalidade mostrou eficácia robusta. A revisão mais antiga, que é a que organiza o tratamento, põe duas coisas em primeiro lugar — tratar a inflamação que está causando, e protetor solar — e lista como clareadores com alguma evidência o ácido azelaico, a niacinamida, os retinoides e a vitamina C, que são justamente os ativos que este app já tinha. Sobre o pelo encravado da barba, a revisão de 2023 diz que a condição atinge predominantemente pessoas de pele negra, que o tratamento de base é tópico, e que laser aparece como a opção de longo prazo.',
-  no:'Entrou um bloco de pele parda e negra na área de Pele e maquiagem, e ele corrige coisas que o app vinha dizendo errado: o corretivo que neutraliza sombra de barba é alaranjado em pele clara e avermelhado ou cor de tijolo em pele escura, e "um tom abaixo da sua pele" para contorno não funciona igual em todo tom. O bloco também diz por que filtro solar mineral deixa a pele acinzentada e o que usar no lugar. O passo de pelo encravado da barba ganhou fonte.',
+  no:'Entrou um bloco de pele parda e negra na área de Maquiagem e roupa, e ele corrige coisas que o app vinha dizendo errado: o corretivo que neutraliza sombra de barba é alaranjado em pele clara e avermelhado ou cor de tijolo em pele escura, e "um tom abaixo da sua pele" para contorno não funciona igual em todo tom. O bloco também diz por que filtro solar mineral deixa a pele acinzentada e o que usar no lugar. O passo de pelo encravado da barba ganhou fonte.',
   masnao:'Não prova que existe tratamento bom. Prova o contrário: a própria revisão diz que falta eficácia robusta em todas as modalidades, e que laser pode piorar. Nada aqui é indicação de procedimento, e mancha que não melhora é consulta com dermatologista, não ativo de farmácia comprado por conta. Os estudos também são quase todos de amostra de consultório, com 78% de mulheres, e nenhum foi feito em pessoas trans.',
   fontes:['pih_rev','pih_davis','pfb_rev']},
  {id:'comida_humor',area:'Comida',af:'Mudar a alimentação reduziu sintomas de depressão num ensaio feito para testar isso',forca:'media',
@@ -23169,11 +23335,11 @@ const EVID=[
   fontes:['menstrual']},
  {id:'rosto',area:'Aparência',af:'Sobrancelha, mandíbula e contraste são o que o olho usa para atribuir gênero a um rosto',forca:'media',
   por:'Um estudo clássico que trocava traços entre rostos encontrou mandíbula, sobrancelha e olhos, e queixo como os que mais mudam o gênero percebido. Uma análise com 922 pessoas colocou espessura de sobrancelha, proeminência da mandíbula e altura do rosto como os traços de maior peso para masculinidade, com efeitos de tamanho pequeno a moderado. E um terceiro estudo mostrou que a sombra em volta dos olhos e da boca sustenta a identificação rápida de gênero. São amostras controladas e pequenas, então a ordem exata dos traços não necessariamente vale fora do laboratório.',
-  no:'É a lógica de toda a área de Pele e maquiagem. Maquiagem feminilizante aumenta o contraste em volta dos olhos e da boca e afina a sobrancelha; a masculinizante faz o contrário, engrossa a sobrancelha e marca o ângulo do maxilar. As dicas de roupa não vêm daqui: são convenção de alfaiataria, e isso está escrito na própria tela.',
+  no:'É a lógica de toda a área de Maquiagem e roupa. Maquiagem feminilizante aumenta o contraste em volta dos olhos e da boca e afina a sobrancelha; a masculinizante faz o contrário, engrossa a sobrancelha e marca o ângulo do maxilar. As dicas de roupa não vêm daqui: são convenção de alfaiataria, e isso está escrito na própria tela.',
   fontes:['brownperrett93','rosto18','luminancia09']},
  {id:'passar',area:'Aparência',af:'Ser lida ou lido como você é tem relação com ansiedade e depressão',forca:'fraca',
   por:'Na coorte STRONG, ser percebida ou percebido conforme o gênero afirmado apareceu associado a menos ansiedade e depressão, e era mais comum em quem relatava mais aceitação e orgulho da própria identidade. O estudo é transversal: mostra que as coisas andam juntas, não que uma causa a outra, e os próprios autores pedem estudos prospectivos. Do outro lado, o que aparece com força como determinante de saúde mental é estigma — assédio, violência e discriminação —, em pesquisa com 1.178 pessoas trans.',
-  no:'A área de Pele e maquiagem abre dizendo que é caixa de ferramentas e não lista de obrigações, e logo acima dela fica o aviso de que esta evidência é de associação e não de causa, de que o que mais pesa na saúde mental é estigma e não aparência, e de que não passar não é falha de ninguém. Nenhuma tela do app mede passabilidade, dá nota nem compara você com ninguém.',
+  no:'A área de Maquiagem e roupa abre dizendo que é caixa de ferramentas e não lista de obrigações, e logo acima dela fica o aviso de que esta evidência é de associação e não de causa, de que o que mais pesa na saúde mental é estigma e não aparência, e de que não passar não é falha de ninguém. Nenhuma tela do app mede passabilidade, dá nota nem compara você com ninguém.',
   fontes:['to20','estigma_nz']},
  {id:'binder',area:'Corpo',af:'Binder tem risco físico real, e dia de folga importa',forca:'media',
   por:'No maior estudo sobre o assunto, com 1.800 pessoas, mais de 97% relataram pelo menos um efeito negativo: dor, calor excessivo, falta de ar. Cinquenta pessoas relataram fratura de costela. Curiosamente, binder comercial apareceu associado a mais desfechos que improviso, o que os autores não conseguiram explicar e levantaram como possível uso errado, tipo sobrepor dois ou usar um número abaixo. É autorrelato e transversal, então mostra associação. O que não está em dúvida: faixa, atadura, plástico filme e fita adesiva são os piores caminhos.',
@@ -23660,6 +23826,10 @@ document.addEventListener('click',ev=>{
   case 'ciencia-v':S.ui.cienciaV=d.v;S.ui.fatoArea='';window.scrollTo(0,0);render();break;
   case 'fato-area':S.ui.fatoArea=d.v||'';render();break;
   case 'pr-area':S.ui.prArea=d.v||'';window.scrollTo(0,0);render();break;
+  case 'onde':sheetOnde();break;
+  case 'onde-ir':ondeIr(Number(d.i));break;
+  case 'ex-mais':S.ui.exMais=(S.ui.exMais||0)+20;render();break;
+  case 'peso-tudo':S.ui.pesoTudo=!S.ui.pesoTudo;render();break;
   case 'ex-g':S.ui.exG=d.v||'';render();break;
   case 'ex-eq':S.ui.exEq=d.v||'';render();break;
   case 'go-sub':{const tb=d.tab,st=d.st||(d.v||'').split('|')[1];
@@ -23957,6 +24127,7 @@ document.addEventListener('click',ev=>{
   /* higiene */
   case 'hig':{const y=dia(hj),n=Number(d.n);
    y.hig[d.id]=(y.hig[d.id]===n)?0:n;
+   S.ui.higAberto='';
    y.hab.higiene=progHig(hj).f>0;
    save();render();
    if(y.hig[d.id])toast(['','Conta.','Bom.','Completo.'][Math.min(3,n)]||'Conta.');
@@ -23972,6 +24143,7 @@ document.addEventListener('click',ev=>{
   case 'cab-rm':{const i=S.cabelo.hist.findIndex(function(h){return h.o===d.o&&h.d===d.d});if(i<0)break;
    const q=S.cabelo.hist.splice(i,1)[0];save();render();
    toast('Registro apagado',function(){S.cabelo.hist.push(q);save();render()});break}
+  case 'hig-abrir':S.ui.higAberto=S.ui.higAberto===d.id?'':d.id;render();break;
   case 'hig-novo':sheetHigNovo();break;
   case 'hig-salvar':{const n=(($('#higN')||{}).value||'').trim();
    if(!n){toast('Escreva o que é');break}
