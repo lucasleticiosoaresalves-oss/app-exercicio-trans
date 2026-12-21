@@ -34,7 +34,8 @@
    Cache velho só sai quando o nome muda, então quem já abriu o app
    continuaria com a página de erro lá dentro para sempre. */
 /* v5: paleta nova — o manifesto mudou de cor. */
-const VERSAO = 'norte-v5';
+/* v6: ícones opacos para a tela inicial do iPhone. */
+const VERSAO = 'norte-v6';
 const CASCA = VERSAO + '-casca';
 /* As miniaturas NÃO levam a versão no nome, de propósito. Elas não têm
    nada a ver com a versão do app, e amarrar as duas jogaria fora até 220
@@ -54,7 +55,11 @@ const ESSENCIAIS = [
      é exatamente o tipo de detalhe que chama atenção. */
   './icone-notas-192.png',
   './icone-calc-192.png',
-  './icone-lista-192.png'
+  './icone-lista-192.png',
+  './apple-norte.png',
+  './apple-notas.png',
+  './apple-calc.png',
+  './apple-lista.png'
 ];
 
 /* Domínios cujas respostas valem guardar: a tipografia e as miniaturas. */

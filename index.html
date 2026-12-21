@@ -40,7 +40,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icone-192.png" type="image/png">
 <!-- o iPhone ignora o manifesto para o ícone da tela inicial e usa este -->
-<link rel="apple-touch-icon" href="./icone-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-norte.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Norte">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -144,16 +145,16 @@ html[data-flag="demimenina"] #abre i{background:linear-gradient(90deg,#7f7f7f 0 
    pontas não têm como divergir.
    ===================================================================== */
 window.NORTE_ID={
- '':     {app:'Norte',ic:'./icone-192.png',ic2:'./icone-512.png',gr:'512x512',
+ '':     {app:'Norte',ic:'./icone-192.png',ap:'./apple-norte.png',ic2:'./icone-512.png',gr:'512x512',
           barra:'#123c53',fundo:'#0e0b16',cat:['health','fitness','lifestyle'],
           desc:'Treino, alimentação, voz e pele organizados dia a dia, o ano inteiro.'},
- notas:  {app:'Notas',ic:'./icone-notas-192.png',ic2:'./icone-notas-384.png',gr:'384x384',
+ notas:  {app:'Notas',ic:'./icone-notas-192.png',ap:'./apple-notas.png',ic2:'./icone-notas-384.png',gr:'384x384',
           barra:'#f2b42a',fundo:'#faf7ef',cat:['productivity','utilities'],
           desc:'Bloco de recados. Escreva, guarde e apague nota rápida.'},
- calc:   {app:'Calculadora',ic:'./icone-calc-192.png',ic2:'./icone-calc-384.png',gr:'384x384',
+ calc:   {app:'Calculadora',ic:'./icone-calc-192.png',ap:'./apple-calc.png',ic2:'./icone-calc-384.png',gr:'384x384',
           barra:'#2e3440',fundo:'#20242e',cat:['utilities'],
           desc:'Calculadora simples, para as contas do dia.'},
- lista:  {app:'Lista',ic:'./icone-lista-192.png',ic2:'./icone-lista-384.png',gr:'384x384',
+ lista:  {app:'Lista',ic:'./icone-lista-192.png',ap:'./apple-lista.png',ic2:'./icone-lista-384.png',gr:'384x384',
           barra:'#20965c',fundo:'#f2faf6',cat:['shopping','productivity'],
           desc:'Lista de compras. Marque o que já pegou.'}
 };
@@ -181,7 +182,7 @@ window.NORTE_BANDEIRAS=[["trans", "Trans", "#123c53"], ["nb", "Não binárie", "
  var p=function(s){return document.querySelector(s)};
  var el;
  if((el=p('link[rel="icon"]')))el.href=d.ic;
- if((el=p('link[rel="apple-touch-icon"]')))el.href=d.ic;
+ if((el=p('link[rel="apple-touch-icon"]')))el.href=d.ap;
  if((el=p('meta[name="apple-mobile-web-app-title"]')))el.content=d.app;
  if((el=p('meta[name="description"]')))el.content=d.desc;
  var barra=disf||band==='trans'?d.barra:NORTE_BANDEIRAS.filter(function(b){return b[0]===band})[0][2];
@@ -635,6 +636,16 @@ html{scroll-behavior:smooth}
 .pular{position:absolute;left:-9999px;top:0;z-index:99;background:var(--pink);color:#fff;
  padding:10px 16px;border-radius:0 0 10px 0;font-weight:700;font-size:14px}
 .pular:focus{left:0}
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
+/* instalado no iPhone, o relógio do sistema é branco: no claro ganha uma tarja */
+@media (display-mode:standalone){
+ :root[data-theme="light"]::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);
+  background:rgba(28,23,48,.6);z-index:100;pointer-events:none}
+}
+@media (display-mode:standalone) and (prefers-color-scheme:light){
+ :root:not([data-theme="dark"])::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);
+  background:rgba(28,23,48,.6);z-index:100;pointer-events:none}
+}
 .num{font-family:var(--f-m);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
   flex:none;display:inline-block;vertical-align:-.13em}
@@ -8580,13 +8591,27 @@ function nomeDeArquivo(ext){
   :'norte';
  return base+'-'+hoje()+'.'+ext;
 }
-function baixarArquivo(nome,texto,tipo){
+function baixaPeloLink(blob,nome){
  try{
-  const blob=new Blob([texto],{type:tipo||'application/json;charset=utf-8'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=nome;document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(url);a.remove()},1500);
   return true;
+ }catch(e){return false}
+}
+function baixarArquivo(nome,texto,tipo){
+ try{
+  const blob=new Blob([texto],{type:tipo||'application/json;charset=utf-8'});
+  /* no iPhone instalado o link de baixar falha: a folha de compartilhar
+     deixa escolher "Salvar em Arquivos" */
+  if(ehIOS()&&navigator.canShare&&window.File){
+   const f=new File([blob],nome,{type:blob.type});
+   if(navigator.canShare({files:[f]})){
+    navigator.share({files:[f]}).catch(function(e){if(!e||e.name!=='AbortError')baixaPeloLink(blob,nome)});
+    return true;
+   }
+  }
+  return baixaPeloLink(blob,nome);
  }catch(e){return false}
 }
 function exportarTudo(){
@@ -10832,6 +10857,8 @@ function renderInicio(){
  $('#inicioBox').innerHTML=(S.perfil.onboard?'':cardOnboard())+
   (function(){
    const L=meus.map(function(x){return cartao[x[0]]()});
+   /* logo depois do primeiro cartão, para o treino continuar no topo */
+   const inst=cardInstalarInicio();if(inst)L.splice(Math.min(1,L.length),0,inst);
    return L.join('');
   })()+
   cardAtalhos()+
@@ -18533,7 +18560,7 @@ function aplicaIdentidade(){
     primeira que apareceria se a camada do disfarce demorasse a pintar. */
  const eb=$('#hdrEyebrow'); if(eb)eb.textContent=d.app;
  const icone=$('link[rel="icon"]'); if(icone)icone.href=d.ic;
- const apple=$('link[rel="apple-touch-icon"]'); if(apple)apple.href=d.ic;
+ const apple=$('link[rel="apple-touch-icon"]'); if(apple)apple.href=d.ap;
  const mt=document.querySelector('meta[name="apple-mobile-web-app-title"]');
  if(mt)mt.content=nome;
  /* A descrição conta junto com o nome. Ela é o que aparece na lista de
@@ -20047,7 +20074,6 @@ const APOIO=[
 const FALTA=[
  ['Alimentação restritiva','Alimentação restritiva é muito mais comum em pessoas trans que na população geral — num serviço de transtorno alimentar, 16,7% das pessoas em tratamento para ARFID eram trans ou não binárias. O app não tem nada para isso, e não vai ter sem nutricionista: orientação alimentar errada piora ARFID em vez de ajudar. Por enquanto o que dá para fazer é esconder os números, que já existe no Perfil.','fila'],
  ['Lembrete que toca sozinho','Os horários que você configura só aparecem enquanto o app está aberto. Notificação de verdade depende de permissão do navegador e de o aparelho deixar — funciona bem no Android e mal no iPhone, e eu não quero prometer aplicação de hormônio na hora e falhar.','fila'],
- ['Treino com vídeo dentro do treino','Hoje o vídeo de cada movimento está na biblioteca. Durante a série, com o celular apoiado, você não vai procurar — ele tinha que estar ali.','fila'],
  ['Comunidade','Não é esquecimento, é decisão. O apoio de outras pessoas trans é o fator que mais aparece associado a saúde e bem-estar — mas a revisão que diz isso também diz que a versão ONLINE quase não foi estudada. E um espaço sem moderação de verdade, com 36% de menores de 18 anos, é perigoso de um jeito que eu não sei consertar sozinho. Prefiro não ter.','nao'],
  ['Conta, nuvem e sincronizar','Também é decisão. No minuto em que existe servidor, existe um banco com dado de saúde e identidade de gênero de pessoas trans — e existe alguém que pode ser obrigado a entregar isso. A troca entre aparelhos é por arquivo, que é pior de usar e melhor de dormir.','nao'],
  ['Qualquer tipo de nota ou pontuação de saúde mental','A tela de humor registra e desenha, e não soma nada. Transformar isso em escore seria diagnosticar sem ter direito.','nao'],
@@ -20055,6 +20081,7 @@ const FALTA=[
 ];
 const FEITO_AGORA=[
  ['Instalar na tela inicial e abrir sem internet','Era o pedido mais votado da pesquisa.'],
+ ['Vídeo dentro do treino','O botão de cada exercício abre o jeito de fazer, com o vídeo, sem sair da série.'],
  ['O backup leva tudo','Antes deixava para trás ciclo, exames, histórico de hormônio, medicação e anotações — sem avisar.'],
  ['Humor e cabeça','Três escalas por dia, o contexto, e gráfico de oito semanas.'],
  ['Medir a voz pelo microfone','O app mede sozinho agora, em vez de mandar baixar um afinador. O som não é gravado.'],
@@ -21977,6 +22004,7 @@ const ONDE=[
  ['Disfarce e senha','Perfil, Privacidade','perfil','privado','esconder calculadora bloquear trancar'],
  ['Cópia dos seus dados','Perfil, Privacidade','perfil','privado','backup exportar importar apagar celular novo','Onde os seus dados'],
  ['Sobre o app','Perfil, Sobre o app','perfil','sobre','creditos contato'],
+ ['Instalar no celular','Perfil, Sobre o app','perfil','sobre','baixar app iphone ipad ios android tela inicial instalar','Instale no celular'],
  ['Privacidade e termos','Privacidade e termos','privacidade','','lei lgpd idade'],
  ['Estudos e fontes','Ciência','ciencia','','evidencia artigo pesquisa referencia']
 ];
@@ -23618,7 +23646,7 @@ const PF_BLOCOS={
  cores:[pf_tema],
  ver:[pf_comida,pf_ocultar,pf_contador,pf_avisosDano],
  privado:[pf_disfarce,pf_senha,pf_guardar,pf_avisosAqui],
- sobre:[pf_ciencia,pf_oQueE,pf_creditos,pf_desligar,pf_avisoFinal]
+ sobre:[pf_instalar,pf_ciencia,pf_oQueE,pf_creditos,pf_desligar,pf_avisoFinal]
 };
 function pfGrupo(id){return PF_GRUPOS.find(function(g){return g[0]===id})||null}
 function renderPerfil(){
@@ -24486,14 +24514,53 @@ function baixarCSV(){
  /* Excel em português lê "12.5" como data ou texto. Só os números com
     casa decimal mudam; a data continua como está. */
  const csv=linhas.map(l=>l.map(v=>typeof v==='number'?String(v).replace('.',','):v).join(';')).join('\r\n');
- try{
-  const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=nomeDeArquivo('csv');
-  document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1500);
+ if(baixarArquivo(nomeDeArquivo('csv'),'﻿'+csv,'text/csv;charset=utf-8'))
   toast((linhas.length-1)+' dias na planilha');
- }catch(e){copiar(csv,'Planilha copiada')}
+ else copiar(csv,'Planilha copiada');
+}
+/* ---------- instalar no celular ----------
+   O iPhone não oferece sozinho: a pessoa precisa saber o caminho. No
+   Android, o navegador avisa o app e o botão instala direto. */
+let convite=null;
+function ehIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function instalado(){return navigator.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();convite=e;if(window.NORTE_PRONTO)render()});
+addEventListener('appinstalled',function(){convite=null;if(window.NORTE_PRONTO)render()});
+function cardInstalarInicio(){
+ if(instalado()||(!ehIOS()&&!convite)||S.ui.instalarNao)return '';
+ return '<div class="card">'+chTtl('plus','Instale no celular')+
+  '<p class="tiny muted" style="line-height:1.65">Abre como um app, funciona sem internet e o que você anota fica mais protegido.</p>'+
+  '<div class="row wrap" style="gap:7px;margin-top:11px">'+
+   '<button class="btn acc sm grow" data-a="instalar">'+(convite?'Instalar':'Como instalar')+'</button>'+
+   '<button class="btn gh sm" data-a="instalar-depois">Agora não</button></div></div>';
+}
+function pf_instalar(){
+ if(instalado())return '';
+ return '<div class="card">'+chTtl('plus','Instale no celular')+
+  '<p class="tiny muted" style="line-height:1.65">Funciona no iPhone, no iPad e no Android, sem loja de aplicativos.</p>'+
+  '<button class="btn acc bl sm" style="margin-top:11px" data-a="instalar">'+(convite?'Instalar':'Como instalar')+'</button></div>';
+}
+function sheetInstalar(){
+ const passos=function(L){return '<div class="stack" style="gap:10px">'+L.map(function(t,i){
+  return '<div class="row top" style="gap:10px"><div class="idx">'+(i+1)+'</div><div class="grow tiny" style="line-height:1.6">'+t+'</div></div>'}).join('')+'</div>'};
+ const aviso=function(t){return '<p class="tiny" style="background:var(--surface-2);border-radius:11px;padding:11px;margin-top:13px;line-height:1.6">'+t+'</p>'};
+ const ios=ehIOS();
+ sheet('Instale no celular',
+  (ios
+   ?'<div class="lbl" style="margin-bottom:9px">No iPhone ou iPad</div>'+passos([
+     'Abra este site no <b>Safari</b>. Se ele abriu dentro de outro app, toque no menu e escolha abrir no navegador.',
+     'Toque em <b>Compartilhar</b>, o quadrado com a seta para cima.',
+     'Role a lista e toque em <b>Adicionar à Tela de Início</b>.',
+     'Toque em <b>Adicionar</b> e abra pelo ícone novo.'])+
+    aviso('<b>Se você já anotou coisas no Safari:</b> o app instalado começa vazio. Antes, vá em Perfil, Privacidade, e exporte a sua cópia. '+
+     'Depois, no app instalado, toque em "Trazer uma cópia dos meus dados".')+
+    aviso('Só no navegador, o iPhone pode apagar o que foi salvo depois de um tempo sem uso. Instalado, isso não acontece.')
+   :'<div class="lbl" style="margin-bottom:9px">No Android</div>'+passos([
+     'Abra este site no <b>Chrome</b>.',
+     'Toque nos <b>três pontinhos</b> no alto.',
+     'Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.'])+
+    '<div class="lbl" style="margin:15px 0 9px">No iPhone ou iPad</div>'+passos([
+     'Abra este site no <b>Safari</b>.','Toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.'])));
 }
 function bandeiraAtual(){
  return NORTE_BANDEIRAS.find(function(b){return b[0]===S.ui.bandeira})||NORTE_BANDEIRAS[0];
@@ -25528,6 +25595,9 @@ document.addEventListener('click',ev=>{
    const b=$('#sheetBox [data-a="nao-ali"][data-v="'+d.v+'"]');
    if(b){const on=S.naoGosto.ali.indexOf(d.v)>=0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
    break}
+  case 'instalar':
+   if(convite){const c=convite;convite=null;c.prompt();render()}else sheetInstalar();break;
+  case 'instalar-depois':S.ui.instalarNao=true;save('base');render();toast('Fica em Perfil, Sobre o app');break;
   case 'delivery':S.ui.delivery=S.ui.delivery===d.v?'':d.v;render();break;
   case 'gosto-add':{const el=$('#gostoIn'),v=(el&&el.value||'').trim().slice(0,30);if(!v)break;
    if(S.naoGosto.ali.map(nrm).indexOf(nrm(v))<0)alternaNaoGosto('ali',v,v);render();break}
@@ -25980,6 +26050,7 @@ telaDadoQuebrado();
 /* Depois do primeiro desenho, para a camada já nascer por cima de uma
    tela pronta em vez de piscar em cima de nada. */
 if(precisaPrimeira())telaPrimeira();
+window.NORTE_PRONTO=true;
 ligaCabecalhoMini();
 /* A abertura sai depois do primeiro desenho, e só depois dele: sumir
    antes devolvia o branco que ela existe para evitar. */
