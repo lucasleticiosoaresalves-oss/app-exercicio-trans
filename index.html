@@ -93,7 +93,7 @@ html[data-flag="nb"] #abre i{background:linear-gradient(90deg,#fcf434 0 25%,#fff
 html[data-flag="fluido"] #abre i{background:linear-gradient(90deg,#ff76a4 0 20%,#ffffff 20% 40%,#c011d7 40% 60%,#000000 60% 80%,#2f3cbe 80% 100%)}
 html[data-flag="agenero"] #abre i{background:linear-gradient(90deg,#000000 0 14.29%,#bcc4c7 14.29% 28.57%,#ffffff 28.57% 42.86%,#b8f483 42.86% 57.14%,#ffffff 57.14% 71.43%,#bcc4c7 71.43% 85.71%,#000000 85.71% 100%)}
 html[data-flag="queer"] #abre i{background:linear-gradient(90deg,#b57edc 0 33.33%,#ffffff 33.33% 66.67%,#4a8123 66.67% 100%)}
-html[data-flag="bigenero"] #abre i{background:linear-gradient(90deg,#c479a2 0 14.29%,#eca6cb 14.29% 28.57%,#d5c7e8 28.57% 42.86%,#ffffff 42.86% 57.14%,#d5c7e8 57.14% 71.43%,#9ac7e8 71.43% 85.71%,#6d82d1 85.71% 100%)}
+html[data-flag="bigenero"] #abre i{background:linear-gradient(90deg,#ed78aa 0 20%,#fdf44d 20% 40%,#ffffff 40% 60%,#ae6dbe 60% 80%,#719ee3 80% 100%)}
 html[data-flag="demi"] #abre i{background:linear-gradient(90deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#fbff75 28.57% 42.86%,#ffffff 42.86% 57.14%,#fbff75 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%)}
 html[data-flag="demimenino"] #abre i{background:linear-gradient(90deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#9ad9eb 28.57% 42.86%,#ffffff 42.86% 57.14%,#9ad9eb 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%)}
 html[data-flag="demimenina"] #abre i{background:linear-gradient(90deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#ffaec9 28.57% 42.86%,#ffffff 42.86% 57.14%,#ffaec9 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%)}
@@ -158,7 +158,7 @@ window.NORTE_ID={
           desc:'Lista de compras. Marque o que já pegou.'}
 };
 /* [id, nome, cor da barra do navegador] */
-window.NORTE_BANDEIRAS=[["trans", "Trans", "#123c53"], ["nb", "Não binárie", "#38204b"], ["fluido", "Gênero fluido", "#1f234c"], ["agenero", "Agênero", "#324a21"], ["queer", "Genderqueer", "#324b20"], ["bigenero", "Bigênero", "#222a49"], ["demi", "Demigênero", "#524d19"], ["demimenino", "Demimenino", "#1f414d"], ["demimenina", "Demimenina", "#4d1e31"]];
+window.NORTE_BANDEIRAS=[["trans", "Trans", "#123c53"], ["nb", "Não binárie", "#38204b"], ["fluido", "Gênero fluido", "#1f234c"], ["agenero", "Agênero", "#324a21"], ["queer", "Genderqueer", "#324b20"], ["bigenero", "Bigênero", "#1c304f"], ["demi", "Demigênero", "#524d19"], ["demimenino", "Demimenino", "#1f414d"], ["demimenina", "Demimenina", "#4d1e31"]];
 (function(){
  var d=NORTE_ID[''],tema='auto',band='trans';
  try{
@@ -481,36 +481,36 @@ html[data-flag="queer"][data-theme="dark"] body[data-area="privacidade"]{--area:
 html[data-flag="queer"] .card.escuro,html[data-flag="queer"] .card.hero:not(.card.hero ~ .card.hero){--ink:#f2edf7;--ink-2:#d2c4de;--ink-3:#ac9cba;--surface:#352642;--surface-2:#322340;--surface-3:#453355;--line:#453355;--line-2:#614976;--area:var(--lime);--area-soft:#3c294d;--lime-soft:#3c294d;--blue:#a5dc7f;--blue-soft:#29391e;--pink:#c397e3;--pink-soft:#2e1e39;--lilac:#bc9bda;--lilac-soft:#2c2036;--primary:#bc9bda;--water:#a5dc7f;--water-soft:#29391e;--ok:#a5dc7f;--ok-soft:#29391e}
 html[data-flag="queer"] nav.tabbar{border-color:#453355}
 html[data-flag="queer"] .tl-tab{background:#453355}
-:root[data-flag="bigenero"]{--flag-blue:#6d82d1;--flag-pink:#c479a2;--faixa:linear-gradient(90deg,#c479a2 0 14.29%,#eca6cb 14.29% 28.57%,#d5c7e8 28.57% 42.86%,#ffffff 42.86% 57.14%,#d5c7e8 57.14% 71.43%,#9ac7e8 71.43% 85.71%,#6d82d1 85.71% 100%);--faixa-v:linear-gradient(180deg,#c479a2 0 14.29%,#eca6cb 14.29% 28.57%,#d5c7e8 28.57% 42.86%,#ffffff 42.86% 57.14%,#d5c7e8 57.14% 71.43%,#9ac7e8 71.43% 85.71%,#6d82d1 85.71% 100%);--bg:#f5f3f8;--surface:#ffffff;--surface-2:#f2f0f6;--surface-3:#e7e3ef;--line:#e5e1ed;--line-2:#cdc6da;--ink:#201a2e;--ink-2:#625874;--ink-3:#716783;--preto:#201a2e;--blue:#4560c4;--blue-soft:#e7eaf7;--pink:#a3487a;--pink-soft:#f5e9f0;--lilac:#7553b6;--lilac-soft:#ede9f6;--water:#4560c4;--water-soft:#e7eaf7;--ok:#4560c4;--ok-soft:#e7eaf7;--area:#7553b6;--area-soft:#ede9f6;--hdr:linear-gradient(135deg,#b9c3e9 0%,#d7cdea 50%,#ebd1df 100%);--hdr-top:#b9c3e9;--hdr-fg:#201a2e;--hdr-dim:#534b63;}
-@media (prefers-color-scheme:dark){:root[data-flag="bigenero"]:not([data-theme="light"]){--hdr-fg:#f4f0fb;--hdr-dim:rgba(244,240,251,.78);--bg:#0f0c15;--surface:#1b1525;--surface-2:#231c31;--surface-3:#2f263f;--line:#322942;--line-2:#493e5f;--ink:#f1edf7;--ink-2:#b5acc6;--ink-3:#988eab;--preto:#271e38;--blue:#96a6de;--blue-soft:#1f2438;--pink:#d095b5;--pink-soft:#35222c;--lilac:#b19ed7;--lilac-soft:#282235;--water:#96a6de;--water-soft:#1f2438;--ok:#96a6de;--ok-soft:#1f2438;--area:#b19ed7;--area-soft:#282235;--hdr:linear-gradient(135deg,#222a49 0%,#312645 50%,#442737 100%);--hdr-top:#222a49;}}
-:root[data-flag="bigenero"][data-theme="dark"]{--hdr-fg:#f4f0fb;--hdr-dim:rgba(244,240,251,.78);--bg:#0f0c15;--surface:#1b1525;--surface-2:#231c31;--surface-3:#2f263f;--line:#322942;--line-2:#493e5f;--ink:#f1edf7;--ink-2:#b5acc6;--ink-3:#988eab;--preto:#271e38;--blue:#96a6de;--blue-soft:#1f2438;--pink:#d095b5;--pink-soft:#35222c;--lilac:#b19ed7;--lilac-soft:#282235;--water:#96a6de;--water-soft:#1f2438;--ok:#96a6de;--ok-soft:#1f2438;--area:#b19ed7;--area-soft:#282235;--hdr:linear-gradient(135deg,#222a49 0%,#312645 50%,#442737 100%);--hdr-top:#222a49;}
-html[data-flag="bigenero"] body[data-area="inicio"]{--area:#7553b6;--area-soft:#ede9f6;--lime:#baa9db}
-@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="inicio"]{--area:#b19ed7;--area-soft:#282235}}
-html[data-flag="bigenero"][data-theme="dark"] body[data-area="inicio"]{--area:#b19ed7;--area-soft:#282235}
-html[data-flag="bigenero"] body[data-area="treino"]{--area:#4560c4;--area-soft:#e7eaf7;--lime:#a2afe2}
-@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="treino"]{--area:#96a6de;--area-soft:#1f2438}}
-html[data-flag="bigenero"][data-theme="dark"] body[data-area="treino"]{--area:#96a6de;--area-soft:#1f2438}
-html[data-flag="bigenero"] body[data-area="nutri"]{--area:#a3487a;--area-soft:#f5e9f0;--lime:#daaac4}
-@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="nutri"]{--area:#d095b5;--area-soft:#35222c}}
-html[data-flag="bigenero"][data-theme="dark"] body[data-area="nutri"]{--area:#d095b5;--area-soft:#35222c}
-html[data-flag="bigenero"] body[data-area="cuidados"]{--area:#8a5294;--area-soft:#f2ebf4;--lime:#d1acd7}
-@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="cuidados"]{--area:#c099c7;--area-soft:#302532}}
-html[data-flag="bigenero"][data-theme="dark"] body[data-area="cuidados"]{--area:#c099c7;--area-soft:#302532}
-html[data-flag="bigenero"] body[data-area="prog"]{--area:#7553b6;--area-soft:#ede9f6;--lime:#baa9db}
-@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="prog"]{--area:#b19ed7;--area-soft:#282235}}
-html[data-flag="bigenero"][data-theme="dark"] body[data-area="prog"]{--area:#b19ed7;--area-soft:#282235}
-html[data-flag="bigenero"] body[data-area="perfil"]{--area:#544fba;--area-soft:#e9e8f6;--lime:#aaa7dd}
-@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="perfil"]{--area:#a6a4db;--area-soft:#222136}}
-html[data-flag="bigenero"][data-theme="dark"] body[data-area="perfil"]{--area:#a6a4db;--area-soft:#222136}
-html[data-flag="bigenero"] body[data-area="ciencia"]{--area:#544fba;--area-soft:#e9e8f6;--lime:#aaa7dd}
-@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="ciencia"]{--area:#a6a4db;--area-soft:#222136}}
-html[data-flag="bigenero"][data-theme="dark"] body[data-area="ciencia"]{--area:#a6a4db;--area-soft:#222136}
-html[data-flag="bigenero"] body[data-area="privacidade"]{--area:#544fba;--area-soft:#e9e8f6;--lime:#aaa7dd}
-@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="privacidade"]{--area:#a6a4db;--area-soft:#222136}}
-html[data-flag="bigenero"][data-theme="dark"] body[data-area="privacidade"]{--area:#a6a4db;--area-soft:#222136}
-html[data-flag="bigenero"] .card.escuro,html[data-flag="bigenero"] .card.hero:not(.card.hero ~ .card.hero){--ink:#f1edf7;--ink-2:#cdc5dd;--ink-3:#a79db9;--surface:#302741;--surface-2:#2d243f;--surface-3:#3f3454;--line:#3f3454;--line-2:#594a75;--area:var(--lime);--area-soft:#362a4c;--lime-soft:#362a4c;--blue:#96a6de;--blue-soft:#1f2438;--pink:#d095b5;--pink-soft:#35222c;--lilac:#b19ed7;--lilac-soft:#282235;--primary:#b19ed7;--water:#96a6de;--water-soft:#1f2438;--ok:#96a6de;--ok-soft:#1f2438}
-html[data-flag="bigenero"] nav.tabbar{border-color:#3f3454}
-html[data-flag="bigenero"] .tl-tab{background:#3f3454}
+:root[data-flag="bigenero"]{--flag-blue:#719ee3;--flag-pink:#ed78aa;--faixa:linear-gradient(90deg,#ed78aa 0 20%,#fdf44d 20% 40%,#ffffff 40% 60%,#ae6dbe 60% 80%,#719ee3 80% 100%);--faixa-v:linear-gradient(180deg,#ed78aa 0 20%,#fdf44d 20% 40%,#ffffff 40% 60%,#ae6dbe 60% 80%,#719ee3 80% 100%);--bg:#f7f3f8;--surface:#ffffff;--surface-2:#f5f0f6;--surface-3:#ece3ef;--line:#eae1ed;--line-2:#d7c6da;--ink:#2a1a2e;--ink-2:#6e5874;--ink-3:#7a6580;--preto:#2a1a2e;--blue:#2764c5;--blue-soft:#e5edfa;--pink:#c11a61;--pink-soft:#fbe3ed;--lilac:#9148a3;--lilac-soft:#f3e9f5;--water:#2764c5;--water-soft:#e5edfa;--ok:#2764c5;--ok-soft:#e5edfa;--area:#9148a3;--area-soft:#f3e9f5;--hdr:linear-gradient(135deg,#b2cbf0 0%,#e4cee9 50%,#f7c4da 100%);--hdr-top:#b2cbf0;--hdr-fg:#2a1a2e;--hdr-dim:#604d66;}
+@media (prefers-color-scheme:dark){:root[data-flag="bigenero"]:not([data-theme="light"]){--hdr-fg:#f4f0fb;--hdr-dim:rgba(244,240,251,.78);--bg:#130c15;--surface:#221525;--surface-2:#2d1c31;--surface-3:#3a263f;--line:#3d2942;--line-2:#583e5f;--ink:#f5edf7;--ink-2:#c1acc6;--ink-3:#a58eab;--preto:#331e38;--blue:#88aee7;--blue-soft:#1b283b;--pink:#f08fb8;--pink-soft:#3e1929;--lilac:#c89cd3;--lilac-soft:#312235;--water:#88aee7;--water-soft:#1b283b;--ok:#88aee7;--ok-soft:#1b283b;--area:#c89cd3;--area-soft:#312235;--hdr:linear-gradient(135deg,#1c304f 0%,#3e2744 50%,#521931 100%);--hdr-top:#1c304f;}}
+:root[data-flag="bigenero"][data-theme="dark"]{--hdr-fg:#f4f0fb;--hdr-dim:rgba(244,240,251,.78);--bg:#130c15;--surface:#221525;--surface-2:#2d1c31;--surface-3:#3a263f;--line:#3d2942;--line-2:#583e5f;--ink:#f5edf7;--ink-2:#c1acc6;--ink-3:#a58eab;--preto:#331e38;--blue:#88aee7;--blue-soft:#1b283b;--pink:#f08fb8;--pink-soft:#3e1929;--lilac:#c89cd3;--lilac-soft:#312235;--water:#88aee7;--water-soft:#1b283b;--ok:#88aee7;--ok-soft:#1b283b;--area:#c89cd3;--area-soft:#312235;--hdr:linear-gradient(135deg,#1c304f 0%,#3e2744 50%,#521931 100%);--hdr-top:#1c304f;}
+html[data-flag="bigenero"] body[data-area="inicio"]{--area:#9148a3;--area-soft:#f3e9f5;--lime:#d0aad9}
+@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="inicio"]{--area:#c89cd3;--area-soft:#312235}}
+html[data-flag="bigenero"][data-theme="dark"] body[data-area="inicio"]{--area:#c89cd3;--area-soft:#312235}
+html[data-flag="bigenero"] body[data-area="treino"]{--area:#2764c5;--area-soft:#e5edfa;--lime:#99b9eb}
+@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="treino"]{--area:#88aee7;--area-soft:#1b283b}}
+html[data-flag="bigenero"][data-theme="dark"] body[data-area="treino"]{--area:#88aee7;--area-soft:#1b283b}
+html[data-flag="bigenero"] body[data-area="nutri"]{--area:#c11a61;--area-soft:#fbe3ed;--lime:#f193bb}
+@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="nutri"]{--area:#f08fb8;--area-soft:#3e1929}}
+html[data-flag="bigenero"][data-theme="dark"] body[data-area="nutri"]{--area:#f08fb8;--area-soft:#3e1929}
+html[data-flag="bigenero"] body[data-area="cuidados"]{--area:#aa3b8b;--area-soft:#f7e8f3;--lime:#dfa4cf}
+@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="cuidados"]{--area:#dc99c9;--area-soft:#372030}}
+html[data-flag="bigenero"][data-theme="dark"] body[data-area="cuidados"]{--area:#dc99c9;--area-soft:#372030}
+html[data-flag="bigenero"] body[data-area="prog"]{--area:#9148a3;--area-soft:#f3e9f5;--lime:#d0aad9}
+@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="prog"]{--area:#c89cd3;--area-soft:#312235}}
+html[data-flag="bigenero"][data-theme="dark"] body[data-area="prog"]{--area:#c89cd3;--area-soft:#312235}
+html[data-flag="bigenero"] body[data-area="perfil"]{--area:#5d4fbb;--area-soft:#eae8f6;--lime:#aea7dd}
+@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="perfil"]{--area:#aea6dc;--area-soft:#242136}}
+html[data-flag="bigenero"][data-theme="dark"] body[data-area="perfil"]{--area:#aea6dc;--area-soft:#242136}
+html[data-flag="bigenero"] body[data-area="ciencia"]{--area:#5d4fbb;--area-soft:#eae8f6;--lime:#aea7dd}
+@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="ciencia"]{--area:#aea6dc;--area-soft:#242136}}
+html[data-flag="bigenero"][data-theme="dark"] body[data-area="ciencia"]{--area:#aea6dc;--area-soft:#242136}
+html[data-flag="bigenero"] body[data-area="privacidade"]{--area:#5d4fbb;--area-soft:#eae8f6;--lime:#aea7dd}
+@media (prefers-color-scheme:dark){html[data-flag="bigenero"]:not([data-theme="light"]) body[data-area="privacidade"]{--area:#aea6dc;--area-soft:#242136}}
+html[data-flag="bigenero"][data-theme="dark"] body[data-area="privacidade"]{--area:#aea6dc;--area-soft:#242136}
+html[data-flag="bigenero"] .card.escuro,html[data-flag="bigenero"] .card.hero:not(.card.hero ~ .card.hero){--ink:#f5edf7;--ink-2:#d8c5dd;--ink-3:#b49db9;--surface:#3c2741;--surface-2:#39243f;--surface-3:#4e3454;--line:#4e3454;--line-2:#6c4a75;--area:var(--lime);--area-soft:#452a4c;--lime-soft:#452a4c;--blue:#88aee7;--blue-soft:#1b283b;--pink:#f08fb8;--pink-soft:#3e1929;--lilac:#c89cd3;--lilac-soft:#312235;--primary:#c89cd3;--water:#88aee7;--water-soft:#1b283b;--ok:#88aee7;--ok-soft:#1b283b}
+html[data-flag="bigenero"] nav.tabbar{border-color:#4e3454}
+html[data-flag="bigenero"] .tl-tab{background:#4e3454}
 :root[data-flag="demi"]{--flag-blue:#b7a900;--flag-pink:#7f7f7f;--faixa:linear-gradient(90deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#fbff75 28.57% 42.86%,#ffffff 42.86% 57.14%,#fbff75 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%);--faixa-v:linear-gradient(180deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#fbff75 28.57% 42.86%,#ffffff 42.86% 57.14%,#fbff75 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%);--bg:#f5f5f6;--surface:#ffffff;--surface-2:#f2f2f4;--surface-3:#e7e7eb;--line:#e5e5e9;--line-2:#cdcdd4;--ink:#202027;--ink-2:#62626a;--ink-3:#6c6c74;--preto:#202027;--blue:#756c00;--blue-soft:#fbf9e3;--pink:#686868;--pink-soft:#efefef;--lilac:#756c00;--lilac-soft:#fbf9e3;--water:#756c00;--water-soft:#fbf9e3;--ok:#756c00;--ok-soft:#fbf9e3;--area:#756c00;--area-soft:#fbf9e3;--hdr:linear-gradient(135deg,#faf4a8 0%,#fbf6bb 50%,#dedede 100%);--hdr-top:#faf4a8;--hdr-fg:#202027;--hdr-dim:#606067;}
 @media (prefers-color-scheme:dark){:root[data-flag="demi"]:not([data-theme="light"]){--hdr-fg:#f4f0fb;--hdr-dim:rgba(244,240,251,.78);--bg:#0f0f12;--surface:#1a1a20;--surface-2:#23232a;--surface-3:#2f2f36;--line:#323239;--line-2:#494954;--ink:#f0f0f3;--ink-2:#b5b5bd;--ink-3:#9898a1;--preto:#27272f;--blue:#fff35c;--blue-soft:#3e3c18;--pink:#b0b0b0;--pink-soft:#2b2b2b;--lilac:#fff25c;--lilac-soft:#3e3b18;--water:#fff35c;--water-soft:#3e3c18;--ok:#fff35c;--ok-soft:#3e3c18;--area:#fff25c;--area-soft:#3e3b18;--hdr:linear-gradient(135deg,#524d19 0%,#524d19 50%,#363636 100%);--hdr-top:#524d19;}}
 :root[data-flag="demi"][data-theme="dark"]{--hdr-fg:#f4f0fb;--hdr-dim:rgba(244,240,251,.78);--bg:#0f0f12;--surface:#1a1a20;--surface-2:#23232a;--surface-3:#2f2f36;--line:#323239;--line-2:#494954;--ink:#f0f0f3;--ink-2:#b5b5bd;--ink-3:#9898a1;--preto:#27272f;--blue:#fff35c;--blue-soft:#3e3c18;--pink:#b0b0b0;--pink-soft:#2b2b2b;--lilac:#fff25c;--lilac-soft:#3e3b18;--water:#fff35c;--water-soft:#3e3c18;--ok:#fff35c;--ok-soft:#3e3c18;--area:#fff25c;--area-soft:#3e3b18;--hdr:linear-gradient(135deg,#524d19 0%,#524d19 50%,#363636 100%);--hdr-top:#524d19;}
@@ -1186,7 +1186,7 @@ nav.tabbar button{font-size:11px;letter-spacing:-.01em}
  #st-diario>*,#st-agua>*,#st-bebidas>*,#st-compras>*,#st-pele>*,#st-corpo>*,#st-ciclo>*,
  #st-higiene>*,#st-peso>*,#st-medidas>*,#inicioBox>*{break-inside:avoid;margin:0 0 16px}
  /* listas compridas e telas de leitura: uma coluna de largura confortável */
- #st-receitas,#st-exercicios,#st-agenda,#st-plano,#st-evolucao,#st-hoje,#st-voz,#st-humor,#st-guias,
+ #st-receitas,#st-delivery,#st-exercicios,#st-agenda,#st-plano,#st-evolucao,#st-hoje,#st-voz,#st-humor,#st-guias,
  #st-pratica,#st-semana,#st-habitos,#st-resumo,#st-exames,#st-notas,#st-aparencia,#st-profissionais,#st-hormonio,#st-cabelo,
  #perfilBox,#cienciaBox,#privBox{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
 }
@@ -1412,6 +1412,7 @@ html .hava.com-foto:not(.neutro){padding:3px;
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.4 5.6 18.6 12 8.4 18.4Z"/></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.8" width="6" height="11.2" rx="3"/><path d="M5.6 11.6a6.4 6.4 0 0 0 12.8 0M12 18v3.2M9 21.2h6"/></symbol>
 <symbol id="i-comb" viewBox="0 0 24 24"><path d="M3.5 6.5h17v4.2h-17zM5 10.7v6.8M8.5 10.7v6.8M12 10.7v6.8M15.5 10.7v6.8M19 10.7v6.8"/></symbol>
+<symbol id="i-nao" viewBox="0 0 24 24"><path d="M10 14.5V18a2 2 0 0 0 2 2l3-6.5V4.5H7.2a2 2 0 0 0-2 1.7l-.9 6a2 2 0 0 0 2 2.3zM15 4.5h3a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-3"/></symbol>
 <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.6 9.6h.01M15.4 9.6h.01"/><path d="M8.8 14.6a4.2 4.2 0 0 0 6.4 0"/></symbol>
 <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.4 13.8 9 19.4 10.8 13.8 12.6 12 18.2 10.2 12.6 4.6 10.8 10.2 9Z"/><path d="M18.4 16.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7Z"/></symbol>
 <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2.2M7.4 7.2v9.6M11 4v16M14.6 7.2v9.6M18.2 9.6v4.8M21 12h.01"/></symbol>
@@ -1474,12 +1475,14 @@ html .hava.com-foto:not(.neutro){padding:3px;
    <div class="subtabs" id="nutriTabs">
     <button class="subtab on" data-st="diario">O que comi</button>
     <button class="subtab" data-st="receitas">O que comer</button>
+    <button class="subtab" data-st="delivery">Delivery</button>
     <button class="subtab" data-st="compras">Compras</button>
     <button class="subtab" data-st="agua">Água</button>
     <button class="subtab" data-st="bebidas">Bebidas</button>
    </div>
    <div id="st-diario" class="stack" style="gap:14px"></div>
    <div id="st-receitas" class="stack" style="gap:14px" hidden></div>
+   <div id="st-delivery" class="stack" style="gap:14px" hidden></div>
    <div id="st-agua" class="stack" style="gap:14px" hidden></div>
    <div id="st-bebidas" class="stack" style="gap:14px" hidden></div>
    <div id="st-compras" class="stack" style="gap:14px" hidden></div>
@@ -6156,6 +6159,497 @@ RECIPES.push(
  dica:'Para quem está cortando refrigerante, isto cobre a vontade de beber algo com gosto sem açúcar e sem adoçante.'}
 );
 
+/* Receitas escritas para o app a partir de pratos comuns: sem animal, sem
+   trigo nem leite, e com pouco carboidrato. */
+RECIPES.push(
+{id:'r601',nome:'Tofu mexido com tomate e cheiro-verde',ref:['cafe','jantar'],t:12,kcal:265,p:19,c:10,g:18,rende:'1 porção',
+ ing:[i('Tofu',180,'tofu'),i('Tomate',60,'tomate'),i('Cebola',30,'cebola'),i('Azeite de oliva',7,'azeite'),i('Cheiro-verde',5,'salsinha'),i('Sal e temperos',2,'sal')],
+ modo:['Seque o tofu com um pano e esfarele com um garfo, deixando pedaços de tamanhos diferentes.',
+  'Doure a cebola no azeite em fogo médio.',
+  'Junte o tofu e deixe parado um minuto para pegar cor, depois mexa.',
+  'Acrescente o tomate picado, tempere e finalize com cheiro-verde.'],
+ dica:'Uma pitada de cúrcuma dá a cor de ovo mexido, e sal preto lembra o sabor.'},
+
+{id:'r602',nome:'Panqueca de grão-de-bico com legumes',ref:['cafe','lanche2','jantar'],t:20,kcal:325,p:15,c:44,g:10,rende:'1 porção',
+ ing:[i('Farinha de grão-de-bico',60,'grao-de-bico cru'),i('Cenoura',50,'cenoura'),i('Abobrinha',60,'abobrinha'),i('Cebola',20,'cebola'),i('Azeite de oliva',6,'azeite'),i('Água',110,'agua'),i('Sal e temperos',2,'sal')],
+ modo:['Bata a farinha de grão-de-bico com a água e o sal até ficar sem bolinhas, e espere dez minutos.',
+  'Rale a cenoura e a abobrinha e esprema o excesso de água.',
+  'Misture os legumes e a cebola à massa.',
+  'Despeje em frigideira untada, tampe e cozinhe em fogo baixo, virando quando a borda soltar.'],
+ dica:'A farinha descansada perde o gosto cru.'},
+
+{id:'r603',nome:'Mingau de aveia com bebida de soja e banana',ref:['cafe','ceia'],t:10,kcal:411,p:16,c:63,g:12,rende:'1 porção',
+ ing:[i('Aveia em flocos',45,'aveia'),i('Bebida de soja sem açúcar',250,'bebida de soja'),i('Banana',90,'banana'),i('Pasta de amendoim',12,'pasta de amendoim'),i('Canela em pó',1,'canela')],
+ modo:['Leve a aveia e a bebida de soja ao fogo baixo, mexendo.',
+  'Quando engrossar, amasse metade da banana dentro da panela.',
+  'Sirva com o resto da banana em rodelas, a pasta de amendoim e canela.'],
+ dica:'Entre as bebidas vegetais, a de soja é a que mais tem proteína.'},
+
+{id:'r604',nome:'Vitamina de soja com cacau e amendoim',ref:['lanche1','lanche2','ceia'],t:5,kcal:327,p:15,c:43,g:14,rende:'1 porção',
+ ing:[i('Bebida de soja sem açúcar',300,'bebida de soja'),i('Banana',100,'banana'),i('Pasta de amendoim',20,'pasta de amendoim'),i('Cacau em pó',8,'cacau')],
+ modo:['Congele a banana em rodelas se quiser a vitamina cremosa.',
+  'Bata tudo no liquidificador por um minuto.',
+  'Sirva na hora.'],
+ dica:'Sem açúcar: a banana bem madura já adoça.'},
+
+{id:'r605',nome:'Mousse de batata-doce com cacau',ref:['lanche2','ceia'],t:15,kcal:175,p:5,c:41,g:2,rende:'2 porções',
+ ing:[i('Batata-doce',250,'batata-doce'),i('Cacau em pó',20,'cacau'),i('Bebida de soja sem açúcar',80,'bebida de soja'),i('Tâmara sem caroço',30,'tamara')],
+ modo:['Cozinhe a batata-doce até desmanchar e escorra bem.',
+  'Deixe a tâmara de molho em água quente por cinco minutos.',
+  'Bata a batata ainda morna com o cacau, a tâmara e a bebida de soja até ficar liso.',
+  'Leve à geladeira por uma hora antes de servir.'],
+ dica:'Quanto mais tempo gela, mais firme fica.'},
+
+{id:'r606',nome:'Docinho de amendoim com tâmara',ref:['lanche1','lanche2'],t:15,kcal:155,p:5,c:19,g:8,rende:'6 docinhos',
+ ing:[i('Amendoim',100,'amendoim'),i('Tâmara sem caroço',120,'tamara'),i('Cacau em pó',10,'cacau'),i('Sal e temperos',1,'sal')],
+ modo:['Toste o amendoim em frigideira seca e deixe esfriar.',
+  'Triture o amendoim até virar farofa grossa.',
+  'Junte a tâmara, o cacau e a pitada de sal e triture até a massa grudar.',
+  'Modele seis bolinhas e guarde na geladeira.'],
+ dica:'Dura uma semana fechado na geladeira.'},
+
+{id:'r607',nome:'Pudim de chia com leite de coco e morango',ref:['lanche1','lanche2','ceia'],t:5,kcal:194,p:6,c:16,g:13,rende:'2 porções',
+ ing:[i('Chia',30,'chia'),i('Leite de coco',80,'leite de coco'),i('Bebida de soja sem açúcar',180,'bebida de soja'),i('Morango',150,'morango')],
+ modo:['Misture a chia com o leite de coco e a bebida de soja.',
+  'Mexa de novo depois de dez minutos para não empelotar.',
+  'Gele por pelo menos três horas.',
+  'Cubra com o morango picado na hora de comer.'],
+ dica:'Faça de noite para comer no café ou no lanche.'},
+
+{id:'r608',nome:'Sorvete de banana com cacau',ref:['lanche2','ceia'],t:10,kcal:219,p:6,c:43,g:7,rende:'1 porção',
+ ing:[i('Banana',160,'banana'),i('Cacau em pó',8,'cacau'),i('Pasta de amendoim',10,'pasta de amendoim')],
+ modo:['Corte a banana madura em rodelas e congele por algumas horas.',
+  'Bata no processador, parando para descer a massa das bordas.',
+  'Quando virar creme, junte o cacau e a pasta de amendoim e bata mais um pouco.'],
+ dica:'Não precisa de leite: a própria banana vira creme.'},
+
+{id:'r609',nome:'Moqueca de tofu com pimentão',ref:['almoco','jantar'],t:30,kcal:536,p:22,c:57,g:27,rende:'2 porções',
+ ing:[i('Tofu',300,'tofu'),i('Pimentão',120,'pimentao'),i('Tomate',200,'tomate'),i('Cebola',100,'cebola'),i('Leite de coco',120,'leite de coco'),i('Azeite de oliva',10,'azeite'),i('Limão',15,'limao'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',3,'sal'),i('Arroz integral cozido',300,'arroz integral')],
+ modo:['Tempere o tofu em cubos com limão e sal e deixe quinze minutos.',
+  'Monte na panela camadas de cebola, tomate, pimentão e tofu.',
+  'Regue com o leite de coco e o azeite, tampe e cozinhe em fogo baixo por quinze minutos, sem mexer.',
+  'Finalize com cheiro-verde e sirva com o arroz integral.'],
+ dica:'Balance a panela em vez de mexer, para o tofu não desmanchar.'},
+
+{id:'r610',nome:'Estrogonofe de grão-de-bico com champignon',ref:['almoco','jantar'],t:30,kcal:496,p:17,c:75,g:16,rende:'3 porções',
+ ing:[i('Grão-de-bico cozido',360,'grao-de-bico'),i('Champignon em conserva',150,'champignon'),i('Cebola',100,'cebola'),i('Alho',8,'alho'),i('Molho de tomate',200,'molho de tomate'),i('Leite de coco',120,'leite de coco'),i('Azeite de oliva',10,'azeite'),i('Sal e temperos',3,'sal'),i('Arroz integral cozido',360,'arroz integral')],
+ modo:['Refogue a cebola e o alho no azeite.',
+  'Junte o champignon escorrido e deixe dourar.',
+  'Acrescente o grão-de-bico e o molho de tomate e cozinhe por dez minutos.',
+  'Desligue, misture o leite de coco, acerte o sal e sirva com o arroz.'],
+ dica:'O leite de coco entra no fim para não talhar.'},
+
+{id:'r611',nome:'Hambúrguer de feijão preto com aveia',ref:['almoco','jantar'],t:35,kcal:178,p:7,c:28,g:5,rende:'4 hambúrgueres',
+ ing:[i('Feijão preto cozido',400,'feijao preto'),i('Aveia em flocos',60,'aveia'),i('Cebola',80,'cebola'),i('Alho',8,'alho'),i('Cenoura',60,'cenoura'),i('Azeite de oliva',12,'azeite'),i('Sal e temperos',3,'sal')],
+ modo:['Escorra bem o feijão cozido e amasse, deixando alguns grãos inteiros.',
+  'Misture a cebola e o alho picados, a cenoura ralada e a aveia.',
+  'Gele por vinte minutos e modele quatro hambúrgueres.',
+  'Doure com o azeite em fogo médio, virando uma vez.'],
+ dica:'Gelar antes é o que impede de desmontar na frigideira. Congela cru.'},
+
+{id:'r612',nome:'Almôndegas de lentilha ao molho',ref:['almoco','jantar'],t:40,kcal:291,p:15,c:46,g:7,rende:'3 porções',
+ ing:[i('Lentilha cozida',360,'lentilha'),i('Aveia em flocos',50,'aveia'),i('Cebola',80,'cebola'),i('Alho',8,'alho'),i('Molho de tomate',300,'molho de tomate'),i('Azeite de oliva',12,'azeite'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',3,'sal')],
+ modo:['Amasse a lentilha cozida e bem escorrida.',
+  'Junte a cebola, o alho, a aveia e o cheiro-verde e amasse até dar liga.',
+  'Faça bolinhas e asse em forma untada, a 200 graus, por vinte minutos.',
+  'Aqueça o molho e coloque as almôndegas nele só na hora de servir.'],
+ dica:'No molho por muito tempo elas amolecem.'},
+
+{id:'r613',nome:'Salada de feijão-fradinho com tomate e coentro',ref:['almoco','jantar'],t:15,kcal:287,p:13,c:40,g:9,rende:'2 porções',
+ ing:[i('Feijão-fradinho cozido',300,'feijao fradinho'),i('Tomate',150,'tomate'),i('Cebola',60,'cebola'),i('Pimentão',60,'pimentao'),i('Azeite de oliva',16,'azeite'),i('Limão',20,'limao'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',3,'sal')],
+ modo:['Cozinhe o feijão-fradinho até ficar macio e ainda inteiro, e deixe esfriar.',
+  'Pique o tomate, a cebola e o pimentão em cubos pequenos.',
+  'Misture tudo com o azeite, o limão, o coentro e o sal.'],
+ dica:'Fica melhor depois de uma hora na geladeira.'},
+
+{id:'r614',nome:'Cuscuz com proteína de soja refogada',ref:['cafe','almoco','jantar'],t:25,kcal:434,p:25,c:68,g:9,rende:'2 porções',
+ ing:[i('Flocão de milho (cuscuz)',120,'flocao'),i('Soja texturizada hidratada',240,'soja texturizada'),i('Tomate',150,'tomate'),i('Cebola',80,'cebola'),i('Alho',8,'alho'),i('Azeite de oliva',14,'azeite'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',3,'sal')],
+ modo:['Umedeça o flocão com água e sal, espere dez minutos e cozinhe no vapor.',
+  'Esprema bem a soja já hidratada.',
+  'Refogue a cebola e o alho, doure a soja e junte o tomate.',
+  'Sirva sobre o cuscuz, com cheiro-verde.'],
+ dica:'Espremer a soja é o que deixa ela pegar o tempero.'},
+
+{id:'r615',nome:'Quinoa com tofu dourado e legumes',ref:['almoco','jantar'],t:30,kcal:432,p:21,c:44,g:20,rende:'2 porções',
+ ing:[i('Quinoa cozida',300,'quinoa'),i('Tofu',250,'tofu'),i('Abobrinha',150,'abobrinha'),i('Cenoura',100,'cenoura'),i('Azeite de oliva',14,'azeite'),i('Gergelim',10,'gergelim'),i('Limão',10,'limao'),i('Sal e temperos',3,'sal')],
+ modo:['Corte o tofu em cubos, seque e doure em metade do azeite.',
+  'Na mesma frigideira, salteie a cenoura e a abobrinha, deixando firmes.',
+  'Misture com a quinoa cozida e o tofu.',
+  'Regue com limão e o restante do azeite e salpique gergelim.'],
+ dica:'Cozinhe a quinoa na véspera e a montagem leva dez minutos.'},
+
+{id:'r616',nome:'Feijão preto com abóbora e couve',ref:['almoco','jantar'],t:30,kcal:362,p:13,c:62,g:9,rende:'3 porções',
+ ing:[i('Feijão preto cozido',450,'feijao preto'),i('Abóbora cabotiá cozida',250,'abobora'),i('Couve',150,'couve'),i('Cebola',90,'cebola'),i('Alho',10,'alho'),i('Azeite de oliva',18,'azeite'),i('Arroz integral cozido',300,'arroz integral'),i('Sal e temperos',3,'sal')],
+ modo:['Refogue a cebola e o alho em metade do azeite.',
+  'Junte a abóbora em cubos e o feijão com um pouco do caldo, e cozinhe até a abóbora ficar macia.',
+  'Refogue a couve em tiras no restante do azeite, bem rápido.',
+  'Sirva com o arroz integral.'],
+ dica:'Vitamina C junto ajuda a aproveitar o ferro do feijão: chupe uma laranja depois.'},
+
+{id:'r617',nome:'Omelete de forno com legumes',ref:['cafe','jantar'],t:30,kcal:235,p:19,c:8,g:14,rende:'2 porções',
+ ing:[i('Ovo inteiro',200,'ovo'),i('Clara de ovo',100,'clara'),i('Abobrinha',120,'abobrinha'),i('Tomate',100,'tomate'),i('Cebola',50,'cebola'),i('Azeite de oliva',8,'azeite'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',3,'sal')],
+ modo:['Aqueça o forno a 200 graus e unte uma forma pequena.',
+  'Bata os ovos e as claras com o sal.',
+  'Espalhe os legumes picados na forma e despeje os ovos por cima.',
+  'Asse por uns vinte minutos, até firmar no centro.'],
+ dica:'Gelado dura três dias: bom para levar.'},
+
+{id:'r618',nome:'Frango ao curry com leite de coco',ref:['almoco','jantar'],t:30,kcal:472,p:42,c:38,g:17,rende:'3 porções',
+ ing:[i('Peito de frango desfiado',360,'frango'),i('Cebola',100,'cebola'),i('Alho',8,'alho'),i('Tomate',150,'tomate'),i('Leite de coco',120,'leite de coco'),i('Curry em pó',5,'curry'),i('Azeite de oliva',12,'azeite'),i('Arroz integral cozido',360,'arroz integral'),i('Sal e temperos',3,'sal')],
+ modo:['Refogue a cebola e o alho no azeite.',
+  'Junte o curry e mexa por um minuto para soltar o aroma.',
+  'Acrescente o tomate e o frango cozido e desfiado.',
+  'Coloque o leite de coco, cozinhe dez minutos em fogo baixo e sirva com o arroz.'],
+ dica:'Curry aquecido no óleo rende mais sabor do que jogado no molho.'},
+
+{id:'r619',nome:'Tilápia no forno com legumes e limão',ref:['almoco','jantar'],t:35,kcal:323,p:41,c:17,g:11,rende:'2 porções',
+ ing:[i('Filé de tilápia',300,'tilapia'),i('Abobrinha',200,'abobrinha'),i('Cenoura',150,'cenoura'),i('Cebola',80,'cebola'),i('Azeite de oliva',14,'azeite'),i('Limão',30,'limao'),i('Cheiro-verde',8,'salsinha'),i('Sal e temperos',3,'sal')],
+ modo:['Tempere os filés com limão e sal.',
+  'Corte os legumes finos, para assarem no mesmo tempo do peixe.',
+  'Faça uma cama de legumes na assadeira, ponha o peixe por cima e regue com azeite.',
+  'Cubra, asse vinte minutos a 200 graus, descubra e doure por mais cinco.'],
+ dica:'O peixe está pronto quando lasca fácil com o garfo.'},
+
+{id:'r620',nome:'Sardinha na pressão com tomate e cebola',ref:['almoco','jantar'],t:45,kcal:449,p:33,c:36,g:19,rende:'3 porções',
+ ing:[i('Sardinha em lata',360,'sardinha'),i('Tomate',300,'tomate'),i('Cebola',150,'cebola'),i('Pimentão',80,'pimentao'),i('Azeite de oliva',10,'azeite'),i('Limão',15,'limao'),i('Sal e temperos',2,'sal'),i('Arroz integral cozido',300,'arroz integral')],
+ modo:['Faça camadas de cebola, tomate, pimentão e sardinha na panela de pressão.',
+  'Regue com o azeite, o limão e meio copo de água.',
+  'Cozinhe em fogo baixo por vinte minutos depois que pegar pressão.',
+  'Espere a pressão sair sozinha e sirva com o arroz.'],
+ dica:'Com sardinha fresca limpa fica ainda melhor, e a espinha amolece.'},
+
+{id:'r621',nome:'Lasanha de abobrinha com carne',ref:['almoco','jantar'],t:45,kcal:336,p:37,c:18,g:13,rende:'3 porções',
+ ing:[i('Abobrinha',500,'abobrinha'),i('Patinho moído',360,'carne'),i('Molho de tomate',300,'molho de tomate'),i('Cebola',80,'cebola'),i('Alho',8,'alho'),i('Azeite de oliva',10,'azeite'),i('Sal e temperos',3,'sal')],
+ modo:['Corte a abobrinha em fatias no comprimento, salgue e espere dez minutos; seque.',
+  'Grelhe as fatias rapidamente.',
+  'Refogue cebola, alho e a carne e junte o molho.',
+  'Monte em camadas e asse por vinte minutos a 200 graus.'],
+ dica:'Tirar a água da abobrinha antes evita lasanha aguada.'},
+
+{id:'r622',nome:'Pimentão recheado com carne moída',ref:['almoco','jantar'],t:40,kcal:307,p:33,c:15,g:13,rende:'2 porções',
+ ing:[i('Pimentão',300,'pimentao'),i('Patinho moído',220,'carne'),i('Tomate',120,'tomate'),i('Cebola',60,'cebola'),i('Alho',6,'alho'),i('Azeite de oliva',8,'azeite'),i('Cheiro-verde',8,'salsinha'),i('Sal e temperos',3,'sal')],
+ modo:['Corte o topo dos pimentões e tire as sementes.',
+  'Refogue a cebola, o alho e a carne, junte o tomate e deixe secar um pouco.',
+  'Recheie os pimentões e coloque em pé na assadeira.',
+  'Cubra e asse 25 minutos a 200 graus.'],
+ dica:'Sobrou recheio de outro dia? Serve aqui.'},
+
+{id:'r623',nome:'Farofa de couve-flor com ovo e frango',ref:['almoco','jantar'],t:20,kcal:305,p:34,c:11,g:14,rende:'2 porções',
+ ing:[i('Couve-flor',400,'couve-flor'),i('Ovo inteiro',100,'ovo'),i('Peito de frango desfiado',160,'frango'),i('Cebola',60,'cebola'),i('Azeite de oliva',12,'azeite'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',3,'sal')],
+ modo:['Triture a couve-flor crua até parecer grãos.',
+  'Refogue a cebola, junte a couve-flor e deixe secar em fogo alto.',
+  'Abra um espaço na panela, mexa os ovos ali e depois misture.',
+  'Acrescente o frango desfiado e o cheiro-verde.'],
+ dica:'Não tampe a panela: o vapor deixa a farofa empapada.'},
+
+{id:'r624',nome:'Creme de chuchu com frango',ref:['jantar','ceia'],t:30,kcal:228,p:30,c:12,g:6,rende:'3 porções',
+ ing:[i('Chuchu',600,'chuchu'),i('Peito de frango desfiado',270,'frango'),i('Cebola',80,'cebola'),i('Alho',8,'alho'),i('Azeite de oliva',10,'azeite'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',4,'sal')],
+ modo:['Cozinhe o chuchu com a cebola e o alho em pouca água.',
+  'Bata com a água do cozimento até virar creme.',
+  'Volte à panela, junte o frango desfiado e aqueça.',
+  'Finalize com azeite e cheiro-verde.'],
+ dica:'Leve, quente e com proteína: bom para a noite.'},
+
+{id:'r625',nome:'Salada de abobrinha crua com frango',ref:['almoco','jantar'],t:15,kcal:391,p:45,c:14,g:18,rende:'1 porção',
+ ing:[i('Abobrinha',200,'abobrinha'),i('Peito de frango desfiado',130,'frango'),i('Tomate',80,'tomate'),i('Azeite de oliva',10,'azeite'),i('Limão',15,'limao'),i('Gergelim',6,'gergelim'),i('Sal e temperos',2,'sal')],
+ modo:['Faça fitas de abobrinha com o descascador.',
+  'Tempere com limão e sal e deixe cinco minutos.',
+  'Junte o frango e o tomate, regue com azeite e salpique gergelim.'],
+ dica:'Crua e em fitas, a abobrinha fica macia sem ir ao fogo.'},
+
+{id:'r626',nome:'Vitamina de abacate com limão e chia',ref:['cafe','lanche2','ceia'],t:5,kcal:288,p:10,c:23,g:20,rende:'1 porção',
+ ing:[i('Abacate',100,'abacate'),i('Bebida de soja sem açúcar',250,'bebida de soja'),i('Limão',20,'limao'),i('Chia',8,'chia')],
+ modo:['Bata o abacate com a bebida de soja e o limão.',
+  'Junte a chia e deixe cinco minutos.',
+  'Sirva gelada.'],
+ dica:'Cremosa e sem açúcar; o limão segura a cor.'},
+
+{id:'r627',nome:'Bolo de caneca de coco sem farinha',ref:['cafe','lanche1','lanche2'],t:6,kcal:269,p:14,c:14,g:18,rende:'1 porção',
+ ing:[i('Ovo inteiro',100,'ovo'),i('Coco ralado sem açúcar',20,'coco ralado'),i('Banana',50,'banana'),i('Canela em pó',1,'canela')],
+ modo:['Bata o ovo numa caneca grande.',
+  'Amasse a banana dentro e junte o coco e a canela.',
+  'Leve ao micro-ondas por cerca de um minuto e meio.'],
+ dica:'Pare assim que firmar: passar do ponto resseca.'}
+);
+
+/* Receitas de publicações oficiais, feitas com nutricionistas. Ingredientes e
+   rendimento são os do original; o preparo está resumido com outras palavras.
+   Cada uma leva o nome da fonte e o link. */
+const FONTES_REC={
+ mc:{n:'Ministério da Saúde e UFMG, Na cozinha com as frutas, legumes e verduras',u:'https://bvsms.saude.gov.br/bvs/publicacoes/cozinha_frutas_legumes_verduras.pdf'},
+ rb:{n:'Ministério da Saúde, Alimentos Regionais Brasileiros, 2ª edição',u:'https://bvsms.saude.gov.br/bvs/publicacoes/alimentos_regionais_brasileiros_2ed.pdf'},
+ fn:{n:'FNDE, Melhores Receitas da Alimentação Escolar',u:'https://www.fnde.gov.br/phocadownload/programas/alimentacao_escolar/2017/Manuais/Melhores%20Receitas%20da%20Alimentao%20Escolar.pdf'}
+};
+RECIPES.push(
+{id:'r701',nome:'Farofa de legumes',ref:['extra'],t:20,kcal:250,p:2,c:23,g:17,rende:'6 porções',fonte:'mc',
+ ing:[i('Óleo',90,'oleo'),i('Cebola',100,'cebola'),i('Cenoura',150,'cenoura'),i('Abobrinha',200,'abobrinha'),i('Azeitona verde',60,'azeitona'),i('Farinha de milho',130,'farinha de milho'),i('Cheiro-verde',30,'salsinha'),i('Sal e temperos',5,'sal')],
+ modo:['Doure a cebola no óleo em fogo alto.',
+  'Refogue a cenoura por cinco minutos e junte a abobrinha e a azeitona até ficarem macias.',
+  'Desligue e misture a farinha, o cheiro-verde e o sal.'],
+ dica:'Acompanha frango ou carne assada.'},
+
+{id:'r702',nome:'Purê de chuchu',ref:['extra'],t:20,kcal:146,p:3,c:10,g:11,rende:'3 porções',fonte:'mc',
+ ing:[i('Óleo',24,'oleo'),i('Sal e temperos',3,'sal'),i('Alho',4,'alho'),i('Chuchu',400,'chuchu'),i('Leite integral',240,'leite')],
+ modo:['Cozinhe e amasse o chuchu.',
+  'Refogue com o óleo, o alho e o sal.',
+  'Junte o leite aos poucos até dar o ponto de purê.'],
+ dica:'Serve com outros legumes também.'},
+
+{id:'r703',nome:'Suflê de chuchu',ref:['extra'],t:45,kcal:93,p:5,c:7,g:5,rende:'6 porções',fonte:'mc',
+ ing:[i('Ovo inteiro',100,'ovo'),i('Chuchu',400,'chuchu'),i('Leite integral',120,'leite'),i('Amido de milho',20,'polvilho'),i('Queijo minas padrão ralado',50,'queijo minas'),i('Sal e temperos',3,'sal'),i('Cheiro-verde',8,'salsinha'),i('Manteiga',5,'manteiga')],
+ modo:['Separe claras e gemas e bata as claras em neve.',
+  'Bata no liquidificador o resto dos ingredientes.',
+  'Misture as claras delicadamente.',
+  'Despeje em forma untada e asse até firmar e dourar.'],
+ dica:'Fica pronto quando o palito sai seco.'},
+
+{id:'r704',nome:'Bolinho assado de chuchu',ref:['lanche1','lanche2'],t:40,kcal:135,p:6,c:17,g:5,rende:'10 bolinhos, 5 porções',fonte:'mc',
+ ing:[i('Chuchu',450,'chuchu'),i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',90,'aveia'),i('Queijo minas padrão ralado',50,'queijo minas'),i('Cebola',20,'cebola'),i('Sal e temperos',3,'sal')],
+ modo:['Cozinhe o chuchu, escorra muito bem e amasse.',
+  'Misture a gema, a aveia, o queijo e o sal.',
+  'Junte a clara em neve e a cebolinha.',
+  'Faça montinhos em forma untada e asse em forno quente até dourar.'],
+ dica:'Escorrer bem a água é o que dá o ponto.'},
+
+{id:'r705',nome:'Mamão verde refogado',ref:['extra'],t:20,kcal:195,p:1,c:12,g:16,rende:'3 porções',fonte:'mc',
+ ing:[i('Mamão verde',500,'mamao'),i('Óleo',48,'oleo'),i('Alho',10,'alho'),i('Sal e temperos',5,'sal')],
+ modo:['Descasque o mamão verde e corte em cubos.',
+  'Doure o alho no óleo e refogue o mamão.',
+  'Se precisar, pingue água até cozinhar. Finalize com cheiro-verde.'],
+ dica:'O mamão verde entra como legume.'},
+
+{id:'r706',nome:'Quibe de forno com abóbora recheado de queijo',ref:['extra'],t:60,kcal:183,p:4,c:16,g:12,rende:'10 porções',fonte:'mc',
+ ing:[i('Abóbora cabotiá cozida',400,'abobora'),i('Trigo para quibe hidratado',250,'farinha integral'),i('Cebola',80,'cebola'),i('Cheiro-verde',40,'salsinha'),i('Azeite de oliva',70,'azeite'),i('Sal e temperos',7,'sal'),i('Queijo mussarela',100,'queijo'),i('Manteiga',24,'manteiga'),i('Farinha de rosca',80,'farinha de rosca')],
+ modo:['Misture o purê de abóbora com o trigo hidratado, a cebola, a hortelã, a salsinha, o azeite e o sal.',
+  'Em assadeira untada, monte metade da massa, o queijo e o resto da massa.',
+  'Espalhe a manteiga e cubra com a farinha de rosca.',
+  'Asse até formar uma casca crocante.'],
+ dica:'Dá para trocar a abóbora por chuchu ou berinjela.'},
+
+{id:'r707',nome:'Charuto de repolho',ref:['extra'],t:60,kcal:196,p:10,c:24,g:7,rende:'10 porções',fonte:'mc',
+ ing:[i('Repolho',400,'repolho'),i('Carne moída',300,'carne'),i('Óleo',44,'oleo'),i('Alho',24,'alho'),i('Pimentão',80,'pimentao'),i('Sal e temperos',8,'sal'),i('Arroz cru',180,'arroz cru'),i('Aveia em flocos',30,'aveia'),i('Cebola',120,'cebola'),i('Molho de tomate',480,'molho de tomate')],
+ modo:['Cozinhe as folhas de repolho sem o talo até ficarem macias.',
+  'Misture a carne, o alho, o pimentão, o sal, o arroz cru e a aveia.',
+  'Recheie as folhas e enrole.',
+  'Faça o molho com cebola, alho e tomate, acomode os charutos, cubra com água e cozinhe 30 minutos sem mexer.'],
+ dica:'O arroz cozinha dentro do charuto.'},
+
+{id:'r708',nome:'Trouxinha de couve com carne moída e angu',ref:['almoco','jantar'],t:60,kcal:258,p:16,c:24,g:11,rende:'5 trouxinhas',fonte:'mc',
+ ing:[i('Carne moída',300,'carne'),i('Óleo',36,'oleo'),i('Alho',10,'alho'),i('Sal e temperos',3,'sal'),i('Cebola',80,'cebola'),i('Cheiro-verde',10,'salsinha'),i('Couve',150,'couve'),i('Fubá',130,'fuba')],
+ modo:['Refogue a carne no óleo com alho e junte a cebola e a salsinha.',
+  'Dissolva o fubá em água fria, despeje em água quente e mexa até cozinhar.',
+  'Branqueie as folhas de couve e forre tigelas pequenas.',
+  'Coloque carne e angu, feche, vire num pirex e aqueça no forno.'],
+ dica:'Também fica bom com feijão tropeiro no recheio.'},
+
+{id:'r709',nome:'Rocambole de moranga com batata e frango',ref:['almoco','jantar'],t:75,kcal:256,p:19,c:18,g:12,rende:'7 porções',fonte:'mc',
+ ing:[i('Batata',420,'batata'),i('Abóbora moranga',420,'abobora'),i('Ovo inteiro',100,'ovo'),i('Queijo ralado',20,'queijo'),i('Manteiga',12,'manteiga'),i('Sal e temperos',8,'sal'),i('Farinha de trigo',40,'farinha de trigo'),i('Frango sem pele',400,'frango'),i('Alho',20,'alho'),i('Cebola',120,'cebola'),i('Óleo',24,'oleo')],
+ modo:['Cozinhe o frango temperado com alho, cebola e sal até secar e desfie.',
+  'Amasse a batata e a moranga e junte ovos, queijo, manteiga, farinha, sal e fermento.',
+  'Asse a massa em tabuleiro untado e enfarinhado.',
+  'Desenforme sobre um pano úmido, recheie, enrole, salpique queijo e volte ao forno.'],
+ dica:'Unte bem o tabuleiro para a massa não quebrar.'},
+
+{id:'r710',nome:'Virado de quiabo',ref:['extra'],t:25,kcal:250,p:5,c:43,g:7,rende:'2 porções',fonte:'mc',
+ ing:[i('Quiabo',120,'quiabo'),i('Óleo',12,'oleo'),i('Alho',3,'alho'),i('Sal e temperos',2,'sal'),i('Cebola',60,'cebola'),i('Tomate',80,'tomate'),i('Arroz cozido',160,'arroz'),i('Farinha de milho',30,'farinha de milho'),i('Cheiro-verde',20,'salsinha')],
+ modo:['Refogue o quiabo no óleo com alho e sal.',
+  'Pingue água e cozinhe até amaciar.',
+  'Junte a cebola, o tomate, o arroz e a farinha e finalize com cheiro-verde.'],
+ dica:'Aproveita o arroz do dia anterior.'},
+
+{id:'r711',nome:'Quiabo ao forno',ref:['extra'],t:35,kcal:245,p:2,c:10,g:23,rende:'4 porções',fonte:'mc',
+ ing:[i('Quiabo',240,'quiabo'),i('Pimentão',120,'pimentao'),i('Tomate',220,'tomate'),i('Cebola',100,'cebola'),i('Azeite de oliva',90,'azeite'),i('Sal e temperos',3,'sal')],
+ modo:['Misture todos os ingredientes em um tabuleiro.',
+  'Leve ao forno, mexendo de vez em quando para não queimar.',
+  'Está pronto quando o quiabo amacia e a água seca.'],
+ dica:'No forno o quiabo não baba.'},
+
+{id:'r712',nome:'Sopa de cenoura com coentro',ref:['extra'],t:30,kcal:76,p:1,c:10,g:4,rende:'3 porções',fonte:'mc',
+ ing:[i('Azeite de oliva',12,'azeite'),i('Cenoura',250,'cenoura'),i('Cebola',50,'cebola'),i('Sal e temperos',5,'sal'),i('Cheiro-verde',5,'salsinha')],
+ modo:['Refogue a cenoura e a cebola no azeite até a cebola amolecer.',
+  'Junte um litro de caldo de legumes caseiro e o coentro e cozinhe até a cenoura ficar macia.',
+  'Bata até ficar lisa e aqueça antes de servir.'],
+ dica:'Sirva com pão.'},
+
+{id:'r713',nome:'Suflê de cenoura',ref:['extra'],t:50,kcal:134,p:6,c:9,g:8,rende:'6 porções',fonte:'mc',
+ ing:[i('Manteiga',24,'manteiga'),i('Farinha de trigo',10,'farinha de trigo'),i('Sal e temperos',3,'sal'),i('Leite integral',600,'leite'),i('Ovo inteiro',100,'ovo'),i('Cenoura',200,'cenoura'),i('Cheiro-verde',20,'salsinha')],
+ modo:['Derreta a manteiga, junte a farinha e o sal e acrescente o leite aos poucos até engrossar.',
+  'Misture as gemas, a cenoura amassada e o cheiro-verde e deixe esfriar.',
+  'Junte as claras em neve e asse em forma untada.'],
+ dica:'Bata as claras bem firmes.'},
+
+{id:'r714',nome:'Panqueca de aveia com recheio a gosto',ref:['cafe','lanche1','lanche2'],t:30,kcal:130,p:3,c:11,g:9,rende:'13 panquecas',fonte:'mc',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Óleo',90,'oleo'),i('Leite integral',360,'leite'),i('Farinha de trigo',120,'farinha de trigo'),i('Aveia em flocos',45,'aveia'),i('Sal e temperos',1,'sal')],
+ modo:['Bata tudo no liquidificador por dois minutos, com uma colher de café de fermento.',
+  'Aqueça uma frigideira untada e despeje uma concha, girando para espalhar.',
+  'Doure os dois lados em fogo baixo.',
+  'Recheie com frango, carne, queijo ou frutas.'],
+ dica:'As calorias são só da massa, sem o recheio.'},
+
+{id:'r715',nome:'Salada de vegetais com creme de abacate',ref:['extra'],t:20,kcal:152,p:2,c:11,g:12,rende:'9 porções',fonte:'mc',
+ ing:[i('Cenoura',600,'cenoura'),i('Salsão',120,'salsao'),i('Cebola',100,'cebola'),i('Suco de limão',60,'limao'),i('Azeite de oliva',72,'azeite'),i('Sal e temperos',3,'sal'),i('Abacate',250,'abacate'),i('Alface',100,'alface')],
+ modo:['Misture a cenoura, o salsão e a cebola picados e tempere com metade do limão e do azeite.',
+  'Corte metade do abacate em cubos com o resto do limão.',
+  'Bata a outra metade com azeite, sal e gengibre.',
+  'Junte tudo e sirva sobre alface.'],
+ dica:'Dá para acrescentar abobrinha ou vagem branqueadas.'},
+
+{id:'r716',nome:'Salada de feijão branco com maçã',ref:['extra'],t:50,kcal:215,p:9,c:28,g:8,rende:'5 porções',fonte:'mc',
+ ing:[i('Feijão branco cozido',450,'feijao branco'),i('Pimentão',80,'pimentao'),i('Maçã',130,'maca'),i('Tomate',100,'tomate'),i('Iogurte natural integral',20,'iogurte'),i('Sal e temperos',2,'sal'),i('Suco de limão',30,'limao'),i('Azeite de oliva',36,'azeite')],
+ modo:['Cozinhe o feijão sem deixar desmanchar e escorra.',
+  'Pique o pimentão, a maçã e o tomate.',
+  'Misture tudo com limão, sal, azeite e iogurte.'],
+ dica:'Deixe a maçã na água com limão para não escurecer.'},
+
+{id:'r717',nome:'Salada colorida em camadas',ref:['extra'],t:20,kcal:83,p:2,c:13,g:3,rende:'3 porções',fonte:'mc',
+ ing:[i('Beterraba cozida',130,'beterraba'),i('Cenoura',130,'cenoura'),i('Abobrinha',160,'abobrinha'),i('Cebola',30,'cebola'),i('Maionese (leva ovo)',12,'ovo'),i('Iogurte natural integral',15,'iogurte')],
+ modo:['Rale a cenoura, a abobrinha e a beterraba já cozidas.',
+  'Numa vasilha untada, monte camadas de cenoura, abobrinha, cebola e beterraba.',
+  'Finalize com fios de maionese misturada ao iogurte.'],
+ dica:'Monte na hora para a beterraba não tingir tudo.'},
+
+{id:'r718',nome:'Salada de tangerina com sardinha',ref:['extra'],t:25,kcal:99,p:5,c:8,g:6,rende:'8 porções',fonte:'mc',
+ ing:[i('Tangerina',600,'tangerina'),i('Salsão',100,'salsao'),i('Pimentão',40,'pimentao'),i('Sardinha em lata',125,'sardinha'),i('Sal e temperos',5,'sal'),i('Azeite de oliva',30,'azeite'),i('Alface',100,'alface')],
+ modo:['Separe os gomos da tangerina, sem pele nem semente.',
+  'Misture o salsão, o pimentão e os filés de sardinha sem a espinha e sem o óleo.',
+  'Tempere com sal, pimenta, vinagre, orégano e azeite e junte a tangerina.'],
+ dica:'Sirva gelada, sobre folhas de alface.'},
+
+{id:'r719',nome:'Salada verde com molho de laranja',ref:['extra'],t:15,kcal:49,p:1,c:8,g:2,rende:'7 porções',fonte:'mc',
+ ing:[i('Alface',200,'alface'),i('Rúcula',50,'rucula'),i('Cheiro-verde',15,'salsinha'),i('Tangerina',200,'tangerina'),i('Azeite de oliva',12,'azeite'),i('Suco de laranja',240,'laranja'),i('Suco de limão',40,'limao'),i('Sal e temperos',3,'sal')],
+ modo:['Corte as folhas em tiras e junte a hortelã.',
+  'Espalhe a tangerina em cubos por cima.',
+  'Misture azeite, limão, laranja e sal e regue.'],
+ dica:'Tempere só na hora de servir.'},
+
+{id:'r720',nome:'Salada de alface, banana e amendoim',ref:['extra'],t:15,kcal:76,p:2,c:14,g:2,rende:'8 porções',fonte:'mc',
+ ing:[i('Alface',200,'alface'),i('Banana',400,'banana'),i('Suco de limão',30,'limao'),i('Iogurte natural integral',80,'iogurte'),i('Amendoim torrado',30,'amendoim')],
+ modo:['Rasgue a alface numa travessa.',
+  'Arrume por cima as bananas em fatias compridas, com limão.',
+  'Cubra com o iogurte e salpique o amendoim.'],
+ dica:'Rúcula ou almeirão também servem.'},
+
+{id:'r721',nome:'Torta de arroz com recheio de tomate',ref:['extra'],t:60,kcal:257,p:9,c:21,g:15,rende:'13 pedaços',fonte:'mc',
+ ing:[i('Óleo',100,'oleo'),i('Arroz cozido',480,'arroz'),i('Leite integral',360,'leite'),i('Farinha de trigo',60,'farinha de trigo'),i('Aveia em flocos',45,'aveia'),i('Ovo inteiro',150,'ovo'),i('Queijo ralado',50,'queijo'),i('Cheiro-verde',40,'salsinha'),i('Cebola',200,'cebola'),i('Alho',8,'alho'),i('Tomate',440,'tomate'),i('Queijo minas padrão ralado',200,'queijo minas')],
+ modo:['Refogue a cebola e o alho, junte o tomate e reserve.',
+  'Bata no liquidificador os ingredientes da massa com uma colher de fermento.',
+  'Em tabuleiro untado, ponha metade da massa, o recheio, o queijo e o resto da massa.',
+  'Asse até dourar.'],
+ dica:'Bom destino para arroz que sobrou.'},
+
+{id:'r722',nome:'Bolo de banana e aveia',ref:['lanche1','lanche2'],t:55,kcal:148,p:3,c:26,g:3,rende:'16 porções',fonte:'mc',
+ ing:[i('Ovo inteiro',150,'ovo'),i('Manteiga',36,'manteiga'),i('Açúcar',160,'acucar'),i('Banana',300,'banana'),i('Farinha de trigo',180,'farinha de trigo'),i('Aveia em flocos',90,'aveia'),i('Canela em pó',2,'canela')],
+ modo:['Bata os ovos com a manteiga, junte o açúcar e depois a banana.',
+  'Acrescente a farinha e a aveia.',
+  'Numa tigela, misture a canela e uma colher de fermento.',
+  'Asse em forma untada por cerca de 40 minutos.'],
+ dica:'Uva-passa sem semente vai bem na massa.'},
+
+{id:'r723',nome:'Bolo de laranja com farelo de trigo',ref:['lanche1','lanche2'],t:60,kcal:184,p:2,c:20,g:11,rende:'10 fatias',fonte:'mc',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Óleo',100,'oleo'),i('Açúcar',80,'acucar'),i('Suco de laranja',240,'laranja'),i('Farinha de trigo',120,'farinha de trigo'),i('Farelo de trigo',12,'farinha de trigo')],
+ modo:['Bata o ovo com o óleo e o açúcar.',
+  'Junte o suco, a farinha, o farelo e as raspas da casca.',
+  'Misture uma colher de fermento com colher.',
+  'Asse em forma untada, a temperatura média, por uns 45 minutos.'],
+ dica:'Raspe só a parte colorida da casca; a branca amarga.'},
+
+{id:'r724',nome:'Bolo de maçã com canela',ref:['lanche1','lanche2'],t:55,kcal:120,p:2,c:17,g:5,rende:'22 pedaços',fonte:'mc',
+ ing:[i('Óleo',100,'oleo'),i('Ovo inteiro',100,'ovo'),i('Maçã',260,'maca'),i('Açúcar',160,'acucar'),i('Farinha de trigo',240,'farinha de trigo'),i('Canela em pó',3,'canela')],
+ modo:['Bata no liquidificador o óleo, os ovos e as maçãs com casca.',
+  'Passe para uma tigela e misture açúcar, farinha, canela e uma colher de fermento.',
+  'Asse em forma untada por 30 a 40 minutos.'],
+ dica:'A casca da maçã vai junto.'},
+
+{id:'r725',nome:'Tortinha de maçã com aveia',ref:['lanche1','lanche2'],t:90,kcal:284,p:5,c:52,g:7,rende:'6 tortinhas',fonte:'mc',
+ ing:[i('Maçã',200,'maca'),i('Coco ralado',30,'coco ralado'),i('Uva-passa',80,'uva-passa'),i('Açúcar',100,'acucar'),i('Manteiga',24,'manteiga'),i('Farinha de trigo',120,'farinha de trigo'),i('Aveia em flocos',45,'aveia'),i('Ovo inteiro',50,'ovo')],
+ modo:['Caramelize parte do açúcar, cozinhe metade da maçã, bata e volte ao fogo com o resto do recheio até encorpar.',
+  'Esfarele a manteiga com açúcar, farinha, aveia e fermento e junte o ovo.',
+  'Gele a massa por 20 minutos e forre forminhas.',
+  'Recheie, tampe com massa e asse até dourar.'],
+ dica:'Reduza o forno depois dos primeiros 20 minutos.'},
+
+{id:'r726',nome:'Empadinha três pingos de legumes',ref:['lanche1','lanche2'],t:60,kcal:127,p:3,c:14,g:7,rende:'16 empadinhas',fonte:'mc',
+ ing:[i('Ovo inteiro',100,'ovo'),i('Óleo',50,'oleo'),i('Leite integral',240,'leite'),i('Farinha de trigo',240,'farinha de trigo'),i('Sal e temperos',5,'sal'),i('Azeite de oliva',36,'azeite'),i('Alho',10,'alho'),i('Abobrinha',160,'abobrinha'),i('Chuchu',160,'chuchu'),i('Cenoura',110,'cenoura'),i('Cheiro-verde',40,'salsinha')],
+ modo:['Bata a massa no liquidificador.',
+  'Refogue os legumes ralados no azeite com alho e temperos, sem cozinhar demais.',
+  'Em forminhas untadas, ponha massa, recheio e massa de novo.',
+  'Asse em forno preaquecido.'],
+ dica:'São três colheradas: massa, recheio, massa.'},
+
+{id:'r727',nome:'Bolo salgado de sardinha com abobrinha',ref:['extra'],t:45,kcal:229,p:12,c:22,g:10,rende:'8 porções',fonte:'mc',
+ ing:[i('Sardinha em lata',250,'sardinha'),i('Pimentão',120,'pimentao'),i('Abobrinha',130,'abobrinha'),i('Tomate',130,'tomate'),i('Cebola',80,'cebola'),i('Farinha de rosca',200,'farinha de rosca'),i('Cheiro-verde',40,'salsinha'),i('Azeite de oliva',36,'azeite'),i('Ovo inteiro',100,'ovo')],
+ modo:['Misture a sardinha escorrida com os legumes, a farinha de rosca, a cebolinha e o azeite.',
+  'Coloque em tabuleiro untado e regue com um pouco de caldo de legumes.',
+  'Cubra com os ovos batidos e asse.'],
+ dica:'Usa sardinha em lata, sem cozinhar antes.'},
+
+{id:'r728',nome:'Almôndega assada com jiló',ref:['extra'],t:35,kcal:92,p:10,c:7,g:3,rende:'10 unidades, 5 porções',fonte:'mc',
+ ing:[i('Carne moída',200,'carne'),i('Jiló',100,'jilo'),i('Aveia em flocos',30,'aveia'),i('Cebola',80,'cebola')],
+ modo:['Misture a carne com o jiló cozido e amassado, a aveia, a cebola e a pimenta.',
+  'Faça dez bolinhas.',
+  'Asse no forno até dourar.'],
+ dica:'O jiló some na massa e amarga pouco.'},
+
+{id:'r729',nome:'Panqueca verde de couve',ref:['cafe','lanche1','lanche2'],t:30,kcal:110,p:4,c:17,g:2,rende:'6 panquecas',fonte:'mc',
+ ing:[i('Farinha de trigo',120,'farinha de trigo'),i('Leite integral',240,'leite'),i('Ovo inteiro',50,'ovo'),i('Sal e temperos',3,'sal'),i('Couve',40,'couve')],
+ modo:['Branqueie as folhas em água fervente.',
+  'Bata tudo no liquidificador, com meia colher de chá de fermento.',
+  'Faça as panquecas em frigideira untada e recheie a gosto.'],
+ dica:'Almeirão, mostarda ou taioba também servem.'},
+
+{id:'r730',nome:'Vitamina de mamão com leite de coco',ref:['cafe','lanche1','lanche2'],t:5,kcal:174,p:5,c:13,g:12,rende:'3 porções',fonte:'mc',
+ ing:[i('Leite integral',380,'leite'),i('Leite de coco',100,'leite de coco'),i('Coco ralado',14,'coco ralado'),i('Mamão',160,'mamao')],
+ modo:['Bata tudo no liquidificador.',
+  'Sirva em seguida.'],
+ dica:'Sem açúcar: o mamão maduro adoça.'},
+
+{id:'r731',nome:'Vitamina de mamão, banana e amendoim',ref:['cafe','lanche1','lanche2'],t:5,kcal:230,p:9,c:24,g:12,rende:'3 porções',fonte:'mc',
+ ing:[i('Leite integral',500,'leite'),i('Mamão',160,'mamao'),i('Amendoim torrado',40,'amendoim'),i('Banana',100,'banana')],
+ modo:['Bata tudo no liquidificador.',
+  'Sirva em seguida.'],
+ dica:'O amendoim dá mais proteína e saciedade.'},
+
+{id:'r732',nome:'Frango com quiabo',ref:['almoco','jantar'],t:50,kcal:203,p:25,c:4,g:10,rende:'4 porções',fonte:'rb',
+ ing:[i('Frango sem pele',400,'frango'),i('Quiabo',180,'quiabo'),i('Cebola',20,'cebola'),i('Alho',3,'alho'),i('Óleo',4,'oleo'),i('Suco de limão',15,'limao'),i('Sal e temperos',5,'sal')],
+ modo:['Tempere o frango com sal, pimenta, colorau e cominho e doure com cebola e alho.',
+  'Cubra com água e cozinhe em fogo baixo por 30 minutos.',
+  'Ferva o quiabo em rodelas com limão e escorra até sair a baba.',
+  'Refogue o quiabo e junte ao frango.'],
+ dica:'Ferver o quiabo com limão tira a baba.'},
+
+{id:'r733',nome:'Moqueca capixaba de dourado',ref:['extra'],t:45,kcal:100,p:16,c:5,g:2,rende:'21 porções',fonte:'rb',
+ ing:[i('Peixe dourado em postas',1700,'peixe'),i('Azeite de oliva',10,'azeite'),i('Alho',48,'alho'),i('Sal e temperos',20,'sal'),i('Cebola',475,'cebola'),i('Tomate',1200,'tomate'),i('Cheiro-verde',130,'salsinha'),i('Suco de limão',60,'limao')],
+ modo:['Tempere as postas com limão.',
+  'Refogue o alho no azeite com sal e colorau numa panela de barro.',
+  'Forre com parte da cebola, do tomate e do coentro, ponha o peixe e cubra com o resto.',
+  'Tampe e cozinhe em fogo baixo por 15 minutos depois de ferver.'],
+ dica:'Não mexa: balance a panela.'},
+
+{id:'r734',nome:'Quibebe de abóbora',ref:['extra'],t:60,kcal:39,p:1,c:9,g:1,rende:'10 porções',fonte:'rb',
+ ing:[i('Abóbora moranga',1000,'abobora'),i('Alho',5,'alho'),i('Manteiga',5,'manteiga'),i('Açúcar',10,'acucar'),i('Sal e temperos',3,'sal'),i('Cebola',50,'cebola')],
+ modo:['Corte a abóbora em cubos.',
+  'Refogue cebola e alho na manteiga e junte a abóbora.',
+  'Cubra com água e cozinhe até desmanchar.',
+  'Tempere com sal, noz-moscada, pimenta e o açúcar e apure mais dez minutos.'],
+ dica:'Vai bem com carne e arroz.'},
+
+{id:'r735',nome:'Feijão com mandioca e abóbora à moda regional',ref:['extra'],t:80,kcal:158,p:5,c:28,g:3,rende:'12 porções',fonte:'rb',
+ ing:[i('Feijão preto cozido',500,'feijao preto'),i('Mandioca',300,'mandioca'),i('Coxão mole',55,'carne'),i('Abóbora cabotiá cozida',300,'abobora'),i('Pimentão',20,'pimentao'),i('Requeijão',100,'requeijao'),i('Cheiro-verde',5,'salsinha'),i('Cebola',50,'cebola'),i('Alho',3,'alho'),i('Arroz cru',175,'arroz cru')],
+ modo:['Cozinhe o feijão com cebola e alho.',
+  'Junte a carne e a mandioca e deixe amaciar.',
+  'Acrescente a abóbora, o pimentão e o arroz e cozinhe até o ponto.',
+  'Finalize com requeijão e cheiro-verde.'],
+ dica:'É um prato completo numa panela só.'},
+
+{id:'r736',nome:'Torta salgada de frango com legumes da Elenita',ref:['extra'],t:90,kcal:218,p:13,c:14,g:12,rende:'20 porções',fonte:'fn',
+ ing:[i('Peito de frango desfiado',600,'frango'),i('Batata',300,'batata'),i('Cenoura',150,'cenoura'),i('Ervilha-torta ou vagem',150,'vagem'),i('Alho',12,'alho'),i('Sal e temperos',30,'sal'),i('Óleo',180,'oleo'),i('Cebola',200,'cebola'),i('Ovo inteiro',200,'ovo'),i('Farinha de trigo',240,'farinha de trigo'),i('Leite integral',480,'leite'),i('Cheiro-verde',30,'salsinha')],
+ modo:['Refogue o frango picado com alho, cebola, colorau e salsa.',
+  'Cozinhe a batata, a cenoura e a vagem em cubos e misture ao frango.',
+  'Bata a massa no liquidificador com o fermento.',
+  'Ponha a massa na forma untada, o recheio por cima e asse uns 40 minutos.'],
+ dica:'Receita premiada da merendeira Maria Ernesta Fassarella, de Santa Maria de Jetibá (ES).'}
+);
+
 /* ---- grupos musculares, inferidos pelo nome do exercício (para o gráfico de volume) ---- */
 const GRUPOS=[
  /* A ordem é o desempate. A primeira linha que casa ganha, então tudo que
@@ -7135,7 +7629,7 @@ const DEF={
    pergunta:'',resposta:'',
    restricoes:[],alergias:[],semIng:[],ta:{},menorProtegido:false,
    diasTreino:[],tempoTreino:0,refOff:[],refHoras:{},cozinha:0,barato:false,rotina:null,ocupado:null},
- dias:{},pesos:[],medidas:[],cargas:{},despensa:[],fotos:[],compras:[],recentes:[],favs:[],vozLog:[],
+ dias:{},pesos:[],medidas:[],cargas:{},despensa:[],fotos:[],compras:[],recentes:[],favs:[],naoGosto:{rec:[],ali:[]},vozLog:[],
  /* O que foi comprado, por mes: {'2026-11':['Ovo de galinha',...]}.
     Por mes e nao por dia porque compra de mercado e mensal na maior
     parte das casas, e porque o que interessa aqui e o padrao, nao a
@@ -7426,6 +7920,10 @@ function normalizaTudo(){
  p.barato=!!p.barato;
  const sk=(S.skin&&typeof S.skin==='object'&&!Array.isArray(S.skin))?S.skin:{};
  const dataOk=function(t){return /^\d{4}-\d{2}-\d{2}$/.test(String(t||''))};
+ const ng=(S.naoGosto&&typeof S.naoGosto==='object')?S.naoGosto:{};
+ const textos=function(l,max){return (Array.isArray(l)?l:[]).filter(function(t,i,L){
+  return typeof t==='string'&&t.trim()&&t.length<=40&&L.indexOf(t)===i}).slice(0,max)};
+ S.naoGosto={rec:textos(ng.rec,400),ali:textos(ng.ali,100)};
  const cb=(S.cabelo&&typeof S.cabelo==='object'&&!Array.isArray(S.cabelo))?S.cabelo:{};
  S.cabelo={curva:['liso','ondulado','cacheado','crespo'].indexOf(cb.curva)>=0?cb.curva:'',
   couro:['oleoso','normal','seco'].indexOf(cb.couro)>=0?cb.couro:'',
@@ -9048,7 +9546,7 @@ function registroDe(r,f){
 function fontesProteina(){
  return [['frango','frango'],['peixe','atum'],['ovo','ovo'],['iogurte','iogurte'],['tofu','tofu'],
   ['proteína de soja','soja'],['lentilha','lentilha'],['grão-de-bico','grao de bico'],['feijão','feijao']]
-  .filter(function(x){return recPassa({ing:[{n:x[0],k:x[1]}]})}).map(function(x){return x[0]}).slice(0,4);
+  .filter(function(x){const f={ing:[{n:x[0],k:x[1]}],id:''};return recPassa(f)&&!naoGostaRec(f)}).map(function(x){return x[0]}).slice(0,4);
 }
 /* `d` é a data do cardápio (hoje, se não vier). `plano` monta o dia inteiro
    sem olhar o diário: é o cardápio de uma data que não é hoje. */
@@ -9076,12 +9574,14 @@ function gerarCardapio(semente,evitar,d,plano){
  const escolhas={};
  /* O universo de cada refeição, uma vez só. Antes filtraRestr(RECIPES)
     rodava sobre as 495 receitas seis vezes por cardápio. */
- const universo=filtraRestr(RECIPES);
+ const universo=recomendaveis(RECIPES).filter(function(r){return r.ref.indexOf('extra')<0});
  const pools=faltam.map(function(ref){
   /* Se as restrições deixarem a refeição sem nenhuma opção, o app abre a
      mão do horário antes de abrir a mão da restrição: sugerir frango para
      quem marcou "sem carne" é pior do que sugerir jantar no café. */
   let cand=universo.filter(function(r){return r.ref.includes(ref.k)});
+  /* sem nada do gosto dela neste horário, o gosto cede antes da restrição */
+  if(!cand.length)cand=filtraRestr(RECIPES).filter(function(r){return r.ref.includes(ref.k)});
   if(!cand.length)cand=universo;
   if(!cand.length)cand=RECIPES;
   /* tempo e custo são preferência: se não sobrar nada, valem menos que ter o que comer */
@@ -9373,7 +9873,7 @@ function refsExternas(){
 function semDoDia(d){return (Math.round(parseYmd(d).getTime()/864e5)%9973)*7+3}
 const _semana=new Map();
 function semanaDoCardapio(d){
- const chave=d+JSON.stringify([S.perfil,S.despensa,S.favs,pesoAtual(),(S.externo||{}).ativo,(S.dias[d]||{}).sess]);
+ const chave=d+JSON.stringify([S.perfil,S.despensa,S.favs,pesoAtual(),(S.externo||{}).ativo,(S.dias[d]||{}).sess,S.naoGosto]);
  const ja=_semana.get(chave);
  if(ja)return ja;
  if(_semana.size>40)_semana.clear();
@@ -9675,7 +10175,7 @@ function dobrado(id){return (S.ui.dobras||[]).indexOf(id)>=0}
    e exame de osso. Limpar a tela escondendo esses seria tirar da frente
    justamente o que protege alguem. O resto e informacao, e informacao
    pode sair da frente depois de lida. */
-const SEM_SUMIR=['hig:itens','pele:sugerida','cabelo:queda','cabelo:presos','cabelo:quimica','voz:seguranca','voz:cirurgia','ap:socorro','nutri:alergia','nutri:seming',
+const SEM_SUMIR=['nutri:gosto','hig:itens','pele:sugerida','cabelo:queda','cabelo:presos','cabelo:quimica','voz:seguranca','voz:cirurgia','ap:socorro','nutri:alergia','nutri:seming',
  'pele:antes','beb:alcool','ciclo:horm','exames:osso'];
 function podeSumir(id){return SEM_SUMIR.indexOf(id)<0}
 /* Texto de apoio some de vez quando a pessoa diz que leu. Usa a mesma
@@ -10254,6 +10754,7 @@ const STATUS_ATALHO={
  'cuidados:pratica':function(){return 'o que comprar e quanto custa'},
  'cuidados:servicos':function(){return 'SUS, documentos, ajuda'},
  'nutri:receitas':function(){return 'receitas'},
+ 'nutri:delivery':function(){return 'antes de pedir'},
  'nutri:compras':function(){return 'sua lista'},
  'prog:peso':function(){const u=ultimoDe(S.pesos);return u?'pesagem '+haDias(u):'nenhuma pesagem'},
  'prog:medidas':function(){const u=ultimoDe(S.medidas);return u?'medidas '+haDias(u):'nenhuma medida'},
@@ -10268,7 +10769,7 @@ function areasAtalho(){
   return b?['cuidados:'+id,b[1],b[2]]:null};
  return CU_ASSUNTOS.map(function(a){return [a[0],a[2].map(pega).filter(Boolean)]})
   .concat([
-   ['Comida',[['nutri:receitas','O que comer','book'],['nutri:compras','Compras','cart']]],
+   ['Comida',[['nutri:receitas','O que comer','book'],['nutri:delivery','Delivery','cart'],['nutri:compras','Compras','cart']]],
    ['Progresso',[['prog:peso','Peso','chart'],['prog:medidas','Medidas','ruler'],['prog:exames','Exames','book'],
     ['prog:semana','Minha semana','cal'],['prog:resumo','Resumo','chart'],['prog:notas','Anotações','list']]]
   ]).filter(function(g){return g[1].length});
@@ -13396,7 +13897,7 @@ function stDiario(){
 
 function stDespensa(){
  const des=S.despensa;
- const ranked=filtraRestr(RECIPES).map(r=>({r,s:pontuar(r)})).filter(x=>x.s).sort((a,b)=>b.s.pct-a.s.pct||a.s.falta-b.s.falta);
+ const ranked=recomendaveis(RECIPES).map(r=>({r,s:pontuar(r)})).filter(x=>x.s).sort((a,b)=>b.s.pct-a.s.pct||a.s.falta-b.s.falta);
  const prontas=ranked.filter(x=>x.s.falta===0);
  const quase=ranked.filter(x=>x.s.falta>0&&x.s.pct>=50).slice(0,10);
  const faltaTudo=[...new Set(quase.slice(0,5).flatMap(x=>x.s.faltantes))];
@@ -13607,6 +14108,50 @@ function recPassa(r){
 }
 function temFiltro(){
  return gruposFora().length>0||alergiasAtivas().length>0||semIngAtivos().length>0;
+}
+/* "Não gosto" é preferência, não restrição: tira das sugestões, mas a
+   receita continua lá para quem procurar pelo nome. */
+function naoGostaAli(){return ((S.naoGosto||{}).ali)||[]}
+function naoGostaRec(r){
+ const n=S.naoGosto||{rec:[],ali:[]};
+ if(n.rec.indexOf(r.id)>=0)return true;
+ return n.ali.length>0&&r.ing.some(function(x){return ingCasa(x,n.ali)});
+}
+function recomendaveis(arr){return filtraRestr(arr).filter(function(r){return !naoGostaRec(r)})}
+/* depois de mudar o gosto, o cardápio de hoje só é refeito se tinha o que saiu */
+function refazSeNaoGosta(){
+ const c=S.ui.cardapio;
+ if(c&&Object.keys(c.itens||{}).some(function(k){
+  const r=RECIPES.find(function(z){return z.id===c.itens[k]});return r&&naoGostaRec(r)}))S.ui.cardapio=null;
+}
+function alternaNaoGosto(tipo,v,nome){
+ const L=S.naoGosto[tipo],i=L.indexOf(v),entrou=i<0;
+ if(entrou){L.push(v);if(tipo==='rec'){const f=S.favs.indexOf(v);if(f>=0)S.favs.splice(f,1)}}
+ else L.splice(i,1);
+ refazSeNaoGosta();S.ui.refTudo=false;save('base');
+ toast(entrou?nome+' não será mais sugerido':nome+' volta a ser sugerido',function(){
+  const j=S.naoGosto[tipo].indexOf(v);
+  if(entrou){if(j>=0)S.naoGosto[tipo].splice(j,1)}else if(j<0)S.naoGosto[tipo].push(v);
+  S.ui.cardapio=null;save('base');render();
+ });
+}
+function blocoNaoGosto(){
+ const n=S.naoGosto,recs=n.rec.map(function(id){return RECIPES.find(function(r){return r.id===id})}).filter(Boolean);
+ const total=recs.length+n.ali.length;
+ return dobra('nutri:gosto','O que você não gosta','x',
+  total?total+(total===1?' item fora das sugestões':' itens fora das sugestões'):'receitas e alimentos que o app não deve sugerir',function(){
+  return '<div class="card">'+chTtl('x','O que você não gosta')+
+   '<p class="tiny muted" style="line-height:1.65">O que estiver aqui não entra no cardápio nem nas sugestões. '+
+   'Numa receita aberta, toque em <b>Não gosto</b>. Um alimento você pode escrever aqui.</p>'+
+   '<div class="row" style="gap:7px;margin-top:11px">'+
+    '<input type="text" id="gostoIn" class="grow" maxlength="30" aria-label="Alimento que você não gosta" placeholder="ex.: jiló">'+
+    '<button class="btn sm" data-a="gosto-add" aria-label="Acrescentar">'+ic('plus')+'</button></div>'+
+   (n.ali.length?'<div class="lbl" style="margin:13px 0 7px">Alimentos</div><div class="row wrap" style="gap:5px">'+
+     n.ali.map(function(t){return '<button class="chip on" data-a="nao-ali" data-v="'+esc(t)+'" aria-label="Voltar a sugerir '+esc(t)+'">'+esc(t)+' '+ic('x')+'</button>'}).join('')+'</div>':'')+
+   (recs.length?'<div class="lbl" style="margin:13px 0 7px">Receitas</div><div class="row wrap" style="gap:5px">'+
+     recs.map(function(r){return '<button class="chip on" data-a="nao-gosto" data-id="'+r.id+'" aria-label="Voltar a sugerir '+esc(r.nome)+'">'+esc(r.nome)+' '+ic('x')+'</button>'}).join('')+'</div>':'')+
+   '</div>';
+ });
 }
 function filtraRestr(arr){
  return temFiltro()?arr.filter(recPassa):arr;
@@ -13914,9 +14459,8 @@ function blocoRecNutri(){
      '<span style="display:block;font-size:13px;line-height:1.5;color:var(--ink-2)">'+esc(x.d)+'</span></span>'+
      ic('right','color:var(--ink-3);flex:none;margin-top:3px')+'</a>';
    }).join('')+'</div>'+
-   '<p class="xtiny muted" style="margin-top:12px;line-height:1.6">As receitas delas não foram copiadas '+
-   'para dentro do app, de propósito: são obras com autoria. As '+RECIPES.length+' daqui são próprias, '+
-   'com o macro calculado grama a grama. Estas servem para quando você quiser um livro inteiro na mão.</p></div>';
+   '<p class="xtiny muted" style="margin-top:12px;line-height:1.6">Algumas receitas do app vêm dessas publicações, '+
+   'com a fonte escrita na própria ficha. Os livros completos, com texto e fotos, estão nos links.</p></div>';
  });
 }
 function stReceitas(){
@@ -13934,6 +14478,8 @@ function stReceitas(){
  if(f==='agora'){lista=filtraRestr(RECIPES).filter(function(r){const pt=pontuar(r);return pt&&!pt.falta});
   if(q)lista=lista.filter(r=>nrm(r.nome).includes(q)||r.ing.some(x=>nrm(x.n).includes(q)));}
  else if(f==='poucos'){lista=lista.filter(r=>r.ing.length<=5);}
+ /* na lista, o que ela não gosta só aparece se procurar pelo nome */
+ if(!q&&f!=='favs')lista=lista.filter(r=>!naoGostaRec(r));
  if(temDespensa&&f!=='favs'){
   lista=lista.slice().sort(function(a,b){
    const pa=pontuar(a),pb=pontuar(b);
@@ -13953,7 +14499,7 @@ function stReceitas(){
    'O que ajuda é montar o prato com o que já está na mesa.</p>'+
    '<button class="btn acc bl" style="margin-top:12px" data-a="prato-abrir" data-m="almoco">'+
    ic('plus')+' Registrar um prato que já veio pronto</button></div>'+
-  blocoRestricoes()+
+  blocoRestricoes()+blocoNaoGosto()+
   blocoTrocas()+
   blocoLote()+
   /* A lista de receitas era a ultima coisa da tela, abaixo de oito
@@ -13967,7 +14513,7 @@ function stReceitas(){
    'placeholder="Buscar por nome ou ingrediente" value="'+esc(S.ui.buscaRef||'')+'"></div>'+
   '<div class="row wrap" style="gap:5px;margin-top:9px">'+
    [['todas','Todas'],['agora',ic('check')+' Dá pra fazer agora'],['poucos','Até 5 ingredientes'],
-    ['favs',ic('star')+' Favoritas'],['bebida',ic('drop')+' Bebidas'],...MEALS_TODAS.map(m=>[m.k,m.n])].map(([k,n])=>
+    ['favs',ic('star')+' Favoritas'],['bebida',ic('drop')+' Bebidas'],['extra','Porções e acompanhamentos'],...MEALS_TODAS.map(m=>[m.k,m.n])].map(([k,n])=>
    '<button class="chip xs '+(f===k?'on':'')+'" data-a="filtro-ref" data-v="'+k+'">'+n+'</button>').join('')+'</div></div>'+
   blocoVideosTocam('Técnicas que fazem a comida dar certo',[
  ['Buli-hyLfU4','MARMITAS FIT PRA SEMANA | CARDÁPIO COMPLETO, SIMPLES, FÁCIL E DELICIOSO','Menino Prendado','Montar as refeições de uma vez e guardar sem estragar'],
@@ -14156,6 +14702,10 @@ function sheetReceita(id){
    '<div class="grow tiny" style="line-height:1.55">'+esc(p)+'</div></div>').join('')+'</div>'+
   '<p class="tiny" style="background:var(--surface-2);border-radius:11px;padding:11px;margin-bottom:15px;line-height:1.5">'+
    '<b>Dica:</b> '+esc(r.dica)+'</p>'+
+  (r.fonte&&FONTES_REC[r.fonte]
+   ?'<p class="xtiny muted" style="line-height:1.6;margin-bottom:15px">Receita de: <a href="'+FONTES_REC[r.fonte].u+'" target="_blank" rel="noopener">'+
+     esc(FONTES_REC[r.fonte].n)+'</a>. Ingredientes e rendimento do original, preparo resumido; calorias calculadas pelo app.</p>'
+   :'')+
   (function(){
    /* Só as trocas desta receita. As dos ingredientes que estão faltando
       na despensa vêm primeiro e em destaque: é a pergunta que a pessoa
@@ -14178,7 +14728,19 @@ function sheetReceita(id){
       folha inteira jogava a receita — a folha mais comprida do app, com
       1685px — de volta ao topo, e reanimava a entrada. */
    '<button class="btn gh sm grow" id="favBt" data-a="fav" data-id="'+r.id+'">'+ic('star')+(fav?' Remover dos favoritos':' Favoritar')+'</button>'+
+   '<button class="btn gh sm grow" data-a="nao-gosto" data-id="'+r.id+'" aria-pressed="'+(S.naoGosto.rec.indexOf(r.id)>=0)+'">'+ic('nao')+
+    (S.naoGosto.rec.indexOf(r.id)>=0?' Voltar a sugerir':' Não gosto')+'</button>'+
    (s&&s.falta?'<button class="btn gh sm" data-a="add-compras" data-v="'+esc(s.faltantes.join('|'))+'" aria-label="Pôr o que falta na lista de compras">'+ic('cart')+'</button>':'')+'</div>'+
+  (function(){
+   const ks=[];
+   r.ing.forEach(function(x){if(['sal','tempero','agua','salsinha'].indexOf(x.k)<0&&!ks.some(function(z){return z[0]===x.k}))ks.push([x.k,x.n])});
+   if(!ks.length)return '';
+   return '<div class="lbl" style="margin-bottom:7px">Não gosta de algum ingrediente?</div>'+
+    '<div class="row wrap" style="gap:5px;margin-bottom:13px">'+ks.map(function(z){
+     const on=S.naoGosto.ali.indexOf(z[0])>=0;
+     return '<button class="chip xs'+(on?' on':'')+'" data-a="nao-ali" data-v="'+esc(z[0])+'" data-id="'+r.id+'" aria-pressed="'+on+'">'+esc(z[1])+'</button>';
+    }).join('')+'</div>';
+  })()+
   '<div class="lbl" style="margin-bottom:7px">Já comi — registrar em</div>'+
   '<div class="row wrap" style="gap:5px">'+MEALS.map(m=>
    '<button class="chip '+(r.ref.includes(m.k)?'on':'')+'" data-a="comi" data-id="'+r.id+'" data-m="'+m.k+'">'+m.n+'</button>').join('')+'</div>',
@@ -14195,7 +14757,7 @@ function addCorpo(meal){
  const q=nrm(addBusca);
  let corpo='';
  if(addMode==='receitas'){
-  const base=q?RECIPES.filter(r=>nrm(r.nome).includes(q)):RECIPES.filter(r=>r.ref.includes(meal));
+  const base=q?RECIPES.filter(r=>nrm(r.nome).includes(q)):RECIPES.filter(r=>r.ref.includes(meal)&&!naoGostaRec(r));
   corpo=(q?'':'<p class="tiny muted" style="margin-bottom:10px">Receitas indicadas para '+nome.toLowerCase()+':</p>')+
    '<div class="stack" style="gap:8px">'+(base.length?base.map(r=>
    '<div class="ex"><div class="row top" style="gap:9px"><div class="grow">'+
@@ -15716,10 +16278,11 @@ function alimPassa(a){
  if(ids.some(function(id){return az.indexOf(id)>=0}))return false;
  const li=semIngAtivos();
  if(li.length&&li.some(function(t){return palavraEm(a[0],t)}))return false;
+ if(naoGostaAli().some(function(t){return palavraEm(a[0],t)}))return false;
  return true;
 }
 function alimentosPermitidos(){
- return temFiltro()?ALIMENTOS.filter(alimPassa):ALIMENTOS;
+ return temFiltro()||naoGostaAli().length?ALIMENTOS.filter(alimPassa):ALIMENTOS;
 }
 
 /* O diagnóstico do mês. Conta itens diferentes, nunca quantidade. */
@@ -15781,7 +16344,7 @@ function mesSugereGrupo(grs,ch,quantos){
 function mesReceitas(ch){
  const l=mesLista(ch);
  if(!l.length)return [];
- return filtraRestr(RECIPES).map(function(r){return {r:r,s:pontuarCom(r,l)}})
+ return recomendaveis(RECIPES).map(function(r){return {r:r,s:pontuarCom(r,l)}})
   .filter(function(x){return x.s&&x.s.falta===0})
   .sort(function(a,b){return a.r.t-b.r.t});
 }
@@ -16026,11 +16589,108 @@ function stCompras(){
  }
 }
 
+/* =====================================================================
+   DELIVERY
+   Os princípios são do Guia Alimentar para a População Brasileira. As
+   sugestões por tipo de comida são uma aplicação deles feita pelo app, e
+   a tela diz isso. Nada aqui é proibido: é o que sustenta mais.
+   Cada linha leva os grupos que tem, para sumir de quem não come aquilo.
+   ===================================================================== */
+const GUIA_URL='https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf';
+const DELIVERY=[
+ ['prato','Marmita ou prato feito',
+  [['Arroz, feijão, uma carne grelhada ou ensopada e salada','carne'],['Arroz, feijão, ovo e legumes refogados','ovo'],['Arroz, feijão, grão-de-bico ou proteína de soja e verduras',''],['Peça o feijão: é barato e sustenta','']],
+  [['Fritura junto com farofa e macarrão no mesmo prato',''],['Molho cremoso por cima de tudo: peça separado','']]],
+ ['japa','Japonês',
+  [['Sashimi ou niguiri, que são peixe e arroz','carne'],['Temaki sem cream cheese','carne'],['Sunomono, edamame e missoshiru de entrada',''],['Hossomaki de pepino ou manga','']],
+  [['Hot roll e outros empanados',''],['Muito cream cheese','leite'],['Shoyu à vontade: é muito sal, molhe só a ponta','trigo']]],
+ ['pizza','Pizza',
+  [['Massa fina, com frango, atum ou ovo','trigo carne'],['De legumes: rúcula, abobrinha, berinjela, tomate','trigo'],['Uma salada ou uma fruta junto ajuda a parar na conta','']],
+  [['Borda recheada','trigo leite'],['Calabresa, pepperoni e outros embutidos','carne'],['Refrigerante no combo','acucar']]],
+ ['burger','Hambúrguer',
+  [['Um hambúrguer simples, com carne, queijo e salada','carne leite trigo'],['De frango grelhado em vez de empanado','carne trigo'],['De grão-de-bico, feijão ou lentilha','trigo'],['Água no lugar do refrigerante','']],
+  [['Duas ou três carnes, bacon e cheddar juntos','carne leite'],['Batata frita grande: a pequena mata a vontade',''],['Milk-shake junto da refeição','leite acucar']]],
+ ['arabe','Árabe',
+  [['Kafta ou frango grelhado com tabule e homus','carne'],['Falafel com salada e coalhada','leite'],['Homus, babaganuche e salada no pão sírio','trigo']],
+  [['Várias esfihas e quibes fritos no lugar do prato','trigo carne']]],
+ ['massa','Massa',
+  [['Molho de tomate com frango, carne moída ou atum','trigo carne'],['Massa com legumes e uma fonte de proteína','trigo'],['Meia porção, se a do restaurante for grande','']],
+  [['Molho branco ou quatro queijos com muito creme','leite'],['Lasanha congelada pronta: é ultraprocessada','trigo']]],
+ ['salgado','Padaria ou lanche',
+  [['Sanduíche natural com frango ou atum','trigo carne'],['Tapioca ou pão com ovo ou queijo','ovo'],['Pão de queijo com uma fruta','leite'],['Iogurte com fruta','leite']],
+  [['Salgado frito com refrigerante como almoço','trigo'],['Biscoito recheado e salgadinho de pacote','trigo']]],
+ ['doce','Açaí ou sobremesa',
+  [['Açaí puro ou com banana e morango, em tamanho pequeno',''],['Salada de frutas',''],['Uma porção do doce que você quer, depois da comida','']],
+  [['Açaí com leite condensado, leite em pó e confeitos','leite acucar'],['Pedir o tamanho grande porque sai mais em conta','']]],
+ ['chines','Chinês',
+  [['Frango ou carne com legumes e arroz branco','carne'],['Legumes salteados com tofu',''],['Yakisoba com bastante legume, em porção dividida','trigo']],
+  [['Empanado com molho agridoce',''],['Rolinho primavera e pastel como prato principal','trigo']]],
+ ['grelha','Frango ou churrasco',
+  [['Frango assado com arroz, feijão e salada','carne'],['Carne magra no espeto com vinagrete e mandioca','carne'],['Queijo coalho com legumes grelhados','leite']],
+  [['Linguiça e outros embutidos como base','carne'],['Farofa e maionese em grande quantidade','ovo']]]
+];
+/* tira o que ela não come ou disse que não gosta */
+function deliveryServe(linha){
+ const fora=gruposFora(),g=String(linha[1]||'').split(' ');
+ if(fora.some(function(k){return g.indexOf(k)>=0}))return false;
+ const nao=naoGostaAli().concat(semIngAtivos());
+ return !nao.some(function(t){return palavraEm(linha[0],t)});
+}
+function refeicaoDeAgora(){
+ const h=new Date().getHours();
+ return h<10?'cafe':h<12?'lanche1':h<15?'almoco':h<18?'lanche2':h<22?'jantar':'ceia';
+}
+function blocoCabe(){
+ if(oculto('kcal'))return '';
+ const m=metas(),t=totalDia(hoje()),k=Math.round(m.kcal-t.kcal),p=Math.max(0,Math.round(m.prot-t.p));
+ if(!t.kcal)return '<p class="tiny" style="line-height:1.65;margin-top:10px">Nada anotado hoje. Sua meta do dia é <b class="num">'+m.kcal+' kcal</b> e <b class="num">'+m.prot+' g</b> de proteína.</p>';
+ return '<p class="tiny" style="line-height:1.65;margin-top:10px">'+(k>150
+  ?'Pelo que você anotou hoje, ainda cabem cerca de <b class="num">'+k+' kcal</b> e faltam <b class="num">'+p+' g</b> de proteína.'
+  :'Pelo que você anotou, a meta de hoje já está perto do total. Se a fome apertar, coma: a meta é um guia, não um portão.')+'</p>';
+}
+function stDelivery(){
+ const atual=DELIVERY.find(function(x){return x[0]===S.ui.delivery})||null;
+ const lista=function(itens,cor){
+  return '<div class="stack" style="gap:0">'+itens.filter(deliveryServe).map(function(x){
+   return '<div class="li" style="gap:9px;align-items:flex-start">'+ic(cor==='ok'?'check':'info','color:var(--'+cor+');flex:none;margin-top:3px')+
+    '<div class="grow tiny" style="line-height:1.6">'+esc(x[0])+'</div></div>';
+  }).join('')+'</div>';
+ };
+ $('#st-delivery').innerHTML=
+  '<div class="card hero">'+chTtl('cart','Vai pedir comida?')+
+   '<p class="tiny muted" style="line-height:1.65">Pedir é parte da vida. A ideia aqui é escolher o que sustenta mais, sem proibir nada.</p>'+
+   blocoCabe()+'</div>'+
+  '<div class="card">'+chTtl('check','Antes de escolher')+lista([
+    ['Prefira lugar que faz a comida na hora: comida a quilo, prato feito, comida caseira',''],
+    ['Procure comida de verdade: arroz, feijão, verduras, legumes, uma proteína',''],
+    ['Redes de fast-food e ultraprocessados ficam para de vez em quando',''],
+    ['Para beber, água. Refrigerante é ultraprocessado','']],'ok')+
+   '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">Do <a href="'+GUIA_URL+'" target="_blank" rel="noopener">Guia Alimentar para a População Brasileira</a>, do Ministério da Saúde.</p></div>'+
+  '<div class="card">'+chTtl('search','O que você vai pedir?')+
+   '<div class="row wrap" style="gap:6px">'+DELIVERY.map(function(x){
+    const on=atual&&atual[0]===x[0];
+    return '<button class="chip'+(on?' on':'')+'" data-a="delivery" data-v="'+x[0]+'" aria-pressed="'+!!on+'">'+x[1]+'</button>';
+   }).join('')+'</div>'+
+   (atual
+    ?'<div class="lbl" style="margin:15px 0 6px;color:var(--ok)">Boas escolhas</div>'+
+     (atual[2].some(deliveryServe)?lista(atual[2],'ok')
+      :'<p class="tiny muted" style="line-height:1.6">Nada da lista combina com o que você marcou. Procure aqui um prato com feijão, legumes ou salada.</p>')+
+     (atual[3].some(deliveryServe)
+      ?'<div class="lbl" style="margin:15px 0 6px;color:var(--warn)">Vai com calma</div>'+lista(atual[3],'warn'):'')+
+     '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">Sugestões do app a partir dos princípios do Guia, não do Guia em si. '+
+     'Se você tem alergia, avise o restaurante: cardápio não garante o que tem na cozinha.</p>'
+    :'<p class="tiny muted" style="margin-top:10px">Toque no tipo de comida para ver as dicas.</p>')+'</div>'+
+  '<div class="card">'+chTtl('info','Quando chegar')+lista([
+    ['Confira se a embalagem veio fechada e se o que é quente veio quente',''],
+    ['Coma devagar, num lugar tranquilo, e acompanhado quando der',''],
+    ['Sobrou? Vai para a geladeira logo, sem passar mais de 2 horas fora','']],'ok')+
+   '<button class="btn acc bl sm" style="margin-top:12px" data-a="add-food" data-m="'+refeicaoDeAgora()+'">'+ic('plus')+' Anotar o que pedi</button></div>';
+}
 function renderNutri(){
  const s=S.ui.sub.nutri;
  $$('#nutriTabs .subtab').forEach(b=>b.classList.toggle('on',b.dataset.st===s));
- ['diario','receitas','agua','bebidas','compras'].forEach(k=>{const el=$('#st-'+k);if(el)el.hidden=(k!==s)});
- ({diario:stDiario,receitas:stReceitas,agua:stAgua,bebidas:stBebidas,compras:stCompras}[s]||stDiario)();
+ ['diario','receitas','delivery','agua','bebidas','compras'].forEach(k=>{const el=$('#st-'+k);if(el)el.hidden=(k!==s)});
+ ({diario:stDiario,receitas:stReceitas,delivery:stDelivery,agua:stAgua,bebidas:stBebidas,compras:stCompras}[s]||stDiario)();
 }
 
 
@@ -21279,6 +21939,7 @@ const ONDE=[
  ['O que comi','Comida, O que comi','nutri','diario','diario caloria proteina registrar refeicao almoco jantar'],
  ['Cardápio de hoje','Início','inicio','','menu refeicao trocar comida'],
  ['Receitas','Comida, O que comer','nutri','receitas','cozinhar o que comer prato'],
+ ['Guia de delivery','Comida, Delivery','nutri','delivery','pedir ifood restaurante lanche pizza japones hamburguer fora de casa entrega'],
  ['Alergia e o que você não come','Comida, O que comer','nutri','receitas','restricao vegano vegetariano lactose gluten','O que você não come'],
  ['Suplementos','Comida, O que comer','nutri','receitas','creatina whey vitamina biotina','Suplementos'],
  ['Lista de compras','Comida, Compras','nutri','compras','mercado feira'],
@@ -22542,7 +23203,7 @@ function pf_transicao(){
 }
 function pf_tema(){
  const atual=bandeiraAtual()[0];
- const amostra={"trans": "linear-gradient(90deg,#5bcefa 0 20%,#f5a9b8 20% 40%,#ffffff 40% 60%,#f5a9b8 60% 80%,#5bcefa 80% 100%)", "nb": "linear-gradient(90deg,#fcf434 0 25%,#ffffff 25% 50%,#9c59d1 50% 75%,#2c2c2c 75% 100%)", "fluido": "linear-gradient(90deg,#ff76a4 0 20%,#ffffff 20% 40%,#c011d7 40% 60%,#000000 60% 80%,#2f3cbe 80% 100%)", "agenero": "linear-gradient(90deg,#000000 0 14.29%,#bcc4c7 14.29% 28.57%,#ffffff 28.57% 42.86%,#b8f483 42.86% 57.14%,#ffffff 57.14% 71.43%,#bcc4c7 71.43% 85.71%,#000000 85.71% 100%)", "queer": "linear-gradient(90deg,#b57edc 0 33.33%,#ffffff 33.33% 66.67%,#4a8123 66.67% 100%)", "bigenero": "linear-gradient(90deg,#c479a2 0 14.29%,#eca6cb 14.29% 28.57%,#d5c7e8 28.57% 42.86%,#ffffff 42.86% 57.14%,#d5c7e8 57.14% 71.43%,#9ac7e8 71.43% 85.71%,#6d82d1 85.71% 100%)", "demi": "linear-gradient(90deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#fbff75 28.57% 42.86%,#ffffff 42.86% 57.14%,#fbff75 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%)", "demimenino": "linear-gradient(90deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#9ad9eb 28.57% 42.86%,#ffffff 42.86% 57.14%,#9ad9eb 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%)", "demimenina": "linear-gradient(90deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#ffaec9 28.57% 42.86%,#ffffff 42.86% 57.14%,#ffaec9 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%)"};
+ const amostra={"trans": "linear-gradient(90deg,#5bcefa 0 20%,#f5a9b8 20% 40%,#ffffff 40% 60%,#f5a9b8 60% 80%,#5bcefa 80% 100%)", "nb": "linear-gradient(90deg,#fcf434 0 25%,#ffffff 25% 50%,#9c59d1 50% 75%,#2c2c2c 75% 100%)", "fluido": "linear-gradient(90deg,#ff76a4 0 20%,#ffffff 20% 40%,#c011d7 40% 60%,#000000 60% 80%,#2f3cbe 80% 100%)", "agenero": "linear-gradient(90deg,#000000 0 14.29%,#bcc4c7 14.29% 28.57%,#ffffff 28.57% 42.86%,#b8f483 42.86% 57.14%,#ffffff 57.14% 71.43%,#bcc4c7 71.43% 85.71%,#000000 85.71% 100%)", "queer": "linear-gradient(90deg,#b57edc 0 33.33%,#ffffff 33.33% 66.67%,#4a8123 66.67% 100%)", "bigenero": "linear-gradient(90deg,#ed78aa 0 20%,#fdf44d 20% 40%,#ffffff 40% 60%,#ae6dbe 60% 80%,#719ee3 80% 100%)", "demi": "linear-gradient(90deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#fbff75 28.57% 42.86%,#ffffff 42.86% 57.14%,#fbff75 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%)", "demimenino": "linear-gradient(90deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#9ad9eb 28.57% 42.86%,#ffffff 42.86% 57.14%,#9ad9eb 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%)", "demimenina": "linear-gradient(90deg,#7f7f7f 0 14.29%,#c4c4c4 14.29% 28.57%,#ffaec9 28.57% 42.86%,#ffffff 42.86% 57.14%,#ffaec9 57.14% 71.43%,#c4c4c4 71.43% 85.71%,#7f7f7f 85.71% 100%)"};
  return   '<div class="card">'+chTtl('moon','Aparência')+
    '<div class="seg">'+[['auto','Automático'],['light','Claro'],['dark','Escuro']].map(([v,n])=>
     '<button class="'+(S.ui.tema===v?'on':'')+'" data-a="tema" data-v="'+v+'">'+n+'</button>').join('')+'</div>'+
@@ -23859,8 +24520,11 @@ function sheetTrocar(meal){
  const ref=MEALS_TODAS.find(m=>m.k===meal);
  /* Este era o último ponto que listava RECIPES direto e passava por cima
     da restrição alimentar. */
- const lista=filtraRestr(RECIPES).filter(r=>r.ref.includes(meal));
+ const lista=recomendaveis(RECIPES).filter(r=>r.ref.includes(meal));
+ const atual=RECIPES.find(z=>z.id===((S.ui.cardapio||{}).itens||{})[meal]);
  sheet('Trocar '+ref.n.toLowerCase(),
+  (atual?'<button class="btn gh bl sm" style="margin-bottom:11px" data-a="nao-gosto" data-id="'+atual.id+'">'+ic('nao')+
+    ' Não gosto de '+esc(atual.nome)+'</button>':'')+
   '<div class="stack" style="gap:8px">'+lista.map(r=>{const s=pontuar(r);
    return '<button class="ex" data-a="escolher-ref" data-m="'+meal+'" data-id="'+r.id+'">'+
     '<div class="nm">'+esc(r.nome)+'</div><div class="meta">'+r.kcal+' kcal · P '+r.p+' C '+r.c+' G '+r.g+' · '+r.t+' min</div>'+
@@ -24856,6 +25520,17 @@ document.addEventListener('click',ev=>{
    it.q=(($('#edQtd')||{}).value||'').trim()||it.q;
    it.kcal=k||0;it.p=pr||0;it.c=cb||0;it.g=gd||0;
    save();closeSheet();render();toast('Item atualizado');break}
+  case 'nao-gosto':{const r=RECIPES.find(z=>z.id===d.id);if(!r)break;
+   const naFolha=!!$('#sheetBox');alternaNaoGosto('rec',r.id,r.nome);
+   if(naFolha)closeSheet();render();break}
+  case 'nao-ali':{alternaNaoGosto('ali',d.v,d.v);render();
+   /* na ficha, só o botão muda: refazer a folha jogava a receita para o topo */
+   const b=$('#sheetBox [data-a="nao-ali"][data-v="'+d.v+'"]');
+   if(b){const on=S.naoGosto.ali.indexOf(d.v)>=0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+   break}
+  case 'delivery':S.ui.delivery=S.ui.delivery===d.v?'':d.v;render();break;
+  case 'gosto-add':{const el=$('#gostoIn'),v=(el&&el.value||'').trim().slice(0,30);if(!v)break;
+   if(S.naoGosto.ali.map(nrm).indexOf(nrm(v))<0)alternaNaoGosto('ali',v,v);render();break}
   case 'fav':{const i2=S.favs.indexOf(d.id);
    if(i2>=0)S.favs.splice(i2,1);else S.favs.push(d.id);
    save('base');
