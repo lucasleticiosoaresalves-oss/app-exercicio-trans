@@ -1579,7 +1579,7 @@ const AQ_FULL=[e('Polichinelo','2','30s','20s',''),
   e('Gato-camelo (coluna)','1','10','—','Solta a lombar')];
 const ALONGA=[e('Peitoral na porta','1','30s por lado','—',''),
   e('Dorsal — pendurado ou mãos na mesa','1','30s','—',''),
-  e('Posterior de coxa sentado','1','30s por perna','—',''),
+  e('Posterior de coxa no chão','1','30s por perna','—',''),
   e('Quadríceps em pé','1','30s por perna','—',''),
   e('Postura da criança','1','45s','—','Respire fundo 5 vezes')];
 
@@ -1608,7 +1608,7 @@ F1B:{nome:'Treino B — Superior Leve',foco:'Costas e ombros',dur:40,tipo:'trein
  nota:'As costas largas e o ombro arredondado são o que mais muda a silhueta. Nesta fase o objetivo é sentir o músculo certo trabalhando, não levantar peso.',
  aquec:AQ_SUP,alonga:ALONGA,
  gym:[e('Puxada alta pegada aberta','3','12','60s','Pegada mais aberta que o ombro — é ela que dá a largura'),
-  e('Remada baixa sentado (triângulo)','3','12','60s','Peito aberto, não jogue o tronco pra trás'),
+  e('Remada baixa com triângulo','3','12','60s','Peito aberto, não jogue o tronco pra trás'),
   e('Crucifixo na máquina (peck deck)','3','12','60s',''),
   e('Desenvolvimento de ombro na máquina','3','12','60s','Não trave o cotovelo lá em cima'),
   e('Elevação lateral','3','15','45s','Se balançar o corpo, o peso está alto'),
@@ -1703,12 +1703,12 @@ F2LEGB:{nome:'Pernas B — Posterior e Glúteo',foco:'Inferior · posterior de c
   e('Mesa flexora','3','12','60s',''),
   e('Cadeira abdutora','2','15','45s','Glúteo médio — é ele que arredonda a lateral'),
   e('Elevação pélvica com barra','2','12','60s',''),
-  e('Panturrilha sentado','2','15','40s',''),
+  e('Panturrilha sentada','2','15','40s',''),
   e('Circuito de core: prancha + abdominal bicicleta','2','40 seg + 20','60s','Um atrás do outro')],
  home:[e('Stiff unilateral com mochila','4','10 por perna','90s','Uma perna só: o equilíbrio já cobra do glúteo'),
   e('Agachamento búlgaro com mochila','3','12 por perna','75s',''),
   e('Elevação pélvica unilateral','3','12 por lado','60s',''),
-  e('Abdução deitado com elástico','2','20 por lado','45s',''),
+  e('Abdução no chão com elástico','2','20 por lado','45s',''),
   e('Bom-dia com mochila nas costas','2','15','60s','Movimento curto e controlado'),
   e('Panturrilha unilateral no degrau','2','20','40s',''),
   e('Circuito de core: prancha + abdominal bicicleta','2','40 seg + 20','60s','')]},
@@ -1831,7 +1831,7 @@ F3LEGB:{nome:'Pernas B — Posterior Pesado',foco:'Posterior de coxa e glúteo',
   e('Afundo com barra','2','10 por perna','75s',''),
   e('Elevação pélvica com carga','2','10','60s',''),
   e('Cadeira abdutora com drop-set','2','15 + drop','45s','Última série: solte metade da carga e vá até falhar'),
-  e('Panturrilha sentado','2','15','40s','')],
+  e('Panturrilha sentada','2','15','40s','')],
  home:[e('Stiff unilateral com mochila','4','10 por perna','2 min',''),
   e('Agachamento búlgaro com salto','3','8 por perna','90s',''),
   e('Flexão nórdica assistida','3','6','75s','Joelhos presos, desça devagar e empurre o chão para voltar'),
@@ -1952,7 +1952,7 @@ F4E:{nome:'Pernas e Core',foco:'Volume de perna e abdômen',dur:40,tipo:'treino'
   e('Cadeira extensora com drop','3','15 + drop','60s',''),
   e('Stiff','3','12','75s',''),
   e('Elevação pélvica com carga','2','15','60s',''),
-  e('Panturrilha sentado','2','20','40s',''),
+  e('Panturrilha sentada','2','20','40s',''),
   e('Circuito de core: prancha + bicicleta + canivete','2','40s + 20 + 15','60s','Um atrás do outro')],
  home:[e('Agachamento búlgaro com mochila','4','12 por perna','75s',''),
   e('Agachamento sumô lento','3','20','60s',''),
@@ -6745,7 +6745,7 @@ W.F2LEG.cal=[e('Agachamento búlgaro','4','10 por perna','90s','Pé de trás no 
 W.F2LEGB.cal=[e('Stiff unilateral só com o peso do corpo','4','12 por perna','75s','Braços soltos, desça devagar e sinta a coxa atrás'),
  e('Agachamento búlgaro','4','12 por perna','75s',''),
  e('Ponte de glúteo unilateral','4','15 por lado','60s',''),
- e('Abdução deitado de lado','3','20 por lado','45s',''),
+ e('Abdução de lado no chão','3','20 por lado','45s',''),
  e('Nordic curl assistido na cama','3','6','75s','Joelhos presos, desça devagar e empurre para voltar'),
  e('Panturrilha unilateral no degrau','4','20','40s',''),
  e('Hollow hold + prancha lateral','3','25 seg + 25 seg','60s','')];
@@ -8051,6 +8051,14 @@ function normalizaTudo(){
   return z&&/^\d{4}-\d{2}-\d{2}$/.test(z.d)&&hz!==null&&hz>=VOZ_MIN_HZ&&hz<=VOZ_MAX_HZ;
  }):[];
  S.trocas=(S.trocas&&typeof S.trocas==='object'&&!Array.isArray(S.trocas))?S.trocas:{};
+ /* nomes antigos falavam de quem faz ("sentada"): o registro vai junto */
+ const renomes={'Agachamento com peso no colo, sentada':'Agachamento com peso no colo, na cadeira','Desenvolvimento com halteres sentada':'Desenvolvimento com halteres na cadeira','Desenvolvimento sentada com apoio nas costas':'Desenvolvimento com apoio nas costas','Tríceps na máquina sentada':'Tríceps na máquina com assento','Alongamento de adutor sentada (borboleta)':'Alongamento de adutor no chão (borboleta)','Alongamento de glúteo deitada (figura 4)':'Alongamento de glúteo no chão (figura 4)','Alongamento de posterior de coxa sentada':'Alongamento de posterior de coxa no chão','Supino com elástico deitada':'Supino com elástico no chão','Toque no calcanhar deitada':'Toque no calcanhar no chão','Panturrilha sentado':'Panturrilha sentada','Remada baixa sentado (triângulo)':'Remada baixa com triângulo','Posterior de coxa sentado':'Posterior de coxa no chão','Abdução deitado de lado':'Abdução de lado no chão','Abdução deitado com elástico':'Abdução no chão com elástico','Adução deitado de lado':'Adução de lado no chão'};
+ Object.keys(renomes).forEach(function(v){
+  const n=renomes[v];
+  if(S.cargas&&S.cargas[v]){S.cargas[n]=(S.cargas[n]||[]).concat(S.cargas[v]);delete S.cargas[v]}
+  if(S.trocas[v]){S.trocas[n]=S.trocas[v];delete S.trocas[v]}
+  Object.keys(S.trocas).forEach(function(k){if(S.trocas[k]===v)S.trocas[k]=n});
+ });
  S.cargas=(S.cargas&&typeof S.cargas==='object'&&!Array.isArray(S.cargas))?S.cargas:{};
  const valoresTortos=sanearDias();
  const m=sanearPerfil();
@@ -9208,7 +9216,7 @@ function rumoDaCaloria(peso){
 /* Quanto se mexe no dia, CONTANDO o treino: é o que os fatores de
    atividade medem, e por isso o treino não é somado de novo. */
 const NIVEIS_ATIV=[
- [1.2,'Quase parado: sentado e sem treino'],
+ [1.2,'Quase sem movimento: dia na cadeira e sem treino'],
  [1.375,'Leve: anda um pouco ou treina 1 a 3 dias'],
  [1.55,'Moderado: treina 3 a 5 dias'],
  [1.725,'Alto: treina quase todo dia ou trabalho físico'],
@@ -11713,7 +11721,7 @@ const VIDEO_NO_PONTO={
  'Mobilidade de quadril e ombro':['ALrxeixOMPg',160,'a parte de quadril e coluna, com as pernas afastadas'],
  'Postura da criança':['ALrxeixOMPg',298,'de quatro apoios, levando o quadril para trás'],
  'Postura do bebê (alongamento de lombar)':['ALrxeixOMPg',298,'de quatro apoios, levando o quadril para trás'],
- 'Alongamento de pescoço lateral':['2TMSxdzE0lU',150,'sentado, puxando a cabeça para o lado'],
+ 'Alongamento de pescoço lateral':['2TMSxdzE0lU',150,'na cadeira, puxando a cabeça para o lado'],
  'Alongamento de flexor de quadril ajoelhada':['2TMSxdzE0lU',335,'um joelho no chão e o quadril para a frente'],
  'Rotação de tronco deitada':['w4LCsSxB-SQ',318,'a torção deitada'],
  'Polichinelo sem salto':['61bKx0ew0qM',1145,'o polichinelo alternado, sem pular'],
@@ -11754,12 +11762,12 @@ const VIDEO_DO_EXERCICIO={
  'Abdução com pausa de 2 segundos':['9dKETIDUFV0','Como fazer a abdução de quadril deitada','Lisi Goulart','abdução deitado de lado'],
  'Abdução de quadril em pé, segurando na cadeira':0,
  'Abdução de quadril na cadeira abdutora':0,
- 'Abdução deitado com elástico':['GgGb_0ESHdw','Guia de Execução para Abdução de Quadril com Miniband deitado com as pernas esticadas.','Treinadora Sarah Castro'],
- 'Abdução deitado de lado':['9dKETIDUFV0','Como fazer a abdução de quadril deitada','Lisi Goulart'],
+ 'Abdução no chão com elástico':['GgGb_0ESHdw','Guia de Execução para Abdução de Quadril com Miniband deitado com as pernas esticadas.','Treinadora Sarah Castro'],
+ 'Abdução de lado no chão':['9dKETIDUFV0','Como fazer a abdução de quadril deitada','Lisi Goulart'],
  'Abdução em pé na polia':['bazE6-gTWs8','ABDUÇÃO EM PÉ NA POLIA - COMO FAZER EXECUÇÃO DO EXERCÍCIO','MF Consultoria - Execução de Exercícios'],
  'Abdução horizontal com elástico':['COLkE4048FQ','Abdução horizontal de ombro com elástico','MAV Mulheres de Alto Valor'],
  'Adução com elástico em pé':['yAa7oZ-y1NI','Adução de quadril em pé com elástico','Geizi Power'],
- 'Adução deitado de lado':['JbGS_RGODIU','Adução de Quadril Deitado de Lado | Fortalecimento da Parte Interna da Coxa | Movimento em','Movimento em casa'],
+ 'Adução de lado no chão':['JbGS_RGODIU','Adução de Quadril Deitado de Lado | Fortalecimento da Parte Interna da Coxa | Movimento em','Movimento em casa'],
  'Afundo':['TIIreexu5B0','APRENDENDO A FAZER AFUNDO CORRETAMENTE','Léo Brasil'],
  'Afundo apoiado no sofá':['gozl4u--XYk','Afundo na cadeira com apoio e sem apoio','Williane Miranda','afundo com apoio na cadeira'],
  'Afundo caminhando':['6uGnZ0qYr3A','Afundo caminhando.','Laís Paiola'],
@@ -11790,7 +11798,7 @@ const VIDEO_DO_EXERCICIO={
  'Agachamento com elástico sobre os ombros':0,
  'Agachamento com kettlebell no ombro (rack)':0,
  'Agachamento com peso na frente do corpo (zercher)':0,
- 'Agachamento com peso no colo, sentada':0,
+ 'Agachamento com peso no colo, na cadeira':0,
  'Agachamento com salto':['PAvP8GzfJj8','COMO FAZER AGACHAMENTO COM SALTO','João Martins Personal Trainer'],
  'Agachamento com salto alternando as pernas':['_18d2upMKDI','Exercício Agachamento Avanço com salto alternando as pernas','Diego Silvaa_'],
  'Agachamento com salto e giro':['78aH3e2jcvc','Exercício Agachamento com salto e giro 180°','Monegatto Training'],
@@ -11821,12 +11829,12 @@ const VIDEO_DO_EXERCICIO={
  'Agachamento sumô com mochila':['u5oQkchmUWE','AGACHAMENTO SUMÔ COM MOCHILA - COMO FAZER','Miqueias Alves Personal'],
  'Agachamento sumô com pausa':['O6Cmxez6D0k','Como fazer agachamento sumo','Leandro Twin','Agachamento sumô'],
  'Agachamento sumô lento':['u5oQkchmUWE','AGACHAMENTO SUMÔ COM MOCHILA - COMO FAZER','Miqueias Alves Personal','agachamento sumô com mochila'],
- 'Alongamento de adutor sentada (borboleta)':['8oKN73ShaT4','Alongamento de Adutores Borboleta Sentado','PERFORMANCE GYM'],
+ 'Alongamento de adutor no chão (borboleta)':['8oKN73ShaT4','Alongamento de Adutores Borboleta Sentado','PERFORMANCE GYM'],
  'Alongamento de dorsal pendurada':0,
- 'Alongamento de glúteo deitada (figura 4)':['8FWqE5Xmlso','Figura 4: Alongamento de glúteos #shorts','The Irish Physios'],
+ 'Alongamento de glúteo no chão (figura 4)':['8FWqE5Xmlso','Figura 4: Alongamento de glúteos #shorts','The Irish Physios'],
  'Alongamento de panturrilha na parede':['ltH2dnWUnPY','ALONGAMENTO DA PANTURRILHA NA PAREDE - MÉTODO YOUFISIO','Canal das Fraturas'],
  'Alongamento de peitoral no batente':0,
- 'Alongamento de posterior de coxa sentada':0,
+ 'Alongamento de posterior de coxa no chão':0,
  'Alongamento de quadríceps em pé':['vrrUcPM7YN8','Alongamento Quadríceps Em Pé','Marcus Abade Personal'],
  'Automassagem nas pernas e costas':{partes:[['Pernas','Gqg5HsCGCR4','💡 Alivie Pernas Cansadas com Rolo de Espuma: Técnicas de Liberação Miofascial!','Dr. Rodrigo Lopes - Fisioterapeuta',330],['Costas','a0NnZdtdjHs','Liberação dorsal com rolinho (prisioneiro)','Clair José MOV.']]},
  'Barra fixa':['thg6cGXSlvY','Como fazer barra fixa','Leandro Twin'],
@@ -11921,7 +11929,7 @@ const VIDEO_DO_EXERCICIO={
  'Desenvolvimento com garrafas de água':['wE9XvilMobA','Exercício em casa (Desenvolvimento com garrafa de água)','Karla Laleska'],
  'Desenvolvimento com halteres e rotação':0,
  'Desenvolvimento com halteres em pé':['3ZwwrTtnGJo','DESENVOLVIMENTO EM PÉ COM HALTER - a forma correta de fazer','Miqueias Alves Personal'],
- 'Desenvolvimento com halteres sentada':['0uB7PH3oFVo','DESENVOLVIMENTO COM HALTERES SENTADO - APRENDA O PASSO A PASSO DE COMO FAZER','Miqueias Alves Personal'],
+ 'Desenvolvimento com halteres na cadeira':['0uB7PH3oFVo','DESENVOLVIMENTO COM HALTERES SENTADO - APRENDA O PASSO A PASSO DE COMO FAZER','Miqueias Alves Personal'],
  'Desenvolvimento com kettlebell':['-5LdvC1NoDI','Desenvolvimento Bottoms-up com Kettlebell - Execução do Exercício','Alarcon Preparação Física'],
  'Desenvolvimento com mochila':['kX5d57JQKPg','DESENVOLVIMENTO COM MOCHILA - COMO FAZER','Miqueias Alves Personal'],
  'Desenvolvimento com mochila carregada':['kX5d57JQKPg','DESENVOLVIMENTO COM MOCHILA - COMO FAZER','Miqueias Alves Personal','Desenvolvimento com mochila'],
@@ -11936,7 +11944,7 @@ const VIDEO_DO_EXERCICIO={
  'Desenvolvimento na máquina':['cAwjHUklmig','Como Fazer DESENVOLVIMENTO SENTADO na Máquina: Técnica Perfeita para Ombros Grandes!','Miqueias Alves Personal'],
  'Desenvolvimento no Smith':['Jk5h691iPk4','DESENVOLVIMENTO NO SMITH SENTADO – COMO FAZER?','Miqueias Alves Personal'],
  'Desenvolvimento por trás da nuca':['79U4SSTyIY4','Nei Farinazo | Desenvolvimento por Trás da Nuca no Smith','Nei Farinazo'],
- 'Desenvolvimento sentada com apoio nas costas':0,
+ 'Desenvolvimento com apoio nas costas':0,
  'Desenvolvimento sentado na máquina com pegada neutra':['2MrbRJN4CuU','Como Fazer DESENVOLVIMENTO SENTADO PEGADA NEUTRA na Máquina Técnica Perfeita para Ombros G','Miqueias Alves Personal'],
  'Desenvolvimento unilateral com halter':['ce2KsNkS3sI','Desenvolvimento Unilateral Com Halteres','Cloud Gym'],
  'Dorsal — pendurado ou mãos na mesa':['rCiEwojaGJU','Alongamento Dorsal pendurado no espaldar','mi treino','Dorsal — pendurado'],
@@ -12138,7 +12146,7 @@ const VIDEO_DO_EXERCICIO={
  'Panturrilha no leg press':['_-RC9j1pZIU','Como fazer Panturrilha no Leg Press 45 (Execução Correta)','Renan Koiti - Personal Curitiba & Consul'],
  'Panturrilha sentada na máquina':['qpVKOlniMXo','Panturrilha sentada na máquina - Execução correta','RK Trainer - Risia Ketlen'],
  'Panturrilha sentada sem peso':0,
- 'Panturrilha sentado':['qP9GavDpYmw','Como Fazer PANTURRILHA SENTADO do Jeito Certo (Aprenda em 1 Minuto)','Laércio Refundini - Aulas'],
+ 'Panturrilha sentada':['qP9GavDpYmw','Como Fazer PANTURRILHA SENTADO do Jeito Certo (Aprenda em 1 Minuto)','Laércio Refundini - Aulas'],
  'Panturrilha unilateral':['Xb-nuSxLVSY','Panturrilha livre unilateral (em pé): como fazer [certo!] e benefícios 🏋🏼‍♀️','FISIculturismo.com.br'],
  'Panturrilha unilateral no degrau':['P21ap3jlKWM','PANTURRILHA UNILATERAL NO DEGRAU  - EXECUÇÃO CORRETA','Jr Vieira - Treinamento e Nutrição'],
  'Parada de mão na parede':['2v1YDTzMcO8','How To Do Wall Handstand Hold','Calixpert'],
@@ -12157,7 +12165,7 @@ const VIDEO_DO_EXERCICIO={
  'Ponte de glúteo com os pés na parede':0,
  'Ponte de glúteo unilateral':['2qBIZo4ngpA','PONTE PARA GLUTEOS UNILATERAL','Clínica WA Saúde Integrada Waltão Abreu'],
  'Ponte de glúteo unilateral com pé elevado':['N2VGLEu0xWE','Foot Elevated Single-Leg Glute Bridge','Elite Performance Institute'],
- 'Posterior de coxa sentado':['qa2f1niYaE0','Alongamento Posterior de Coxa Unilateral Sentado','Edu Thunder'],
+ 'Posterior de coxa no chão':['qa2f1niYaE0','Alongamento Posterior de Coxa Unilateral Sentado','Edu Thunder'],
  'Posterior no TRX':['TDbEP0GafFI','Posterior de coxas no TRX - explicando o exercício','Gustavo Sá personal trainer'],
  'Prancha com braço estendido':['QvPBSVANhYU','EXERCÍCIO: ABDOMINAL PRANCHA COM BRAÇO ESTENDIDO','VE Fit Academia'],
  'Prancha com carga':['tFXczQlRyns','Prancha abdominal com carga','Bruno Leal Online'],
@@ -12231,7 +12239,7 @@ const VIDEO_DO_EXERCICIO={
  'Remada baixa com pausa de 2 segundos':['f8AVh4VBbos','Como Fazer a REMADA BAIXA (Aprenda em 1 Minuto)','Laércio Refundini - Aulas','Remada baixa'],
  'Remada baixa na polia':['KFRcLgKhiw8','Remada baixa na polia - Execução correta #treinofeminino #academia #dicasdetreino','RK Trainer - Risia Ketlen'],
  'Remada baixa pegada neutra':['1aH9OL4UTwo','REMADA BAIXA PEGADA NEUTRA #execução #costas','Jonathan Augusto Fit'],
- 'Remada baixa sentado (triângulo)':['XNXITu7obRg','DICA DE TREINO PARA COSTAS REMADA BAIXA TRIÂNGULO | FABRICIO PACHOLOK','Fabricio Pacholok'],
+ 'Remada baixa com triângulo':['XNXITu7obRg','DICA DE TREINO PARA COSTAS REMADA BAIXA TRIÂNGULO | FABRICIO PACHOLOK','Fabricio Pacholok'],
  'Remada cavalinho':['hr5ma7i2ggE','Remada Cavalinho: Como fazer, músculos e técnica drop-set','Treino Mestre'],
  'Remada com elástico (ou mochila com livros)':['nbeUmDlFwe4','Remada com elástico | EXERCÍCIO PARA COSTAS','Personal Fábio Silva'],
  'Remada com elástico em pé':['kjc7U5eMaB0','REMADA COM ELÁSTICO EM PÉ - COMO FAZER CERTO','Fit Nerdz'],
@@ -12343,7 +12351,7 @@ const VIDEO_DO_EXERCICIO={
  'Superman alternado':['ep3yBt7KAA0','SUPERMAN ALTERNADO | Otto','Otto Leone Personal'],
  'Superman no chão':['yKbU9MVi6zU','SUPERMAN NO CHÃO EM ISOMETRIA','Grupo Upper Life'],
  'Supino com barra e pegada larga':0,
- 'Supino com elástico deitada':['bDwRMGzh72U','Supino Reto Deitado Solo com Elástico','Shirlen Personal'],
+ 'Supino com elástico no chão':['bDwRMGzh72U','Supino Reto Deitado Solo com Elástico','Shirlen Personal'],
  'Supino com halteres e pegada neutra':['y0UsxH8bKgg','Supino reto com halteres pegada neutra','TREINADOR MARCOS'],
  'Supino com halteres no chão (floor press)':['u9CCVevEkuY','Supino Reto no Chão com Halteres: Execução Correta e Dicas','Personal Krueger'],
  'Supino com pausa no peito':0,
@@ -12364,7 +12372,7 @@ const VIDEO_DO_EXERCICIO={
  'Swing com kettlebell':['1cVT3ee9mgU','Kettlebell Swing','StrongFirst'],
  'Swing com kettlebell com uma mão':['IfAM52mNvVM','KETTLEBELL SWING (UMA MÃO)','The Strength Clinic'],
  'Tiros de 30 segundos':0,
- 'Toque no calcanhar deitada':['fIqwcraWLEE','Abdominal Oblíquo Deitada com Toque no Calcanhar','Aline Rodrigues Personal Trainer Interna'],
+ 'Toque no calcanhar no chão':['fIqwcraWLEE','Abdominal Oblíquo Deitada com Toque no Calcanhar','Aline Rodrigues Personal Trainer Interna'],
  'Tríceps JM press':['sBCpjnJ1YKI','TRÍCEPS: UM DOS MELHORES EXERCÍCIOS JM PRESS','Ricardo Wesley'],
  'Tríceps banco':['V8nX8nsjpws','Triceps banco - 4personal','4Nutrition Oficial'],
  'Tríceps coice':['PyKv23F-fVM','Como fazer tríceps coice','Leandro Twin'],
@@ -12386,7 +12394,7 @@ const VIDEO_DO_EXERCICIO={
  'Tríceps kickback duplo com elástico':0,
  'Tríceps na barra com pegada fechada':['pIn5iauIWbM','Tríceps na polia barra W pegada fechada','Joedes Fernandes Treinador'],
  'Tríceps na máquina':0,
- 'Tríceps na máquina sentada':['iZEN4DK5BFM','TRÍCEPS BILATERAL SENTADO MÁQUINA','Filipe Franco'],
+ 'Tríceps na máquina com assento':['iZEN4DK5BFM','TRÍCEPS BILATERAL SENTADO MÁQUINA','Filipe Franco'],
  'Tríceps na polia com barra':['iioOkPqsVr0','PULLEY TRÍCEPS BARRA NA POLIA - MELHOR FORMA DE EXECUTAR','Miqueias Alves Personal'],
  'Tríceps na polia com descida lenta':0,
  'Tríceps na polia com pegada inversa':['U60jIm3vGFs','Tríceps na Polia com Pegada Invertida','TREINADOR | Hugo Xavier'],
@@ -12954,7 +12962,7 @@ const CATALOGO=[
 ['Flexora em pé na máquina','Pernas','maquina',2,''],
 ['Nordic curl assistido','Pernas','corpo',3,'','O exercício de posterior mais intenso que existe sem peso.'],
 ['Flexão nórdica inversa','Pernas','corpo',3,''],
-['Curl de perna com bola ou toalha','Pernas','corpo',2,'','Deitado, puxe os calcanhares com a bola.'],
+['Curl de perna com bola ou toalha','Pernas','corpo',2,'','De costas no chão, puxe os calcanhares com a bola.'],
 ['Bom dia com barra','Pernas','barra',2,''],
 ['Bom dia com elástico','Pernas','elastico',1,''],
 ['Extensão de quadril na polia','Pernas','polia',2,'f'],
@@ -12968,8 +12976,8 @@ const CATALOGO=[
 ['Coice de glúteo na polia','Pernas','polia',2,'f'],
 ['Coice de glúteo com elástico','Pernas','elastico',1,'f'],
 ['Abdução de quadril na cadeira abdutora','Pernas','maquina',1,'f'],
-['Abdução deitado de lado','Pernas','corpo',1,'f','Glúteo médio, que é o que arredonda a lateral.'],
-['Abdução deitado com elástico','Pernas','elastico',1,'f'],
+['Abdução de lado no chão','Pernas','corpo',1,'f','Glúteo médio, que é o que arredonda a lateral.'],
+['Abdução no chão com elástico','Pernas','elastico',1,'f'],
 ['Abdução em pé na polia','Pernas','polia',2,'f'],
 ['Caminhada lateral com elástico (monster walk)','Pernas','elastico',1,'f'],
 ['Concha (clamshell) com elástico','Pernas','elastico',1,'f'],
@@ -12986,9 +12994,9 @@ const CATALOGO=[
 ['Leg press com pés baixos','Pernas','maquina',2,'','Pé mais baixo na plataforma pega mais quadríceps.'],
 ['Leg press com pés altos','Pernas','maquina',2,'f','Pé mais alto pega mais glúteo e posterior.'],
 ['Sissy squat apoiado','Pernas','corpo',3,''],
-['Agachamento com peso no colo, sentada','Pernas','corpo',1,'b'],
+['Agachamento com peso no colo, na cadeira','Pernas','corpo',1,'b'],
 ['Cadeira adutora','Pernas','maquina',1,'f'],
-['Adução deitado de lado','Pernas','corpo',1,'f'],
+['Adução de lado no chão','Pernas','corpo',1,'f'],
 ['Adução com elástico em pé','Pernas','elastico',1,'f'],
 ['Agachamento sumô com pausa','Pernas','corpo',2,'f'],
 ['Copenhagen plank','Pernas','corpo',3,'','Adutor em isometria. É mais difícil do que parece.'],
@@ -13151,7 +13159,7 @@ const CATALOGO=[
 ['Mergulho nas paralelas','Peito','corpo',3,'m'],
 ['Mergulho no banco','Peito','banco',1,''],
 ['Mergulho assistido na máquina','Peito','maquina',2,''],
-['Supino com elástico deitada','Peito','elastico',1,'b'],
+['Supino com elástico no chão','Peito','elastico',1,'b'],
 ['Empurrar a parede com força (isometria de peito)','Peito','corpo',1,'b'],
 ['Pressão de palmas (squeeze)','Peito','corpo',1,'b','Nenhum equipamento, e o peito contrai de verdade.'],
 ['Flexão plus (protração escapular)','Peito','corpo',2,'','Serrátil, que é o músculo que estabiliza a escápula.'],
@@ -13170,7 +13178,7 @@ const CATALOGO=[
 ['Supino com barra e pegada larga','Peito','barra',2,'m'],
 ['Flexão espartana','Peito','corpo',3,''],
 ['Desenvolvimento militar com barra','Ombro','barra',2,'m'],
-['Desenvolvimento com halteres sentada','Ombro','halter',2,'m'],
+['Desenvolvimento com halteres na cadeira','Ombro','halter',2,'m'],
 ['Desenvolvimento com halteres em pé','Ombro','halter',2,'m'],
 ['Desenvolvimento Arnold','Ombro','halter',3,'m'],
 ['Desenvolvimento na máquina','Ombro','maquina',1,''],
@@ -13178,7 +13186,7 @@ const CATALOGO=[
 ['Desenvolvimento com kettlebell','Ombro','kettle',2,''],
 ['Desenvolvimento unilateral com halter','Ombro','halter',2,''],
 ['Desenvolvimento com elástico','Ombro','elastico',1,'b'],
-['Desenvolvimento sentada com apoio nas costas','Ombro','banco',1,'b'],
+['Desenvolvimento com apoio nas costas','Ombro','banco',1,'b'],
 ['Flexão pike','Ombro','corpo',2,'m','Desenvolvimento sem peso nenhum.'],
 ['Flexão pike com pés elevados','Ombro','corpo',3,'m'],
 ['Parada de mão na parede','Ombro','corpo',3,''],
@@ -13295,7 +13303,7 @@ const CATALOGO=[
 ['Tríceps na polia com descida lenta','Tríceps','polia',2,''],
 ['Mergulho de banco com peso no colo','Tríceps','banco',2,''],
 ['Flexão com mãos em diamante no joelho','Tríceps','corpo',1,'b'],
-['Tríceps na máquina sentada','Tríceps','maquina',1,'b'],
+['Tríceps na máquina com assento','Tríceps','maquina',1,'b'],
 ['Extensão de tríceps com elástico na porta','Tríceps','elastico',1,'b'],
 ['Tríceps francês deitada no banco','Tríceps','banco',2,''],
 ['Tríceps com barra atrás do corpo','Tríceps','barra',3,''],
@@ -13341,7 +13349,7 @@ const CATALOGO=[
 ['Escalador cruzado','Core','corpo',2,''],
 ['Ab wheel ajoelhada','Core','maquina',3,''],
 ['Ab wheel em pé','Core','maquina',3,''],
-['Toque no calcanhar deitada','Core','corpo',1,'b'],
+['Toque no calcanhar no chão','Core','corpo',1,'b'],
 ['Canivete com uma perna','Core','corpo',2,''],
 ['Abdominal V-up','Core','corpo',3,''],
 ['L-sit no chão','Core','corpo',3,''],
@@ -13389,13 +13397,13 @@ const CATALOGO=[
 ['Subir e descer escada','Cardio','corpo',2,'b'],
 ['Caminhada com peso na mochila','Cardio','corpo',2,''],
 ['Circuito de corpo inteiro em casa','Cardio','corpo',2,''],
-['Alongamento de posterior de coxa sentada','Mobilidade','corpo',1,'b'],
+['Alongamento de posterior de coxa no chão','Mobilidade','corpo',1,'b'],
 ['Alongamento de quadríceps em pé','Mobilidade','corpo',1,'b'],
 ['Alongamento de panturrilha na parede','Mobilidade','corpo',1,'b'],
-['Alongamento de peitoral no batente','Mobilidade','corpo',1,'b','Abre o peito de quem passa o dia curvada.'],
+['Alongamento de peitoral no batente','Mobilidade','corpo',1,'b','Abre o peito de quem passa o dia com os ombros fechados.'],
 ['Alongamento de dorsal pendurada','Mobilidade','corpo',2,''],
 ['Alongamento de flexor de quadril ajoelhada','Mobilidade','corpo',1,'b'],
-['Alongamento de glúteo deitada (figura 4)','Mobilidade','corpo',1,'b'],
+['Alongamento de glúteo no chão (figura 4)','Mobilidade','corpo',1,'b'],
 ['Alongamento de pescoço lateral','Mobilidade','corpo',1,'b'],
 ['Mobilidade de coluna gato e vaca','Mobilidade','corpo',1,'b'],
 ['Mobilidade de quadril 90/90','Mobilidade','corpo',2,''],
@@ -13404,7 +13412,7 @@ const CATALOGO=[
 ['Mobilidade torácica deitada de lado','Mobilidade','corpo',1,'b'],
 ['Rotação de tronco deitada','Mobilidade','corpo',1,'b'],
 ['Postura do bebê (alongamento de lombar)','Mobilidade','corpo',1,'b'],
-['Alongamento de adutor sentada (borboleta)','Mobilidade','corpo',1,'b'],
+['Alongamento de adutor no chão (borboleta)','Mobilidade','corpo',1,'b'],
 ['Liberação de glúteo com bolinha','Mobilidade','corpo',1,'b'],
 ['Liberação de planta do pé com bolinha','Mobilidade','corpo',1,'b'],
 ['Liberação de quadríceps com rolinho','Mobilidade','corpo',1,'b'],
@@ -16595,7 +16603,7 @@ function stCompras(){
   dobra('mes:por','Por que anotar o mês','info',
    'o carrinho decide mais que o prato, e o que o app não sabe',function(){
    return '<div class="card"><div class="stack" style="gap:0">'+[
-    ['O carrinho decide mais que o prato','Quase tudo que dá para resolver sozinho em alimentação se resolve no mercado, não na hora de comer. O que não está em casa não é uma decisão que você precisa tomar com fome às dez da noite — já foi tomada, com calma, no corredor do mercado.'],
+    ['O carrinho decide mais que o prato','Quase tudo que dá para resolver por conta própria em alimentação se resolve no mercado, não na hora de comer. O que não está em casa não é uma decisão que você precisa tomar com fome às dez da noite — já foi tomada, com calma, no corredor do mercado.'],
     ['Por que o mês e não o dia','Anotar tudo que se come todo dia funciona por uma semana e depois para. A compra do mês acontece uma ou duas vezes, você já está com a nota na mão, e o retrato que ela dá do que entra em casa é quase o mesmo — com uma fração do trabalho.'],
     ['O que o app faz com isto','Cruza a sua lista com os '+ALIMENTOS.length+' alimentos que ele conhece, vê quais grupos e nutrientes não aparecem, e sugere itens que fecham vários buracos de uma vez. Também mostra quais receitas o seu mês já fecha sem comprar mais nada.'],
     ['O que ele não faz','Não sabe a quantidade, não sabe se você comeu, e não diagnostica nada. Lista de compras não é exame de sangue: se a conta aqui aponta algo, isso é uma pergunta para levar a quem te acompanha, não uma conclusão.'],
@@ -16709,7 +16717,7 @@ function stDelivery(){
     :'<p class="tiny muted" style="margin-top:10px">Toque no tipo de comida para ver as dicas.</p>')+'</div>'+
   '<div class="card">'+chTtl('info','Quando chegar')+lista([
     ['Confira se a embalagem veio fechada e se o que é quente veio quente',''],
-    ['Coma devagar, num lugar tranquilo, e acompanhado quando der',''],
+    ['Coma devagar, num lugar tranquilo, e com companhia quando der',''],
     ['Sobrou? Vai para a geladeira logo, sem passar mais de 2 horas fora','']],'ok')+
    '<button class="btn acc bl sm" style="margin-top:12px" data-a="add-food" data-m="'+refeicaoDeAgora()+'">'+ic('plus')+' Anotar o que pedi</button></div>';
 }
@@ -16916,7 +16924,7 @@ function stVoz(){
    '<details class="mais"><summary>O que os estudos dizem sobre esse alvo</summary>'+
    '<p class="xtiny muted" style="line-height:1.6">O treino muda a frequência da voz de verdade: '+
    'uma meta-análise de 2025, com 24 estudos e 893 pessoas, achou efeito grande da terapia vocal sobre a frequência. '+
-   '<b>Mas altura sozinha pode não mudar como você é ouvida ou ouvido</b> — ressonância pesa, e é mais difícil de medir que Hz. '+
+   '<b>Mas altura sozinha pode não mudar como você é '+g('ouvid')+'</b> — ressonância pesa, e é mais difícil de medir que Hz. '+
    'Por isso o Hz aqui é termômetro, não objetivo. E o tempo de terapia não previu o ganho: '+
    'quem faz diferença é o fonoaudiólogo, não a quantidade de sessões. '+selo('voz','O que os estudos acharam')+'</p></details>'+
    '<button class="btn '+(x.voz.feito?'gh':'acc')+' bl" style="margin-top:12px" data-a="fim-voz">'+
@@ -17265,14 +17273,29 @@ function sheetVozEx(id){
    voz é justamente o que quebra o exercício.
    ===================================================================== */
 let vozSesInt=null, vozSes=null;
+/* a tela apagando no meio do exercício parava o cronômetro */
+let telaAcesa=null;
+function seguraTela(){
+ if(!navigator.wakeLock||telaAcesa)return;
+ navigator.wakeLock.request('screen').then(function(t){
+  if(!vozSes){t.release();return}
+  telaAcesa=t;t.addEventListener('release',function(){telaAcesa=null});
+ }).catch(function(){});
+}
+function soltaTela(){if(telaAcesa){telaAcesa.release().catch(function(){});telaAcesa=null}}
+addEventListener('visibilitychange',function(){
+ if(!document.hidden&&vozSes){seguraTela();vozSessaoTick()}
+});
 function pararSessaoVoz(){
  if(vozSesInt)clearInterval(vozSesInt);
  vozSesInt=null; vozSes=null;
+ soltaTela();
 }
 function vozSessaoAbrir(){
  const v=vozDoDia(hoje());
  if(!v.exs.length)return toast('Hoje não tem exercício de voz');
- vozSes={exs:v.exs,i:0,resta:v.exs[0].min*60,pausado:false,feitos:0};
+ vozSes={exs:v.exs,i:0,resta:v.exs[0].min*60,fim:Date.now()+v.exs[0].min*60000,pausado:false,feitos:0};
+ seguraTela();
  sheet('Treino de voz guiado',
   '<div id="vozSes"></div>',
   v.bloco.t+' · '+v.min+' min no total');
@@ -17283,7 +17306,7 @@ function vozSessaoAbrir(){
 function vozSessaoTick(){
  if(!vozSes||vozSes.pausado)return;
  if(!$('#vozSes')){pararSessaoVoz();return}   /* folha fechada por fora */
- vozSes.resta--;
+ vozSes.resta=Math.ceil((vozSes.fim-Date.now())/1000);
  if(vozSes.resta>0){vozSessaoPinta();return}
  vozSessaoProximo(true);
 }
@@ -17309,12 +17332,14 @@ function vozSessaoProximo(marcado){
  vozSes.i++;
  if(vozSes.i>=vozSes.exs.length){vozSessaoFim();return}
  vozSes.resta=vozSes.exs[vozSes.i].min*60;
+ vozSes.fim=Date.now()+vozSes.resta*1000;
  vozSessaoPinta();
 }
 function vozSessaoFim(){
  const feitos=vozSes?vozSes.feitos:0;
  if(vozSesInt)clearInterval(vozSesInt);
  vozSesInt=null;
+ soltaTela();
  const el=$('#vozSes');
  if(el)el.innerHTML=
   '<div style="text-align:center;padding:14px 0">'+
@@ -17841,7 +17866,7 @@ const CORPO_ANDRO=[
  ['Aqui o alvo é não empurrar','Treinar para androginia não é treinar menos. É distribuir o volume igual, para que o corpo fique mais forte sem que a proporção se mova para nenhum dos lados. Na prática: superior e inferior com o mesmo número de sessões, e sem os dois acessórios que mais deslocam a silhueta.'],
  ['Os dois acessórios que saem','Elevação lateral, que é o que mais alarga o ombro visto de frente, e o volume extra de glúteo, que é o que mais marca o quadril de lado. Os dois saem do plano desta trilha. Os movimentos grandes continuam todos.'],
  ['Cintura: firme, sem mexer na largura','Prancha e core isométrico sustentam o tronco sem engrossar os oblíquos. Abdominal com carga pesada e flexão lateral engrossam; dieta agressiva para afinar cobra caro. Nenhum dos dois entra aqui.'],
- ['O que não tem leitura de gênero','Força, fôlego, mobilidade e sono. É onde dá para investir à vontade sem que isso mexa em como você é lido ou lida. E é o que mais muda a vida prática.'],
+ ['O que não tem leitura de gênero','Força, fôlego, mobilidade e sono. É onde dá para investir à vontade sem que isso mexa em como o mundo te lê. E é o que mais muda a vida prática.'],
  ['Roupa muda mais rápido que treino','Corte, caimento e camadas deslocam a proporção percebida em segundos, e treino leva meses. As duas coisas se somam, e a área de Maquiagem e roupa cuida da primeira.'],
  ['Honestidade sobre a evidência','Não existe estudo sobre "treinar para androginia". O que existe é a evidência de treino de força, que é a mesma das outras trilhas, aplicada com outra ênfase. A parte da proporção vem dos estudos de percepção de gênero, e esses são de laboratório, com amostra pequena.']
 ];
@@ -18047,7 +18072,7 @@ const METAS_CORPO=[
  {id:'maior',n:'Corpo maior, com mais massa',
   d:'Superávit pequeno e proteína alta. Parte do que sobe é músculo e parte é gordura: é assim para todo mundo, e não é fracasso.',
   kcal:'ganhar'},
- {id:'gordoforte',n:'Gordo e forte, e tudo bem assim',
+ {id:'gordoforte',n:'Corpo gordo e forte, e tudo bem assim',
   d:'Sem déficit, sem meta de emagrecer, sem gráfico cobrando queda. Treino de força, comida suficiente e os números de saúde no lugar do número da balança.',
   kcal:'manter'},
  {id:'definido',n:'Mais definido, com menos gordura',
@@ -20074,8 +20099,8 @@ const APOIO=[
 const FALTA=[
  ['Alimentação restritiva','Alimentação restritiva é muito mais comum em pessoas trans que na população geral — num serviço de transtorno alimentar, 16,7% das pessoas em tratamento para ARFID eram trans ou não binárias. O app não tem nada para isso, e não vai ter sem nutricionista: orientação alimentar errada piora ARFID em vez de ajudar. Por enquanto o que dá para fazer é esconder os números, que já existe no Perfil.','fila'],
  ['Lembrete que toca sozinho','Os horários que você configura só aparecem enquanto o app está aberto. Notificação de verdade depende de permissão do navegador e de o aparelho deixar — funciona bem no Android e mal no iPhone, e eu não quero prometer aplicação de hormônio na hora e falhar.','fila'],
- ['Comunidade','Não é esquecimento, é decisão. O apoio de outras pessoas trans é o fator que mais aparece associado a saúde e bem-estar — mas a revisão que diz isso também diz que a versão ONLINE quase não foi estudada. E um espaço sem moderação de verdade, com 36% de menores de 18 anos, é perigoso de um jeito que eu não sei consertar sozinho. Prefiro não ter.','nao'],
- ['Conta, nuvem e sincronizar','Também é decisão. No minuto em que existe servidor, existe um banco com dado de saúde e identidade de gênero de pessoas trans — e existe alguém que pode ser obrigado a entregar isso. A troca entre aparelhos é por arquivo, que é pior de usar e melhor de dormir.','nao'],
+ ['Comunidade','Não é esquecimento, é decisão. O apoio de outras pessoas trans é o fator que mais aparece associado a saúde e bem-estar — mas a revisão que diz isso também diz que a versão ONLINE quase não foi estudada. E um espaço sem moderação de verdade, com 36% de menores de 18 anos, é perigoso de um jeito que eu não sei consertar. Prefiro não ter.','nao'],
+ ['Conta, nuvem e sincronizar','Também é decisão. No minuto em que existe servidor, existe um banco com dado de saúde e identidade de gênero de pessoas trans — e existe alguém que pode receber ordem de entregar isso. A troca entre aparelhos é por arquivo, que é pior de usar e melhor de dormir.','nao'],
  ['Qualquer tipo de nota ou pontuação de saúde mental','A tela de humor registra e desenha, e não soma nada. Transformar isso em escore seria diagnosticar sem ter direito.','nao'],
  ['Dizer se o seu exame está bom','O app guarda o que veio no papel e não interpreta. Faixa de referência muda de laboratório e de pessoa, e quem lê exame é quem te acompanha.','nao']
 ];
@@ -20414,7 +20439,7 @@ function blocoSintomas(){
    que é o que falta quando a conversa é normalizada dos dois lados.
    --------------------------------------------------------------------- */
 const FERRO_CICLO=[
- ['Viver cansada não é parte do pacote','Menstruação intensa é a causa mais comum de falta de ferro em idade reprodutiva. A revisão mais recente sobre isso diz, com todas as letras, que a relação entre as duas coisas é normalizada — por quem sangra, por quem convive e pelos próprios serviços.'],
+ ['Viver com cansaço não é parte do pacote','Menstruação intensa é a causa mais comum de falta de ferro em idade reprodutiva. A revisão mais recente sobre isso diz, com todas as letras, que a relação entre as duas coisas é normalizada — por quem sangra, por quem convive e pelos próprios serviços.'],
  ['Falta de ferro pesa antes da anemia','Cansaço que não passa com sono, dificuldade de concentração, queda de rendimento na escola e no trabalho. Isso aparece com ferro baixo mesmo quando o hemograma ainda está normal, e é por isso que hemograma sozinho não responde.'],
  ['O exame que mostra antes','Ferritina, que mede o estoque. Hemoglobina e hematócrito mostram quando o estoque já acabou. Os três estão na lista de exames que dá para anotar em Progresso.'],
  ['Testosterona entra na conta dos dois lados','Ela aumenta a produção de glóbulos vermelhos — por isso hematócrito entra no acompanhamento. E num corte de 6.670 pessoas em hormonização, hematócrito acima de 52% apareceu em 2,7%, com média dentro da faixa normal: é acompanhamento, não é motivo de pânico.'],
@@ -20422,7 +20447,7 @@ const FERRO_CICLO=[
 ];
 function blocoFerro(){
  return dobra('ciclo:ferro','Ferro','leaf',
-  'por que menstruar muito e viver cansada andam juntos, e o que perguntar',function(){
+  'por que menstruar muito e sentir cansaço andam juntos, e o que perguntar',function(){
   return '<div class="card">'+chTtl('leaf','Ferro')+
    '<div class="stack" style="gap:0">'+FERRO_CICLO.map(function(x){
     return '<div class="li"><div class="grow"><div class="ttl">'+esc(x[0])+'</div>'+
@@ -21151,7 +21176,7 @@ const AVISOS=[
     'O que o app faz é registrar e prever, para você planejar o mês. Quem decide é quem te acompanha.'},
  {id:'passar',onde:'aparencia',fixo:false,ev:'passar',trilhas:['masc','fem','bem','andro'],
   t:'Nada aqui é obrigação',
-  d:'A evidência que liga ser lida ou lido como você é a menos ansiedade é de associação, não de causa. '+
+  d:'A evidência que liga o reconhecimento do seu gênero a menos ansiedade é de associação, não de causa. '+
     'E o que mais pesa na saúde mental é estigma, não aparência. Não passar não é falha sua.'},
  {id:'profissionais',onde:'profissionais',fixo:true,ev:null,trilhas:['masc','fem','bem','andro'],
   t:'Teve problema? Denuncie aqui',
@@ -21232,7 +21257,7 @@ const CHECAR_PROF=[
 ];
 
 function stProfissionais(){
- const assunto=encodeURIComponent('Quero ser listado no Norte');
+ const assunto=encodeURIComponent('Quero aparecer no Norte');
  const corpo=encodeURIComponent(
   'Nome:\n'+
   'Profissão:\n'+
@@ -21454,13 +21479,13 @@ function stPrivacidade(){
   '<div class="card">'+chTtl('info','Idade')+
    '<p class="tiny muted" style="line-height:1.7">Abaixo de 18 anos o app funciona, mas começa com peso e percentual de gordura escondidos: '+
    'déficit calórico e número de corpo na adolescência têm risco real de transtorno alimentar. '+
-   'Nessa idade, o ideal é fazer isso acompanhada ou acompanhado.</p></div>'+
+   'Nessa idade, o ideal é fazer isso com acompanhamento.</p></div>'+
 
   cardQuemFez();
 }
 /* =====================================================================
    QUEM FEZ
-   Uma pessoa só, com nome e endereço. Num app sobre transição, saber de
+   Com nome e endereço. Num app sobre transição, saber de
    quem é importa: é a diferença entre conselho de alguém e conselho de
    lugar nenhum.
    ===================================================================== */
@@ -21478,7 +21503,7 @@ function cardQuemFez(){
   return '<a class="btn gh sm" href="'+esc(href)+'" target="_blank" rel="noopener">'+ic(icone)+' '+esc(txt)+'</a>';
  };
  return '<div class="card">'+chTtl('heart','Quem fez')+
-  '<p class="tiny" style="line-height:1.7"><b>'+esc(AUTOR.nome)+'</b>, sozinho.</p>'+
+  '<p class="tiny" style="line-height:1.7"><b>'+esc(AUTOR.nome)+'</b></p>'+
   '<p class="tiny muted" style="line-height:1.7;margin-top:8px">Cada recomendação mostra o estudo de onde veio '+
   'e o quanto ele é firme, inclusive quando é fraco. Se alguma coisa aqui conflitar com o que um profissional '+
   'te disse, <b>vale o que o profissional disse</b>.</p>'+
@@ -21884,7 +21909,7 @@ function cabQueda(){
  ]);
  return h+'<hr class="sep"><div class="lbl" style="margin-bottom:6px;color:var(--warn)">Antes de usar qualquer remédio</div>'+prLista([
   ['Com bicho em casa','Minoxidil é tóxico para gato e cachorro. Lave as mãos depois de passar e não deixe o animal lamber sua cabeça nem deitar no seu travesseiro.','']
- ].concat(M?[['Gravidez','Finasterida e minoxidil não são para quem está grávido ou tentando engravidar. E testosterona não impede gravidez.','']]:[])
+ ].concat(M?[['Gravidez','Finasterida e minoxidil não são para usar na gravidez nem tentando engravidar. E testosterona não impede gravidez.','']]:[])
   .concat([['Exame de sangue','Cápsula “para cabelo” com biotina distorce exame de hormônio: avise antes de coletar.','']]))+
   '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">O app não indica dose. '+selo('cabelo_queda','De onde vem')+'</p></div>';
 }
@@ -22160,7 +22185,7 @@ const ESCALAS_MENTAL=[
   r:['—','Nenhuma','Pouca','Média','Alta','Tomou o dia']}
 ];
 const GATILHOS=[
- ['sono','Dormi mal'],['corpo','Corpo e espelho'],['fora','Ser lida errado na rua'],
+ ['sono','Dormi mal'],['corpo','Corpo e espelho'],['fora','Me leram errado na rua'],
  ['familia','Família'],['trabalho','Trabalho ou escola'],['dinheiro','Dinheiro'],
  ['saude','Consulta ou exame'],['sozinha','Solidão'],['transfobia','Transfobia direta'],
  ['ciclo','Ciclo ou hormônio'],['bom','Foi um dia bom']
@@ -24100,8 +24125,8 @@ const EVID=[
   por:'Um estudo clássico que trocava traços entre rostos encontrou mandíbula, sobrancelha e olhos, e queixo como os que mais mudam o gênero percebido. Uma análise com 922 pessoas colocou espessura de sobrancelha, proeminência da mandíbula e altura do rosto como os traços de maior peso para masculinidade, com efeitos de tamanho pequeno a moderado. E um terceiro estudo mostrou que a sombra em volta dos olhos e da boca sustenta a identificação rápida de gênero. São amostras controladas e pequenas, então a ordem exata dos traços não necessariamente vale fora do laboratório.',
   no:'É a lógica de toda a área de Maquiagem e roupa. Maquiagem feminilizante aumenta o contraste em volta dos olhos e da boca e afina a sobrancelha; a masculinizante faz o contrário, engrossa a sobrancelha e marca o ângulo do maxilar. As dicas de roupa não vêm daqui: são convenção de alfaiataria, e isso está escrito na própria tela.',
   fontes:['brownperrett93','rosto18','luminancia09']},
- {id:'passar',area:'Aparência',af:'Ser lida ou lido como você é tem relação com ansiedade e depressão',forca:'fraca',
-  por:'Na coorte STRONG, ser percebida ou percebido conforme o gênero afirmado apareceu associado a menos ansiedade e depressão, e era mais comum em quem relatava mais aceitação e orgulho da própria identidade. O estudo é transversal: mostra que as coisas andam juntas, não que uma causa a outra, e os próprios autores pedem estudos prospectivos. Do outro lado, o que aparece com força como determinante de saúde mental é estigma — assédio, violência e discriminação —, em pesquisa com 1.178 pessoas trans.',
+ {id:'passar',area:'Aparência',af:'O reconhecimento do seu gênero pelos outros tem relação com ansiedade e depressão',forca:'fraca',
+  por:'Na coorte STRONG, a percepção dos outros bater com o gênero afirmado apareceu associada a menos ansiedade e depressão, e era mais comum em quem relatava mais aceitação e orgulho da própria identidade. O estudo é transversal: mostra que as coisas andam juntas, não que uma causa a outra, e os próprios autores pedem estudos prospectivos. Do outro lado, o que aparece com força como determinante de saúde mental é estigma — assédio, violência e discriminação —, em pesquisa com 1.178 pessoas trans.',
   no:'A área de Maquiagem e roupa abre dizendo que é caixa de ferramentas e não lista de obrigações, e logo acima dela fica o aviso de que esta evidência é de associação e não de causa, de que o que mais pesa na saúde mental é estigma e não aparência, e de que não passar não é falha de ninguém. Nenhuma tela do app mede passabilidade, dá nota nem compara você com ninguém.',
   fontes:['to20','estigma_nz']},
  {id:'binder',area:'Corpo',af:'Binder tem risco físico real, e dia de folga importa',forca:'media',
@@ -24470,24 +24495,27 @@ let timerInt=null;
 function pararTimer(){clearInterval(timerInt);const b=$('#timerBar');if(b)b.remove()}
 function iniciaTimer(seg){
  pararTimer();
- let s=Math.max(5,seg||60);
+ /* conta pelo relógio: com a tela apagada ou em outro app, o navegador
+    segura as batidas, e contar uma a uma atrasava o descanso */
+ let fim=Date.now()+Math.max(5,seg||60)*1000,acabou=false;
  const el=document.createElement('div');el.id='timerBar';el.className='timerbar';
  document.body.appendChild(el);
  const tick=()=>{
-  if(s<=0){clearInterval(timerInt);
+  if(acabou)return;
+  const s=Math.ceil((fim-Date.now())/1000);
+  if(s<=0){acabou=true;clearInterval(timerInt);
    el.innerHTML='<span style="font-weight:700;font-size:14px">Vamos para a próxima série</span>'+
     '<button data-a="timer-stop" aria-label="Fechar">'+ic('x')+'</button>';
    if(navigator.vibrate)try{navigator.vibrate([180,90,180])}catch(e){}
-   setTimeout(()=>{const x=$('#timerBar');if(x)x.remove()},5000);return}
+   setTimeout(()=>el.remove(),5000);return}
   const mm=String(Math.floor(s/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');
   el.innerHTML='<span class="num" style="font-size:20px;font-weight:600">'+mm+':'+ss+'</span>'+
    '<span class="xtiny" style="opacity:.7">descanso</span>'+
    '<button data-a="timer-mais" style="font-size:13px;font-weight:700;opacity:.85">+30s</button>'+
    '<button data-a="timer-stop" aria-label="Parar">'+ic('x')+'</button>';
-  s--;
  };
- tick();timerInt=setInterval(tick,1000);
- iniciaTimer._add=n=>{s+=n};
+ tick();timerInt=setInterval(tick,500);
+ iniciaTimer._add=n=>{fim+=n*1000;tick()};
 }
 
 /* =====================================================================
@@ -25472,7 +25500,9 @@ document.addEventListener('click',ev=>{
 
   case 'voz-info':sheetVozEx(d.id);break;
   case 'voz-sessao':vozSessaoAbrir();break;
-  case 'voz-ses-pausa':if(vozSes){vozSes.pausado=!vozSes.pausado;vozSessaoPinta()}break;
+  case 'voz-ses-pausa':if(vozSes){vozSes.pausado=!vozSes.pausado;
+   if(!vozSes.pausado)vozSes.fim=Date.now()+vozSes.resta*1000;
+   vozSessaoPinta()}break;
   case 'voz-ses-pular':vozSessaoProximo(false);break;
   case 'voz-ses-parar':pararSessaoVoz();closeSheet();render();break;
   case 'fim-voz':{const y=dia(hj);y.voz.feito=!y.voz.feito;y.hab.voz=y.voz.feito;
