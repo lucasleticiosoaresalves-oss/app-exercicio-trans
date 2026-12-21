@@ -117,6 +117,9 @@ html[data-flag="demimenina"] #abre i{background:linear-gradient(90deg,#7f7f7f 0 
 #primeira .passos span.on{background:var(--area)}
 #primeira .btn{min-height:46px}
 #primeira .card{animation:pvEnt .3s cubic-bezier(.2,.8,.25,1) both}
+#portaNasc{position:fixed;inset:0;z-index:90;display:flex;overflow:auto;background:var(--bg);
+  padding:calc(var(--gl) + 10px) var(--gl)}
+#portaNasc .pv{max-width:360px;width:100%;margin:auto}
 #quebrado{position:fixed;inset:0;z-index:95;display:flex;overflow:auto;
   -webkit-overflow-scrolling:touch;background:var(--bg);
   padding:calc(var(--gl) + 10px) var(--gl)}
@@ -7123,7 +7126,7 @@ function progHabitos(d){
  return{f:hs.filter(function(h){return habFeito(h,d)}).length,t:hs.length};
 }
 const DEF={
- perfil:{nome:'',foto:'',inicioOff:[],atalhos:[],sexo:'naosei',idade:28,altura:172,peso:70,meta:0,ativ:1.375,obj:'ganhar',
+ perfil:{nome:'',foto:'',inicioOff:[],atalhos:[],nasc:'',sexo:'naosei',idade:28,altura:172,peso:70,meta:0,ativ:1.375,obj:'ganhar',
    inicio:'',local:'casa',thIni:'',onboard:false,manual:null,mig:0,trilha:'masc',higOff:[],
    vozAlvo:'masc',pele:'oleosa',horaTreino:'18:00',acordar:'07:00',dormir:'23:00',
    lembretes:['09:00','11:00','14:00','16:30','19:00','21:00'],ocultar:[],alarmes:[],notifica:false,
@@ -7315,8 +7318,33 @@ function dentro(campo,valor,padrao){
 let _jogado={pesos:0,dias:0,itens:0,medidas:0,datas:0};
 /* Devolve a lista do que teve de ser corrigido, para poder dizer à pessoa
    em vez de mudar o número dela em silêncio. */
+/* ---------- data de nascimento ----------
+   Com ela, a idade muda sozinha no aniversário. */
+function idadeDe(d){
+ const a=parseYmd(d),b=parseYmd(hoje());
+ let n=b.getFullYear()-a.getFullYear();
+ if(b.getMonth()<a.getMonth()||(b.getMonth()===a.getMonth()&&b.getDate()<a.getDate()))n--;
+ return n;
+}
+/* data que existe, no passado, e que dá uma idade que o app aceita */
+function nascValido(d){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))||ymd(parseYmd(d))!==d||d>hoje())return false;
+ const n=idadeDe(d);
+ return n>=LIMITES_NUM.idade[0]&&n<=LIMITES_NUM.idade[1];
+}
+function atualizaIdade(){
+ const p=S.perfil;
+ if(p.nasc&&nascValido(p.nasc))p.idade=idadeDe(p.nasc);
+}
+function campoNasc(id,valor){
+ const h=hoje(),ano=Number(h.slice(0,4));
+ return '<input type="date" id="'+id+'" autocomplete="bday" min="'+(ano-LIMITES_NUM.idade[1])+h.slice(4)+'" max="'+
+  (ano-LIMITES_NUM.idade[0])+h.slice(4)+'" value="'+esc(valor||'')+'">';
+}
 function sanearPerfil(){
  const p=S.perfil,mudou=[];
+ if(!nascValido(p.nasc))p.nasc='';
+ atualizaIdade();
  ['idade','altura','ativ'].forEach(function(k){
   const antes=Number(p[k]), depois=dentro(k,p[k],DEF.perfil[k]);
   if(antes!==depois){mudou.push(LIMITES_NUM[k][2]);p[k]=depois}
@@ -10258,6 +10286,42 @@ function cardAtalhos(){
     '<span class="as">'+esc(st?st():'')+'</span></button>';
   }).join('')+'</div></div>';
 }
+/* ---------- sem data de nascimento o app não abre ----------
+   Vale para quem chega, para quem já usava e para quem pulou a configuração.
+   A ajuda em crise e a cópia dos dados continuam ao alcance. */
+function portaNasc(){
+ let box=$('#portaNasc');
+ const precisa=!S.perfil.nasc&&!precisaPrimeira()&&!emDisfarce()&&!precisaDestravar();
+ if(!precisa){
+  if(!box||box.hidden)return;
+  box.hidden=true;box.innerHTML='';
+  const pv=$('#primeira');
+  if((!pv||pv.hidden)&&!precisaDestravar()){
+   document.body.style.overflow='';
+   ['#main','#tabbar','.hdr'].forEach(function(sel){
+    const el=document.querySelector(sel);if(el){el.removeAttribute('inert');el.removeAttribute('aria-hidden')}});
+  }
+  return;
+ }
+ if(!box){box=document.createElement('div');box.id='portaNasc';box.hidden=true;document.body.appendChild(box)}
+ document.body.style.overflow='hidden';
+ ['#main','#tabbar','.hdr'].forEach(function(sel){
+  const el=document.querySelector(sel);if(el){el.setAttribute('inert','');el.setAttribute('aria-hidden','true')}});
+ /* já na tela: não redesenha, para não apagar o que está sendo digitado */
+ if(!box.hidden)return;
+ box.hidden=false;
+ box.innerHTML='<div class="pv" role="dialog" aria-modal="true" aria-labelledby="portaTit"><div class="card">'+
+  '<h2 id="portaTit" style="font-size:20px;margin:0 0 8px">Quando você nasceu?</h2>'+
+  '<p class="tiny muted" style="line-height:1.65">O app precisa da data para calcular as metas e mostrar só o que é para a sua idade. '+
+  'Ela fica neste aparelho.</p>'+
+  '<label class="fld" style="margin-top:13px">Data de nascimento'+campoNasc('porta_nasc','')+'</label>'+
+  '<p class="tiny" id="portaErro" role="alert" style="color:var(--warn);margin-top:7px"></p>'+
+  '<button class="btn acc bl" style="margin-top:9px" data-a="nasc-ok">Continuar</button>'+
+  '<button class="btn gh bl sm" style="margin-top:8px" data-a="porta-copia">Trazer uma cópia dos meus dados</button>'+
+  '<input type="file" id="portaArq" accept="application/json,.json" style="display:none">'+
+  '<p class="xtiny muted" style="margin-top:13px;line-height:1.6">Precisa de ajuda agora? Ligue <a href="tel:188">188</a> (CVV), de graça, 24 horas.</p>'+
+  '</div></div>';
+}
 function renderInicio(){
  /* cada coisa uma vez: a rotina já marca voz e pele, o resumo do que foi
     comido está no cardápio, a semana em Progresso e os caminhos em Cuidados */
@@ -10265,7 +10329,10 @@ function renderInicio(){
   cardapio:function(){return cardCardapioDia()+(dietaDeFora()?cardMacros():'')}};
  const meus=INICIO_ITENS.filter(function(x){return noInicio(x[0])});
  $('#inicioBox').innerHTML=(S.perfil.onboard?'':cardOnboard())+
-  meus.map(function(x){return cartao[x[0]]()}).join('')+
+  (function(){
+   const L=meus.map(function(x){return cartao[x[0]]()});
+   return L.join('');
+  })()+
   cardAtalhos()+
   (meus.length||(S.perfil.atalhos||[]).length?'':'<div class="card"><p class="tiny muted" style="line-height:1.65">Você escondeu todos os cartões do Início.</p></div>')+
   '<button class="btn gh bl sm" data-a="go-sub" data-tab="perfil" data-st="rotina">'+ic('check')+
@@ -18333,7 +18400,7 @@ function guardaPrimeira(){
  const el=$('#pv_nome');
  if(el)S.perfil.nome=String(el.value||'').trim().slice(0,40);
  const p=S.perfil,vv=function(k){const e=$('#pv_'+k);return e?String(e.value||'').trim():''};
- if(vv('idade'))p.idade=dentro('idade',vv('idade'),p.idade);
+ if(vv('nasc')&&nascValido(vv('nasc'))){p.nasc=vv('nasc');atualizaIdade()}
  if(vv('altura'))p.altura=dentro('altura',vv('altura'),p.altura);
  if(vv('obj'))p.obj=vv('obj');
  if($('#pv_meta')){
@@ -18360,6 +18427,7 @@ function fechaPrimeira(){
   const el=document.querySelector(sel);
   if(el){el.removeAttribute('inert');el.removeAttribute('aria-hidden')}
  });
+ portaNasc();
 }
 const ARTE_ABRE=(function(){
  let pts='';
@@ -18461,16 +18529,16 @@ function telaPrimeira(){
    'Dá para mudar quando quiser, no Perfil.</p>'+
    segue('Seguir')+'</div>';
  }else if(passoPrimeira===4){
-  c='<div class="card">'+chTtl('target','Seu corpo','<span class="tag n">opcional</span>')+
-   '<p class="tiny muted" style="line-height:1.65">Com isto o app calcula caloria, proteína e água. '+
-   'Sem isto ele funciona igual, só sem esses números.</p>'+
+  c='<div class="card">'+chTtl('target','Seu corpo')+
+   '<p class="tiny muted" style="line-height:1.65">A data de nascimento é obrigatória; o resto é opcional. '+
+   'Com altura e peso o app calcula caloria, proteína e água.</p>'+
    /* Os campos nascem VAZIOS, com o padrão só como dica cinza. Vinham
       preenchidos com 28 anos, 172 cm e 70 kg — números de ninguém, com
       cara de confirmados. Quem tocasse em Terminar sem olhar levava
       metas calculadas em cima do corpo de outra pessoa. Vazio, o app
       segue com os padrões dele, que é o que esta tela promete. */
    '<div class="g2" style="margin-top:13px">'+
-   '<label class="fld">Idade<input type="number" inputmode="numeric" id="pv_idade" placeholder="'+esc(p.idade)+'"></label>'+
+   '<label class="fld">Data de nascimento (obrigatória)'+campoNasc('pv_nasc',p.nasc)+'</label>'+
    '<label class="fld">Altura (cm)<input type="number" inputmode="numeric" id="pv_altura" placeholder="'+esc(p.altura)+'"></label>'+
    '<label class="fld">Peso (kg)<input type="number" step="0.1" inputmode="decimal" id="pv_peso" placeholder="'+esc(n1(pesoAtual()))+'"></label>'+
    '<label class="fld">Objetivo<select id="pv_obj">'+
@@ -19424,13 +19492,15 @@ function stNotas(){
    '<button class="btn acc bl sm" style="margin-top:10px;width:100%" data-a="nota-nova">'+ic('plus')+' Guardar</button>'+
    '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">Fica só neste aparelho, '+
    'e some junto se você usar o apagar tudo.</p></div>'+
-  (ns.length?ns.map(function(n){
+  (ns.length?ns.slice(0,S.ui.notasTudo?ns.length:8).map(function(n){
     return '<div class="card">'+
      '<div class="row spread" style="gap:9px;margin-bottom:7px">'+
       '<span class="lbl">'+esc(fmtData(n.d))+'</span>'+
       '<button class="chip rm" data-a="nota-rm" data-id="'+esc(n.id)+'" aria-label="Apagar anotação">'+ic('x')+'</button></div>'+
      '<p class="tiny" style="line-height:1.7;margin:0;white-space:pre-wrap">'+esc(n.t)+'</p></div>';
-   }).join('')
+   }).join('')+
+   (ns.length>8?'<button class="btn gh bl sm" data-a="notas-tudo">'+
+     (S.ui.notasTudo?'Mostrar só as últimas':'Ver as '+ns.length+' anotações')+'</button>':'')
    :'<div class="card">'+vazio('book','Nada escrito ainda.')+'</div>');
 }
 
@@ -21236,7 +21306,7 @@ const ONDE=[
  ['Pedir ajuda agora','Cuidados, Direitos e serviços','cuidados','servicos','cvv 188 suicidio crise emergencia socorro violencia','Onde pedir ajuda'],
  ['Foto de perfil','Perfil','perfil','','bolinha avatar imagem'],
  ['Cores e bandeira','Perfil, Cores e tema','perfil','cores','tema escuro claro aparencia visual nao binarie'],
- ['Seus dados e pronome','Perfil, Você','perfil','voce','nome idade altura peso identidade inicio do hormonio'],
+ ['Seus dados e pronome','Perfil, Você','perfil','voce','nome idade nascimento aniversario altura peso identidade inicio do hormonio'],
  ['Metas','Perfil, Suas metas','perfil','metas','caloria proteina ganhar massa perder gordura objetivo'],
  ['Onde e quando treina, limitações','Perfil, Treino e plano','perfil','treino','limitacao dor casa academia calistenia dias nutricionista personal'],
  ['O que aparece no Início','Perfil, Sua rotina','perfil','rotina','atalhos cartoes personalizar pagina principal esconder','O que aparece no Início'],
@@ -21967,9 +22037,12 @@ function stResumo(){
  const mediaA=med(d=>diaRO(d).agua,comAgua);
  const comSono=dias.filter(d=>diaRO(d).sono);
  const mediaS=comSono.length?n1(comSono.reduce((a,d)=>a+S.dias[d].sono,0)/comSono.length):0;
- const treinos=dias.filter(d=>(diaRO(d).treino||{}).feito).length;
- const previstos=dias.filter(d=>(sessaoDe(d).s||{}).tipo==='treino').length;
- const ades=previstos?Math.round(treinos/previstos*100):0;
+ /* só dia de treino de força dos dois lados: contar o descanso ativo feito,
+    e não o previsto, dava adesão acima de 100% */
+ const previstos=dias.filter(d=>(sessaoDe(d).s||{}).tipo==='treino');
+ const nPrev=previstos.length;
+ const treinos=previstos.filter(d=>(diaRO(d).treino||{}).feito).length;
+ const ades=nPrev?Math.round(treinos/nPrev*100):0;
  const vozes=dias.filter(d=>(diaRO(d).voz||{}).feito).length;
  const peles=dias.filter(d=>(diaRO(d).pele||{}).manha&&(diaRO(d).pele||{}).noite).length;
  const ps=S.pesos.filter(p=>diffDias(p.d,hoje())<=30);
@@ -21984,7 +22057,7 @@ function stResumo(){
   '<div class="card hero">'+chTtl('chart','Últimos 30 dias',
    '<span class="tag '+(ades>=80?'o':ades>=50?'w':'a')+'">'+ades+'% de adesão</span>')+
   '<div class="gauto">'+
-   tile('Treinos',treinos+'/'+previstos,'realizados')+
+   tile('Treinos',treinos+'/'+nPrev,'realizados')+
    tile('Voz',vozes,'dias treinados','var(--blue)')+
    tile('Pele',peles,'rotinas completas','var(--pink)')+
    tile('Média kcal',mediaK||'—','meta '+m.kcal)+
@@ -22286,7 +22359,8 @@ function camposPerfil(pref){
   'não tranca nada: o treino, a comida e a higiene funcionam igual nas três.</p>'+
   '<div class="lbl" style="margin:16px 0 7px">Sobre você</div><div class="g2">'+
   '<label class="fld" style="grid-column:1/-1">Como quer ser '+g('chamad')+'<input type="text" id="'+pref+'nome" value="'+esc(p.nome)+'" placeholder="Seu nome"></label>'+
-  '<label class="fld">Idade<input type="number" inputmode="numeric" id="'+pref+'idade" value="'+p.idade+'"></label>'+
+  '<label class="fld">Data de nascimento'+campoNasc(pref+'nasc',p.nasc)+
+   '<span class="xtiny muted" style="display:block;margin-top:3px">'+(p.nasc?'Você tem '+p.idade+' anos.':'Obrigatória.')+'</span></label>'+
   '<label class="fld">Altura (cm)<input type="number" inputmode="numeric" id="'+pref+'altura" value="'+p.altura+'"></label>'+
   '<label class="fld">Peso atual (kg)<input type="number" step="0.1" inputmode="decimal" id="'+pref+'peso" value="'+n1(pesoAtual())+'"></label>'+
   '<label class="fld">Peso alvo (kg)<input type="number" step="0.1" inputmode="decimal" id="'+pref+'meta" value="'+(p.meta>0?p.meta:'')+'" placeholder="opcional"></label>'+
@@ -23640,6 +23714,7 @@ function limpaPorBaixo(){
 }
 function render(){
  if(!S.perfil.inicio)S.perfil.inicio=hoje();
+ atualizaIdade();
  aplicaRefeicoes();
  /* Com o disfarce ou a trava na frente, o Norte não é montado.
     Antes ele era: por baixo da camada ficavam 28 mil caracteres de HTML
@@ -23651,7 +23726,8 @@ function render(){
 
     A limpeza existe porque dá para voltar ao disfarce com o app já
     aberto, por "entrarNoDisfarce": aí o que foi montado tem de sair. */
- if(emDisfarce()||precisaDestravar()){limpaPorBaixo();lsSave();return}
+ if(emDisfarce()||precisaDestravar()){limpaPorBaixo();portaNasc();lsSave();return}
+ portaNasc();
  ['#main','#tabbar','.hdr'].forEach(function(sel){const el=$(sel);if(el)el.hidden=false});
  renderHeader();
  const t=S.ui.tab;
@@ -23829,6 +23905,12 @@ document.addEventListener('click',ev=>{
   case 'onde':sheetOnde();break;
   case 'onde-ir':ondeIr(Number(d.i));break;
   case 'ex-mais':S.ui.exMais=(S.ui.exMais||0)+20;render();break;
+  case 'nasc-ok':{const v=(($('#porta_nasc')||{}).value||'');
+   if(!nascValido(v)){const er=$('#portaErro');
+    if(er)er.textContent=v?'Confira a data: o app é para quem tem de 10 a 100 anos.':'Escolha a sua data de nascimento.';break}
+   S.perfil.nasc=v;normalizaTudo();S.ui.cardapio=null;save('base');render();break}
+  case 'porta-copia':{const i=$('#portaArq');if(i)i.click();break}
+  case 'notas-tudo':S.ui.notasTudo=!S.ui.notasTudo;render();break;
   case 'peso-tudo':S.ui.pesoTudo=!S.ui.pesoTudo;render();break;
   case 'ex-g':S.ui.exG=d.v||'';render();break;
   case 'ex-eq':S.ui.exEq=d.v||'';render();break;
@@ -24064,7 +24146,8 @@ document.addEventListener('click',ev=>{
       perfil gravado e metade não. */
    const val=(k,padrao)=>{const el=g(k);return el?el.value:padrao};
    p.nome=String(val('nome',p.nome)||'').trim();
-   p.idade=dentro('idade',val('idade',p.idade),p.idade);
+   const nasc=val('nasc',p.nasc),nascRuim=!nascValido(nasc);
+   if(!nascRuim){p.nasc=nasc;atualizaIdade()}
    p.altura=dentro('altura',val('altura',p.altura),p.altura);
    /* apagar o campo é tirar a meta */
    const vm=numLido(val('meta',p.meta));
@@ -24080,7 +24163,8 @@ document.addEventListener('click',ev=>{
     S.pesos.sort((a2,b2)=>a2.d<b2.d?-1:1);p.peso=np}
    const fora=normalizaTudo();
    S.ui.cardapio=null;save('base');if(d.close)closeSheet();render();
-   toast(fora.length?'Ajustei '+fora.join(', ')+' para um valor possível.':'Tudo recalculado');break}
+   toast(nascRuim?'A data de nascimento é obrigatória: confira'
+    :fora.length?'Ajustei '+fora.join(', ')+' para um valor possível.':'Tudo recalculado');break}
   case 'salvar-manual':{const m={};let ruim=false;
    Object.keys(FAIXA_MANUAL).some(function(k){
     const f=FAIXA_MANUAL[k],el=$('#mn_'+k);
@@ -24194,6 +24278,7 @@ document.addEventListener('click',ev=>{
   /* ---- primeiro uso ---- */
   case 'pv-seguir':{
    guardaPrimeira();save('base');
+   if(a==='pv-seguir'&&passoPrimeira===4&&!S.perfil.nasc){toast('Informe a sua data de nascimento');break}
    passoPrimeira=Math.min(ULTIMO_PASSO,passoPrimeira+1);telaPrimeira();
    const pv=$('#primeira');if(pv)pv.scrollTop=0;break}
   case 'pv-voltar':{
@@ -25014,7 +25099,7 @@ document.addEventListener('change',ev=>{
   fotoDePerfil(f);
   return;
  }
- if(ev.target&&ev.target.id==='impArq'){
+ if(ev.target&&(ev.target.id==='impArq'||ev.target.id==='portaArq')){
   const f=ev.target.files&&ev.target.files[0];
   if(!f)return;
   const fr=new FileReader();
