@@ -1202,7 +1202,7 @@ nav.tabbar button{font-size:11px;letter-spacing:-.01em}
  #st-diario>*,#st-agua>*,#st-bebidas>*,#st-compras>*,#st-pele>*,#st-corpo>*,#st-ciclo>*,
  #st-higiene>*,#st-peso>*,#st-medidas>*,#inicioBox>*{break-inside:avoid;margin:0 0 16px}
  /* listas compridas e telas de leitura: uma coluna de largura confortável */
- #st-receitas,#st-delivery,#st-exercicios,#st-agenda,#st-plano,#st-evolucao,#st-hoje,#st-voz,#st-humor,#st-guias,
+ #st-receitas,#st-delivery,#st-guia,#st-exercicios,#st-agenda,#st-plano,#st-evolucao,#st-hoje,#st-voz,#st-humor,#st-guias,
  #st-pratica,#st-semana,#st-habitos,#st-resumo,#st-exames,#st-notas,#st-aparencia,#st-profissionais,#st-hormonio,#st-cabelo,
  #perfilBox,#cienciaBox,#privBox{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
 }
@@ -1491,6 +1491,7 @@ html .hava.com-foto:not(.neutro){padding:3px;
    <div class="subtabs" id="nutriTabs">
     <button class="subtab on" data-st="diario">O que comi</button>
     <button class="subtab" data-st="receitas">O que comer</button>
+    <button class="subtab" data-st="guia">Guia</button>
     <button class="subtab" data-st="delivery">Delivery</button>
     <button class="subtab" data-st="compras">Compras</button>
     <button class="subtab" data-st="agua">Água</button>
@@ -1498,6 +1499,7 @@ html .hava.com-foto:not(.neutro){padding:3px;
    </div>
    <div id="st-diario" class="stack" style="gap:14px"></div>
    <div id="st-receitas" class="stack" style="gap:14px" hidden></div>
+   <div id="st-guia" class="stack" style="gap:14px" hidden></div>
    <div id="st-delivery" class="stack" style="gap:14px" hidden></div>
    <div id="st-agua" class="stack" style="gap:14px" hidden></div>
    <div id="st-bebidas" class="stack" style="gap:14px" hidden></div>
@@ -1551,13 +1553,13 @@ html .hava.com-foto:not(.neutro){padding:3px;
 
 </main>
 
-<nav class="tabbar" id="tabbar" aria-label="Seções do app">
- <button data-tab="inicio" class="on" aria-current="page"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>Início</button>
- <button data-tab="treino"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dumb"/></svg>Treino</button>
- <button data-tab="nutri"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>Comida</button>
- <button data-tab="cuidados"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>Cuidados</button>
- <button data-tab="prog"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>Progresso</button>
- <button data-tab="perfil"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>Perfil</button>
+<nav class="tabbar" id="tabbar" aria-label="Seções do app" data-i18n-aria="Seções do app">
+ <button data-tab="inicio" data-i18n="Início" class="on" aria-current="page"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>Início</button>
+ <button data-tab="treino" data-i18n="Treino"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dumb"/></svg>Treino</button>
+ <button data-tab="nutri" data-i18n="Comida"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>Comida</button>
+ <button data-tab="cuidados" data-i18n="Cuidados"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>Cuidados</button>
+ <button data-tab="prog" data-i18n="Progresso"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>Progresso</button>
+ <button data-tab="perfil" data-i18n="Perfil"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>Perfil</button>
 </nav>
 
 <div id="modalRoot"></div>
@@ -6394,7 +6396,8 @@ RECIPES.push(
 const FONTES_REC={
  mc:{n:'Ministério da Saúde e UFMG, Na cozinha com as frutas, legumes e verduras',u:'https://bvsms.saude.gov.br/bvs/publicacoes/cozinha_frutas_legumes_verduras.pdf'},
  rb:{n:'Ministério da Saúde, Alimentos Regionais Brasileiros, 2ª edição',u:'https://bvsms.saude.gov.br/bvs/publicacoes/alimentos_regionais_brasileiros_2ed.pdf'},
- fn:{n:'FNDE, Melhores Receitas da Alimentação Escolar',u:'https://www.fnde.gov.br/phocadownload/programas/alimentacao_escolar/2017/Manuais/Melhores%20Receitas%20da%20Alimentao%20Escolar.pdf'}
+ fn:{n:'FNDE, Melhores Receitas da Alimentação Escolar',u:'https://www.fnde.gov.br/phocadownload/programas/alimentacao_escolar/2017/Manuais/Melhores%20Receitas%20da%20Alimentao%20Escolar.pdf'},
+ rs:{n:'perfil de culinária saudável em rede social',u:''}
 };
 RECIPES.push(
 {id:'r701',nome:'Farofa de legumes',ref:['extra'],t:20,kcal:250,p:2,c:23,g:17,rende:'6 porções',fonte:'mc',
@@ -6664,6 +6667,843 @@ RECIPES.push(
   'Bata a massa no liquidificador com o fermento.',
   'Ponha a massa na forma untada, o recheio por cima e asse uns 40 minutos.'],
  dica:'Receita premiada da merendeira Maria Ernesta Fassarella, de Santa Maria de Jetibá (ES).'}
+);
+
+/* Receitas vindas de imagens de perfis de culinária saudável em redes sociais.
+   Ingredientes e rendimento são os do original; o preparo está resumido com outras palavras
+   e as calorias são calculadas pelo app, não as que a imagem declara. As imagens em si
+   não entram no app nem no repositório. */
+RECIPES.push(
+{id:'r801',nome:'Vitamina de banana com cacau',ref:['bebida','cafe','lanche1','lanche2'],t:5,kcal:229,p:9,c:37,g:8,rende:'1 copo grande',fonte:'rs',autor:'Fabiana Golfeto',
+ ing:[i('Banana',100,'banana'),i('Cacau em pó',8,'cacau'),i('Leite integral',200,'leite')],
+ modo:['Bata a banana, o cacau e o leite no liquidificador até ficar liso.',
+  'Sirva na hora, gelada.'],
+ dica:'Quem gosta mais doce pode juntar uma colher de chá de mel.'},
+
+{id:'r802',nome:'Vitamina de banana com camomila e maracujá',ref:['bebida','ceia','lanche2'],t:8,kcal:109,p:2,c:26,g:1,rende:'1 copo grande',fonte:'rs',autor:'@reeducacaoalimentar3.0',
+ ing:[i('Banana',90,'banana'),i('Chá de camomila',200,'camomila'),i('Polpa de maracujá',40,'maracuja')],
+ modo:['Prepare o chá de camomila e deixe esfriar.',
+  'Bata a banana, o chá frio e a polpa do maracujá sem coar.',
+  'Ajuste a textura com um pouco de água, se precisar.'],
+ dica:'Fica melhor com a banana bem madura.'},
+
+{id:'r803',nome:'Vitamina de cenoura, maçã e chia',ref:['bebida','cafe','lanche1','lanche2'],t:5,kcal:289,p:10,c:43,g:11,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Cenoura',100,'cenoura'),i('Maçã',130,'maca'),i('Leite integral',200,'leite'),i('Chia',12,'chia')],
+ modo:['Lave a cenoura e a maçã e corte em pedaços.',
+  'Bata tudo com o leite até ficar bem liso.',
+  'Junte a chia no final e deixe descansar dois minutos antes de beber.'],
+ dica:'Se a cenoura estiver dura, passe 3 minutos no vapor antes de bater.'},
+
+{id:'r804',nome:'Vitamina de banana com aveia',ref:['bebida','cafe','lanche1','lanche2'],t:5,kcal:241,p:9,c:37,g:8,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Banana',90,'banana'),i('Leite integral',200,'leite'),i('Aveia em flocos',10,'aveia'),i('Água',50,'agua')],
+ modo:['Bata todos os ingredientes no liquidificador.',
+  'Ajuste a água até chegar à textura que você gosta.'],
+ dica:'A aveia engrossa: se for beber depois, acrescente mais água.'},
+
+{id:'r805',nome:'Vitamina de morango com iogurte',ref:['bebida','cafe','lanche1','lanche2'],t:5,kcal:132,p:7,c:15,g:6,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Morango',90,'morango'),i('Iogurte natural integral',170,'iogurte'),i('Água',50,'agua')],
+ modo:['Bata os morangos com o iogurte e a água.',
+  'Sirva gelada.'],
+ dica:'Morango congelado deixa a vitamina cremosa sem precisar de gelo.'},
+
+{id:'r806',nome:'Vitamina de mamão com banana',ref:['bebida','cafe','lanche1','lanche2'],t:5,kcal:157,p:6,c:34,g:1,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Mamão',150,'mamao'),i('Banana',45,'banana'),i('Leite desnatado',150,'leite desnatado')],
+ modo:['Tire a semente do mamão e corte em pedaços.',
+  'Bata com a banana e o leite até ficar uniforme.'],
+ dica:'Mamão bem maduro dispensa qualquer adoçante.'},
+
+{id:'r807',nome:'Vitamina de manga com maracujá',ref:['bebida','cafe','lanche1','lanche2'],t:5,kcal:150,p:8,c:29,g:1,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Manga',100,'manga'),i('Polpa de maracujá',30,'maracuja'),i('Iogurte natural desnatado',170,'iogurte'),i('Água',50,'agua')],
+ modo:['Bata a manga com a polpa do maracujá, o iogurte e a água.',
+  'Sirva gelada.'],
+ dica:'Se o maracujá estiver azedo, a manga bem madura equilibra.'},
+
+{id:'r808',nome:'Vitamina de mamão com leite desnatado',ref:['bebida','cafe','lanche1'],t:5,kcal:113,p:7,c:21,g:0,rende:'1 copo grande',fonte:'rs',autor:'@reeducacaoalimentar3.0',
+ ing:[i('Mamão',100,'mamao'),i('Leite desnatado',200,'leite desnatado')],
+ modo:['Bata a fatia de mamão com o leite até ficar cremosa.'],
+ dica:'Gela bem antes de beber.'},
+
+{id:'r809',nome:'Vitamina de morango com leite desnatado',ref:['bebida','cafe','lanche1'],t:5,kcal:102,p:8,c:18,g:0,rende:'1 copo grande',fonte:'rs',autor:'@reeducacaoalimentar3.0',
+ ing:[i('Morango',100,'morango'),i('Leite desnatado',200,'leite desnatado')],
+ modo:['Bata os morangos com o leite até ficar lisa.'],
+ dica:'Use morango congelado se quiser mais cremosa.'},
+
+{id:'r810',nome:'Vitamina de mamão com ameixa e linhaça',ref:['bebida','cafe','lanche1'],t:10,kcal:186,p:3,c:40,g:4,rende:'1 copo grande',fonte:'rs',autor:'Pense Leve',
+ ing:[i('Mamão',150,'mamao'),i('Ameixa seca',30,'ameixa'),i('Linhaça',10,'linhaca'),i('Água',200,'agua')],
+ modo:['Deixe as ameixas de molho em água por algumas horas para amolecer.',
+  'Bata o mamão, as ameixas, a linhaça e a água sem coar.'],
+ dica:'Quem tem intestino preso costuma sentir diferença com mais água ao longo do dia.'},
+
+{id:'r811',nome:'Quinoa com banana e leite de amêndoas',ref:['bebida','lanche2','ceia'],t:8,kcal:245,p:6,c:48,g:4,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Quinoa cozida',85,'quinoa'),i('Banana',90,'banana'),i('Leite de amêndoas',200,'leite de amendoa'),i('Tâmara sem caroço',8,'tamara')],
+ modo:['Use a quinoa já cozida e fria.',
+  'Bata com a banana, o leite de amêndoas e a tâmara até ficar cremoso.'],
+ dica:'Cozinhe um pouco de quinoa a mais no almoço para ter pronta.'},
+
+{id:'r812',nome:'Shake de banana, aveia e whey',ref:['bebida','lanche1','lanche2','ceia'],t:5,kcal:461,p:37,c:50,g:13,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Leite integral',300,'leite'),i('Banana',90,'banana'),i('Aveia em flocos',20,'aveia'),i('Whey protein',30,'whey')],
+ modo:['Bata o leite com a banana e a aveia.',
+  'Junte o whey por último e bata só até misturar.'],
+ dica:'É opcional: a vitamina também funciona sem o whey.'},
+
+{id:'r813',nome:'Suco de pera, melancia, maçã e tomate',ref:['bebida'],t:8,kcal:108,p:1,c:28,g:0,rende:'2 copos',fonte:'rs',
+ ing:[i('Pera',150,'pera'),i('Melancia',150,'melancia'),i('Maçã',130,'maca'),i('Tomate',100,'tomate'),i('Água',200,'agua')],
+ modo:['Lave tudo e corte em pedaços, com casca se preferir.',
+  'Bata no liquidificador com a água por 1 a 2 minutos.',
+  'Sirva em seguida.'],
+ dica:'Água de coco no lugar da água deixa mais doce.'},
+
+{id:'r814',nome:'Suco vermelho de frutas',ref:['bebida'],t:5,kcal:81,p:1,c:20,g:1,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Morango',75,'morango'),i('Frutas vermelhas',60,'frutas vermelhas'),i('Uva-passa',10,'uva-passa'),i('Água',200,'agua')],
+ modo:['Lave as frutas e tire as folhas dos morangos.',
+  'Bata tudo com a água e o gelo.',
+  'Não coe, para manter as fibras.'],
+ dica:'Fruta congelada dispensa o gelo.'},
+
+{id:'r815',nome:'Suco de pepino, abacaxi e hortelã',ref:['bebida'],t:5,kcal:71,p:2,c:18,g:0,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Pepino',100,'pepino'),i('Abacaxi',100,'abacaxi'),i('Suco de limão',15,'limao'),i('Gengibre',5,'gengibre'),i('Hortelã',3,'hortela'),i('Água',200,'agua')],
+ modo:['Bata todos os ingredientes com a água gelada.',
+  'Sirva na hora.'],
+ dica:'Pouco gengibre já dá o sabor: comece com um pedacinho.'},
+
+{id:'r816',nome:'Suco de melancia com limão, hortelã e gengibre',ref:['bebida'],t:5,kcal:48,p:1,c:12,g:0,rende:'2 copos',fonte:'rs',autor:'@receitas.saudave13',
+ ing:[i('Melancia',300,'melancia'),i('Suco de limão',15,'limao'),i('Hortelã',3,'hortela'),i('Gengibre',3,'gengibre')],
+ modo:['Bata a melancia com o suco de limão, as folhas de hortelã e o gengibre.',
+  'Sirva com gelo.'],
+ dica:'Melancia gelada de véspera dispensa gelo.'},
+
+{id:'r817',nome:'Suco de melancia com couve e chia',ref:['bebida'],t:5,kcal:154,p:4,c:29,g:4,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Melancia',300,'melancia'),i('Couve',20,'couve'),i('Chia',12,'chia'),i('Água',200,'agua')],
+ modo:['Bata a melancia com a couve e a água.',
+  'Junte a chia e espere dois minutos antes de beber.'],
+ dica:'Tire o talo da couve, que deixa o suco amargo.'},
+
+{id:'r818',nome:'Suco de beterraba, cenoura e laranja',ref:['bebida'],t:8,kcal:82,p:2,c:19,g:0,rende:'2 copos',fonte:'rs',
+ ing:[i('Beterraba cozida',80,'beterraba'),i('Cenoura',100,'cenoura'),i('Suco de laranja',100,'laranja'),i('Maçã',65,'maca'),i('Gengibre',5,'gengibre'),i('Água',300,'agua')],
+ modo:['Lave bem a beterraba e a cenoura e corte em pedaços.',
+  'Bata com o suco da laranja, a maçã, o gengibre e a água gelada.',
+  'Adoce só se precisar, com um pouco de mel.'],
+ dica:'Beterraba cozida deixa o sabor mais suave.'},
+
+{id:'r819',nome:'Suco de beterraba com gengibre e limão',ref:['bebida'],t:6,kcal:60,p:2,c:14,g:0,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Beterraba cozida',100,'beterraba'),i('Gengibre',5,'gengibre'),i('Suco de limão',30,'limao'),i('Água',200,'agua')],
+ modo:['Bata a beterraba com o gengibre, o limão e a água.',
+  'Coe se preferir mais leve.'],
+ dica:'A beterraba crua tem gosto de terra: o limão ajuda.'},
+
+{id:'r820',nome:'Suco de morango com laranja e mel',ref:['bebida'],t:5,kcal:154,p:2,c:38,g:1,rende:'1 copo grande',fonte:'rs',
+ ing:[i('Morango',150,'morango'),i('Suco de laranja',100,'laranja'),i('Mel',20,'mel'),i('Água',100,'agua')],
+ modo:['Bata o morango com o suco de laranja, o mel e a água.',
+  'Sirva com gelo.'],
+ dica:'Sem o mel também fica bom.'},
+
+{id:'r821',nome:'Suco de laranja com cenoura',ref:['bebida'],t:8,kcal:55,p:1,c:12,g:0,rende:'1 litro, 4 copos',fonte:'rs',
+ ing:[i('Suco de laranja',400,'laranja'),i('Cenoura',100,'cenoura'),i('Água',300,'agua')],
+ modo:['Esprema as laranjas.',
+  'Bata o suco com a cenoura e a água gelada.',
+  'Coe, se preferir.'],
+ dica:'Rende cerca de 1 litro.'},
+
+{id:'r822',nome:'Suco de abacaxi com hortelã',ref:['bebida'],t:5,kcal:38,p:1,c:10,g:0,rende:'1 litro, 3 copos',fonte:'rs',
+ ing:[i('Abacaxi',240,'abacaxi'),i('Hortelã',5,'hortela'),i('Água',700,'agua')],
+ modo:['Bata o abacaxi com a hortelã e a água gelada por 1 minuto.',
+  'Sirva com gelo.'],
+ dica:'Use o miolo do abacaxi também: é onde tem mais fibra.'},
+
+{id:'r823',nome:'Suco de melancia com limão',ref:['bebida'],t:5,kcal:62,p:1,c:16,g:0,rende:'1 litro, 3 copos',fonte:'rs',
+ ing:[i('Melancia',600,'melancia'),i('Suco de limão',30,'limao'),i('Hortelã',3,'hortela')],
+ modo:['Bata a melancia com o limão e a hortelã, sem água.',
+  'Sirva em seguida.'],
+ dica:'Rende cerca de 1 litro.'},
+
+{id:'r824',nome:'Suco de morango com laranja',ref:['bebida'],t:5,kcal:80,p:1,c:18,g:0,rende:'1 litro, 4 copos',fonte:'rs',
+ ing:[i('Morango',300,'morango'),i('Suco de laranja',500,'laranja')],
+ modo:['Bata os morangos com o suco das laranjas até ficar uniforme.'],
+ dica:'Rende cerca de 1 litro.'},
+
+{id:'r825',nome:'Suco verde com couve e maçã',ref:['bebida'],t:5,kcal:42,p:1,c:11,g:0,rende:'2 copos',fonte:'rs',
+ ing:[i('Couve',20,'couve'),i('Maçã',130,'maca'),i('Suco de limão',30,'limao'),i('Gengibre',5,'gengibre'),i('Água',500,'agua')],
+ modo:['Bata a couve, a maçã, o limão e o gengibre com a água.',
+  'Beba fresco.'],
+ dica:'Tire o talo da couve.'},
+
+{id:'r826',nome:'Refrigerante natural de morango',ref:['bebida'],t:8,kcal:59,p:0,c:15,g:0,rende:'1 litro, 4 copos',fonte:'rs',autor:'@dona_dicass',
+ ing:[i('Morango',150,'morango'),i('Açúcar',48,'acucar'),i('Suco de limão',15,'limao'),i('Água com gás',1000,'agua')],
+ modo:['Bata os morangos com o açúcar e o limão, e coe se quiser.',
+  'Misture com a água com gás gelada e junte gelo.'],
+ dica:'Leva açúcar: é para ocasião, não para o dia a dia. Dá para reduzir à metade.'},
+
+{id:'r827',nome:'Refrigerante natural de laranja',ref:['bebida'],t:5,kcal:79,p:1,c:18,g:0,rende:'1 litro, 4 copos',fonte:'rs',autor:'@dona_dicass',
+ ing:[i('Suco de laranja',500,'laranja'),i('Açúcar',24,'acucar'),i('Água com gás',500,'agua')],
+ modo:['Misture o suco de laranja com o açúcar.',
+  'Junte gelo e a água com gás e mexa devagar.'],
+ dica:'O açúcar é opcional: a laranja já adoça.'},
+
+{id:'r828',nome:'Refrigerante natural de limão',ref:['bebida'],t:5,kcal:40,p:0,c:10,g:0,rende:'1 litro, 5 copos',fonte:'rs',autor:'@dona_dicass',
+ ing:[i('Suco de limão',60,'limao'),i('Açúcar',48,'acucar'),i('Água com gás',1000,'agua'),i('Hortelã',3,'hortela')],
+ modo:['Misture o suco de limão com o açúcar.',
+  'Junte gelo, a hortelã e a água com gás.'],
+ dica:'Leva açúcar: dá para usar menos.'},
+
+{id:'r829',nome:'Aveia overnight com morango',ref:['cafe','lanche1','ceia'],t:5,kcal:277,p:10,c:40,g:9,rende:'1 pote',fonte:'rs',autor:'LeveExpress',
+ ing:[i('Aveia em flocos',40,'aveia'),i('Leite integral',120,'leite'),i('Chia',5,'chia'),i('Morango',75,'morango'),i('Canela em pó',1,'canela')],
+ modo:['Misture a aveia, o leite e a chia num pote.',
+  'Junte a fruta e a canela e mexa.',
+  'Deixe na geladeira de um dia para o outro.'],
+ dica:'Troque o leite por iogurte natural se preferir mais cremosa.'},
+
+{id:'r830',nome:'Aveia overnight com banana e canela',ref:['cafe','lanche1','ceia'],t:5,kcal:333,p:11,c:55,g:9,rende:'1 pote',fonte:'rs',autor:'LeveExpress',
+ ing:[i('Aveia em flocos',40,'aveia'),i('Leite integral',120,'leite'),i('Chia',5,'chia'),i('Banana',90,'banana'),i('Canela em pó',1,'canela')],
+ modo:['Misture a aveia, o leite e a chia num pote.',
+  'Junte a fruta e a canela e mexa.',
+  'Deixe na geladeira de um dia para o outro.'],
+ dica:'Troque o leite por iogurte natural se preferir mais cremosa.'},
+
+{id:'r831',nome:'Aveia overnight com frutas vermelhas',ref:['cafe','lanche1','ceia'],t:5,kcal:287,p:10,c:42,g:9,rende:'1 pote',fonte:'rs',autor:'LeveExpress',
+ ing:[i('Aveia em flocos',40,'aveia'),i('Leite integral',120,'leite'),i('Chia',5,'chia'),i('Frutas vermelhas',75,'frutas vermelhas'),i('Canela em pó',1,'canela')],
+ modo:['Misture a aveia, o leite e a chia num pote.',
+  'Junte a fruta e a canela e mexa.',
+  'Deixe na geladeira de um dia para o outro.'],
+ dica:'Troque o leite por iogurte natural se preferir mais cremosa.'},
+
+{id:'r832',nome:'Aveia overnight com cacau e banana',ref:['cafe','lanche1','ceia'],t:5,kcal:351,p:12,c:59,g:10,rende:'1 pote',fonte:'rs',autor:'LeveExpress',
+ ing:[i('Aveia em flocos',40,'aveia'),i('Leite integral',120,'leite'),i('Chia',5,'chia'),i('Banana',90,'banana'),i('Cacau em pó',8,'cacau')],
+ modo:['Misture a aveia, o leite, a chia e o cacau num pote.',
+  'Cubra com a banana fatiada.',
+  'Deixe na geladeira de um dia para o outro.'],
+ dica:'A banana fatiada escurece: coloque na hora de comer se puder.'},
+
+{id:'r833',nome:'Chia com iogurte e frutas',ref:['cafe','lanche1','lanche2','ceia'],t:15,kcal:282,p:18,c:27,g:13,rende:'1 pote',fonte:'rs',autor:'@reeducacaoalimentar3.0',
+ ing:[i('Iogurte grego natural',170,'iogurte grego'),i('Chia',12,'chia'),i('Banana',45,'banana'),i('Morango',60,'morango'),i('Canela em pó',1,'canela')],
+ modo:['Misture a chia ao iogurte.',
+  'Deixe descansar de 10 a 15 minutos, ou de um dia para o outro na geladeira.',
+  'Cubra com a banana, o morango e a canela e sirva gelado.'],
+ dica:'Uma colher de aveia ou granola sem açúcar aumenta a saciedade.'},
+
+{id:'r834',nome:'Pão de frigideira de aveia com banana',ref:['cafe','lanche1'],t:10,kcal:379,p:19,c:48,g:13,rende:'1 pão',fonte:'rs',
+ ing:[i('Banana',90,'banana'),i('Ovo inteiro',100,'ovo'),i('Aveia em flocos',40,'aveia'),i('Canela em pó',1,'canela')],
+ modo:['Amasse a banana e misture com os ovos e a aveia.',
+  'Despeje em frigideira untada.',
+  'Doure dos dois lados.'],
+ dica:'Frigideira antiaderente dispensa gordura.'},
+
+{id:'r835',nome:'Pão de frigideira com queijo',ref:['cafe','lanche1','jantar'],t:8,kcal:214,p:11,c:22,g:9,rende:'1 pão',fonte:'rs',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Tapioca (goma seca)',24,'tapioca'),i('Queijo ralado',14,'queijo'),i('Sal e temperos',1,'sal')],
+ modo:['Misture tudo numa tigela.',
+  'Despeje em frigideira untada e doure dos dois lados.'],
+ dica:'Tampe a frigideira por um minuto para o queijo derreter melhor.'},
+
+{id:'r836',nome:'Pão de frigideira de aveia com iogurte',ref:['cafe','lanche1'],t:10,kcal:219,p:16,c:24,g:6,rende:'1 pão',fonte:'rs',
+ ing:[i('Iogurte natural desnatado',170,'iogurte'),i('Aveia em flocos',20,'aveia'),i('Ovo inteiro',50,'ovo'),i('Sal e temperos',1,'sal')],
+ modo:['Misture bem todos os ingredientes.',
+  'Despeje em frigideira untada e cozinhe até dourar dos dois lados.'],
+ dica:'A massa é mole: use fogo baixo.'},
+
+{id:'r837',nome:'Pão de tapioca com ovos',ref:['cafe','lanche1','jantar'],t:8,kcal:227,p:13,c:22,g:10,rende:'1 pão',fonte:'rs',
+ ing:[i('Tapioca (goma seca)',24,'tapioca'),i('Ovo inteiro',100,'ovo'),i('Sal e temperos',1,'sal')],
+ modo:['Misture a tapioca com os ovos e o sal.',
+  'Despeje em frigideira untada e doure dos dois lados.'],
+ dica:'Pode rechear com queijo, como a tapioca comum.'},
+
+{id:'r838',nome:'Pão de frigideira com linhaça',ref:['cafe','lanche1'],t:8,kcal:199,p:10,c:18,g:9,rende:'1 pão',fonte:'rs',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',20,'aveia'),i('Linhaça',10,'linhaca'),i('Sal e temperos',1,'sal')],
+ modo:['Misture todos os ingredientes.',
+  'Despeje em frigideira untada e doure dos dois lados. Sirva em seguida.'],
+ dica:'Linhaça moída incorpora melhor que a inteira.'},
+
+{id:'r839',nome:'Pão de frigideira recheado',ref:['cafe','lanche1','jantar'],t:10,kcal:280,p:17,c:24,g:13,rende:'1 pão',fonte:'rs',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Tapioca (goma seca)',24,'tapioca'),i('Queijo mussarela',30,'queijo'),i('Presunto',20,'presunto'),i('Tomate',30,'tomate')],
+ modo:['Faça a massa de ovo com a tapioca e despeje na frigideira.',
+  'Quando firmar, junte o queijo, o presunto e o tomate de um lado.',
+  'Dobre ao meio e doure. Sirva quente.'],
+ dica:'O recheio pode ser o que tiver: frango desfiado, ricota, atum.'},
+
+{id:'r840',nome:'Crepe de espinafre',ref:['cafe','lanche1','lanche2'],t:10,kcal:161,p:10,c:15,g:7,rende:'1 crepe grande',fonte:'rs',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',20,'aveia'),i('Espinafre refogado',30,'espinafre')],
+ modo:['Bata todos os ingredientes no liquidificador até virar uma massa lisa.',
+  'Cozinhe numa frigideira antiaderente cerca de 1 minuto de cada lado, até dourar.'],
+ dica:'Espinafre bem lavado e seco.'},
+
+{id:'r841',nome:'Crepe de cenoura',ref:['cafe','lanche1','lanche2'],t:10,kcal:166,p:9,c:18,g:6,rende:'1 crepe grande',fonte:'rs',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',20,'aveia'),i('Cenoura',40,'cenoura')],
+ modo:['Bata todos os ingredientes no liquidificador até virar uma massa lisa.',
+  'Cozinhe numa frigideira antiaderente cerca de 1 minuto de cada lado, até dourar.'],
+ dica:'A cenoura entra ralada fina.'},
+
+{id:'r842',nome:'Crepe de banana',ref:['cafe','lanche1','lanche2'],t:10,kcal:219,p:7,c:39,g:5,rende:'1 crepe grande',fonte:'rs',
+ ing:[i('Banana',90,'banana'),i('Aveia em flocos',20,'aveia'),i('Leite integral',100,'leite')],
+ modo:['Bata todos os ingredientes no liquidificador até virar uma massa lisa.',
+  'Cozinhe numa frigideira antiaderente cerca de 1 minuto de cada lado, até dourar.'],
+ dica:'Banana bem madura dispensa açúcar.'},
+
+{id:'r843',nome:'Crepe de cacau',ref:['cafe','lanche1','lanche2'],t:10,kcal:148,p:7,c:20,g:5,rende:'1 crepe grande',fonte:'rs',
+ ing:[i('Aveia em flocos',20,'aveia'),i('Leite integral',100,'leite'),i('Cacau em pó',4,'cacau')],
+ modo:['Bata todos os ingredientes no liquidificador até virar uma massa lisa.',
+  'Cozinhe numa frigideira antiaderente cerca de 1 minuto de cada lado, até dourar.'],
+ dica:'Fica ótimo com banana por dentro.'},
+
+{id:'r844',nome:'Panqueca de arroz com ovo (sem glúten)',ref:['cafe','lanche1','jantar'],t:15,kcal:300,p:12,c:45,g:7,rende:'2 panquecas',fonte:'rs',autor:'@receitas.saudave13',
+ ing:[i('Arroz cozido',150,'arroz'),i('Ovo inteiro',50,'ovo'),i('Leite integral',60,'leite'),i('Sal e temperos',1,'sal')],
+ modo:['Bata o arroz cozido com o ovo, o leite e o sal.',
+  'Cozinhe em frigideira untada, um lado de cada vez.',
+  'Recheie como quiser.'],
+ dica:'É ótima para aproveitar o arroz que sobrou.'},
+
+{id:'r845',nome:'Panquecas de iogurte com limão',ref:['cafe','lanche1','lanche2'],t:20,kcal:234,p:6,c:36,g:7,rende:'5 a 6 panquecas',fonte:'rs',autor:'@receitas.saudave13',
+ ing:[i('Amido de milho',20,'polvilho'),i('Farinha de trigo',85,'farinha de trigo'),i('Açúcar',20,'acucar'),i('Ovo inteiro',50,'ovo'),i('Iogurte natural desnatado',105,'iogurte'),i('Óleo',15,'oleo'),i('Sal e temperos',1,'sal')],
+ modo:['Misture os secos: amido, farinha, fermento, bicarbonato e açúcar.',
+  'Bata o ovo com o iogurte, o óleo, o suco e as raspas de limão e junte aos secos.',
+  'Cozinhe em frigideira untada, em fogo baixo, com tampa, e vire quando surgirem bolhas.'],
+ dica:'Não bata demais a massa, para as panquecas ficarem fofas.'},
+
+{id:'r846',nome:'Bolo de caneca de banana com canela',ref:['cafe','lanche1','lanche2'],t:5,kcal:250,p:11,c:36,g:7,rende:'1 caneca',fonte:'rs',
+ ing:[i('Banana',70,'banana'),i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',30,'aveia'),i('Canela em pó',1,'canela')],
+ modo:['Amasse a banana e misture com o ovo, a aveia, a canela e meia colher de chá de fermento.',
+  'Leve ao micro-ondas por 2 a 3 minutos numa caneca untada.'],
+ dica:'Cuidado: a caneca sai muito quente.'},
+
+{id:'r847',nome:'Bolo de caneca de maçã com canela',ref:['cafe','lanche1','lanche2'],t:5,kcal:222,p:10,c:29,g:7,rende:'1 caneca',fonte:'rs',
+ ing:[i('Maçã',65,'maca'),i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',30,'aveia'),i('Canela em pó',1,'canela')],
+ modo:['Misture a maçã picada com o ovo, a aveia, a canela e meia colher de chá de fermento.',
+  'Leve ao micro-ondas por 2 a 3 minutos.'],
+ dica:'Maçã ralada deixa o bolo mais úmido.'},
+
+{id:'r848',nome:'Bolo de caneca de chocolate',ref:['cafe','lanche1','lanche2'],t:5,kcal:225,p:13,c:26,g:9,rende:'1 caneca',fonte:'rs',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',30,'aveia'),i('Cacau em pó',8,'cacau'),i('Leite integral',30,'leite')],
+ modo:['Misture o ovo, a aveia, o cacau, o leite e meia colher de chá de fermento.',
+  'Leve ao micro-ondas por 2 a 3 minutos.'],
+ dica:'Quem gosta mais doce pode juntar uma banana amassada.'},
+
+{id:'r849',nome:'Bolo de caneca de cenoura',ref:['cafe','lanche1','lanche2'],t:5,kcal:205,p:11,c:24,g:7,rende:'1 caneca',fonte:'rs',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Cenoura',40,'cenoura'),i('Aveia em flocos',30,'aveia'),i('Adoçante culinário',1,'adocante')],
+ modo:['Misture o ovo, a cenoura ralada, a aveia, o adoçante e meia colher de chá de fermento.',
+  'Leve ao micro-ondas por 2 a 3 minutos.'],
+ dica:'A cenoura tem de ser ralada fininha.'},
+
+{id:'r850',nome:'Brownie de aveia',ref:['cafe','lanche1','lanche2'],t:5,kcal:208,p:11,c:29,g:7,rende:'1 caneca',fonte:'rs',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',20,'aveia'),i('Cacau em pó',8,'cacau'),i('Banana',45,'banana'),i('Canela em pó',1,'canela')],
+ modo:['Misture todos os ingredientes.',
+  'Leve ao micro-ondas por 2 minutos numa caneca untada.'],
+ dica:'Banana bem madura adoça o suficiente.'},
+
+{id:'r851',nome:'Cookie de aveia com banana',ref:['cafe','lanche1','lanche2'],t:15,kcal:285,p:9,c:44,g:10,rende:'1 cookie grande',fonte:'rs',
+ ing:[i('Banana',90,'banana'),i('Aveia em flocos',30,'aveia'),i('Pasta de amendoim',15,'pasta de amendoim')],
+ modo:['Amasse a banana e misture com a aveia e a pasta de amendoim.',
+  'Modele um disco e asse a 180 °C por cerca de 15 minutos.'],
+ dica:'Contém amendoim.'},
+
+{id:'r852',nome:'Panqueca de aveia com banana',ref:['cafe','lanche1','lanche2'],t:10,kcal:212,p:10,c:30,g:6,rende:'2 panquecas pequenas',fonte:'rs',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',20,'aveia'),i('Banana',70,'banana'),i('Canela em pó',1,'canela')],
+ modo:['Amasse a banana e misture com o ovo, a aveia e a canela.',
+  'Cozinhe em frigideira untada, dos dois lados.'],
+ dica:'Vira em fogo baixo.'},
+
+{id:'r853',nome:'Bolinho de maçã com aveia',ref:['cafe','lanche1','lanche2'],t:25,kcal:222,p:10,c:29,g:7,rende:'1 bolinho',fonte:'rs',
+ ing:[i('Maçã',65,'maca'),i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',30,'aveia'),i('Canela em pó',1,'canela')],
+ modo:['Misture a maçã picada com o ovo, a aveia e a canela e meia colher de chá de fermento.',
+  'Leve ao micro-ondas por 2 a 3 minutos ou ao forno até firmar.'],
+ dica:'Rápido para o lanche da tarde.'},
+
+{id:'r854',nome:'Sanduíche de ovo mexido',ref:['cafe','lanche1','jantar'],t:8,kcal:304,p:18,c:23,g:15,rende:'1 sanduíche',fonte:'rs',
+ ing:[i('Ovo inteiro',100,'ovo'),i('Manteiga',5,'manteiga'),i('Pão integral',50,'pao integral'),i('Sal e temperos',1,'sal')],
+ modo:['Mexa os ovos na manteiga com sal, em fogo baixo.',
+  'Sirva entre duas fatias de pão integral torrado.'],
+ dica:'Tire do fogo ainda cremoso: ele termina de cozinhar no prato.'},
+
+{id:'r855',nome:'Muffin de banana e aveia',ref:['cafe','lanche1','lanche2','jantar'],t:30,kcal:181,p:6,c:32,g:4,rende:'6 muffins',fonte:'rs',autor:'Inspira Day',
+ ing:[i('Banana',180,'banana'),i('Aveia em flocos',80,'aveia'),i('Ovo inteiro',50,'ovo')],
+ modo:['Amasse as bananas e misture com a aveia e o ovo.',
+  'Distribua em forminhas de muffin.',
+  'Asse a 180 °C por 20 minutos.'],
+ dica:'Sem açúcar: as bananas é que adoçam.'},
+
+{id:'r856',nome:'Muffin salgado de aveia com legumes',ref:['cafe','lanche1','lanche2','jantar'],t:25,kcal:173,p:12,c:16,g:6,rende:'7 muffins',fonte:'rs',
+ ing:[i('Ovo inteiro',150,'ovo'),i('Aveia em flocos',50,'aveia'),i('Cenoura',50,'cenoura'),i('Ervilha',25,'ervilha'),i('Milho verde',25,'milho'),i('Peito de frango desfiado',30,'frango'),i('Sal e temperos',1,'sal')],
+ modo:['Bata os ovos com um garfo e misture a aveia.',
+  'Junte os legumes picados, o frango desfiado e os temperos.',
+  'Por último, misture o fermento e distribua em forminhas.',
+  'Asse a 180 °C por 15 a 20 minutos, ou na airfryer pelo mesmo tempo.'],
+ dica:'Alternativa ao pão: congela bem.'},
+
+{id:'r857',nome:'Panqueca de banana e aveia com ovos',ref:['cafe','lanche1','lanche2'],t:10,kcal:301,p:16,c:35,g:11,rende:'1 porção',fonte:'rs',
+ ing:[i('Banana',90,'banana'),i('Ovo inteiro',100,'ovo'),i('Aveia em flocos',20,'aveia')],
+ modo:['Amasse a banana e misture com os ovos e a aveia.',
+  'Cozinhe em frigideira untada dos dois lados.'],
+ dica:'Uma pitada de canela combina.'},
+
+{id:'r858',nome:'Omelete proteico com cottage',ref:['cafe','lanche2','jantar'],t:8,kcal:239,p:22,c:2,g:15,rende:'1 omelete',fonte:'rs',
+ ing:[i('Ovo inteiro',150,'ovo'),i('Queijo cottage',25,'cottage'),i('Sal e temperos',1,'sal')],
+ modo:['Bata os ovos com o cottage, o orégano e o sal.',
+  'Cozinhe em frigideira untada, em fogo baixo, e dobre ao meio.'],
+ dica:'Cerca de 20 g de proteína.'},
+
+{id:'r859',nome:'Iogurte com banana e aveia',ref:['lanche1','lanche2','ceia'],t:3,kcal:149,p:9,c:27,g:1,rende:'1 pote',fonte:'rs',
+ ing:[i('Iogurte natural desnatado',170,'iogurte'),i('Banana',45,'banana'),i('Aveia em flocos',10,'aveia')],
+ modo:['Misture o iogurte com a banana picada.',
+  'Polvilhe a aveia por cima.'],
+ dica:'Pronto em um minuto.'},
+
+{id:'r860',nome:'Frango grelhado com batata-doce',ref:['almoco','jantar'],t:25,kcal:398,p:50,c:36,g:5,rende:'1 prato',fonte:'rs',
+ ing:[i('Peito de frango desfiado',150,'frango'),i('Batata-doce',200,'batata-doce'),i('Sal e temperos',2,'sal')],
+ modo:['Tempere o frango e grelhe até dourar.',
+  'Sirva com a batata-doce cozida.'],
+ dica:'Faça mais frango e batata para os dias seguintes.'},
+
+{id:'r861',nome:'Bolinha de frango com batata',ref:['cafe','lanche1','lanche2'],t:20,kcal:275,p:37,c:12,g:8,rende:'1 porção',fonte:'rs',
+ ing:[i('Batata',100,'batata'),i('Peito de frango desfiado',100,'frango'),i('Queijo mussarela',20,'queijo'),i('Sal e temperos',1,'sal')],
+ modo:['Amasse a batata cozida e misture o frango desfiado e o queijo.',
+  'Modele bolinhas e leve ao forno ou à airfryer até dourar.'],
+ dica:'Uma colher de requeijão dá mais cremosidade.'},
+
+{id:'r862',nome:'Pizza de tapioca',ref:['lanche1','lanche2','jantar'],t:8,kcal:365,p:15,c:44,g:14,rende:'1 pizza',fonte:'rs',
+ ing:[i('Tapioca (goma seca)',48,'tapioca'),i('Ovo inteiro',50,'ovo'),i('Queijo mussarela',40,'queijo'),i('Tomate',30,'tomate'),i('Sal e temperos',1,'sal')],
+ modo:['Misture a tapioca com o ovo e o sal e espalhe em frigideira untada.',
+  'Quando firmar, cubra com o queijo e o tomate e tampe até derreter.'],
+ dica:'Orégano por cima.'},
+
+{id:'r863',nome:'Pizza de frigideira com aveia',ref:['lanche1','lanche2','jantar'],t:10,kcal:277,p:18,c:18,g:15,rende:'1 pizza',fonte:'rs',
+ ing:[i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',16,'aveia'),i('Extrato de tomate',30,'molho de tomate'),i('Queijo mussarela',40,'queijo'),i('Tomate',30,'tomate'),i('Sal e temperos',1,'sal')],
+ modo:['Misture o ovo com a farinha de aveia e uma pitada de fermento e cozinhe a massa na frigideira.',
+  'Cubra com o extrato de tomate, o queijo e o tomate e tampe até derreter.'],
+ dica:'Orégano a gosto.'},
+
+{id:'r864',nome:'Jantinha de batata, frango e queijo',ref:['lanche1','lanche2','jantar'],t:30,kcal:381,p:40,c:32,g:10,rende:'1 prato',fonte:'rs',
+ ing:[i('Batata',260,'batata'),i('Peito de frango desfiado',100,'frango'),i('Queijo mussarela',20,'queijo'),i('Requeijão light',12,'requeijao light')],
+ modo:['Cozinhe as batatas e amasse levemente.',
+  'Misture o frango desfiado com o requeijão.',
+  'Monte as camadas, cubra com o queijo e leve ao forno ou micro-ondas até derreter.'],
+ dica:'Orégano por cima.'},
+
+{id:'r865',nome:'Quiche de frango com base de grão-de-bico',ref:['lanche1','lanche2','jantar'],t:40,kcal:354,p:35,c:24,g:13,rende:'4 fatias',fonte:'rs',
+ ing:[i('Grão-de-bico cozido',330,'grao-de-bico'),i('Azeite de oliva',20,'azeite'),i('Peito de frango desfiado',300,'frango'),i('Ricota',30,'ricota'),i('Molho de tomate',40,'molho de tomate'),i('Queijo mussarela',50,'queijo'),i('Sal e temperos',2,'sal')],
+ modo:['Amasse o grão-de-bico cozido com o azeite e o sal e forre uma forma pequena.',
+  'Misture o frango desfiado temperado com o creme de ricota e o molho de tomate.',
+  'Cubra com o queijo e asse até gratinar.'],
+ dica:'A base fica firme se você secar bem o grão-de-bico.'},
+
+{id:'r866',nome:'Tortinha de frango com goma de tapioca',ref:['lanche1','lanche2','jantar'],t:20,kcal:374,p:34,c:31,g:12,rende:'2 tortinhas',fonte:'rs',
+ ing:[i('Ovo inteiro',100,'ovo'),i('Goma de tapioca hidratada',100,'tapioca'),i('Peito de frango desfiado',150,'frango'),i('Queijo mussarela',40,'queijo'),i('Sal e temperos',2,'sal')],
+ modo:['Misture os ovos com a goma de tapioca, o sal e o fermento.',
+  'Junte o frango desfiado e distribua em forminhas.',
+  'Cubra com o queijo ralado e o orégano e asse até dourar.'],
+ dica:'Fica leve e firme.'},
+
+{id:'r867',nome:'Mousse de chocolate com abacate',ref:['lanche2','ceia'],t:10,kcal:507,p:9,c:65,g:32,rende:'1 pote',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Abacate',150,'abacate'),i('Banana',100,'banana'),i('Cacau em pó',20,'cacau'),i('Canela em pó',1,'canela'),i('Mel',15,'mel'),i('Chocolate 70% cacau',15,'chocolate')],
+ modo:['Bata o abacate com a banana, o cacau, a canela e o mel até ficar sem pedaços.',
+  'Distribua num pote e leve à geladeira.',
+  'Finalize com o chocolate picado.'],
+ dica:'O abacate tem de estar bem maduro.'},
+
+{id:'r868',nome:'Pudim de chia com frutas vermelhas',ref:['lanche2','ceia'],t:5,kcal:517,p:7,c:35,g:43,rende:'1 pote',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Chia',30,'chia'),i('Leite de coco',180,'leite de coco'),i('Mel',15,'mel'),i('Frutas vermelhas',60,'frutas vermelhas')],
+ modo:['Misture a chia com o leite de coco, o mel e a baunilha.',
+  'Deixe gelar por algumas horas.',
+  'Cubra com as frutas vermelhas.'],
+ dica:'Mexa de novo depois de 10 minutos para não empelotar.'},
+
+{id:'r869',nome:'Cheesecake de frutas vermelhas no pote',ref:['lanche2','ceia'],t:15,kcal:764,p:21,c:69,g:46,rende:'1 pote',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Aveia em flocos',40,'aveia'),i('Mel',35,'mel'),i('Manteiga',5,'manteiga'),i('Cream cheese',100,'queijo cream cheese'),i('Iogurte grego natural',100,'iogurte grego'),i('Frutas vermelhas',60,'frutas vermelhas')],
+ modo:['Misture a aveia com um pouco do mel e a manteiga e pressione no fundo do pote.',
+  'Bata o cream cheese com o iogurte, o resto do mel e a baunilha e coloque por cima.',
+  'Cubra com as frutas vermelhas e leve à geladeira.'],
+ dica:'Geladinho fica melhor.'},
+
+{id:'r870',nome:'Mousse de maracujá cremoso no pote',ref:['lanche1','lanche2','ceia'],t:10,kcal:276,p:12,c:23,g:16,rende:'2 potes',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Iogurte grego natural',200,'iogurte grego'),i('Cream cheese',60,'queijo cream cheese'),i('Polpa de maracujá',90,'maracuja'),i('Mel',30,'mel')],
+ modo:['Bata o iogurte com o cream cheese, a polpa de maracujá e o mel.',
+  'Distribua em potes e gele.',
+  'Finalize com polpa fresca.'],
+ dica:'O original usa polpa concentrada: sirva com semente por cima para dar crocância.'},
+
+{id:'r871',nome:'Banoffee de colher no pote',ref:['lanche2','ceia'],t:15,kcal:803,p:30,c:65,g:50,rende:'1 pote',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Aveia em flocos',40,'aveia'),i('Manteiga',15,'manteiga'),i('Canela em pó',2,'canela'),i('Pasta de amendoim',60,'pasta de amendoim'),i('Banana',100,'banana'),i('Iogurte grego natural',100,'iogurte grego')],
+ modo:['Misture a aveia com a manteiga e a canela e pressione no fundo do pote.',
+  'Cubra com a pasta de amendoim, a banana fatiada e o iogurte.',
+  'Polvilhe canela e sirva gelado.'],
+ dica:'Contém amendoim.'},
+
+{id:'r872',nome:'Creme de coco com manga e chia',ref:['lanche2','ceia'],t:10,kcal:603,p:8,c:48,g:47,rende:'1 pote',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Chia',30,'chia'),i('Leite de coco',180,'leite de coco'),i('Mel',15,'mel'),i('Manga',120,'manga'),i('Coco ralado sem açúcar',10,'coco ralado')],
+ modo:['Misture a chia com o leite de coco e o mel e deixe gelar.',
+  'Cubra com a manga picada e o coco ralado.'],
+ dica:'Prepare de véspera.'},
+
+{id:'r873',nome:'Brigadeiro de colher de banana e cacau',ref:['lanche2','ceia'],t:10,kcal:456,p:15,c:59,g:25,rende:'1 pote',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Banana',150,'banana'),i('Cacau em pó',20,'cacau'),i('Pasta de amendoim',30,'pasta de amendoim'),i('Bebida de soja sem açúcar',40,'bebida de soja'),i('Chocolate 70% cacau',15,'chocolate')],
+ modo:['Cozinhe a banana amassada com o cacau, a pasta de amendoim e o leite vegetal, mexendo, até engrossar.',
+  'Finalize com o chocolate picado.'],
+ dica:'Contém amendoim.'},
+
+{id:'r874',nome:'Tiramisu no pote com aveia e café',ref:['lanche2','ceia'],t:15,kcal:496,p:19,c:56,g:23,rende:'1 pote',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Aveia em flocos',40,'aveia'),i('Café',50,'cafe'),i('Mel',25,'mel'),i('Iogurte grego natural',120,'iogurte grego'),i('Cream cheese',40,'queijo cream cheese'),i('Cacau em pó',5,'cacau')],
+ modo:['Misture a aveia com o café coado forte e uma parte do mel.',
+  'Bata o iogurte com o cream cheese, o mel e a baunilha.',
+  'Monte em camadas e finalize com o cacau.'],
+ dica:'Descafeinado serve para quem evita cafeína à noite.'},
+
+{id:'r875',nome:'Pudim fit gelado com doce de leite',ref:['lanche2','ceia'],t:50,kcal:227,p:15,c:23,g:8,rende:'2 potinhos',fonte:'rs',autor:'Tuza Organiza',
+ ing:[i('Ovo inteiro',100,'ovo'),i('Leite em pó integral',16,'leite em po'),i('Leite desnatado',300,'leite desnatado'),i('Doce de leite',40,'leite doce de leite')],
+ modo:['Bata os ovos, o leite em pó e o leite desnatado no liquidificador.',
+  'Distribua em potinhos e asse em banho-maria ou na air fryer até firmar.',
+  'Deixe gelar bem e finalize com o doce de leite.'],
+ dica:'Fica melhor de um dia para o outro na geladeira.'},
+
+{id:'r876',nome:'Pudim de café sem forno',ref:['lanche2','ceia'],t:15,kcal:97,p:11,c:12,g:0,rende:'4 potinhos',fonte:'rs',autor:'@receitas.saudave13',
+ ing:[i('Leite desnatado',480,'leite desnatado'),i('Leite em pó desnatado',50,'leite em po'),i('Café',8,'cafe'),i('Adoçante culinário',10,'adocante'),i('Gelatina incolor sem sabor',12,'gelatina')],
+ modo:['Hidrate a gelatina conforme a embalagem.',
+  'Misture o leite morno com o leite em pó, o café e o adoçante e junte a gelatina dissolvida.',
+  'Distribua em potinhos e leve à geladeira até firmar.'],
+ dica:'Hidratar a gelatina direito é o que dá a textura.'},
+
+{id:'r877',nome:'Sorvete de morango com iogurte',ref:['lanche1','lanche2','ceia'],t:8,kcal:91,p:4,c:19,g:1,rende:'2 bolas grandes',fonte:'rs',
+ ing:[i('Morango',300,'morango'),i('Iogurte natural desnatado',170,'iogurte'),i('Mel',5,'mel'),i('Suco de limão',5,'limao')],
+ modo:['Bata os morangos congelados com o iogurte, o mel e o limão até ficar cremoso.',
+  'Sirva na hora, ou leve ao congelador por 30 minutos.'],
+ dica:'Gotas de chocolate 70% por cima.'},
+
+{id:'r878',nome:'Iogurte com chia e morango',ref:['lanche1','lanche2','ceia'],t:5,kcal:210,p:15,c:29,g:4,rende:'1 pote',fonte:'rs',autor:'@receitaszeroacucar',
+ ing:[i('Iogurte natural desnatado',170,'iogurte'),i('Morango',75,'morango'),i('Chia',12,'chia'),i('Leite em pó desnatado',16,'leite em po'),i('Adoçante culinário',1,'adocante')],
+ modo:['Misture todos os ingredientes.',
+  'Deixe gelar antes de comer.'],
+ dica:'A chia hidrata e engrossa em 10 minutos.'},
+
+{id:'r879',nome:'Iogurte com chia e uva',ref:['lanche1','lanche2','ceia'],t:5,kcal:238,p:15,c:37,g:4,rende:'1 pote',fonte:'rs',autor:'@receitaszeroacucar',
+ ing:[i('Iogurte natural desnatado',170,'iogurte'),i('Uva',75,'uva'),i('Chia',12,'chia'),i('Leite em pó desnatado',16,'leite em po'),i('Adoçante culinário',1,'adocante')],
+ modo:['Misture todos os ingredientes.',
+  'Deixe gelar antes de comer.'],
+ dica:'Use uva sem semente.'},
+
+{id:'r880',nome:'Iogurte com chia e manga',ref:['lanche1','lanche2','ceia'],t:5,kcal:231,p:15,c:35,g:5,rende:'1 pote',fonte:'rs',autor:'@receitaszeroacucar',
+ ing:[i('Iogurte natural desnatado',170,'iogurte'),i('Manga',75,'manga'),i('Chia',12,'chia'),i('Leite em pó desnatado',16,'leite em po'),i('Adoçante culinário',1,'adocante')],
+ modo:['Misture todos os ingredientes.',
+  'Deixe gelar antes de comer.'],
+ dica:'Manga bem madura dispensa adoçante.'},
+
+{id:'r881',nome:'Picolé de iogurte com morango',ref:['lanche1','lanche2','ceia'],t:5,kcal:104,p:7,c:19,g:1,rende:'1 a 2 picolés',fonte:'rs',autor:'NatureLeve',
+ ing:[i('Iogurte natural desnatado',170,'iogurte'),i('Morango',60,'morango'),i('Mel',5,'mel')],
+ modo:['Misture o iogurte com os morangos picados e o mel.',
+  'Distribua em forminhas e leve ao congelador.'],
+ dica:'Rende um ou dois picolés.'},
+
+{id:'r882',nome:'Creme de limão com iogurte grego',ref:['lanche1','lanche2','ceia'],t:5,kcal:229,p:21,c:17,g:9,rende:'1 pote',fonte:'rs',autor:'NatureLeve',
+ ing:[i('Iogurte grego natural',170,'iogurte grego'),i('Suco de limão',30,'limao'),i('Leite em pó desnatado',16,'leite em po')],
+ modo:['Bata o iogurte com o suco de limão e o leite em pó até ficar cremoso.',
+  'Gele antes de servir.'],
+ dica:'Raspas de limão por cima.'},
+
+{id:'r883',nome:'Parfait de iogurte com frutas e aveia',ref:['lanche1','lanche2','ceia'],t:5,kcal:204,p:10,c:38,g:2,rende:'1 copo',fonte:'rs',autor:'NatureLeve',
+ ing:[i('Iogurte natural desnatado',170,'iogurte'),i('Banana',45,'banana'),i('Morango',50,'morango'),i('Aveia em flocos',20,'aveia')],
+ modo:['Monte camadas de iogurte, frutas e aveia num copo.'],
+ dica:'Aveia por último para ficar crocante.'},
+
+{id:'r884',nome:'Creme de chocolate com iogurte grego',ref:['lanche1','lanche2','ceia'],t:5,kcal:241,p:23,c:20,g:10,rende:'1 pote',fonte:'rs',autor:'NatureLeve',
+ ing:[i('Iogurte grego natural',170,'iogurte grego'),i('Cacau em pó',8,'cacau'),i('Leite em pó desnatado',16,'leite em po')],
+ modo:['Bata o iogurte com o cacau e o leite em pó.',
+  'Gele antes de servir.'],
+ dica:'Uma banana amassada no lugar do adoçante.'},
+
+{id:'r885',nome:'Mousse de morango com whey',ref:['lanche2','ceia'],t:8,kcal:214,p:31,c:18,g:2,rende:'1 pote',fonte:'rs',autor:'LeveExpress',
+ ing:[i('Iogurte natural desnatado',170,'iogurte'),i('Whey protein',30,'whey'),i('Morango',75,'morango')],
+ modo:['Bata o iogurte com o whey e os morangos.',
+  'Leve à geladeira por 1 hora.'],
+ dica:'O whey é opcional.'},
+
+{id:'r886',nome:'Mousse de limão com iogurte',ref:['lanche2','ceia'],t:8,kcal:141,p:13,c:23,g:0,rende:'1 pote',fonte:'rs',autor:'LeveExpress',
+ ing:[i('Iogurte natural desnatado',170,'iogurte'),i('Leite em pó desnatado',16,'leite em po'),i('Suco de limão',60,'limao')],
+ modo:['Bata o iogurte com o leite em pó e o suco dos limões.',
+  'Gele antes de servir.'],
+ dica:'Adoce com adoçante a gosto.'},
+
+{id:'r887',nome:'Mousse de chocolate com iogurte grego e whey',ref:['lanche2','ceia'],t:8,kcal:303,p:41,c:14,g:11,rende:'1 pote',fonte:'rs',autor:'LeveExpress',
+ ing:[i('Iogurte grego natural',170,'iogurte grego'),i('Whey protein',30,'whey'),i('Cacau em pó',8,'cacau')],
+ modo:['Bata o iogurte com o whey e o cacau.',
+  'Gele antes de servir.'],
+ dica:'O whey é opcional.'},
+
+{id:'r888',nome:'Brigadeiro fit de banana',ref:['lanche1','lanche2','ceia'],t:15,kcal:236,p:10,c:39,g:9,rende:'6 bolinhas',fonte:'rs',autor:'LeveExpress',
+ ing:[i('Banana',90,'banana'),i('Cacau em pó',16,'cacau'),i('Leite em pó integral',24,'leite em po')],
+ modo:['Amasse a banana e leve ao fogo baixo com o cacau e o leite em pó, mexendo.',
+  'Quando soltar do fundo da panela, deixe esfriar e modele bolinhas.'],
+ dica:'Granulado de cacau por cima.'},
+
+{id:'r889',nome:'Beijinho fit',ref:['lanche1','lanche2','ceia'],t:15,kcal:295,p:9,c:15,g:23,rende:'6 bolinhas',fonte:'rs',autor:'LeveExpress',
+ ing:[i('Leite em pó integral',32,'leite em po'),i('Leite de coco',45,'leite de coco'),i('Coco ralado sem açúcar',15,'coco ralado')],
+ modo:['Misture o leite em pó com o leite de coco até virar uma massa.',
+  'Modele bolinhas e passe no coco ralado.'],
+ dica:'Guarde na geladeira.'},
+
+{id:'r890',nome:'Frango cremoso com legumes',ref:['almoco','jantar'],t:35,kcal:401,p:52,c:25,g:10,rende:'5 porções (estimado)',fonte:'rs',autor:'@receitas.saudave13',
+ ing:[i('Peito de frango',1000,'frango'),i('Couve-flor',250,'couve-flor'),i('Brócolis',150,'brocolis'),i('Cenoura',200,'cenoura'),i('Mandioquinha',250,'mandioquinha'),i('Pimentão',150,'pimentao'),i('Tomate',120,'tomate'),i('Alho',12,'alho'),i('Cebola',100,'cebola'),i('Azeite de oliva',13,'azeite'),i('Iogurte natural desnatado',170,'iogurte'),i('Mostarda',15,'mostarda'),i('Requeijão light',60,'requeijao light'),i('Sal e temperos',5,'sal')],
+ modo:['Tempere os cubos de frango e doure em fogo alto, em duas levas. Reserve.',
+  'Na mesma panela cozinhe a cenoura e a mandioquinha com um pouco de água, depois a couve-flor e o brócolis.',
+  'Junte o pimentão e os tomates, volte o frango e misture o iogurte com a mostarda e o requeijão fora do fogo forte.',
+  'Acerte o sal e finalize com cheiro-verde.'],
+ dica:'Corte a mandioquinha e a cenoura menores que o resto, para tudo cozinhar junto. O original não traz o rendimento: considerei 5 porções.'},
+
+{id:'r891',nome:'Frango cremoso com batata-doce e brócolis',ref:['almoco','jantar'],t:25,kcal:327,p:39,c:20,g:10,rende:'2 porções',fonte:'rs',
+ ing:[i('Peito de frango',300,'frango'),i('Batata-doce',150,'batata-doce'),i('Brócolis',90,'brocolis'),i('Cebola',50,'cebola'),i('Alho',6,'alho'),i('Requeijão light',40,'requeijao light'),i('Azeite de oliva',5,'azeite'),i('Sal e temperos',2,'sal')],
+ modo:['Cozinhe o brócolis no vapor ou na água por poucos minutos.',
+  'Refogue a cebola e o alho no azeite e doure o frango em cubos.',
+  'Junte o requeijão light até ficar cremoso e sirva com a batata-doce cozida e o brócolis.'],
+ dica:'Dá para trocar o requeijão por creme de ricota.'},
+
+{id:'r892',nome:'Frango xadrez light',ref:['almoco','jantar'],t:30,kcal:200,p:27,c:17,g:3,rende:'3 porções',fonte:'rs',
+ ing:[i('Cebola',100,'cebola'),i('Pimentão',150,'pimentao'),i('Brócolis',150,'brocolis'),i('Abobrinha',200,'abobrinha'),i('Peito de frango',300,'frango'),i('Cenoura',100,'cenoura'),i('Molho shoyu',30,'shoyu'),i('Amido de milho',3,'polvilho'),i('Sal e temperos',2,'sal')],
+ modo:['Doure o frango em cubos numa panela quente.',
+  'Junte a cebola e a cenoura e depois os outros legumes, mexendo.',
+  'Acrescente o shoyu com a água e o amido dissolvido e deixe engrossar.'],
+ dica:'O shoyu já é salgado: prove antes de pôr sal.'},
+
+{id:'r893',nome:'Batata recheada com frango cremoso',ref:['almoco','jantar'],t:45,kcal:479,p:55,c:38,g:11,rende:'2 porções (2 batatas cada)',fonte:'rs',
+ ing:[i('Batata',520,'batata'),i('Peito de frango desfiado',300,'frango'),i('Cebola',100,'cebola'),i('Alho',6,'alho'),i('Iogurte natural desnatado',45,'iogurte'),i('Queijo mussarela',30,'queijo'),i('Azeite de oliva',5,'azeite'),i('Sal e temperos',2,'sal')],
+ modo:['Cozinhe as batatas com casca no micro-ondas ou na água.',
+  'Refogue a cebola e o alho no azeite e junte o frango desfiado e os temperos.',
+  'Acrescente o iogurte e mexa até ficar cremoso.',
+  'Abra as batatas, tire um pouco do miolo, recheie e cubra com o queijo, se quiser.'],
+ dica:'O miolo que você tirou pode entrar no recheio.'},
+
+{id:'r894',nome:'Abobrinha gratinada',ref:['extra'],t:30,kcal:273,p:18,c:11,g:18,rende:'3 porções',fonte:'rs',
+ ing:[i('Abobrinha',400,'abobrinha'),i('Queijo mussarela',200,'queijo'),i('Tomate',100,'tomate'),i('Cebola',50,'cebola'),i('Queijo parmesão ralado',14,'queijo'),i('Azeite de oliva',5,'azeite'),i('Sal e temperos',2,'sal')],
+ modo:['Fatie a abobrinha e disponha num refratário.',
+  'Cubra com o tomate, a cebola e a muçarela.',
+  'Polvilhe o parmesão e leve ao forno até gratinar.'],
+ dica:'Seque a abobrinha com papel antes para não soltar água.'},
+
+{id:'r895',nome:'Bolinho de arroz com legumes assado',ref:['almoco','jantar'],t:35,kcal:221,p:6,c:39,g:4,rende:'10 bolinhos',fonte:'rs',autor:'@paralelofit',
+ ing:[i('Arroz cozido',320,'arroz'),i('Cenoura',100,'cenoura'),i('Abobrinha',100,'abobrinha'),i('Ovo inteiro',50,'ovo'),i('Aveia em flocos',20,'aveia'),i('Cheiro-verde',10,'salsinha'),i('Azeite de oliva',5,'azeite'),i('Sal e temperos',2,'sal')],
+ modo:['Misture o arroz cozido com a cenoura e a abobrinha raladas, o ovo, a aveia e o cheiro-verde.',
+  'Modele os bolinhos e coloque numa assadeira untada.',
+  'Asse a 200 °C por 20 a 25 minutos, virando na metade.'],
+ dica:'Varie os legumes com o que tiver em casa.'},
+
+{id:'r896',nome:'Torta de legumes de frigideira',ref:['almoco','jantar'],t:20,kcal:268,p:18,c:19,g:14,rende:'2 porções',fonte:'rs',
+ ing:[i('Abobrinha',200,'abobrinha'),i('Cenoura',200,'cenoura'),i('Alho-poró',100,'alho-poro'),i('Ovo inteiro',150,'ovo'),i('Queijo ralado',30,'queijo'),i('Azeite de oliva',5,'azeite'),i('Sal e temperos',2,'sal')],
+ modo:['Rale a cenoura e a abobrinha e fatie o alho-poró.',
+  'Refogue rapidamente o alho-poró e a cenoura, se quiser.',
+  'Misture com os ovos, o queijo e os temperos e cozinhe em frigideira tampada até firmar.'],
+ dica:'Frango desfiado ou atum aumentam a proteína.'},
+
+{id:'r897',nome:'Almôndegas de frango assadas',ref:['almoco','jantar'],t:40,kcal:273,p:27,c:7,g:15,rende:'4 porções',fonte:'rs',
+ ing:[i('Frango moído',500,'frango'),i('Ovo inteiro',50,'ovo'),i('Cebola',50,'cebola'),i('Alho',6,'alho'),i('Aveia em flocos',30,'aveia'),i('Cheiro-verde',20,'salsinha'),i('Azeite de oliva',13,'azeite'),i('Molho de tomate',30,'molho de tomate'),i('Sal e temperos',3,'sal')],
+ modo:['Misture o frango moído com o ovo, a cebola, o alho, a aveia, o cheiro-verde, o azeite e os temperos.',
+  'Modele as almôndegas e coloque numa assadeira untada.',
+  'Pincele com o molho de tomate e asse a 200 °C por 25 a 30 minutos.'],
+ dica:'Sirva com arroz, legumes ou salada.'},
+
+{id:'r898',nome:'Coxinha fit de frango e batata-doce',ref:['almoco','jantar'],t:40,kcal:265,p:31,c:16,g:8,rende:'2 porções',fonte:'rs',
+ ing:[i('Peito de frango desfiado',150,'frango'),i('Batata-doce',100,'batata-doce'),i('Aveia em flocos',20,'aveia'),i('Queijo mussarela',20,'queijo'),i('Ovo inteiro',50,'ovo'),i('Sal e temperos',2,'sal')],
+ modo:['Misture o frango desfiado com a batata-doce amassada, a aveia, o queijo, o ovo e os temperos.',
+  'Modele as coxinhas.',
+  'Asse até dourar, virando uma vez.'],
+ dica:'Passe um fio de azeite antes de assar para dourar.'},
+
+{id:'r899',nome:'Wrap de frango e vegetais',ref:['almoco','jantar'],t:25,kcal:319,p:36,c:24,g:8,rende:'2 wraps',fonte:'rs',autor:'Inspira Day',
+ ing:[i('Wrap integral',80,'pao wrap'),i('Peito de frango desfiado',200,'frango'),i('Cenoura',40,'cenoura'),i('Tomate',50,'tomate'),i('Alface',30,'alface'),i('Iogurte natural desnatado',30,'iogurte'),i('Azeite de oliva',5,'azeite'),i('Suco de limão',10,'limao')],
+ modo:['Tempere o frango desfiado com limão, ervas e um pouco de azeite.',
+  'Misture o iogurte ao frango.',
+  'Distribua a alface, a cenoura, o tomate e o frango sobre os wraps e enrole.'],
+ dica:'Seque bem as folhas para o wrap não umedecer.'},
+
+{id:'r900',nome:'Salada de macarrão integral com frango',ref:['almoco','jantar'],t:20,kcal:324,p:29,c:31,g:10,rende:'2 porções',fonte:'rs',
+ ing:[i('Macarrão integral cozido',140,'macarrao integral'),i('Peito de frango desfiado',150,'frango'),i('Milho verde',80,'milho'),i('Tomate',150,'tomate'),i('Pepino',70,'pepino'),i('Cebola',25,'cebola'),i('Azeite de oliva',13,'azeite'),i('Suco de limão',15,'limao'),i('Sal e temperos',2,'sal')],
+ modo:['Cozinhe o macarrão e deixe esfriar.',
+  'Misture com o frango desfiado, o milho, o tomate, o pepino e a cebola.',
+  'Tempere com azeite, limão, sal e cheiro-verde e leve à geladeira por 15 minutos.'],
+ dica:'Boa para levar em marmita.'},
+
+{id:'r901',nome:'Salada Caesar com frango',ref:['almoco','jantar'],t:20,kcal:411,p:47,c:20,g:16,rende:'1 prato',fonte:'rs',
+ ing:[i('Alface',150,'alface'),i('Peito de frango desfiado',120,'frango'),i('Pão integral',25,'pao integral'),i('Azeite de oliva',9,'azeite'),i('Queijo parmesão ralado',7,'queijo'),i('Iogurte natural desnatado',30,'iogurte'),i('Mostarda',5,'mostarda'),i('Suco de limão',15,'limao'),i('Alho',2,'alho')],
+ modo:['Corte o pão em cubos e doure com um pouco de azeite.',
+  'Grelhe o frango e corte em tiras.',
+  'Misture o iogurte, a mostarda, o limão e o alho para o molho.',
+  'Monte a salada, regue com o molho e finalize com o parmesão.'],
+ dica:'O molho de iogurte é uma versão mais leve do tradicional.'},
+
+{id:'r902',nome:'Espaguete de abobrinha com tomate-cereja',ref:['almoco','jantar'],t:20,kcal:134,p:5,c:12,g:8,rende:'2 porções',fonte:'rs',
+ ing:[i('Abobrinha',400,'abobrinha'),i('Azeite de oliva',13,'azeite'),i('Alho',6,'alho'),i('Tomate',150,'tomate'),i('Queijo parmesão ralado',10,'queijo'),i('Sal e temperos',2,'sal')],
+ modo:['Transforme a abobrinha em fios com um espiralizador ou ralador.',
+  'Doure o alho no azeite e junte os tomates por 3 a 4 minutos.',
+  'Acrescente a abobrinha por 2 a 3 minutos, tempere e finalize com manjericão e parmesão.'],
+ dica:'Não cozinhe demais, para não soltar água.'},
+
+{id:'r903',nome:'Yakissoba de carne e frango',ref:['almoco','jantar'],t:40,kcal:665,p:63,c:68,g:15,rende:'4 porções',fonte:'rs',autor:'@eucarolinaangela',
+ ing:[i('Macarrão cru',300,'macarrao'),i('Cebola',150,'cebola'),i('Óleo',13,'oleo'),i('Brócolis',150,'brocolis'),i('Couve-flor',150,'couve-flor'),i('Molho shoyu',75,'shoyu'),i('Patinho moído',400,'carne'),i('Peito de frango',400,'frango'),i('Cenoura',100,'cenoura'),i('Amido de milho',5,'polvilho')],
+ modo:['Cozinhe o macarrão e reserve.',
+  'Doure a carne e o frango em tiras com a cebola.',
+  'Junte a água com o shoyu e o amido dissolvido, mexa até engrossar e acrescente os legumes.',
+  'Por fim misture o macarrão e tampe por 1 minuto.'],
+ dica:'O original usa 10 colheres de shoyu; reduzi à metade por causa do sal, e dá para provar antes de acrescentar.'},
+
+{id:'r904',nome:'Frango grelhado com quinoa e legumes',ref:['almoco','jantar'],t:35,kcal:708,p:73,c:70,g:15,rende:'2 porções',fonte:'rs',autor:'@reeducacaoalimentar3.0',
+ ing:[i('Peito de frango',500,'frango'),i('Quinoa crua',170,'quinoa'),i('Brócolis',150,'brocolis'),i('Cenoura',100,'cenoura'),i('Abobrinha',200,'abobrinha'),i('Alho',6,'alho'),i('Azeite de oliva',6,'azeite'),i('Sal e temperos',3,'sal')],
+ modo:['Tempere o frango com alho, sal e ervas e deixe descansar 10 minutos.',
+  'Cozinhe a quinoa como diz a embalagem.',
+  'Grelhe o frango dos dois lados.',
+  'Refogue os legumes com um pouco de água até ficarem macios, mas crocantes.'],
+ dica:'A quinoa pode ser trocada por arroz integral.'},
+
+{id:'r905',nome:'Frango grelhado com batata-doce, brócolis e molho de iogurte',ref:['almoco','jantar'],t:30,kcal:327,p:37,c:37,g:4,rende:'1 prato',fonte:'rs',
+ ing:[i('Peito de frango',135,'frango'),i('Batata-doce',150,'batata-doce'),i('Brócolis',90,'brocolis'),i('Iogurte natural desnatado',30,'iogurte'),i('Suco de limão',10,'limao'),i('Alho',3,'alho'),i('Sal e temperos',2,'sal')],
+ modo:['Tempere o frango com alho, limão, sal e páprica e grelhe.',
+  'Cozinhe a batata-doce e o brócolis.',
+  'Misture o iogurte com limão e ervas para o molho e monte o prato.'],
+ dica:'Brócolis rápido mantém a textura.'},
+
+{id:'r906',nome:'Batata rústica na air fryer',ref:['jantar','ceia'],t:40,kcal:244,p:5,c:44,g:5,rende:'1 porção',fonte:'rs',
+ ing:[i('Batata crua',260,'batata'),i('Azeite de oliva',5,'azeite'),i('Sal e temperos',2,'sal')],
+ modo:['Lave as batatas e corte em gomos, com casca.',
+  'Deixe de molho 15 a 20 minutos e seque muito bem.',
+  'Misture com o azeite e os temperos e leve à air fryer a 200 °C por 25 a 35 minutos, mexendo na metade.'],
+ dica:'Secar bem é o que garante a crocância.'},
+
+{id:'r907',nome:'Salada fresca com molho de azeite',ref:['extra'],t:15,kcal:259,p:4,c:19,g:20,rende:'2 porções',fonte:'rs',autor:'@reeducacaoalimentar3.0',
+ ing:[i('Alface',150,'alface'),i('Tomate',100,'tomate'),i('Pepino',100,'pepino'),i('Cenoura',80,'cenoura'),i('Cebola',50,'cebola'),i('Milho verde',80,'milho'),i('Azeite de oliva',39,'azeite'),i('Sal e temperos',2,'sal')],
+ modo:['Lave tudo, pique a alface e o tomate, fatie o pepino e a cebola e rale a cenoura.',
+  'Misture numa tigela com o milho.',
+  'Tempere com o azeite, o vinagre ou limão, o sal e a pimenta e sirva logo.'],
+ dica:'Folhas bem geladas ficam mais crocantes.'},
+
+{id:'r908',nome:'Caldo de mandioca com frango e milho',ref:['jantar','ceia'],t:45,kcal:487,p:29,c:58,g:15,rende:'6 porções (estimado)',fonte:'rs',autor:'Penseireceitas',
+ ing:[i('Mandioca',1000,'mandioca'),i('Peito de frango desfiado',500,'frango'),i('Milho verde',170,'milho'),i('Cebola',100,'cebola'),i('Alho',9,'alho'),i('Creme de leite',200,'creme de leite'),i('Óleo',26,'oleo'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',5,'sal')],
+ modo:['Cozinhe a mandioca e bata no liquidificador com o caldo.',
+  'Refogue a cebola e o alho no óleo e junte o frango desfiado e o milho.',
+  'Acrescente o creme de mandioca e o creme de leite, acerte o sal e finalize com cheiro-verde.'],
+ dica:'Para ficar mais leve, use menos creme de leite.'},
+
+{id:'r909',nome:'Caldo verde com linguiça calabresa',ref:['jantar','ceia'],t:40,kcal:219,p:8,c:19,g:13,rende:'6 porções (estimado)',fonte:'rs',autor:'Penseireceitas',
+ ing:[i('Batata',800,'batata'),i('Linguiça calabresa',200,'linguica'),i('Couve',100,'couve'),i('Cebola',100,'cebola'),i('Alho',9,'alho'),i('Óleo',26,'oleo'),i('Sal e temperos',4,'sal')],
+ modo:['Cozinhe as batatas e bata com a água do cozimento.',
+  'Refogue a cebola, o alho e a linguiça fatiada no óleo.',
+  'Misture o creme de batata, acrescente a couve em tiras finas e cozinhe 5 minutos.'],
+ dica:'A couve vai por último para manter a cor.'},
+
+{id:'r910',nome:'Caldo de mandioca com carne-seca',ref:['jantar','ceia'],t:50,kcal:425,p:21,c:53,g:14,rende:'6 porções (estimado)',fonte:'rs',autor:'Penseireceitas',
+ ing:[i('Mandioca',1000,'mandioca'),i('Carne-seca dessalgada',400,'carne seca'),i('Cebola',100,'cebola'),i('Tomate',100,'tomate'),i('Alho',9,'alho'),i('Óleo',26,'oleo'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',2,'sal')],
+ modo:['Dessalgue a carne-seca e cozinhe até ficar macia; desfie.',
+  'Cozinhe a mandioca e bata com o caldo.',
+  'Refogue cebola, tomate, alho e a carne e misture ao creme de mandioca.'],
+ dica:'Troque a água do dessalgue várias vezes.'},
+
+{id:'r911',nome:'Sopa cremosa de frango',ref:['jantar','almoco'],t:40,kcal:355,p:34,c:15,g:17,rende:'5 porções (estimado)',fonte:'rs',autor:'@receitasdeliciosas_oficial',
+ ing:[i('Peito de frango desfiado',500,'frango'),i('Batata',300,'batata'),i('Cenoura',200,'cenoura'),i('Cebola',100,'cebola'),i('Alho',9,'alho'),i('Óleo',26,'oleo'),i('Creme de leite',200,'creme de leite'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',4,'sal')],
+ modo:['Refogue a cebola e o alho no óleo e junte o frango desfiado.',
+  'Acrescente as batatas e as cenouras em cubos e a água e cozinhe até amaciar.',
+  'Junte o creme de leite e o cheiro-verde e acerte o sal.'],
+ dica:'Use menos creme de leite se preferir leve.'},
+
+{id:'r912',nome:'Sopa de abóbora com bacon',ref:['jantar','ceia'],t:40,kcal:437,p:18,c:22,g:32,rende:'5 porções (estimado)',fonte:'rs',autor:'@receitasdeliciosas_oficial',
+ ing:[i('Abóbora cabotiá cozida',800,'abobora'),i('Bacon',200,'porco bacon'),i('Cebola',100,'cebola'),i('Alho',9,'alho'),i('Óleo',26,'oleo'),i('Creme de leite',200,'creme de leite'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',3,'sal')],
+ modo:['Doure o bacon em cubos e reserve.',
+  'Refogue a cebola e o alho no óleo e cozinhe a abóbora com água.',
+  'Bata, junte o creme de leite e finalize com o bacon por cima.'],
+ dica:'O bacon é bem salgado: prove antes de pôr sal.'},
+
+{id:'r913',nome:'Sopa de legumes nutritiva',ref:['jantar','ceia'],t:35,kcal:119,p:2,c:17,g:5,rende:'5 porções (estimado)',fonte:'rs',autor:'@receitasdeliciosas_oficial',
+ ing:[i('Batata',300,'batata'),i('Cenoura',200,'cenoura'),i('Abobrinha',200,'abobrinha'),i('Chuchu',200,'chuchu'),i('Cebola',100,'cebola'),i('Alho',9,'alho'),i('Óleo',26,'oleo'),i('Cheiro-verde',10,'salsinha'),i('Sal e temperos',3,'sal')],
+ modo:['Refogue a cebola e o alho no óleo.',
+  'Junte os legumes picados e a água e cozinhe até ficarem macios.',
+  'Acerte o sal e finalize com cheiro-verde.'],
+ dica:'Dá para bater metade para engrossar.'},
+
+{id:'r914',nome:'Sopa cremosa de legumes com frango',ref:['jantar','ceia'],t:40,kcal:191,p:21,c:14,g:5,rende:'4 porções',fonte:'rs',
+ ing:[i('Peito de frango desfiado',250,'frango'),i('Batata',260,'batata'),i('Cenoura',100,'cenoura'),i('Chuchu',150,'chuchu'),i('Cebola',80,'cebola'),i('Alho',6,'alho'),i('Azeite de oliva',13,'azeite'),i('Sal e temperos',3,'sal')],
+ modo:['Refogue a cebola e o alho no azeite e junte o frango.',
+  'Acrescente os legumes picados e 1 litro de água e cozinhe cerca de 25 minutos.',
+  'Amasse parte dos legumes para engrossar e finalize com cheiro-verde.'],
+ dica:'Para uma sopa mais cremosa, bata uma parte.'},
+
+{id:'r915',nome:'Canja de galinha simples',ref:['jantar','almoco','ceia'],t:45,kcal:193,p:17,c:26,g:2,rende:'4 porções',fonte:'rs',
+ ing:[i('Peito de frango',250,'frango'),i('Arroz cru',90,'arroz cru'),i('Cenoura',100,'cenoura'),i('Batata',130,'batata'),i('Cebola',100,'cebola'),i('Sal e temperos',3,'sal')],
+ modo:['Cozinhe o frango na água com a cebola e desfie.',
+  'Junte o arroz, a cenoura e a batata e cozinhe até amaciar.',
+  'Volte o frango e finalize com cheiro-verde.'],
+ dica:'Boa para dias de pouco apetite.'},
+
+{id:'r916',nome:'Creme de abóbora simples',ref:['jantar','ceia'],t:30,kcal:119,p:3,c:21,g:4,rende:'3 porções',fonte:'rs',
+ ing:[i('Abóbora cabotiá cozida',500,'abobora'),i('Cebola',60,'cebola'),i('Alho',6,'alho'),i('Manteiga',12,'manteiga'),i('Sal e temperos',2,'sal')],
+ modo:['Refogue a cebola e o alho na manteiga.',
+  'Junte a abóbora e a água e cozinhe até amaciar.',
+  'Bata no liquidificador e acerte o sal.'],
+ dica:'Um fio de creme de leite no final é opcional.'},
+
+{id:'r917',nome:'Sopa de repolho com cenoura e tomate',ref:['jantar','ceia'],t:25,kcal:51,p:2,c:12,g:0,rende:'4 porções',fonte:'rs',autor:'@receitas.saudave13',
+ ing:[i('Repolho',400,'repolho'),i('Cenoura',100,'cenoura'),i('Tomate',100,'tomate'),i('Cebola',100,'cebola'),i('Alho',6,'alho'),i('Sal e temperos',3,'sal')],
+ modo:['Refogue o alho e a cebola até dourar levemente.',
+  'Junte o tomate, a cenoura e o repolho e mexa.',
+  'Acrescente 1 litro de água e os temperos e cozinhe por cerca de 20 minutos.'],
+ dica:'Finalize com cheiro-verde.'},
+
+{id:'r918',nome:'Caldo verde com frango',ref:['jantar','ceia'],t:30,kcal:178,p:18,c:13,g:6,rende:'3 porções',fonte:'rs',
+ ing:[i('Batata',260,'batata'),i('Peito de frango desfiado',150,'frango'),i('Couve',50,'couve'),i('Azeite de oliva',13,'azeite'),i('Alho',6,'alho'),i('Cebola',50,'cebola'),i('Sal e temperos',3,'sal')],
+ modo:['Cozinhe as batatas e bata com a água do cozimento.',
+  'Refogue o alho e a cebola e junte o frango desfiado.',
+  'Misture ao creme de batata, junte a couve fatiada e cozinhe alguns minutos.'],
+ dica:'O frango é opcional.'},
+
+{id:'r919',nome:'Creme de milho com iscas de frango',ref:['jantar','almoco'],t:30,kcal:224,p:33,c:13,g:4,rende:'4 porções',fonte:'rs',
+ ing:[i('Peito de frango',500,'frango'),i('Milho verde',170,'milho'),i('Leite desnatado',240,'leite desnatado'),i('Ricota',20,'ricota'),i('Cebola',100,'cebola'),i('Alho',6,'alho'),i('Sal e temperos',3,'sal')],
+ modo:['Doure as iscas de frango com metade da cebola e o alho.',
+  'Bata o milho com o leite desnatado e a ricota.',
+  'Junte o creme ao frango e cozinhe até engrossar, finalizando com cebolinha.'],
+ dica:'O creme de ricota dá cremosidade.'},
+
+{id:'r920',nome:'Suflê de legumes',ref:['almoco','jantar'],t:60,kcal:250,p:13,c:22,g:13,rende:'6 porções (estimado)',fonte:'rs',
+ ing:[i('Batata',400,'batata'),i('Cenoura',120,'cenoura'),i('Chuchu',250,'chuchu'),i('Ervilha-torta ou vagem',100,'vagem'),i('Cebola',100,'cebola'),i('Ovo inteiro',100,'ovo'),i('Manteiga',24,'manteiga'),i('Amido de milho',10,'polvilho'),i('Farinha de trigo',10,'farinha de trigo'),i('Leite integral',500,'leite'),i('Queijo parmesão ralado',100,'queijo'),i('Sal e temperos',3,'sal')],
+ modo:['Cozinhe os legumes em cubos e escorra.',
+  'Faça um molho branco com a manteiga, o amido, a farinha, o leite e a noz-moscada.',
+  'Misture os legumes, a cebola, as gemas e o queijo e junte as claras em neve.',
+  'Asse em forma untada até crescer e dourar.'],
+ dica:'Não abra o forno nos primeiros 20 minutos.'},
+
+{id:'r921',nome:'Torta de frango com legumes sem trigo',ref:['almoco','jantar','lanche2'],t:45,kcal:223,p:23,c:16,g:7,rende:'6 fatias (estimado)',fonte:'rs',autor:'@receitaszeroacucar',
+ ing:[i('Ovo inteiro',150,'ovo'),i('Leite integral',240,'leite'),i('Aveia em flocos',100,'aveia'),i('Peito de frango desfiado',300,'frango'),i('Cenoura',60,'cenoura'),i('Milho verde',50,'milho'),i('Ervilha',40,'ervilha'),i('Sal e temperos',3,'sal')],
+ modo:['Bata os ovos, o leite e a farinha de aveia.',
+  'Junte o frango desfiado, os legumes, o fermento e os temperos.',
+  'Asse em forma untada até dourar.'],
+ dica:'Cenoura picada bem miúda.'},
+
+{id:'r922',nome:'Torta de abobrinha com queijo sem trigo',ref:['almoco','jantar','lanche2'],t:45,kcal:195,p:13,c:15,g:9,rende:'6 fatias (estimado)',fonte:'rs',autor:'@receitaszeroacucar',
+ ing:[i('Abobrinha',400,'abobrinha'),i('Ovo inteiro',150,'ovo'),i('Aveia em flocos',100,'aveia'),i('Leite integral',120,'leite'),i('Queijo ralado',100,'queijo'),i('Sal e temperos',3,'sal')],
+ modo:['Rale a abobrinha e esprema bem.',
+  'Misture com os ovos, a farinha de aveia, o leite e o queijo.',
+  'Junte o fermento e asse em forma untada até firmar.'],
+ dica:'Esprema bem a abobrinha.'},
+
+{id:'r923',nome:'Torta de atum com legumes sem trigo',ref:['almoco','jantar','lanche2'],t:45,kcal:184,p:18,c:16,g:5,rende:'6 fatias (estimado)',fonte:'rs',autor:'@receitaszeroacucar',
+ ing:[i('Ovo inteiro',150,'ovo'),i('Leite integral',240,'leite'),i('Aveia em flocos',100,'aveia'),i('Atum em lata ao natural',240,'atum'),i('Tomate',100,'tomate'),i('Cenoura',50,'cenoura'),i('Ervilha',50,'ervilha'),i('Sal e temperos',3,'sal')],
+ modo:['Bata os ovos, o leite e a farinha de aveia.',
+  'Junte o atum escorrido, os legumes picados, o fermento e os temperos.',
+  'Asse em forma untada até dourar.'],
+ dica:'Escorra bem o atum.'},
+
+{id:'r924',nome:'Torta cremosa de frango sem trigo',ref:['almoco','jantar','lanche2'],t:50,kcal:307,p:25,c:14,g:16,rende:'6 fatias (estimado)',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Ovo inteiro',150,'ovo'),i('Iogurte natural integral',200,'iogurte'),i('Azeite de oliva',39,'azeite'),i('Aveia em flocos',100,'aveia'),i('Peito de frango desfiado',300,'frango'),i('Requeijão light',150,'requeijao light'),i('Sal e temperos',3,'sal')],
+ modo:['Bata os ovos, o iogurte, o azeite, a farinha de aveia, o sal e o fermento.',
+  'Misture metade da massa com o frango desfiado temperado.',
+  'Coloque numa forma, cubra com o requeijão e o resto da massa e asse até dourar.'],
+ dica:'Farelo de aveia no lugar da farinha também funciona.'},
+
+{id:'r925',nome:'Torta de palmito sem trigo',ref:['almoco','jantar','lanche2'],t:50,kcal:314,p:12,c:17,g:22,rende:'6 fatias (estimado)',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Ovo inteiro',150,'ovo'),i('Leite integral',240,'leite'),i('Azeite de oliva',52,'azeite'),i('Farinha de grão-de-bico',120,'grao-de-bico cru'),i('Palmito em conserva',300,'palmito'),i('Cream cheese',150,'queijo cream cheese'),i('Sal e temperos',3,'sal')],
+ modo:['Bata os ovos, o leite, o azeite, a farinha de grão-de-bico, o sal e o fermento.',
+  'Junte o palmito bem seco.',
+  'Coloque metade na forma, distribua o cream cheese e cubra com o resto. Asse até dourar.'],
+ dica:'Escorra e seque bem o palmito.'},
+
+{id:'r926',nome:'Quiche rústica de brócolis e queijo',ref:['almoco','jantar','lanche2'],t:45,kcal:152,p:12,c:3,g:10,rende:'6 fatias (estimado)',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Ovo inteiro',200,'ovo'),i('Ricota',200,'ricota'),i('Queijo mussarela',100,'queijo'),i('Brócolis',140,'brocolis'),i('Sal e temperos',3,'sal')],
+ modo:['Bata os ovos com a ricota esfarelada e a muçarela.',
+  'Junte o brócolis cozido no vapor, bem escorrido e picado, e os temperos.',
+  'Asse em forma untada até firmar e dourar.'],
+ dica:'Sem massa: é só recheio.'},
+
+{id:'r927',nome:'Torta cremosa de atum sem trigo',ref:['almoco','jantar','lanche2'],t:50,kcal:240,p:16,c:13,g:14,rende:'6 fatias (estimado)',fonte:'rs',autor:'jureceitasfacil.com.br',
+ ing:[i('Ovo inteiro',150,'ovo'),i('Iogurte natural integral',100,'iogurte'),i('Azeite de oliva',54,'azeite'),i('Aveia em flocos',100,'aveia'),i('Atum em lata ao natural',240,'atum'),i('Tomate',100,'tomate'),i('Sal e temperos',3,'sal')],
+ modo:['Bata os ovos, o iogurte, o azeite, a farinha de aveia e o fermento.',
+  'Junte o atum escorrido, o tomate picado sem sementes e os temperos.',
+  'Asse até dourar.'],
+ dica:'Escorra o atum muito bem.'}
 );
 
 /* ---- grupos musculares, inferidos pelo nome do exercício (para o gráfico de volume) ---- */
@@ -7538,9 +8378,9 @@ function progHig(d){
    que não cabe, em vez de empilhar hábito em cima de trabalho.
    ===================================================================== */
 const AG_TIPOS=[
- ['trabalho','Trabalho','#196ea3'],['estudo','Estudo','#9b6bdf'],
- ['sono','Sono','#4a5368'],['desloc','Deslocamento','#5BCEFA'],
- ['cuidar','Cuidar de alguém','#F5A9B8'],['outro','Outro','#6b7280']
+ ['trabalho','Trabalho','#196ea3','target'],['estudo','Estudo','#9b6bdf','book'],
+ ['sono','Sono','#4a5368','moon'],['desloc','Deslocamento','#5BCEFA','steps'],
+ ['cuidar','Cuidar de alguém','#F5A9B8','heart'],['outro','Outro','#6b7280','cal']
 ];
 /* O app já tinha um DIAS_SEM, em outro formato (pares id/nome), lá na
    parte do calendário. Estes aqui são só para a rotina, e levam nome
@@ -7557,16 +8397,37 @@ function emHora(n){
  n=Math.max(0,Math.min(1439,Math.round(n)));
  return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 }
-function blocosDoDia(w){
- return (S.agenda[String(w)]||[]).slice().sort(function(a,b){return emMin(a.ini)-emMin(b.ini)});
+/* Dois tipos de horário: o que se repete toda semana (S.agenda, por dia da
+   semana) e o de uma vez só (S.agendaUnica, com data). Sem a data, só vêm os
+   que se repetem; com ela, entram também os avulsos daquele dia. */
+function blocosDoDia(w,d){
+ const r=(S.agenda[String(w)]||[]).slice();
+ if(d)(S.agendaUnica||[]).forEach(function(b){if(b.data===d)r.push(b)});
+ return r.sort(function(a,b){return emMin(a.ini)-emMin(b.ini)});
 }
+/* Os de uma vez só que ainda não passaram, do mais perto para o mais longe.
+   O de ontem some daqui sem ninguém ter de apagar. */
+function avulsosFuturos(){
+ const h=hoje();
+ return (S.agendaUnica||[]).filter(function(b){return b.data>=h})
+  .sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:emMin(a.ini)-emMin(b.ini)});
+}
+/* A próxima data (hoje inclusive) em que cai esse dia da semana. */
+function dataDoDia(w){
+ for(let i=0;i<7;i++){
+  const dt=new Date();dt.setDate(dt.getDate()+i);
+  if(dt.getDay()===w)return ymd(dt);
+ }
+ return hoje();
+}
+function iconeBloco(t){const x=AG_TIPOS.find(function(a){return a[0]===t});return x?x[3]:'cal'}
 /* Os buracos entre acordar e dormir que nenhum bloco ocupa. */
-function livresDoDia(w){
+function livresDoDia(w,d){
  const p=S.perfil;
  let ini=emMin(hhmmOk(p.acordar)?p.acordar:'07:00');
  let fim=emMin(hhmmOk(p.dormir)?p.dormir:'23:00');
  if(fim<=ini)fim=1440;                       /* quem dorme depois da meia-noite */
- const ocupado=blocosDoDia(w).map(function(b){return[emMin(b.ini),emMin(b.fim)]})
+ const ocupado=blocosDoDia(w,d).map(function(b){return[emMin(b.ini),emMin(b.fim)]})
   .sort(function(a,b){return a[0]-b[0]});
  const livres=[];
  let cur=ini;
@@ -7578,15 +8439,15 @@ function livresDoDia(w){
  if(cur<fim)livres.push([cur,fim]);
  return livres.filter(function(l){return l[1]-l[0]>=5});
 }
-function minutosLivres(w){
- return livresDoDia(w).reduce(function(a,l){return a+(l[1]-l[0])},0);
+function minutosLivres(w,d){
+ return livresDoDia(w,d).reduce(function(a,l){return a+(l[1]-l[0])},0);
 }
 /* Encaixa os hábitos do dia nos buracos. Devolve, para cada hábito, a
    hora achada — ou o motivo de não ter achado. Hábito com hora fixa pela
    pessoa entra primeiro e reserva o lugar dele. */
-function rotinaSemana(w){
+function rotinaSemana(w,d){
  const hs=S.habitos.filter(function(h){return h.dias.indexOf(w)>=0});
- const livres=livresDoDia(w).map(function(l){return[l[0],l[1]]});
+ const livres=livresDoDia(w,d).map(function(l){return[l[0],l[1]]});
  const posto=[];
  const reserva=function(ini,dur){
   for(let i=0;i<livres.length;i++){
@@ -7644,7 +8505,7 @@ const DEF={
    corpoMeta:'',rampa:false,contador:'mes',hormAndro:'',pronome:'',identidade:'',localQuer:'',senha:'',
    pergunta:'',resposta:'',
    restricoes:[],alergias:[],semIng:[],ta:{},menorProtegido:false,
-   diasTreino:[],tempoTreino:0,refOff:[],refHoras:{},cozinha:0,barato:false,rotina:null,ocupado:null},
+   diasTreino:[],tempoTreino:0,refOff:[],refHoras:{},cozinha:0,barato:false,rotina:null,ocupado:null,lang:'pt'},
  dias:{},pesos:[],medidas:[],cargas:{},despensa:[],fotos:[],compras:[],recentes:[],favs:[],naoGosto:{rec:[],ali:[]},vozLog:[],
  /* O que foi comprado, por mes: {'2026-11':['Ovo de galinha',...]}.
     Por mes e nao por dia porque compra de mercado e mensal na maior
@@ -7657,6 +8518,9 @@ const DEF={
     Cada bloco é {id, ini:'HH:MM', fim:'HH:MM', o:tipo}. É daqui que sai
     o buraco livre onde os hábitos cabem. */
  agenda:{},
+ /* Os horários de uma vez só: {id, data:'AAAA-MM-DD', ini, fim, o, n}.
+    Somem sozinhos depois do dia, como num calendário. */
+ agendaUnica:[],
  /* Os hábitos que a pessoa quer ter. O app acha a hora; ela pode fixar
     outra em `fixa` e aí o cálculo respeita. */
  habitos:[],
@@ -7737,9 +8601,311 @@ function addDias(s,n){const d=parseYmd(s);d.setDate(d.getDate()+n);return ymd(d)
    piorava com o tempo: 30 pesagens davam 26 ms, 366 davam 172. Um
    formatador por formato, e a resposta lembrada por data, deixam as
    mesmas 366 datas em 2,5 ms. */
+/* =====================================================================
+   IDIOMA
+   O app nasceu em português e continua sendo o padrão: quem não mexer em
+   nada vê exatamente o que via. O inglês é opcional (Perfil, Idioma) e
+   funciona por TABELA, não por troca de arquivo:
+
+   - T('texto em português') devolve o inglês se existir na tabela, e o
+     próprio português se não existir. Então um texto ainda não traduzido
+     nunca aparece vazio nem quebrado: só aparece em português.
+   - Com variáveis: T('Você fez {0} de {1}',[n,total]). As chaves {0}, {1}
+     ficam na tabela também, na ordem que o inglês pedir.
+   - A tabela (window.NORTE_EN) mora em en.js, que só é baixado por quem
+     escolhe inglês. O service worker guarda o arquivo na primeira vez, e
+     depois abre sem internet.
+   - Texto fixo da página (menu de baixo) leva data-i18n="texto em português"
+     (e data-i18n-aria para o aria-label). aplicaIdioma() troca na hora.
+     Não é data-t porque o app já usa data-t para os segundos do descanso.
+   - As CHAVES internas (ids, ingredientes que o filtro de alergia lê,
+     valores guardados no aparelho) continuam em português. Só o que
+     aparece na tela é traduzido.
+
+   T_FALTA junta os textos pedidos em inglês que a tabela não tem: é a
+   lista de trabalho da tradução e o que o teste de telas confere.
+   ===================================================================== */
+let _enCarregando=false;
+const T_FALTA={};
+function idioma(){try{return S.perfil.lang==='en'?'en':'pt'}catch(e){return 'pt'}}
+/* A língua das datas e dos meses. Inglês segue a do aparelho (en-GB, en-US…). */
+function LOC(){
+ if(idioma()!=='en')return 'pt-BR';
+ const n=String(navigator.language||'');
+ try{if(/^en(-|$)/i.test(n)&&Intl.DateTimeFormat.supportedLocalesOf(n).length)return n}catch(e){}
+ return 'en-US';
+}
+function T(pt,v){
+ let r=pt;
+ if(idioma()==='en'){
+  const d=window.NORTE_EN;
+  if(d&&typeof d[pt]==='string'&&d[pt])r=d[pt];
+  else T_FALTA[pt]=1;
+ }
+ return v?r.replace(/\{(\d+)\}/g,function(m,i){return v[+i]!==undefined?v[+i]:m}):r;
+}
+function carregaIdioma(depois){
+ if(idioma()!=='en'||window.NORTE_EN){if(depois)depois();return}
+ if(_enCarregando)return;
+ _enCarregando=true;
+ const s=document.createElement('script');
+ s.src='en.js';s.charset='utf-8';
+ s.onload=function(){_enCarregando=false;if(depois)depois()};
+ /* Sem internet e sem cópia guardada: segue em português, e conta isso nos
+    dois idiomas, porque a pessoa pode não entender o aviso de um só. */
+ s.onerror=function(){
+  _enCarregando=false;
+  toast('Sem conexão para baixar o inglês agora. Segue em português até a próxima vez. · No connection to download English right now. Staying in Portuguese until next time.');
+  if(depois)depois();
+ };
+ document.head.appendChild(s);
+}
+function aplicaIdioma(){
+ const en=idioma()==='en';
+ document.documentElement.lang=en?'en':'pt-BR';
+ /* os formatadores de data lembram a língua em que nasceram */
+ Object.keys(_fmtData).forEach(function(k){delete _fmtData[k]});
+ document.querySelectorAll('[data-i18n]').forEach(function(el){
+  const t=T(el.getAttribute('data-i18n'));
+  const nos=[].slice.call(el.childNodes).filter(function(n){return n.nodeType===3&&n.nodeValue.trim()});
+  if(nos.length)nos[nos.length-1].nodeValue=t;
+  else if(!el.children.length)el.textContent=t;
+ });
+ document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+  el.setAttribute('aria-label',T(el.getAttribute('data-i18n-aria')));
+ });
+ /* o disfarce tem a descrição dele: não mexe */
+ const md=document.querySelector('meta[name="description"]');
+ if(md&&!document.documentElement.hasAttribute('data-disf')){
+  if(!md.dataset.pt)md.dataset.pt=md.content;
+  md.content=T(md.dataset.pt);
+ }
+ /* a tela já desenhada: traduz o que está lá e vigia o que vier depois;
+    em português, devolve tudo como estava */
+ if(en&&window.NORTE_EN){_trLiga();traduzArvore(document.body)}
+ else _trDesliga();
+}
+/* ---------------------------------------------------------------------
+   TRADUZIR A TELA JÁ DESENHADA (só no modo inglês)
+   Reescrever à mão os 12 mil textos do app, um a um, era o plano. Não dá
+   para fazer isso com segurança: boa parte deles mora em tabelas que o
+   app monta UMA vez, ao abrir (receitas, exercícios, evidências), e ali
+   um T() ficaria preso no idioma de quando o app abriu. E o resto vem em
+   pedaços colados ('Semana '+n+' de '+t), que nenhuma tradução consegue
+   reordenar.
+
+   Então a tradução acontece onde o texto já está pronto: na tela. Cada
+   "unidade" é um trecho de texto corrido — um parágrafo, um botão, um
+   título — com os números trocados por {0}, {1}… e as marcações de dentro
+   (negrito, link) por <0>…</0>, na ordem em que aparecem:
+
+       'Seus registros ficam <0>neste</0> navegador'
+       'Semana {0} de {1}'
+
+   A chave é essa unidade; o valor, o inglês, que pode reordenar tudo,
+   inclusive números e marcações. Se o inglês perder uma marcação, a
+   tradução é recusada e o texto fica em português: nunca quebrado.
+
+   Vale para o que for desenhado depois também (um observador cuida disso
+   antes da tela pintar), e dá para desfazer tudo ao voltar ao português.
+   TR_FALTA guarda as unidades sem tradução: é a lista de trabalho.
+   Nada disso roda em português.
+   --------------------------------------------------------------------- */
+const TR_FALTA={};
+const TR_ATTRS=['aria-label','placeholder','title','alt'];
+const _TR_INLINE={B:1,I:1,EM:1,STRONG:1,A:1,SPAN:1,SMALL:1,CODE:1,SUP:1,SUB:1,ABBR:1,MARK:1,U:1,S:1,TIME:1};
+const _TR_OPACO={SVG:1,IMG:1,BR:1};
+let _trReg=[],_trObs=null,_trMudando=false;
+/* o que já foi traduzido não é lido de novo (nem conta como "faltando") */
+const _trFeitos=new WeakSet(),_trAttrFeito=new WeakMap();
+function _trTag(n){return String(n.tagName||'').toUpperCase()}
+function _trLetras(s){return /[A-Za-zÀ-ÿ]/.test(s)}
+function _trOpaco(n){return n.nodeType===1&&_TR_OPACO[_trTag(n)]===1}
+function _trInline(n){
+ return n.nodeType===1&&_TR_INLINE[_trTag(n)]===1&&
+  [].every.call(n.children,function(c){return _trInline(c)||_trOpaco(c)});
+}
+function _trNum(v){return String(v).replace(/^(\d+),(\d+)$/,'$1.$2')}
+/* Dia da semana e mês, escritos pelo formatador de datas, entram na frase
+   como valor, igual aos números: senão cada combinação de dia, mês e frase
+   viraria um texto diferente para traduzir ("Sun, Dec 27 · dia 3…"). */
+function _trDatas(){
+ const l=LOC();
+ if(_trDatas.l===l)return _trDatas.re;
+ let re=null;
+ try{
+  const nomes=[];
+  for(let i=0;i<7;i++){
+   const d=new Date(2024,0,7+i);
+   ['short','long'].forEach(function(w){nomes.push(new Intl.DateTimeFormat(l,{weekday:w}).format(d))});
+  }
+  for(let i=0;i<12;i++){
+   const d=new Date(2024,i,1);
+   ['short','long'].forEach(function(w){nomes.push(new Intl.DateTimeFormat(l,{month:w}).format(d))});
+  }
+  const alt=nomes.map(function(s){return s.replace(/\.$/,'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})
+   .filter(function(s,i,a){return s&&a.indexOf(s)===i})
+   .sort(function(a,b){return b.length-a.length}).join('|');
+  re=new RegExp('(?<![A-Za-zÀ-ÿ])(?:'+alt+')(?![A-Za-zÀ-ÿ])|\\d+(?:[.,]\\d+)?','g');
+ }catch(e){re=null}
+ _trDatas.l=l;_trDatas.re=re;
+ return re;
+}
+function _trMasca(txt,vals){
+ const re=(idioma()==='en'&&_trDatas())||/\d+(?:[.,]\d+)?/g;
+ return txt.split(/(<\/?\d+\/?>)/).map(function(p,i){
+  return i%2?p:p.replace(re,function(m){vals.push(m);return '{'+(vals.length-1)+'}'});
+ }).join('');
+}
+function _trSer(nos,tags){
+ let s='';
+ nos.forEach(function(n){
+  if(n.nodeType===3)s+=n.nodeValue;
+  else if(n.nodeType===1){
+   const i=tags.push(n)-1;
+   if(_trOpaco(n)||!n.firstChild)s+='<'+i+'/>';
+   else s+='<'+i+'>'+_trSer([].slice.call(n.childNodes),tags)+'</'+i+'>';
+  }
+ });
+ return s;
+}
+/* percorre a árvore e entrega cada unidade de texto (e cada atributo falado) */
+function _trAnda(el,fn){
+ const t=_trTag(el);
+ if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT')return;
+ if(el.getAttribute('translate')==='no'||el.getAttribute('contenteditable')==='true')return;
+ TR_ATTRS.forEach(function(a){
+  const v=el.getAttribute(a);
+  if(v&&_trLetras(v))fn({tipo:'attr',el:el,attr:a,bruto:v});
+ });
+ if(t==='TEXTAREA'||t==='INPUT'||t==='SVG')return;
+ const filhos=[].slice.call(el.childNodes);
+ const diretos=filhos.some(function(n){return n.nodeType===3&&_trLetras(n.nodeValue)});
+ const els=filhos.filter(function(n){return n.nodeType===1});
+ if(diretos&&els.every(function(c){return _trInline(c)||_trOpaco(c)})){fn({tipo:'texto',el:el,filhos:filhos});return}
+ filhos.forEach(function(n){
+  if(n.nodeType===1)_trAnda(n,fn);
+  else if(n.nodeType===3&&diretos&&_trLetras(n.nodeValue))fn({tipo:'texto',el:el,filhos:[n]});
+ });
+}
+function _trPrepara(u){
+ const v=[];
+ if(u.tipo==='attr'){
+  u.chave=_trMasca(u.bruto.replace(/\s+/g,' ').trim(),v);u.vals=v;u.lead=u.trail='';
+ }else{
+  const fs=u.filhos;
+  const vazio=function(n){return n.nodeType===3?!n.nodeValue.trim():_trOpaco(n)};
+  let a=0,b=fs.length-1;
+  while(a<=b&&vazio(fs[a]))a++;
+  while(b>=a&&vazio(fs[b]))b--;
+  if(a>b)return null;
+  u.mid=fs.slice(a,b+1);u.tags=[];
+  const bruto=_trSer(u.mid,u.tags);
+  u.lead=/^\s/.test(bruto)?' ':'';u.trail=/\s$/.test(bruto)?' ':'';
+  u.chave=_trMasca(bruto.replace(/\s+/g,' ').trim(),v);u.vals=v;
+ }
+ return _trLetras(u.chave.replace(/<\/?\d+\/?>|\{\d+\}/g,''))?u:null;
+}
+function _trMonta(en,u){
+ const frag=document.createDocumentFragment(),pilha=[frag],usados={};
+ const re=/<(\/?)(\d+)(\/?)>|\{(\d+)\}/g;
+ let ult=0,m;
+ const txt=function(s){if(s)pilha[pilha.length-1].appendChild(document.createTextNode(s))};
+ while((m=re.exec(en))){
+  txt(en.slice(ult,m.index));ult=re.lastIndex;
+  if(m[4]!==undefined)txt(_trNum(u.vals[+m[4]]===undefined?'':u.vals[+m[4]]));
+  else{
+   const i=+m[2],o=u.tags[i];
+   if(!o)return null;
+   if(m[3]){pilha[pilha.length-1].appendChild(o.cloneNode(true));usados[i]=1}
+   else if(!m[1]){const c=o.cloneNode(false);pilha[pilha.length-1].appendChild(c);pilha.push(c);usados[i]=1}
+   else{if(pilha.length<2)return null;pilha.pop()}
+  }
+ }
+ txt(en.slice(ult));
+ if(pilha.length!==1)return null;
+ for(let i=0;i<u.tags.length;i++)if(!usados[i])return null;
+ return frag;
+}
+function _trFalta(u,motivo){
+ const f=TR_FALTA[u.chave]||(TR_FALTA[u.chave]={n:0,onde:window.__onde||'',motivo:motivo||''});
+ f.n++;
+}
+function _trAplica(u){
+ const en=window.NORTE_EN[u.chave];
+ if(typeof en!=='string'||!en){_trFalta(u);return}
+ if(u.tipo==='attr'){
+  _trReg.push({el:u.el,attr:u.attr,velho:u.bruto});
+  u.el.setAttribute(u.attr,en.replace(/\{(\d+)\}/g,function(m,i){return _trNum(u.vals[+i])}));
+  const fa=_trAttrFeito.get(u.el)||{};fa[u.attr]=u.el.getAttribute(u.attr);_trAttrFeito.set(u.el,fa);
+  return;
+ }
+ const frag=_trMonta(u.lead+en+u.trail,u);
+ if(!frag){_trFalta(u,'marcacao');return}
+ const novos=[].slice.call(frag.childNodes),pai=u.mid[0].parentNode;
+ pai.insertBefore(frag,u.mid[0]);
+ u.mid.forEach(function(n){pai.removeChild(n)});
+ novos.forEach(function(n){_trFeitos.add(n)});
+ _trReg.push({novos:novos,velhos:u.mid});
+}
+function traduzArvore(raiz){
+ if(idioma()!=='en'||!window.NORTE_EN||!raiz||raiz.nodeType!==1)return;
+ const us=[];
+ _trAnda(raiz,function(u){
+   if(u.tipo==="attr"){const fa=_trAttrFeito.get(u.el);if(fa&&fa[u.attr]===u.bruto)return}
+   else if(u.filhos.some(function(n){return _trFeitos.has(n)}))return;
+   const p=_trPrepara(u);if(p)us.push(p);
+  });
+ if(!us.length)return;
+ _trMudando=true;
+ try{us.forEach(function(u){if(u.tipo==='attr'||u.mid[0].parentNode)_trAplica(u)})}
+ finally{if(_trObs)_trObs.takeRecords();_trMudando=false}
+ if(_trReg.length>4000)_trReg=_trReg.filter(function(r){return r.attr?r.el.isConnected:r.novos[0]&&r.novos[0].isConnected});
+}
+function _trLiga(){
+ if(_trObs||!window.MutationObserver)return;
+ _trObs=new MutationObserver(function(ms){
+  if(_trMudando)return;
+  const alvos=[];
+  ms.forEach(function(m){
+   if(m.type==='childList')[].forEach.call(m.addedNodes,function(n){alvos.push(n.nodeType===1?n:n.parentElement)});
+   else if(m.type==='characterData')alvos.push(m.target.parentElement);
+   else alvos.push(m.target);
+  });
+  alvos.forEach(function(el){if(el&&el.isConnected)traduzArvore(el)});
+ });
+ _trObs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TR_ATTRS});
+}
+function _trDesliga(){
+ if(_trObs){_trObs.disconnect();_trObs=null}
+ _trMudando=true;
+ while(_trReg.length){
+  const r=_trReg.pop();
+  if(r.attr){if(r.el.isConnected)r.el.setAttribute(r.attr,r.velho);continue}
+  const p=r.novos[0]&&r.novos[0].parentNode;
+  if(!p)continue;
+  const f=document.createDocumentFragment();
+  r.velhos.forEach(function(n){f.appendChild(n)});
+  p.insertBefore(f,r.novos[0]);
+  r.novos.forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n)});
+ }
+ _trMudando=false;
+}
+/* A inicial de cada dia da semana (domingo a sábado), na língua em uso. */
+function iniciaisDosDias(){
+ const l=LOC();
+ if(iniciaisDosDias.l!==l){
+  iniciaisDosDias.l=l;
+  iniciaisDosDias.v=[0,1,2,3,4,5,6].map(function(i){
+   try{return new Intl.DateTimeFormat(l,{weekday:'narrow'}).format(new Date(2024,0,7+i)).toUpperCase()}
+   catch(e){return ['D','S','T','Q','Q','S','S'][i]}
+  });
+ }
+ return iniciaisDosDias.v;
+}
 const _fmtData={};
 function _dataFmt(chave,opc,s){
- const c=_fmtData[chave]||(_fmtData[chave]={f:new Intl.DateTimeFormat('pt-BR',opc),v:new Map()});
+ const c=_fmtData[chave]||(_fmtData[chave]={f:new Intl.DateTimeFormat(LOC(),opc),v:new Map()});
  const pronto=c.v.get(s);
  if(pronto!==undefined)return pronto;
  /* toLocaleDateString devolvia "Invalid Date" diante de data ilegível;
@@ -7988,6 +9154,7 @@ function normalizaTudo(){
  if(['masc','fem'].indexOf(p.hormAndro)<0)p.hormAndro='';
  if(!PRONOMES.some(x=>x.id===(p.pronome||'')))p.pronome='';
  if(p.identidade&&IDENTIDADES.indexOf(p.identidade)<0)p.identidade='';
+ if(p.lang!=='en')p.lang='pt';
  S.meds=Array.isArray(S.meds)?S.meds.filter(m=>m&&m.id&&typeof m.n==='string'):[];
  S.higMeus=Array.isArray(S.higMeus)?S.higMeus.filter(m=>m&&m.id&&typeof m.n==='string'):[];
  S.notas=Array.isArray(S.notas)?S.notas.filter(n=>n&&n.id&&typeof n.t==='string'):[];
@@ -8026,7 +9193,23 @@ function normalizaTudo(){
   if(!/^[0-6]$/.test(k)||!Array.isArray(S.agenda[k])){delete S.agenda[k];return}
   S.agenda[k]=S.agenda[k].filter(function(b){
    return b&&b.id&&hhmmOk(b.ini)&&hhmmOk(b.fim)&&emMin(b.fim)>emMin(b.ini);
-  }).slice(0,12);
+  }).slice(0,12).map(function(b){
+   return{id:String(b.id),ini:b.ini,fim:b.fim,o:AG_TIPOS.some(function(t){return t[0]===b.o})?b.o:'outro',
+    n:typeof b.n==='string'?b.n.trim().slice(0,40):''};
+  });
+ });
+ /* Os de uma vez só: data de verdade, hora de verdade, id que não se repete,
+    e o que já passou nem entra. */
+ const _hj=hoje(),_vistos={};
+ S.agendaUnica=(Array.isArray(S.agendaUnica)?S.agendaUnica:[]).filter(function(b){
+  if(!b||typeof b!=='object'||!b.id||_vistos[String(b.id)])return false;
+  if(typeof b.data!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(b.data)||ymd(parseYmd(b.data))!==b.data)return false;
+  if(b.data<_hj||!hhmmOk(b.ini)||!hhmmOk(b.fim)||emMin(b.fim)<=emMin(b.ini))return false;
+  _vistos[String(b.id)]=1;return true;
+ }).slice(0,60).map(function(b){
+  return{id:String(b.id),data:b.data,ini:b.ini,fim:b.fim,
+   o:AG_TIPOS.some(function(t){return t[0]===b.o})?b.o:'outro',
+   n:typeof b.n==='string'?b.n.trim().slice(0,40):''};
  });
  S.habApp=Array.isArray(S.habApp)?S.habApp.filter(function(k,i,l){
   return l.indexOf(k)===i&&HABITS.some(function(h){return h[0]===k});
@@ -10068,6 +11251,12 @@ function rotinaDoDia(d){
   it.push({h:a.h,n:a.t,ic:'bell',tipo:'alarme',ok:!!(x.hab||{})['al:'+a.h],
    act:'hab',v:'al:'+a.h,sub:'Lembrete seu'});
  });
+ /* O que a pessoa marcou em Minha semana: o que se repete e o que é só deste dia. */
+ blocosDoDia(parseYmd(d).getDay(),d).forEach(function(b){
+  it.push({h:b.ini,n:b.n||nomeBloco(b.o),ic:iconeBloco(b.o),tipo:'agenda',ok:!!(x.hab||{})['ag:'+b.id],
+   act:'hab',v:'ag:'+b.id,
+   sub:b.ini+' às '+b.fim+(b.n?' · '+nomeBloco(b.o):'')+' · '+(b.data?'só neste dia':'toda semana')});
+ });
  /* refeição está no cardápio e treino no cartão do treino; a rotina só
     mostra refeição quando a dieta vem de fora e não há cardápio */
  const DE={agua:'agua',hig:'higiene',pele:'pele',voz:'voz',sono:'sono'};
@@ -10452,7 +11641,7 @@ function renderHeader(){
  /* p.disfarce agora é o id ('notas'), não o nome visível. Sem isto o
     cabeçalho mostraria 'notas' em minúscula. */
  $('#hdrTitle').textContent=disf?nomeDoApp():semDia?(TITULO_ABA[S.ui.tab]||'Norte')
-  :(p.nome?'Olá, '+p.nome:'Sua jornada');
+  :(p.nome?T('Olá, {0}',[p.nome]):'Sua jornada');
  /* O círculo "‹" do topo só aparece quando há para onde voltar, e volta
     de verdade: antes ele levava ao Início, e logo embaixo havia um segundo
     botão de voltar fazendo outra coisa. */
@@ -10498,7 +11687,7 @@ function renderHeader(){
   h+='<button class="'+(hj?'now ':'')+(sel?'sel ':'')+(feito?'ok':'')+'"'+(sel?' aria-pressed="true"':'')+' data-a="open-dia" data-d="'+ds+'" title="'+esc(disf?'':(s2.s?s2.s.nome:''))+'" '+
    'aria-label="'+esc(rotulo)+'"'+(hj?' aria-current="date"':'')+'>'+
    '<span class="n">'+parseYmd(ds).getDate()+'</span>'+
-   '<span class="d">'+['D','S','T','Q','Q','S','S'][parseYmd(ds).getDay()]+'</span>'+
+   '<span class="d">'+iniciaisDosDias()[parseYmd(ds).getDay()]+'</span>'+
    '<span class="b" style="background:'+(s2.s?corTipo(s2.s.tipo):'currentColor')+';opacity:'+(feito?1:.5)+'"></span></button>';}
  $('#wstrip').innerHTML='<div class="wg" role="group" aria-label="Sua semana">'+h+'</div>';
 }
@@ -10558,12 +11747,12 @@ function cardRotina(){
   else if(i.tipo==='treino')attrs='data-a="go" data-tab="treino"';
   else if(i.tipo==='voz')attrs='data-a="go-sub" data-tab="cuidados" data-st="voz"';
   else if(i.tipo==='hig')attrs='data-a="go-sub" data-tab="cuidados" data-st="higiene"';
-  else if(i.tipo==='alarme')attrs='data-a="hab" data-k="'+i.v+'"';
+  else if(i.tipo==='alarme'||i.tipo==='agenda')attrs='data-a="hab" data-k="'+i.v+'"';
   else attrs='data-a="go" data-tab="prog"';
   const agora=!i.ok&&hm2min(i.h)<=ag&&hm2min(i.h)>ag-120;
   /* só os que marcam e desmarcam são anunciados como botão de marcar;
      os outros abrem uma tela, e dizem "feito" em texto quando é o caso */
-  const marca=i.tipo==='alarme'||i.tipo==='pele';
+  const marca=i.tipo==='alarme'||i.tipo==='pele'||i.tipo==='agenda';
   return '<button class="tl'+(i.ok?' ok':'')+(agora?' agora':'')+'" '+attrs+
    (marca?' aria-pressed="'+(i.ok?'true':'false')+'"':'')+'>'+
    '<span class="tl-dot"></span><span class="tl-card"><span style="min-width:0">'+
@@ -10673,7 +11862,7 @@ function notificaLigada(){return !!S.perfil.notifica&&podeNotificar()}
 function avisa(titulo,corpo,chave){
  if(!podeNotificar())return false;
  const d=disfarceAtual();
- const op={body:corpo,tag:'norte-'+chave,icon:d.ic,badge:d.ic,lang:'pt-BR',
+ const op={body:corpo,tag:'norte-'+chave,icon:d.ic,badge:d.ic,lang:LOC(),
   renotify:false,requireInteraction:false};
  try{
   if(navigator.serviceWorker&&navigator.serviceWorker.ready){
@@ -10777,7 +11966,7 @@ function cardHabitos(){
 }
 function blocoMeusHabitos(){
  const d=hoje(), w=new Date(d+'T12:00:00').getDay();
- const rot=rotinaSemana(w);
+ const rot=rotinaSemana(w,d);
  if(!rot.length)return '';
  return '<hr class="sep">'+
   '<div class="row" style="gap:8px;align-items:baseline;margin-bottom:8px">'+
@@ -10833,6 +12022,7 @@ const STATUS_ATALHO={
  'cuidados:pratica':function(){return 'o que comprar e quanto custa'},
  'cuidados:servicos':function(){return 'SUS, documentos, ajuda'},
  'nutri:receitas':function(){return 'receitas'},
+ 'nutri:guia':function(){return 'cardápios, ideias e guias'},
  'nutri:delivery':function(){return 'antes de pedir'},
  'nutri:compras':function(){return 'sua lista'},
  'prog:peso':function(){const u=ultimoDe(S.pesos);return u?'pesagem '+haDias(u):'nenhuma pesagem'},
@@ -10848,7 +12038,7 @@ function areasAtalho(){
   return b?['cuidados:'+id,b[1],b[2]]:null};
  return CU_ASSUNTOS.map(function(a){return [a[0],a[2].map(pega).filter(Boolean)]})
   .concat([
-   ['Comida',[['nutri:receitas','O que comer','book'],['nutri:delivery','Delivery','cart'],['nutri:compras','Compras','cart']]],
+   ['Comida',[['nutri:receitas','O que comer','book'],['nutri:guia','Guia de comida','sparkle'],['nutri:delivery','Delivery','cart'],['nutri:compras','Compras','cart']]],
    ['Progresso',[['prog:peso','Peso','chart'],['prog:medidas','Medidas','ruler'],['prog:exames','Exames','book'],
     ['prog:semana','Minha semana','cal'],['prog:resumo','Resumo','chart'],['prog:notas','Anotações','list']]]
   ]).filter(function(g){return g[1].length});
@@ -10899,7 +12089,7 @@ function portaNasc(){
   '<button class="btn acc bl" style="margin-top:9px" data-a="nasc-ok">Continuar</button>'+
   '<button class="btn gh bl sm" style="margin-top:8px" data-a="porta-copia">Trazer uma cópia dos meus dados</button>'+
   '<input type="file" id="portaArq" accept="application/json,.json" style="display:none">'+
-  '<p class="xtiny muted" style="margin-top:13px;line-height:1.6">Precisa de ajuda agora? Ligue <a href="tel:188">188</a> (CVV), de graça, 24 horas.</p>'+
+  '<p class="xtiny muted" style="margin-top:13px;line-height:1.6">Precisa de ajuda agora? Ligue '+(idioma()==='en'?'<b>188</b>':'<a href="tel:188">188</a>')+' (CVV), de graça, 24 horas.</p>'+
   '</div></div>';
 }
 function renderInicio(){
@@ -12674,13 +13864,13 @@ function stAgenda(){
    '<span class="dot" style="background:'+(se.s?corTipo(se.s.tipo):'var(--line-2)')+'"></span></button>';
  }
  const prox=[];for(let i=0;i<14;i++){const ds=addDias(hoje(),i);prox.push({ds,se:sessaoDe(ds),vz:vozDoDia(ds)})}
- const mesNome=d0.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ const mesNome=d0.toLocaleDateString(LOC(),{month:'long',year:'numeric'});
  $('#st-agenda').innerHTML=
   '<div class="card"><div class="ch" style="align-items:center">'+
    '<button class="btn gh xs" data-a="mes" data-v="-1" aria-label="Mês anterior">'+ic('left')+'</button>'+
    '<h2 style="font-size:16px">'+mesNome.charAt(0).toUpperCase()+mesNome.slice(1)+'</h2>'+
    '<button class="btn gh xs" data-a="mes" data-v="1" aria-label="Próximo mês">'+ic('right')+'</button></div>'+
-   '<div class="cal" style="margin-bottom:6px">'+['D','S','T','Q','Q','S','S'].map(x=>'<div class="dow">'+x+'</div>').join('')+'</div>'+
+   '<div class="cal" style="margin-bottom:6px">'+iniciaisDosDias().map(x=>'<div class="dow">'+x+'</div>').join('')+'</div>'+
    '<div class="cal">'+cells+'</div>'+
    '<div class="row wrap" style="gap:11px;margin-top:12px">'+
     [['Treino','var(--pink)'],['Descanso ativo','var(--ok)'],['Descanso total','var(--lilac)']].map(([t,c])=>
@@ -14784,8 +15974,12 @@ function sheetReceita(id){
   '<p class="tiny" style="background:var(--surface-2);border-radius:11px;padding:11px;margin-bottom:15px;line-height:1.5">'+
    '<b>Dica:</b> '+esc(r.dica)+'</p>'+
   (r.fonte&&FONTES_REC[r.fonte]
-   ?'<p class="xtiny muted" style="line-height:1.6;margin-bottom:15px">Receita de: <a href="'+FONTES_REC[r.fonte].u+'" target="_blank" rel="noopener">'+
-     esc(FONTES_REC[r.fonte].n)+'</a>. Ingredientes e rendimento do original, preparo resumido; calorias calculadas pelo app.</p>'
+   ?'<p class="xtiny muted" style="line-height:1.6;margin-bottom:15px">Receita de: '+
+     (FONTES_REC[r.fonte].u
+      ?'<a href="'+FONTES_REC[r.fonte].u+'" target="_blank" rel="noopener">'+esc(FONTES_REC[r.fonte].n)+'</a>'
+      :esc(r.autor||FONTES_REC[r.fonte].n))+
+     '. Ingredientes e rendimento do original, preparo resumido; calorias calculadas pelo app.'+
+     (FONTES_REC[r.fonte].u?'':' Quando o original não diz o rendimento, a porção é uma estimativa.')+'</p>'
    :'')+
   (function(){
    /* Só as trocas desta receita. As dos ingredientes que estão faltando
@@ -15125,7 +16319,7 @@ function sheetSalvarRef(meal){
 function stAgua(){
  const m=metas(),d=hoje(),x=dia(d),a=x.agua||0;
  const dias=[];for(let i=6;i>=0;i--){const ds=addDias(d,-i);
-  dias.push({x:['D','S','T','Q','Q','S','S'][parseYmd(ds).getDay()],y:diaRO(ds).agua||0})}
+  dias.push({x:iniciaisDosDias()[parseYmd(ds).getDay()],y:diaRO(ds).agua||0})}
  const copos=Math.max(1,Math.round(m.agua/250)),cheios=Math.floor(a/250);
  const treino=(sessaoDe(d).s||{}).tipo==='treino';
  $('#st-agua').innerHTML=
@@ -16729,6 +17923,251 @@ function blocoCabe(){
   ?'Pelo que você anotou hoje, ainda cabem cerca de <b class="num">'+k+' kcal</b> e faltam <b class="num">'+p+' g</b> de proteína.'
   :'Pelo que você anotou, a meta de hoje já está perto do total. Se a fome apertar, coma: a meta é um guia, não um portão.')+'</p>';
 }
+/* =====================================================================
+   GUIA DE COMIDA
+   Tudo o que veio de imagens de perfis de culinária e não era receita com
+   quantidades: cardápios de exemplo, ideias rápidas e guias práticos. Os
+   textos foram reescritos; não trazem calorias nem promessa de emagrecer,
+   porque a quantidade certa é a da meta que o app calcula para a pessoa.
+   Cada item: [id, título, ícone, resumo, linhas [rótulo, texto], nota].
+   ===================================================================== */
+const GUIA_COMIDA=[
+ ['Semana pronta',[
+  ['almocos','Almoços simples para a semana','pot','5 dias, de arroz e feijão a omelete',[
+    ['Segunda','Arroz, feijão, lombo suíno e abobrinha'],
+    ['Terça','Batata-doce, lentilha, frango grelhado e cenoura'],
+    ['Quarta','Arroz, feijão, peixe branco e brócolis'],
+    ['Quinta','Mandioca, patinho moído, couve refogada e tomate'],
+    ['Sexta','Arroz, feijão, omelete e abóbora']],
+   'Troque à vontade: o que importa é ter proteína, um vegetal e um carboidrato em cada prato.'],
+  ['caseiro','Cardápio caseiro de segunda a sábado','pot','comida de casa, com salada todo dia',[
+    ['Segunda','Arroz, feijão, coxa e sobrecoxa assada, salada de pepino'],
+    ['Terça','Arroz, feijão, legumes assados, peixe, salada de tomate'],
+    ['Quarta','Arroz, feijão preto, carne de panela, legumes refogados'],
+    ['Quinta','Arroz, feijão, bisteca de porco, farofa de banana, salada de alface'],
+    ['Sexta','Arroz, feijão, macarrão, linguiça assada, salada de cenoura e repolho'],
+    ['Sábado','Arroz, panqueca de frango, vinagrete']],
+   'Nos dias de linguiça e farofa, encha mais o prato de salada.'],
+  ['jantares','Jantares leves para a semana','moon','7 jantares',[
+    ['Segunda','Frango grelhado, brócolis refogado e batata assada'],
+    ['Terça','Sopa de legumes com carne magra'],
+    ['Quarta','Peixe grelhado, abóbora assada e salada de repolho com cenoura'],
+    ['Quinta','Bife grelhado, lentilha cozida e rúcula com tomate'],
+    ['Sexta','Wrap integral com frango desfiado e vegetais'],
+    ['Sábado','Espetinho de frango ou carne, vinagrete, batata assada e salada de alface'],
+    ['Domingo','Sopa de legumes com frango e macarrão integral']],''],
+  ['semarroz','Jantar sem arroz e feijão','moon','4 combinações para variar',[
+    ['Ovo mexido','com cuscuz e suco natural'],
+    ['Isca de carne','com mandioca e salada mista'],
+    ['Pão integral','com patê de atum e salada mista'],
+    ['Batata-doce','com frango desfiado e salada mista']],''],
+  ['marmitas','Marmitas da semana','pot','5 marmitas para montar no domingo',[
+    ['Segunda','Arroz, feijão, carne moída e abobrinha'],
+    ['Terça','Batata-doce, frango e brócolis'],
+    ['Quarta','Arroz, grão-de-bico, lombo suíno e cenoura'],
+    ['Quinta','Purê de batata, frango desfiado e vagem'],
+    ['Sexta','Arroz, feijão, peixe grelhado e abóbora']],
+   'Para congelar, veja o guia Como congelar, mais embaixo.'],
+  ['cafe5','Café da manhã de segunda a sexta','sun','com pão, tapioca e cuscuz',[
+    ['Segunda','Pão com ovo'],['Terça','Iogurte com aveia'],['Quarta','Tapioca com queijo'],
+    ['Quinta','Cuscuz com ovos'],['Sexta','Pão com ricota'],
+    ['Para acompanhar','Mamão, banana, melão, laranja ou morango, e café, chá ou leite']],''],
+  ['cafesempao','Café da manhã sem pão','sun','5 dias, com fruta e proteína',[
+    ['Segunda','Cuscuz, ovos mexidos, mamão e café'],
+    ['Terça','Iogurte natural com aveia, morango e chia'],
+    ['Quarta','Tapioca com queijo minas, melão e chá'],
+    ['Quinta','Batata-doce, ovos cozidos, maçã e café'],
+    ['Sexta','Panqueca de banana, iogurte natural, morango e canela']],
+   'Ajuste as porções ao que você precisa.'],
+  ['legumes','Legumes para acompanhar','leaf','um acompanhamento por dia',[
+    ['Segunda','Brócolis e cenoura no vapor'],['Terça','Abobrinha grelhada e tomate'],
+    ['Quarta','Chuchu e vagem cozidos'],['Quinta','Couve-flor e beterraba cozidas'],
+    ['Sexta','Abóbora assada e couve refogada']],'Tempere só na hora de servir.'],
+  ['saladas','Saladas simples para variar','leaf','5 combinações de 3 ingredientes',[
+    ['Segunda','Repolho branco, cenoura ralada e maçã em cubos'],
+    ['Terça','Grão-de-bico cozido, tomate e pepino'],
+    ['Quarta','Batata cozida em cubos, ovos cozidos e salsinha'],
+    ['Quinta','Alface, manga e tomate-cereja'],
+    ['Sexta','Rúcula, beterraba cozida e cebola roxa']],'Tempere só na hora de servir.'],
+  ['mes','Uma rotina econômica de um mês','cart','a estrutura de um plano barato, para adaptar',[
+    ['Café da manhã','Pão caseiro com margarina e café com leite; mingau de leite com aveia e banana; iogurte natural com banana; pão com ovo mexido'],
+    ['Lanche da manhã','Uma fruta, variando entre maçã, bergamota, uva, banana e laranja'],
+    ['Almoço','Arroz com feijão ou lentilha, ou polenta ou massa, com cerca de 120 g de proteína (peito de frango, sobrecoxa sem pele, carne bovina, chuleta suína) e salada'],
+    ['Lanche da tarde','Iogurte natural, pão com margarina, banana ou uvas'],
+    ['Jantar','Sopa de legumes, frango desfiado com pão, omelete de 2 ovos com tomate e cebola, polenta com carne moída'],
+    ['Domingo','Livre: escolher com calma e repetir o que você gosta']],
+   'O plano de onde isto veio é de poucas calorias. Use a estrutura e ajuste as porções à meta que o app calculou para você.']
+ ]],
+ ['Ideias rápidas',[
+  ['lanches','10 lanches em potinho','heart','para levar na bolsa ou na mochila',[
+    ['Iogurte natural','com granola e banana'],['Frutas picadas','mamão, morango e kiwi'],
+    ['Palitos de legumes','cenoura e pepino com pasta de ricota'],['Aveia de geladeira','com maçã e canela'],
+    ['Mix de castanhas','com uva-passa e coco em lascas'],['Pipoca de panela','com pouco óleo e sal'],
+    ['Salada de frutas','banana, maçã, laranja e uva'],['Ovos cozidos','2 ovos com tomate-cereja'],
+    ['Grão-de-bico assado','tostado com páprica'],['Iogurte','com frutas vermelhas e mel']],''],
+  ['aveiageladeira','Aveia de geladeira: 9 combinações','sun','prepare de um dia para o outro',[
+    ['A base','4 colheres de sopa de aveia, meia xícara de leite ou iogurte natural e 1 colher de chá de chia. Misture num pote e deixe na geladeira.'],
+    ['Morango','com morangos picados'],['Maçã com canela','com maçã picada e canela'],
+    ['Mirtilo e amêndoas','com mirtilos, amêndoas e chia'],['Banana e nozes','com banana, nozes e um fio de mel'],
+    ['Manga com coco','trocando o leite por leite de coco, com manga e coco ralado'],
+    ['Amendoim e banana','com pasta de amendoim e banana'],
+    ['Chocolate','com pasta de amendoim, cacau em pó e gotas de chocolate'],
+    ['Mochaccino','com leite, cacau em pó e café coado forte'],['Cacau e banana','com cacau em pó e banana fatiada']],
+   'Se você tem alergia a amendoim ou a nozes, pule as combinações com eles.'],
+  ['cafeideias','Ideias de café da manhã','sun','11 combinações',[
+    ['Pão integral','com ovos mexidos com tomate e espinafre'],['Pão integral','com abacate e temperos'],
+    ['Aveia','com frutas, chia e um fio de mel'],['Granola','com iogurte natural e frutas'],
+    ['Panqueca de aveia','com banana e mel'],['Queijo cottage','com frutas e chia'],
+    ['Tapioca','com queijo branco e tomate'],['Mingau de aveia','cozido com leite e frutas por cima'],
+    ['Ovos cozidos','com frutas da estação'],['Pão integral','com ricota e um fio de mel'],
+    ['Pão integral','com pasta de amendoim e banana']],''],
+  ['recheios','Recheios para pão, wrap e tapioca','pot','11 recheios, sem forno',[
+    ['Frango desfiado','com cenoura ralada, maionese, mostarda, salsinha e sal'],
+    ['Ricota','com tomate seco, azeite, alho, manjericão e sal'],
+    ['Ovo cozido','amassado com maionese, mostarda, salsinha e cebolinha'],
+    ['Atum','com milho, maionese, cebolinha e limão'],
+    ['Peito de peru','com cream cheese, cenoura ralada, cebolinha e milho'],
+    ['Pasta de grão-de-bico','1 xícara de grão-de-bico, azeite, limão, alho, tahine, sal e páprica'],
+    ['Patinho e muçarela','100 g de patinho moído refogado com 1 fatia de muçarela'],
+    ['Atum com ricota','1 lata de atum com pasta de ricota, salsinha e cebola'],
+    ['Ovo com muçarela','2 ovos mexidos com 2 fatias de muçarela'],
+    ['Frango e cottage','100 g de frango desfiado com 1 colher de cottage, 1 fatia de muçarela, páprica e cebolinha'],
+    ['Banana com muçarela','1 banana com muçarela derretida (e meia dose de whey, se usar)']],''],
+  ['patês','Pastas e patês caseiros','pot','5 pastas para passar no pão',[
+    ['Ricota com ervas','ricota fresca, azeite, manjericão, salsa, sal e pimenta'],
+    ['Tomate seco','tomate seco, manjericão, alho, parmesão ralado e nozes ou pinoli'],
+    ['Patê de atum','atum escorrido, maionese, cebola roxa, salsa, limão, sal e pimenta'],
+    ['Patê de presunto','presunto cozido, cream cheese ou requeijão, mostarda e pimenta-do-reino'],
+    ['Patê de palmito','palmito em conserva escorrido, cream cheese ou requeijão, azeite, sal e pimenta']],''],
+  ['sanduiches','Sanduíches com proteína','pot','de frango, de ovo, de peru',[
+    ['Frango com muçarela',''],['Roast beef com queijo suíço e alface',''],['Peru com abacate',''],
+    ['Salada de frango',''],['Ovo cozido com queijo e tomate',''],
+    ['Ovo mexido na manteiga','em duas fatias de pão integral torrado'],
+    ['Ovo mexido com queijo','uma fatia de queijo derretida no ovo quente'],
+    ['Ovo mexido com presunto ou com espinafre',''],
+    ['Ovo mexido com abacate','abacate amassado no pão']],'Todos ficam melhores com pão integral e folhas por dentro.'],
+  ['fibras','Combinações para a vitamina render fibra','drop','4 combinações para bater com leite ou iogurte',[
+    ['Mamão, aveia e chia',''],['Ameixa, mamão e linhaça',''],
+    ['Laranja, mamão e aveia',''],['Manga, chia e laranja','']],
+   'Beba água ao longo do dia: a fibra só ajuda o intestino com líquido.'],
+  ['sucos','Combinações de suco','drop','sem coar e sem açúcar',[
+    ['Laranja e cenoura',''],['Abacaxi e hortelã',''],['Limão e gengibre',''],['Acerola e limão',''],
+    ['Morango e laranja',''],['Manga e limão',''],['Pepino e limão',''],['Maçã, beterraba e cenoura',''],
+    ['Melancia e gengibre',''],['Kiwi e água de coco',''],['Mamão e limão',''],['Morango e chia',''],
+    ['Abacaxi, pepino, limão e hortelã','']],
+   'Uma porção é de 200 a 300 ml. No dia a dia a fruta inteira vale mais que o suco, porque tem a fibra. Quem tem diabetes ou doença renal deve conversar com o profissional antes de tomar suco com frequência.'],
+  ['lowcarb','Ideias com pouco carboidrato','leaf','para quem escolheu comer menos pão, arroz e massa',[
+    ['Segunda','Arroz de couve-flor, frango desfiado e legumes'],['Terça','Omelete de legumes e salada'],
+    ['Quarta','Macarrão de abobrinha com frango'],['Quinta','Arroz de couve-flor, carne moída e brócolis'],
+    ['Sexta','Wrap de frango com abacate e salada'],
+    ['Lasanha de abobrinha','Fatie a abobrinha e refogue a carne moída com cebola. Monte camadas de abobrinha, ricota com ovo, carne, molho de tomate e muçarela, repita e cubra com queijo ralado. Asse a 200 °C por 20 minutos.'],
+    ['Outras ideias','Omelete com espinafre e queijo; salmão com abobrinha; castanhas com queijo em cubos; frango ao pesto com salada; creme de abacate com cacau']],
+   'Cortar carboidrato não é obrigatório para comer bem. Se você tem diabetes, doença renal ou usa remédio, converse com o profissional antes.'],
+  ['diabetes','Montar o prato com diabetes','heart','uma regra simples, sem balança',[
+    ['Um carboidrato','mandioquinha ou inhame, por exemplo'],['Uma proteína','frango desfiado, por exemplo'],
+    ['Hortaliças à vontade','abobrinha, cenoura e outras, em maior quantidade'],
+    ['A quantidade','a do seu plano: priorize as hortaliças e ajuste a porção de carboidrato']],
+   'Isto não substitui o plano do seu médico ou nutricionista, nem ajusta remédio ou insulina.']
+ ]],
+ ['Guias práticos',[
+  ['salada','Como montar uma salada completa','leaf','4 passos',[
+    ['1. Uma base de folhas','alface, rúcula, agrião ou mix de folhas: trazem fibra e enchem o prato'],
+    ['2. Vegetais','tomate, cenoura ralada, pepino, beterraba, brócolis: cor e variedade'],
+    ['3. Uma proteína','frango desfiado, ovo cozido, atum, espinafre, queijo'],
+    ['4. Sementes e temperos','chia, semente de abóbora, gergelim, orégano ou lemon pepper']],''],
+  ['molhos','8 molhos para salada','drop','fáceis, com ingredientes comuns',[
+    ['Vinagrete clássico','3 colheres de sopa de tomate picado, meia cebola roxa, salsinha, 1 colher de sopa de azeite, 1 de vinagre de vinho tinto, suco de meio limão, sal e pimenta'],
+    ['Limão com ervas','1 colher de sopa de azeite, suco de 1 limão, orégano, tomilho e alecrim, sal e pimenta'],
+    ['Deusa verde','meia xícara de iogurte natural, salsinha, coentro, hortelã, suco de 1 limão, 1 colher de chá de azeite e sal'],
+    ['Tahine e alho','1 colher de sopa de tahine, suco de meio limão, 1 dente de alho, 2 colheres de sopa de água morna e sal'],
+    ['Maracujá e mostarda','polpa de 1 maracujá, 1 colher de sopa de mostarda dijon, suco de meio limão, 1 colher de sopa de azeite e sal'],
+    ['Gergelim e gengibre','1 colher de sopa de shoyu, 1 de vinagre de arroz, 1 de gergelim, 50 g de gengibre ralado, suco de meia laranja e sal'],
+    ['Iogurte e hortelã','meia xícara de iogurte natural, hortelã, limão, 1 colher de chá de azeite e sal'],
+    ['Laranja e gengibre','suco de 1 laranja, 1 colher de sopa de azeite, gengibre ralado, pimenta e sal']],
+   'O shoyu já é salgado: no molho de gergelim, prove antes de pôr sal.'],
+  ['sazon','Tempero caseiro tipo sazon','pot','um pote que dura semanas',[
+    ['Misture','2 colheres de sopa de sal refinado, 2 de páprica doce, 1 de cebola em pó, 1 de alho em pó, 1 de cúrcuma, 1 colher de chá de pimenta-do-reino e 1 de orégano'],
+    ['Guarde','em pote fechado e seco, longe do fogão']],
+   'Já tem sal: ao usar, não acrescente mais. Se quiser menos sal, comece com 1 colher.'],
+  ['especiarias','Que tempero combina com cada carne','sparkle','6 combinações clássicas',[
+    ['Boi','alecrim, pimenta-do-reino, alho, tomilho, páprica e cominho'],
+    ['Cordeiro','hortelã, alecrim, alho, orégano, coentro e coentro em grão'],
+    ['Frango','estragão, tomilho, manjericão, orégano, páprica e coentro'],
+    ['Peru','sálvia, cebola, salsinha, mostarda e pimenta-da-jamaica'],
+    ['Peixe','endro, salsinha, limão, páprica doce e estragão'],
+    ['Carneiro','sálvia, pimenta-do-reino, tomilho, mostarda e pimenta-da-jamaica']],''],
+  ['peixe','Como comprar peixe','search','qual peixe para qual preparo',[
+    ['Para grelhar','filés firmes: tilápia, salmão, dourado, linguado'],
+    ['Para ensopado e moqueca','postas, que aguentam o cozimento: robalo, badejo, garoupa, cação'],
+    ['Para churrasco','cortes com pele, que protege na grelha: salmão, tambaqui, pintado, sardinha'],
+    ['Para fritar','cortes finos ficam mais crocantes: tilápia, merluza, pescada, sardinha'],
+    ['Para o dia a dia','os de menos gordura, mais fáceis de encaixar: tilápia, pescada branca, merluza, linguado'],
+    ['Peixe fresco','cheiro suave, nunca forte; olhos brilhantes; carne firme, que não afunda ao apertar; escamas bem presas']],''],
+  ['cortes','Cortes de carne e para que servem','cart','um kit de misturas para a semana',[
+    ['Coxa com sobrecoxa','assada ou ensopada; é barata e não resseca'],
+    ['Filé de frango','grelhado, em bife, empanado no forno'],
+    ['Coxão mole','bife; fica macio se não passar do ponto'],
+    ['Miolo de paleta','cortado para carne de panela'],
+    ['Patinho','moído, ou em tiras para um strogonoff mais magro'],
+    ['Acém moído','almôndegas e molhos; é mais gordo e saboroso'],
+    ['Pernil sem osso e sem pele','picadinho ou assado'],
+    ['Bisteca suína','grelhada'],
+    ['Linguiça','de vez em quando: é mais salgada e mais gordurosa']],''],
+  ['congelar','Como congelar sem estragar a comida','timer','antes, o que pode, o que evitar e por quanto tempo',[
+    ['Antes de congelar','espere esfriar por completo; divida em porções; tire o ar do saco ou do pote; escreva o nome e a data'],
+    ['Pode congelar','carne bovina em porções, crua; frango cru ou cozido; peixe cru em porções, temperando depois de descongelar; arroz e feijão já cozidos, em potes; legumes branqueados; pão fatiado; frutas picadas para vitamina; sopas e caldos, deixando espaço no pote'],
+    ['Evite congelar','alface, pepino, tomate cru, batata crua, maionese, creme de leite fresco e ovo com casca'],
+    ['Carne bovina','6 a 12 meses'],['Frango','9 a 12 meses'],['Peixe','2 a 3 meses'],
+    ['Feijão cozido','até 3 meses'],['Arroz cozido','até 1 mês'],['Sopas e caldos','2 a 3 meses'],['Pão','até 3 meses'],
+    ['Ao descongelar','na geladeira, e não na bancada; o que já descongelou não volta ao congelador sem antes ser cozido']],
+   'Quanto mais rápido congelar e quanto melhor fechar, melhor fica a qualidade.'],
+  ['marmitacong','Marmitas para congelar','pot','combinações que aguentam o congelador',[
+    ['Frango grelhado','com arroz integral e legumes'],['Carne moída','com arroz e abobrinha'],
+    ['Carne moída','com arroz e vagem'],['Peixe','com arroz, ervilha e cenoura'],
+    ['Frango com creme de milho','e arroz'],['Feijoada leve','com arroz e couve'],
+    ['Escondidinho de frango','com batata-doce'],['Omelete assada','com arroz e legumes'],
+    ['Patinho','com purê de batata e legumes'],['Tilápia','com purê de mandioquinha e brócolis'],
+    ['Frango à parmegiana assado','com arroz e legumes'],['Almôndegas ao molho','com macarrão integral'],
+    ['Frango desfiado','com arroz, feijão e couve'],['Strogonoff de frango','com arroz'],
+    ['Carne de panela','com mandioca e legumes']],
+   'Salada e folhas não vão: monte à parte, na hora.'],
+  ['trocas','Trocas simples','redo','pequenas escolhas, sem proibir nada',[
+    ['Ovo frito','pelo ovo cozido: menos gordura'],['Frango frito','pelo assado: menos gordura e sódio'],
+    ['Torrada com geleia','pela torrada com abacate: mais fibra e gordura boa'],
+    ['Hambúrguer industrializado','pelo caseiro: você escolhe o que entra'],
+    ['Batata frita','pela batata cozida ou assada'],['Iogurte açucarado','pelo iogurte natural ou grego, com fruta']],''],
+  ['planejar','Planejar a semana e gastar menos','cart','4 hábitos de compra',[
+    ['Planeje','as refeições da semana antes de ir ao mercado'],
+    ['Compre da estação','fruta e verdura da época são mais baratas e mais saborosas'],
+    ['Prefira o in natura','comida de verdade rende mais do que a pronta'],
+    ['Aproveite inteiro','talos, folhas e cascas bem lavados entram em caldos, refogados e bolos']],'']
+ ]]
+];
+function stGuia(){
+ const linhas=function(arr){
+  return '<div class="stack" style="gap:0">'+arr.map(function(x){
+   return '<div class="li" style="align-items:flex-start"><div class="grow"><div class="ttl">'+esc(x[0])+'</div>'+
+    (x[1]?'<div class="sub" style="line-height:1.55">'+esc(x[1])+'</div>':'')+'</div></div>';
+  }).join('')+'</div>';
+ };
+ $('#st-guia').innerHTML=
+  '<div class="card hero">'+chTtl('book','Guia de comida')+
+   '<p class="tiny muted" style="line-height:1.7">Cardápios de exemplo, ideias para quando falta tempo ou vontade e guias práticos. '+
+   'Não trazem calorias de propósito: a quantidade certa é a da sua meta, que o app calcula na aba <b>O que comi</b>. '+
+   'Para receitas com quantidades, veja <b>O que comer</b>.</p>'+
+   '<button class="btn gh bl sm" style="margin-top:10px" data-a="go-sub" data-tab="nutri" data-st="receitas">'+ic('book')+' Ver as receitas</button></div>'+
+  GUIA_COMIDA.map(function(g){
+   return '<div class="lbl" style="margin:6px 2px -4px">'+esc(g[0])+'</div>'+
+    g[1].map(function(it){
+     return dobra('guia:'+it[0],it[1],it[2],it[3],function(){
+      return '<div class="card">'+chTtl(it[2],it[1])+linhas(it[4])+
+       (it[5]?'<p class="xtiny muted" style="margin-top:10px;line-height:1.6">'+esc(it[5])+'</p>':'')+'</div>';
+     });
+    }).join('');
+  }).join('')+
+  '<p class="xtiny muted" style="line-height:1.6;padding:0 4px">Ideias adaptadas de imagens de perfis de culinária saudável, com texto reescrito. '+
+  'Servem de ponto de partida, não de prescrição.</p>';
+}
 function stDelivery(){
  const atual=DELIVERY.find(function(x){return x[0]===S.ui.delivery})||null;
  const lista=function(itens,cor){
@@ -16770,8 +18209,8 @@ function stDelivery(){
 function renderNutri(){
  const s=S.ui.sub.nutri;
  $$('#nutriTabs .subtab').forEach(b=>b.classList.toggle('on',b.dataset.st===s));
- ['diario','receitas','delivery','agua','bebidas','compras'].forEach(k=>{const el=$('#st-'+k);if(el)el.hidden=(k!==s)});
- ({diario:stDiario,receitas:stReceitas,delivery:stDelivery,agua:stAgua,bebidas:stBebidas,compras:stCompras}[s]||stDiario)();
+ ['diario','receitas','guia','delivery','agua','bebidas','compras'].forEach(k=>{const el=$('#st-'+k);if(el)el.hidden=(k!==s)});
+ ({diario:stDiario,receitas:stReceitas,guia:stGuia,delivery:stDelivery,agua:stAgua,bebidas:stBebidas,compras:stCompras}[s]||stDiario)();
 }
 
 
@@ -20607,7 +22046,7 @@ function calendarioSaude(){
   cells+='<button class="cday'+(ds===hoje()?' today':'')+'" data-a="dia-saude" data-d="'+ds+'" '+
    'title="'+esc(titulo)+'">'+i+'<span class="pts">'+pontos+'</span></button>';
  }
- const mesNome=d0.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ const mesNome=d0.toLocaleDateString(LOC(),{month:'long',year:'numeric'});
  const legenda=[['var(--blue)','aplicação feita','cheio'],
   ['var(--blue)','próxima aplicação','vazio'],
   ['var(--bad)','menstruação','cheio'],
@@ -20617,7 +22056,7 @@ function calendarioSaude(){
    '<button class="btn gh xs" data-a="mes-saude" data-v="-1" aria-label="Mês anterior">'+ic('left')+'</button>'+
    '<h2 style="font-size:16px">'+mesNome.charAt(0).toUpperCase()+mesNome.slice(1)+'</h2>'+
    '<button class="btn gh xs" data-a="mes-saude" data-v="1" aria-label="Próximo mês">'+ic('right')+'</button></div>'+
-  '<div class="cal" style="margin-bottom:6px">'+['D','S','T','Q','Q','S','S'].map(x=>'<div class="dow">'+x+'</div>').join('')+'</div>'+
+  '<div class="cal" style="margin-bottom:6px">'+iniciaisDosDias().map(x=>'<div class="dow">'+x+'</div>').join('')+'</div>'+
   '<div class="cal">'+cells+'</div>'+
   '<div class="row wrap" style="gap:10px;margin-top:12px">'+legenda.map(([c,t,tipo])=>
    '<span class="row xtiny" style="gap:5px"><span style="width:8px;height:8px;border-radius:50%;'+
@@ -22037,6 +23476,14 @@ const ONDE=[
  ['O que comi','Comida, O que comi','nutri','diario','diario caloria proteina registrar refeicao almoco jantar'],
  ['Cardápio de hoje','Início','inicio','','menu refeicao trocar comida'],
  ['Receitas','Comida, O que comer','nutri','receitas','cozinhar o que comer prato'],
+ ['Cardápios de exemplo da semana','Comida, Guia','nutri','guia','cardapio semana almoco jantar marmita cafe da manha pronto','Almoços simples'],
+ ['Marmitas da semana','Comida, Guia','nutri','guia','marmita congelar semana domingo','Marmitas da semana'],
+ ['Como congelar alimentos','Comida, Guia','nutri','guia','congelar descongelar freezer conservar tempo','Como congelar'],
+ ['Molhos para salada','Comida, Guia','nutri','guia','molho vinagrete tahine iogurte salada tempero','molhos para salada'],
+ ['Temperos para cada carne','Comida, Guia','nutri','guia','especiarias tempero carne frango peixe sazon ervas','Que tempero combina'],
+ ['Como comprar peixe','Comida, Guia','nutri','guia','peixe tilapia salmao moqueca fresco comprar','Como comprar peixe'],
+ ['Lanches em potinho','Comida, Guia','nutri','guia','lanche pote levar bolsa ideias rapido','10 lanches'],
+ ['Recheios para pão, wrap e tapioca','Comida, Guia','nutri','guia','recheio pasta pate sanduiche tapioca ricota atum','Recheios'],
  ['Guia de delivery','Comida, Delivery','nutri','delivery','pedir ifood restaurante lanche pizza japones hamburguer fora de casa entrega'],
  ['Alergia e o que você não come','Comida, O que comer','nutri','receitas','restricao vegano vegetariano lactose gluten','O que você não come'],
  ['Suplementos','Comida, O que comer','nutri','receitas','creatina whey vitamina biotina','Suplementos'],
@@ -22047,7 +23494,7 @@ const ONDE=[
  ['Medidas e fotos do corpo','Progresso, Medidas','prog','medidas','cintura quadril ombro gordura foto evolucao antes depois'],
  ['Exames','Progresso, Exames','prog','exames','sangue testosterona estradiol hemograma resultado'],
  ['Hábitos','Progresso, Hábitos','prog','habitos','rotina costume'],
- ['Minha semana','Progresso, Minha semana','prog','semana','trabalho estudo escola horario ocupado'],
+ ['Minha semana','Progresso, Minha semana','prog','semana','trabalho estudo escola horario ocupado compromisso evento consulta prova uma vez toda semana repete'],
  ['Resumo','Progresso, Resumo','prog','resumo','relatorio balanco'],
  ['Anotações','Progresso, Anotações','prog','notas','nota escrever bloco'],
  ['Pele','Cuidados, Pele','cuidados','pele','skincare acne espinha protetor solar retinoide hidratante mancha'],
@@ -22062,7 +23509,7 @@ const ONDE=[
  ['Terapia hormonal','Cuidados, Terapia hormonal','cuidados','hormonio','hormonio testosterona estrogenio estradiol aplicacao injecao guia hrt'],
  ['Humor e cabeça','Cuidados, Humor e cabeça','cuidados','humor','ansiedade depressao disforia triste crise sentimento'],
  ['Direitos e serviços','Cuidados, Direitos e serviços','cuidados','servicos','sus retificar nome social cpf cirurgia ambulatorio profissional psicologo endocrinologista'],
- ['Pedir ajuda agora','Cuidados, Direitos e serviços','cuidados','servicos','cvv 188 suicidio crise emergencia socorro violencia','Onde pedir ajuda'],
+ ['Pedir ajuda agora','Cuidados, Direitos e serviços','cuidados','servicos','cvv 188 suicidio crise emergencia socorro violencia crisis suicide suicidal hotline helpline help emergency violence','Onde pedir ajuda'],
  ['Foto de perfil','Perfil','perfil','','bolinha avatar imagem'],
  ['Cores e bandeira','Perfil, Cores e tema','perfil','cores','tema escuro claro aparencia visual nao binarie'],
  ['Seus dados e pronome','Perfil, Você','perfil','voce','nome idade nascimento aniversario altura peso identidade inicio do hormonio'],
@@ -22097,7 +23544,9 @@ function ondeAcha(q){
   return t.some(function(w){return w.indexOf(p)===0})?1:texto.indexOf(p)>=0?2:-1;
  };
  return todas.map(function(e){
-  const nome=nrm(e[0]),resto=nrm(e[1])+' '+nrm(e[4]);
+  /* em inglês a pessoa digita o que está lendo: busca também no texto traduzido */
+  const en=idioma()==='en';
+  const nome=nrm(e[0])+(en?' '+nrm(T(e[0])):''),resto=nrm(e[1])+' '+nrm(e[4])+(en?' '+nrm(T(e[1])):'');
   let soma=0;
   for(let i=0;i<palavras.length;i++){
    const n=nota(nome,palavras[i]),r=nota(resto,palavras[i]);
@@ -22136,7 +23585,7 @@ function ondeIr(n){
  const acha=function(){
   return [].slice.call(document.querySelectorAll('#tab-'+e[2]+' .dobra, #tab-'+e[2]+' .card')).find(function(c){
    const t=c.querySelector('.dt,h2,h3,.ch');
-   return c.getBoundingClientRect().height>0&&t&&t.textContent.indexOf(e[5])>=0;
+   return c.getBoundingClientRect().height>0&&t&&t.textContent.indexOf(T(e[5]))>=0;
   });
  };
  let el=acha();if(!el)return;
@@ -22660,7 +24109,7 @@ function fotoDePerfil(file){
 }
 function cartaoDoPerfil(){
  const p=S.perfil,disf=!!p.disfarce,tem=!!p.foto&&!disf;
- const titulo=p.nome?'Olá, '+esc(p.nome):'Seu perfil';
+ const titulo=p.nome?T('Olá, {0}',[esc(p.nome)]):'Seu perfil';
  const texto='<p class="tiny muted" style="line-height:1.65;margin-top:10px">Tudo que o app usa para montar o seu dia fica aqui, '+
   'separado por assunto. Nada disto sai do aparelho.</p>';
  /* com o disfarce ligado, nem foto nem bandeira */
@@ -22908,23 +24357,57 @@ function stConquistas(){
    ===================================================================== */
 function corBloco(t){const x=AG_TIPOS.find(function(a){return a[0]===t});return x?x[2]:'#6b7280'}
 function nomeBloco(t){const x=AG_TIPOS.find(function(a){return a[0]===t});return x?x[1]:'Outro'}
+/* A folha de marcar um horário. Com `b`, é a de mudar o que já existe. */
+function sheetAgenda(w,b){
+ const uma=!!(b&&b.data);
+ S.ui.agTipo=b?b.o:'trabalho';S.ui.agRep=uma?'uma':'semana';
+ sheet((b?'Mudar horário — ':'Marcar horário — ')+ROT_DIAS[w],
+  '<p class="tiny muted" style="line-height:1.65;margin-bottom:12px">O que já ocupa este horário.</p>'+
+  '<div class="row" style="gap:9px">'+
+   '<label class="fld grow">Começa<input type="time" id="agIni" value="'+esc(b?b.ini:'08:00')+'"></label>'+
+   '<label class="fld grow">Termina<input type="time" id="agFim" value="'+esc(b?b.fim:'12:00')+'"></label></div>'+
+  '<div class="lbl" style="margin:13px 0 7px">O que é</div>'+
+  '<div class="row wrap" style="gap:6px" id="agTipos">'+AG_TIPOS.map(function(t){
+   return '<button class="chip'+(t[0]===S.ui.agTipo?' on':'')+'" data-a="ag-tipo" data-v="'+t[0]+'">'+esc(t[1])+'</button>';
+  }).join('')+'</div>'+
+  '<label class="fld" style="margin-top:12px">Nome <span class="muted">(se quiser)</span>'+
+   '<input type="text" id="agNome" maxlength="40" placeholder="Consulta, prova, reunião" value="'+esc(b?b.n||'':'')+'"></label>'+
+  '<div class="lbl" style="margin:13px 0 7px">Quando</div>'+
+  '<div class="row wrap" style="gap:6px" id="agRep">'+
+   '<button class="chip'+(uma?'':' on')+'" data-a="ag-rep" data-v="semana">Toda semana</button>'+
+   '<button class="chip'+(uma?' on':'')+'" data-a="ag-rep" data-v="uma">Só uma vez</button></div>'+
+  '<p class="xtiny muted" id="agRepDica" style="line-height:1.6;margin-top:7px">'+
+   (uma?'Aparece só nesse dia e some depois, como num calendário.'
+    :'Fica salvo e volta toda '+esc(ROT_DIAS[w].toLowerCase())+'.')+'</p>'+
+  '<label class="fld" id="agDataBox"'+(uma?'':' hidden')+' style="margin-top:9px">Em que dia'+
+   '<input type="date" id="agData" min="'+hoje()+'" value="'+esc(uma?b.data:dataDoDia(w))+'"></label>'+
+  '<div id="agErro" class="xtiny" style="color:var(--bad);min-height:4px;margin-top:9px"></div>'+
+  '<button class="btn acc bl" style="margin-top:8px" data-a="ag-ok" data-w="'+w+'"'+(b?' data-id="'+esc(b.id)+'"':'')+'>Guardar</button>'+
+  (b?'<button class="btn gh bl sm" style="margin-top:8px" data-a="'+(uma?'ag-rm-u':'ag-rm')+'" data-w="'+w+
+   '" data-id="'+esc(b.id)+'" data-fecha="1">Tirar este horário</button>':''),
+  ROT_DIAS[w]);
+}
 function stSemana(){
  const hojeW=new Date(hoje()+'T12:00:00').getDay();
- const totalBlocos=[0,1,2,3,4,5,6].reduce(function(a,w){return a+blocosDoDia(w).length},0);
+ const totalBlocos=[0,1,2,3,4,5,6].reduce(function(a,w){return a+blocosDoDia(w).length},0)+avulsosFuturos().length;
  let h=
   '<div class="card hero">'+chTtl('cal','Minha semana',
     totalBlocos?'<span class="tag o">'+totalBlocos+'</span>':'')+
    '<p class="tiny muted" style="line-height:1.7">Marque o que já está ocupado: trabalho, estudo, sono, '+
-   'deslocamento. O app usa isto para achar onde cabem os seus hábitos, o treino e a comida — '+
+   'deslocamento, uma consulta. O app usa isto para achar onde cabem os seus hábitos, o treino e a comida — '+
    'e para parar de sugerir horário que você não tem.</p>'+
+   '<p class="tiny muted" style="line-height:1.7;margin-top:8px">Tudo o que você marca aparece em <b>Sua rotina de hoje</b>, no Início. '+
+   'O que <b>repete toda semana</b> fica salvo. O que vale <b>uma vez só</b> some depois do dia, como num calendário. '+
+   'Toque num horário para mudar.</p>'+
    (totalBlocos?'':'<p class="tiny" style="line-height:1.7;margin-top:9px;color:var(--warn)">'+
     'Ainda não tem nada marcado. Sem isso, o app considera o seu dia inteiro livre entre acordar e dormir.</p>')+
    '<p class="xtiny muted" style="line-height:1.6;margin-top:9px">O dia começa às <b>'+
    esc(S.perfil.acordar||'07:00')+'</b> e termina às <b>'+esc(S.perfil.dormir||'23:00')+'</b>, '+
    'como está no Perfil.</p></div>';
 
+ const lim=ymd(new Date(Date.now()+6*864e5));
  for(let w=0;w<7;w++){
-  const bs=blocosDoDia(w), livre=minutosLivres(w);
+  const dw=dataDoDia(w), bs=blocosDoDia(w,dw), livre=minutosLivres(w,dw);
   h+='<div class="card'+(w===hojeW?' hero':'')+'">'+
    '<div class="row" style="gap:8px;align-items:baseline">'+
     '<div class="grow" style="font-weight:700;font-size:15px">'+ROT_DIAS[w]+
@@ -22936,16 +24419,31 @@ function stSemana(){
     ?'<div class="stack" style="gap:6px;margin-top:10px">'+bs.map(function(b){
       return '<div class="row" style="gap:9px;align-items:center">'+
        '<span style="flex:none;width:4px;height:26px;border-radius:99px;background:'+corBloco(b.o)+'"></span>'+
-       '<span class="num tiny" style="flex:none;min-width:84px">'+esc(b.ini)+' – '+esc(b.fim)+'</span>'+
-       '<span class="grow tiny">'+esc(nomeBloco(b.o))+'</span>'+
-       '<button class="chip rm" data-a="ag-rm" data-w="'+w+'" data-id="'+esc(b.id)+'" '+
-        'aria-label="Tirar este bloco">'+ic('x')+'</button></div>';
+       '<button class="grow" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;text-align:left;min-width:0" data-a="ag-edit" '+
+        'data-id="'+esc(b.id)+'" aria-label="Mudar: '+esc(b.n||nomeBloco(b.o))+', '+esc(b.ini)+' às '+esc(b.fim)+'">'+
+        '<span class="num tiny" style="flex:none;min-width:84px">'+esc(b.ini)+' – '+esc(b.fim)+'</span>'+
+        '<span class="tiny" style="flex:1 1 '+((b.n||'').length>14?'100%':'60px')+';min-width:0;overflow-wrap:anywhere">'+esc(b.n||nomeBloco(b.o))+'</span></button>'+
+       (b.data?'<span class="tag n" style="flex:none">só '+esc(fmtCurto(b.data))+'</span>':'')+
+       '<button class="chip rm" data-a="'+(b.data?'ag-rm-u':'ag-rm')+'" data-w="'+w+'" data-id="'+esc(b.id)+'" '+
+        'aria-label="Tirar este horário">'+ic('x')+'</button></div>';
      }).join('')+'</div>'
     :'<p class="xtiny muted" style="margin-top:8px">Dia todo livre.</p>')+
    '<button class="btn gh sm" style="margin-top:10px" data-a="ag-novo" data-w="'+w+'">'+
     ic('plus')+' Marcar um horário</button>'+
    '</div>';
  }
+ /* os de uma vez só que ainda estão longe, para não ficarem escondidos */
+ const longe=avulsosFuturos().filter(function(b){return b.data>lim});
+ if(longe.length)h+='<div class="card">'+chTtl('cal','Mais adiante','<span class="tag n">'+longe.length+'</span>')+
+  '<div class="stack" style="gap:6px;margin-top:4px">'+longe.map(function(b){
+   return '<div class="row" style="gap:9px;align-items:center">'+
+    '<span style="flex:none;width:4px;height:26px;border-radius:99px;background:'+corBloco(b.o)+'"></span>'+
+    '<button class="grow" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;text-align:left;min-width:0" data-a="ag-edit" '+
+     'data-id="'+esc(b.id)+'" aria-label="Mudar: '+esc(b.n||nomeBloco(b.o))+', '+esc(fmtCurto(b.data))+' às '+esc(b.ini)+'">'+
+     '<span class="num tiny" style="flex:none;min-width:84px">'+esc(fmtCurto(b.data))+' · '+esc(b.ini)+'</span>'+
+     '<span class="tiny" style="flex:1 1 '+((b.n||'').length>14?'100%':'60px')+';min-width:0;overflow-wrap:anywhere">'+esc(b.n||nomeBloco(b.o))+'</span></button>'+
+    '<button class="chip rm" data-a="ag-rm-u" data-id="'+esc(b.id)+'" aria-label="Tirar este horário">'+ic('x')+'</button></div>';
+  }).join('')+'</div></div>';
  h+='<div class="card">'+chTtl('wand','Copiar de um dia para os outros')+
   '<p class="tiny muted" style="line-height:1.65">Se a sua semana se repete, marque um dia e copie.</p>'+
   '<div class="row wrap" style="gap:6px;margin-top:10px">'+ROT_CURTO.map(function(n,w){
@@ -23005,7 +24503,7 @@ function stHabitos(){
   'Toque no nome para mudar ou apagar.</p></div>';
 
  /* a rotina calculada de hoje */
- const rot=rotinaSemana(w), livre=minutosLivres(w);
+ const rot=rotinaSemana(w,d), livre=minutosLivres(w,d);
  h+='<div class="card">'+chTtl('clock','Onde isso cai hoje',
    '<span class="tag '+(livre>=60?'o':'w')+'">'+(livre>=60?Math.floor(livre/60)+'h'+(livre%60?' '+(livre%60):''):livre+' min')+' livre</span>')+
   (rot.length
@@ -23313,6 +24811,20 @@ function pf_tema(){
    }).join('')+'</div>'+
    '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">Muda as cores do app inteiro, no claro e no escuro. '+
    'O ícone na tela inicial do celular continua o mesmo.</p></div>';
+}
+/* Fica sempre nos dois idiomas, de propósito: quem abriu o app em inglês por
+   engano precisa conseguir voltar, e quem ainda não achou o inglês precisa
+   entender o que está vendo. */
+function pf_idioma(){
+ return '<div class="card">'+chTtl('book','Idioma · Language')+
+  '<div class="seg">'+[['pt','Português','pt-BR'],['en','English','en']].map(function(x){
+   const on=idioma()===x[0];
+   return '<button class="'+(on?'on':'')+'" lang="'+x[2]+'" data-a="idioma" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>';
+  }).join('')+'</div>'+
+  '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">O inglês está sendo traduzido por partes: '+
+   'o que ainda não foi traduzido continua em português. Seus dados não mudam.</p>'+
+  '<p class="xtiny muted" lang="en" style="margin-top:6px;line-height:1.6">English is being translated in stages: '+
+   'anything not translated yet stays in Portuguese. Your data does not change.</p></div>';
 }
 function pf_guardar(){
  const p=S.perfil,m=metas();
@@ -23704,6 +25216,7 @@ const PF_GRUPOS=[
  ['rotina',   'Sua rotina',     'clock',   'o que aparece no Início e na rotina, refeições e horários'],
  ['lembrete', 'Lembretes',      'bell',    'água e os horários do dia'],
  ['cores',    'Cores e tema',   'sparkle', 'claro, escuro e a sua bandeira'],
+ ['idioma',   'Idioma · Language', 'book', 'português, English'],
  ['ver',      'O que você vê',  'face',    'números, comida, contador e avisos escondidos'],
  ['privado',  'Privacidade',    'check',   'disfarce, senha e onde os seus dados ficam'],
  ['sobre',    'Sobre o app',    'book',    'em que ele se baseia, e o que ele não é']
@@ -23715,6 +25228,7 @@ const PF_BLOCOS={
  rotina:[pf_inicio,pf_rotina,pf_refeicoes,pf_horarios],
  lembrete:[pf_notifica,pf_lembAgua,pf_lembretes],
  cores:[pf_tema],
+ idioma:[pf_idioma],
  ver:[pf_comida,pf_ocultar,pf_contador,pf_avisosDano],
  privado:[pf_disfarce,pf_senha,pf_guardar,pf_avisosAqui],
  sobre:[pf_instalar,pf_ciencia,pf_oQueE,pf_creditos,pf_desligar,pf_avisoFinal]
@@ -25312,6 +26826,12 @@ document.addEventListener('click',ev=>{
   case 'foto-escolher':{const i=$('#perfilFotoIn');if(i)i.click();break}
   case 'foto-tirar':{const antes=S.perfil.foto;S.perfil.foto='';save('base');render();
    toast('Foto tirada',function(){S.perfil.foto=antes;save('base');render()});break}
+  case 'idioma':{
+   const v=d.v==='en'?'en':'pt';
+   if(S.perfil.lang===v)break;
+   S.perfil.lang=v;save('base');
+   carregaIdioma(function(){aplicaIdioma();render()});
+   break}
   case 'perfil-ir':{S.ui.tab='perfil';S.ui.sub.perfil=d.v;window.scrollTo(0,0);render();break}
   case 'perfil-hub':{S.ui.sub.perfil=null;window.scrollTo(0,0);render();break}
   case 'cuid-ir':{S.ui.sub.cuidados=d.v;window.scrollTo(0,0);render();break}
@@ -25439,21 +26959,24 @@ document.addEventListener('click',ev=>{
    if(v.exs.every(e2=>y.voz.ex[e2.id])){y.voz.feito=true;y.hab.voz=true}
    save('dia',hj);if(d.close)closeSheet();render();break}
   /* ---------------- MINHA SEMANA ---------------- */
-  case 'ag-novo':{
-   const w=+d.w;
-   sheet('Marcar horário — '+ROT_DIAS[w],
-    '<p class="tiny muted" style="line-height:1.65;margin-bottom:12px">O que já ocupa este horário.</p>'+
-    '<div class="row" style="gap:9px">'+
-     '<label class="fld grow">Começa<input type="time" id="agIni" value="08:00"></label>'+
-     '<label class="fld grow">Termina<input type="time" id="agFim" value="12:00"></label></div>'+
-    '<div class="lbl" style="margin:13px 0 7px">O que é</div>'+
-    '<div class="row wrap" style="gap:6px" id="agTipos">'+AG_TIPOS.map(function(t,i){
-     return '<button class="chip'+(i===0?' on':'')+'" data-a="ag-tipo" data-v="'+t[0]+'">'+esc(t[1])+'</button>';
-    }).join('')+'</div>'+
-    '<div id="agErro" class="xtiny" style="color:var(--bad);min-height:4px;margin-top:9px"></div>'+
-    '<button class="btn acc bl" style="margin-top:8px" data-a="ag-ok" data-w="'+w+'">Guardar</button>',
-    ROT_DIAS[w]);
-   S.ui.agTipo='trabalho';
+  case 'ag-novo':sheetAgenda(+d.w,null);break;
+  case 'ag-edit':{
+   /* acha o horário onde ele estiver: no que repete ou no de uma vez só */
+   if(String(d.id).indexOf('cfg')===0){
+    toast('Esse horário vem de "Sua rotina", no Perfil. Mude lá.');break}
+   let b=null,w=0;
+   Object.keys(S.agenda).forEach(function(k){
+    const z=S.agenda[k].find(function(y){return y.id===d.id});if(z){b=z;w=+k}});
+   if(!b){const z=(S.agendaUnica||[]).find(function(y){return y.id===d.id});if(z){b=z;w=parseYmd(z.data).getDay()}}
+   if(!b)break;
+   sheetAgenda(w,b);break}
+  case 'ag-rep':{
+   S.ui.agRep=d.v==='uma'?'uma':'semana';
+   $$('#agRep .chip').forEach(function(b){b.classList.toggle('on',b.dataset.v===S.ui.agRep)});
+   const bx=$('#agDataBox'),dc=$('#agRepDica');
+   if(bx)bx.hidden=S.ui.agRep!=='uma';
+   if(dc)dc.textContent=S.ui.agRep==='uma'?'Aparece só nesse dia e some depois, como num calendário.'
+    :'Fica salvo e volta toda semana.';
    break}
   case 'ag-tipo':{
    S.ui.agTipo=d.v;
@@ -25464,10 +26987,45 @@ document.addEventListener('click',ev=>{
    const err=$('#agErro');
    if(!hhmmOk(ini)||!hhmmOk(fim)){if(err)err.textContent='Preencha as duas horas.';return}
    if(emMin(fim)<=emMin(ini)){if(err)err.textContent='A hora de terminar tem que ser depois da de começar.';return}
-   S.agenda[w]=(S.agenda[w]||[]).concat([{id:'a'+Date.now(),ini,fim,o:S.ui.agTipo||'trabalho'}]).slice(0,12);
-   save('base');closeSheet();render();toast('Marcado');break}
+   const nome=(($('#agNome')||{}).value||'').trim().slice(0,40);
+   /* mudando um que existe: guarda o id (a marca de "feito" continua) e
+      acha onde ele estava, para tirar de lá se ele trocar de tipo */
+   let velhoW=null,iR=-1,iU=-1;
+   if(d.id){
+    Object.keys(S.agenda).forEach(function(k){
+     const i=S.agenda[k].findIndex(function(z){return z.id===d.id});if(i>=0){velhoW=k;iR=i}});
+    iU=(S.agendaUnica||[]).findIndex(function(z){return z.id===d.id});
+   }
+   const existe=iR>=0||iU>=0;
+   const novo={id:existe?d.id:'a'+Date.now(),ini,fim,o:S.ui.agTipo||'trabalho',n:nome};
+   const tiraVelho=function(){
+    if(iR>=0)S.agenda[velhoW].splice(iR,1);
+    else if(iU>=0)S.agendaUnica.splice(iU,1);
+   };
+   if(S.ui.agRep==='uma'){
+    const data=(($('#agData')||{}).value||'');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(data)||ymd(parseYmd(data))!==data){if(err)err.textContent='Escolha o dia.';return}
+    if(data<hoje()){if(err)err.textContent='Esse dia já passou.';return}
+    if(iU<0&&(S.agendaUnica||[]).length>=60){if(err)err.textContent='Já são muitos horários avulsos. Tire os que não precisa mais.';return}
+    novo.data=data;
+    if(iU>=0)S.agendaUnica[iU]=novo;
+    else{tiraVelho();S.agendaUnica=(S.agendaUnica||[]).concat([novo])}
+    save('base');closeSheet();render();
+    toast((existe?'Mudado para ':'Marcado para ')+ROT_DIAS[parseYmd(data).getDay()].toLowerCase()+', '+fmtCurto(data));break;
+   }
+   if(iR>=0&&velhoW===w)S.agenda[w][iR]=novo;
+   else{
+    if((S.agenda[w]||[]).length>=12){if(err)err.textContent='Esse dia já tem 12 horários. Tire algum antes.';return}
+    tiraVelho();
+    S.agenda[w]=(S.agenda[w]||[]).concat([novo]);
+   }
+   save('base');closeSheet();render();toast(existe?'Mudado, toda semana':'Marcado, toda semana');break}
+  case 'ag-rm-u':
+   if(d.fecha)closeSheet();
+   apagaComVolta(()=>S.agendaUnica||(S.agendaUnica=[]),b=>b.id===d.id,'Tirado');break;
   case 'ag-rm':{
    const w=String(+d.w);
+   if(d.fecha)closeSheet();
    apagaComVolta(()=>S.agenda[w]||(S.agenda[w]=[]),b=>b.id===d.id,'Tirado');break}
   case 'ag-copiar':{
    const w=+d.w, bs=blocosDoDia(w);
@@ -25484,7 +27042,7 @@ document.addEventListener('click',ev=>{
    const bs=blocosDoDia(+d.w);
    [1,2,3,4,5].forEach(function(k){
     S.agenda[String(k)]=bs.map(function(b,i){
-     return{id:'a'+Date.now()+'_'+k+'_'+i,ini:b.ini,fim:b.fim,o:b.o};
+     return{id:'a'+Date.now()+'_'+k+'_'+i,ini:b.ini,fim:b.fim,o:b.o,n:b.n||''};
     });
    });
    save('base');closeSheet();render();toast('Copiado para segunda a sexta');break}
@@ -26034,6 +27592,10 @@ telaSenha();
    gravado no navegador estiver torto, ele é consertado aqui. */
 const foraDaFaixa=normalizaTudo();
 aplicaIdentidade();
+/* A tabela de inglês chega depois; até lá os textos saem em português e o
+   app desenha de novo quando ela chega. */
+aplicaIdioma();
+if(idioma()==='en')carregaIdioma(function(){aplicaIdioma();render()});
 /* ---------------------------------------------------------------------
    OS ATALHOS DO ÍCONE
    O manifesto oferece "Treino de hoje" e "Diário de comida", que abrem
