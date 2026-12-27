@@ -12082,6 +12082,7 @@ function portaNasc(){
  if(!box.hidden)return;
  box.hidden=false;
  box.innerHTML='<div class="pv" role="dialog" aria-modal="true" aria-labelledby="portaTit"><div class="card">'+
+  seletorIdioma('max-width:230px;margin:0 0 14px')+
   '<h2 id="portaTit" style="font-size:20px;margin:0 0 8px">Quando você nasceu?</h2>'+
   '<p class="tiny muted" style="line-height:1.65">O app precisa da data para calcular as metas e mostrar só o que é para a sua idade. '+
   'Ela fica neste aparelho.</p>'+
@@ -20665,6 +20666,7 @@ function telaPrimeira(){
  let c='';
  if(passoPrimeira===0){
   c='<div class="card" style="text-align:center">'+
+   seletorIdioma('max-width:230px;margin:0 auto 14px')+
    (p.disfarce?'<img src="'+esc(disfarceAtual().ic)+'" alt="" width="76" height="76" style="display:block;margin:4px auto 12px">'
     :ARTE_ABRE)+
    '<h2 style="margin:0;font:800 23px/1.2 var(--f-d);letter-spacing:-.02em;color:var(--ink)">Norte</h2>'+
@@ -24816,16 +24818,26 @@ function pf_tema(){
 /* Fica sempre nos dois idiomas, de propósito: quem abriu o app em inglês por
    engano precisa conseguir voltar, e quem ainda não achou o inglês precisa
    entender o que está vendo. */
+/* O seletor de idioma das duas primeiras telas (boas-vindas e data de
+   nascimento): quem só lê inglês precisa conseguir trocar antes de qualquer
+   outra coisa. Os nomes dos idiomas ficam em cada idioma e fora da tradução. */
+function seletorIdioma(estilo){
+ return '<div class="seg" translate="no" role="group" aria-label="Idioma · Language" style="'+(estilo||'')+'">'+
+  [['pt','Português','pt-BR'],['en','English','en']].map(function(x){
+   const on=idioma()===x[0];
+   return '<button class="'+(on?'on':'')+'" lang="'+x[2]+'" data-a="idioma-pv" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>';
+  }).join('')+'</div>';
+}
 function pf_idioma(){
  return '<div class="card">'+chTtl('book','Idioma · Language')+
   '<div class="seg">'+[['pt','Português','pt-BR'],['en','English','en']].map(function(x){
    const on=idioma()===x[0];
    return '<button class="'+(on?'on':'')+'" lang="'+x[2]+'" data-a="idioma" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>';
   }).join('')+'</div>'+
-  '<p class="xtiny muted" style="margin-top:10px;line-height:1.6">O inglês está sendo traduzido por partes: '+
-   'o que ainda não foi traduzido continua em português. Seus dados não mudam.</p>'+
-  '<p class="xtiny muted" lang="en" style="margin-top:6px;line-height:1.6">English is being translated in stages: '+
-   'anything not translated yet stays in Portuguese. Your data does not change.</p></div>';
+  '<p class="xtiny muted" translate="no" lang="pt-BR" style="margin-top:10px;line-height:1.6">Os vídeos do YouTube continuam em português. '+
+   'Seus dados não mudam.</p>'+
+  '<p class="xtiny muted" translate="no" lang="en" style="margin-top:6px;line-height:1.6">YouTube videos stay in Portuguese. '+
+   'Your data does not change.</p></div>';
 }
 function pf_guardar(){
  const p=S.perfil,m=metas();
@@ -26827,6 +26839,19 @@ document.addEventListener('click',ev=>{
   case 'foto-escolher':{const i=$('#perfilFotoIn');if(i)i.click();break}
   case 'foto-tirar':{const antes=S.perfil.foto;S.perfil.foto='';save('base');render();
    toast('Foto tirada',function(){S.perfil.foto=antes;save('base');render()});break}
+  case 'idioma-pv':{
+   /* troca de idioma nas telas de entrada: refaz a tela em que a pessoa está */
+   const v=d.v==='en'?'en':'pt';
+   if(S.perfil.lang===v)break;
+   S.perfil.lang=v;save('base');
+   carregaIdioma(function(){
+    aplicaIdioma();
+    const g=$('#portaNasc');
+    if(g&&!g.hidden){g.hidden=true;g.innerHTML=''}
+    if(precisaPrimeira())telaPrimeira();
+    render();portaNasc();
+   });
+   break}
   case 'idioma':{
    const v=d.v==='en'?'en':'pt';
    if(S.perfil.lang===v)break;
@@ -27544,6 +27569,17 @@ document.addEventListener('keydown',ev=>{
    INÍCIO
    ===================================================================== */
 lsLoad();
+/* Primeira visita com o navegador em inglês: abre em inglês. Só vale quando
+   não existe nenhum dado salvo (nem da versão antiga): quem já usa o app, ou
+   já escolheu o idioma, não muda. A escolha fica gravada no primeiro
+   salvamento, e o seletor da primeira tela continua valendo. */
+(function(){
+ try{
+  if(localStorage.getItem(LS)||localStorage.getItem('rotaforte.v2')||dadoQuebrado)return;
+  const l=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+  if(/^en(-|_|$)/.test(l))S.perfil.lang='en';
+ }catch(e){}
+})();
 /* O dia passado que ela estava olhando não sobrevive a fechar o app:
    reabria dias depois ainda nele, e o café de hoje ia para a semana
    passada. */
