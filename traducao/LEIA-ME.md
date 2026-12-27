@@ -37,6 +37,12 @@ Traduzidos ao pé da letra eles confundem quem usa o app em outro país. Antes
 de entrar no en.js, cada um precisa ser **adaptado** ao país do público
 (por exemplo, o telefone de crise local) e marcado `ok` em **revisado**.
 
+Decisão tomada em 27/12/2026: as 435 linhas de saúde que estavam retidas foram
+**liberadas sem revisão externa**, por decisão de quem é dono do app. Elas
+ficaram com `ok (autor)` em **revisado**, para dar para separar depois as que
+um profissional já conferiu (`ok`) das que não. A lista delas está em
+`REVISAO.md`. Linhas de saúde **novas** continuam seguindo a regra acima.
+
 Decisão tomada: o inglês atende um público **global**. Por isso o que é do
 Brasil fica com o escopo explícito ("in Brazil") e crise e emergência apontam
 para findahelpline.com e para o número de emergência local, com o CVV 188 e o
@@ -58,3 +64,23 @@ Para ver tudo, inclusive o que ainda não foi revisado, só para testar:
 - Telefones e serviços do Brasil (CVV 188, SAMU 192, SUS…) precisam de um
   equivalente do país do público, não de tradução literal.
 - Linhas sem tradução ficam em português. Não precisa preencher tudo.
+
+## Para quem mexe no código
+
+- **Texto estático ou só com números** (`toast('Guardado')`, `'<n> itens'`): o
+  tradutor de tela pega sozinho. Basta a linha no `en.csv`, com `{0}` no lugar
+  dos números.
+- **Texto com nome no meio** (`'Apagado: '+nome`): use `T('Apagado: {0}',[nome])`
+  e a mesma frase com `{0}` no `en.csv`. Sem isso o nome ficaria sem tradução
+  ou a frase não casaria com nenhuma linha.
+- **Singular e plural** são linhas separadas (`{0} dia` e `{0} dias`): traduza
+  as duas.
+- **Frase montada por pedaços** (como a "Leitura do período"): passe cada
+  pedaço por `T()`. Um parágrafo único com combinações nunca casa com o CSV.
+- Para achar o que ainda falta em inglês, abra o app em inglês, navegue pelas
+  telas e digite `TR_FALTA` no console do navegador: ele lista cada texto sem
+  tradução. Textos que só aparecem em certas condições (um aviso depois de
+  semanas de humor baixo, uma mensagem de erro) precisam ser provocados.
+- Unidades ficam em kg e cm, que servem à maior parte do mundo. Libra e polegada
+  seriam um recurso novo (escolha no Perfil e conversão nas contas), não só
+  tradução.

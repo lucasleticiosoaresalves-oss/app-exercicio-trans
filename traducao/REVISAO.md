@@ -1,6 +1,6 @@
-# Revisão do inglês — o que ainda aguarda conferência
+# Revisão do inglês — texto de saúde publicado sem revisão externa
 
-Estas **419 linhas** de saúde estão traduzidas, mas **não entram no `en.js`** enquanto ninguém confere. Na tela em inglês elas continuam em português, o que é mais seguro que um inglês sem revisão.
+Estas **435 linhas** de saúde **já estão no `en.js`**: o dono do app decidiu publicá-las em 27/12/2026 sem revisão de profissional. Ficaram com `ok (autor)` na coluna **revisado**. Esta lista serve para uma conferência futura: quando alguém da área ler uma linha e achar certa, troque para `ok` (ou corrija a coluna **traducao**) e rode `node traducao/gerar-en.mjs`.
 
 As linhas do Brasil (CVV, SUS, Anvisa, preços) já foram adaptadas para público **global** e liberadas: o escopo "Brasil" ficou explícito e os trechos de crise e emergência apontam para findahelpline.com e para o número de emergência local, mantendo o CVV 188 e o SAMU como referência no Brasil.
 
@@ -8,11 +8,11 @@ As linhas do Brasil (CVV, SUS, Anvisa, preços) já foram adaptadas para públic
 
 Estão no `en.csv` com `ok` em **revisado**. Procure por "findahelpline" na coluna **traducao**: são os cartões de humor, de transtorno alimentar, de meta de peso baixa, a tela de nascimento, a lista de direitos e serviços e o texto da aba Ciência.
 
-## Como revisar
+## Como conferir depois
 
 1. Leia o par PT → EN abaixo. O número é a **linha no `traducao/en.csv`** (contando o cabeçalho como linha 1).
 2. Se a tradução está correta e clara, escreva `ok` na coluna **revisado** dessa linha. Se precisa mudar, corrija a coluna **traducao** e escreva `ok`.
-3. Rode `node traducao/gerar-en.mjs`. As linhas com `ok` entram no `en.js`.
+3. Rode `node traducao/gerar-en.mjs` para o `en.js` pegar a correção.
 
 ## Resumo
 
@@ -20,12 +20,12 @@ Estão no `en.csv` com `ok` em **revisado**. Procure por "findahelpline" na colu
 |---|---:|---|
 | Cuidados (pele, voz, hormônios, higiene, humor) | 139 | médica(o) endocrinologista ou profissional de saúde trans |
 | Comida (cardápio, nutrientes, alergias, receitas) | 120 | nutricionista |
-| Treino e progresso | 55 | educador(a) físico(a) ou fisioterapeuta |
+| Treino e progresso | 71 | educador(a) físico(a) ou fisioterapeuta |
 | Trilhas (texto que muda por trilha) | 42 | profissional de saúde trans + educador(a) físico(a) |
 | Perfil e primeiros passos | 37 | psicóloga(o) ou profissional de saúde trans |
 | Privacidade e segurança | 25 | quem cuida de segurança digital e profissional de saúde |
 | Ciência e fontes | 1 | qualquer pessoa que confira as fontes |
-| **Total** | **419** | |
+| **Total** | **435** | |
 
 **Atenção:** as dicas de alimentos (ex.: carambola e doença renal, boldo, soro caseiro) e os trechos de crise e de hormônio são os de maior risco se traduzidos errado. Vale começar por eles.
 
@@ -1079,7 +1079,7 @@ EN: <0>Tip:</0> Here it's the LEAF, not the pulp, that was studied for mild anxi
 
 ---
 
-## Treino e progresso — 55 linhas
+## Treino e progresso — 71 linhas
 
 Quem revisa: educador(a) físico(a) ou fisioterapeuta.
 
@@ -1302,6 +1302,70 @@ EN: Dizziness: stop and sit down
 **linha 6149**  
 PT: Massagear panturrilha inchada, quente e dolorida: pode ser trombose, procure atendimento  
 EN: Massaging a swollen, warm, painful calf: it could be a clot, seek care
+
+**linha 12282**  
+PT: Ainda não há refeições registradas suficientes para uma análise. Registre pelo menos uma semana completa para os números fazerem sentido.  
+EN: There aren't enough meals logged yet for an analysis. Log at least one full week for the numbers to make sense.
+
+**linha 12283**  
+PT: Você tem comido acima da sua meta na média do mês. Sem número, para não atrapalhar: se quiser ver quanto, dá para voltar a mostrar no Perfil.  
+EN: You've been eating above your goal on the monthly average. No number, so it doesn't get in the way: if you want to see how much, you can show it again in Profile.
+
+**linha 12284**  
+PT: Você tem comido bem abaixo da meta na média do mês. Comer pouco demais derruba o rendimento no treino e faz perder massa junto com a gordura — e isso vale mesmo sem olhar número.  
+EN: You've been eating well below your goal on the monthly average. Eating too little drags down your training performance and makes you lose muscle along with the fat — and that holds even if you don't look at the number.
+
+**linha 12285**  
+PT: Sua média do mês está dentro da faixa da meta.  
+EN: Your monthly average is within your goal range.
+
+**linha 12286**  
+PT: Sua média está bem abaixo da meta. Déficit grande demais derruba o rendimento no treino e faz perder massa muscular junto com a gordura.  
+EN: Your average is well below your goal. A deficit that's too big drags down your training performance and makes you lose muscle along with the fat.
+
+**linha 12287**  
+PT: Sua média calórica está cerca de {0} kcal por dia acima da meta — o equivalente a aproximadamente {1} kg de gordura por mês.  
+EN: Your calorie average is about {0} kcal per day above your goal — the equivalent of roughly {1} kg of fat per month.
+
+**linha 12288**  
+PT: Sua média calórica está dentro da faixa da meta, que é exatamente onde o resultado aparece de forma consistente.  
+EN: Your calorie average is within your goal range, which is exactly where results show up consistently.
+
+**linha 12289**  
+PT: A proteína está abaixo do alvo. Uma fonte proteica a mais no lanche da tarde costuma resolver.  
+EN: Protein is below target. One more protein source at the afternoon snack usually fixes it.
+
+**linha 12290**  
+PT: A proteína está no alvo, que é o que mais protege a massa muscular.  
+EN: Protein is on target, which is what protects muscle mass the most.
+
+**linha 12291**  
+PT: A proteína está abaixo do alvo: faltam cerca de {0} g por dia. Uma fonte proteica a mais no lanche da tarde resolve.  
+EN: Protein is below target: about {0} g per day short. One more protein source at the afternoon snack fixes it.
+
+**linha 12292**  
+PT: A proteína está no alvo, que é o fator que mais protege a massa muscular.  
+EN: Protein is on target, which is the factor that protects muscle mass the most.
+
+**linha 12293**  
+PT: A adesão ao treino está ótima — constância vale mais que intensidade.  
+EN: Training adherence is great — consistency beats intensity.
+
+**linha 12294**  
+PT: A adesão ao treino está em {0}%. Se a rotina apertou, troque a academia por casa ou calistenia: os três estão montados no app.  
+EN: Training adherence is at {0}%. If your routine got tight, swap the gym for home or calisthenics: all three are set up in the app.
+
+**linha 12295**  
+PT: O treino de voz está muito constante, e constância é justamente o que faz a voz mudar.  
+EN: Voice training is very consistent, and consistency is exactly what makes the voice change.
+
+**linha 12296**  
+PT: Foram {0} dias de treino de voz no período. Dez minutos por dia rendem mais que uma hora no fim de semana.  
+EN: That was {0} days of voice training in the period. Ten minutes a day gives more than an hour on the weekend.
+
+**linha 12297**  
+PT: No período o peso variou {0} kg.  
+EN: Over the period your weight changed by {0} kg.
 
 ---
 

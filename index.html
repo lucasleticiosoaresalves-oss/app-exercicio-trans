@@ -8970,7 +8970,7 @@ function lerNum(id,min,max,nome){
  const v=Number(txt);
  if(torto||!isFinite(v)||v<min||v>max){
   el.setAttribute('aria-invalid','true');el.focus();
-  toast(nome+': use um número entre '+min+' e '+max+'. Não salvei.');
+  toast(T('{0}: use um número entre {1} e {2}. Não salvei.',[T(nome),min,max]));
   return false;
  }
  el.removeAttribute('aria-invalid');
@@ -9843,7 +9843,7 @@ function exportarTudo(){
   const nf=Object.keys(o.fotosImg||{}).length;
   const nome=nomeDeArquivo('json');
   if(baixarArquivo(nome,txt))
-   toast('Baixado: '+nome+' · '+kb+' KB'+(nf?' · '+nf+(nf===1?' foto':' fotos'):''));
+   toast(T('Baixado: {0} · {1} KB',[nome,kb])+(nf?' · '+T(nf===1?'{0} foto':'{0} fotos',[nf]):''));
   else copiar(txt,'Dados copiados · '+kb+' KB');
  }).catch(function(){
   /* Se a leitura das fotos falhar, o backup do texto sai mesmo assim. */
@@ -9915,21 +9915,22 @@ function importarTexto(txt){
     aparelho antigo antes de apagar nada de lá. */
  const j=normalizaTudo.jogado||{};
  const perdas=[];
- if(j.pesos)perdas.push(j.pesos+(j.pesos===1?' pesagem':' pesagens'));
- if(j.dias)perdas.push(j.dias+(j.dias===1?' dia':' dias'));
- if(j.itens)perdas.push(j.itens+(j.itens===1?' item de comida':' itens de comida'));
- if(j.medidas)perdas.push(j.medidas+(j.medidas===1?' medida':' medidas'));
- if(j.datas)perdas.push(j.datas+(j.datas===1?' data de hormônio ou ciclo':' datas de hormônio ou ciclo'));
+ if(j.pesos)perdas.push(T(j.pesos===1?'{0} pesagem':'{0} pesagens',[j.pesos]));
+ if(j.dias)perdas.push(T(j.dias===1?'{0} dia':'{0} dias',[j.dias]));
+ if(j.itens)perdas.push(T(j.itens===1?'{0} item de comida':'{0} itens de comida',[j.itens]));
+ if(j.medidas)perdas.push(T(j.medidas===1?'{0} medida':'{0} medidas',[j.medidas]));
+ if(j.datas)perdas.push(T(j.datas===1?'{0} data de hormônio ou ciclo':'{0} datas de hormônio ou ciclo',[j.datas]));
  /* Frases inteiras numa lista, juntadas no fim. Grudar pedaço com ponto
     na frente de cada um dava dois pontos finais seguidos quando os dois
     pedaços apareciam juntos. */
- const frases=['Importado: '+r.dias+(r.dias===1?' dia':' dias')+
-  (r.fotos?' e '+r.fotos+(r.fotos===1?' foto':' fotos'):'')+'.'];
- if(corrigidos.length)frases.push('Ajustei '+corrigidos.join(', ')+' para valores possíveis.');
- if(perdas.length)frases.push('Não consegui ler '+perdas.join(', ')+' — esse pedaço ficou de fora.');
+ const frases=[r.fotos
+  ?T('Importado: {0} e {1}.',[T(r.dias===1?'{0} dia':'{0} dias',[r.dias]),T(r.fotos===1?'{0} foto':'{0} fotos',[r.fotos])])
+  :T('Importado: {0}.',[T(r.dias===1?'{0} dia':'{0} dias',[r.dias])])];
+ if(corrigidos.length)frases.push(T('Ajustei {0} para valores possíveis.',[corrigidos.map(function(x){return T(x)}).join(', ')]));
+ if(perdas.length)frases.push(T('Não consegui ler {0} — esse pedaço ficou de fora.',[perdas.join(', ')]));
  if(senhaNova)frases.push(disfarceLigado()
-  ?'O backup trouxe a senha e o disfarce: na próxima vez o app abre como '+nomeDoApp()+', e é lá que a senha é digitada.'
-  :'O backup trouxe a senha do outro aparelho: ela vai ser pedida na próxima abertura.');
+  ?T('O backup trouxe a senha e o disfarce: na próxima vez o app abre como {0}, e é lá que a senha é digitada.',[nomeDoApp()])
+  :T('O backup trouxe a senha do outro aparelho: ela vai ser pedida na próxima abertura.'));
  toast(frases.join(' '));
  /* um aviso que muda como se entra no app precisa de tempo para ser lido */
  if(senhaNova){clearTimeout(toast._t);toast._t=setTimeout(function(){$('#toastRoot').innerHTML=''},9000)}
@@ -10734,7 +10735,7 @@ function addItem(d,k,item,silencio){
  const x=dia(d);x.ref[k]=x.ref[k]||[];x.ref[k].push(item);
  S.recentes=[item,...S.recentes.filter(r=>r.n!==item.n)].slice(0,14);
  save('dia',d);save('base');
- if(!silencio){render();toast('Registrado em '+MEALS_TODAS.find(m=>m.k===k).n+(d!==hoje()?' · '+fmtData(d):''))}
+ if(!silencio){render();toast(T('Registrado em {0}',[T(MEALS_TODAS.find(m=>m.k===k).n)])+(d!==hoje()?' · '+fmtData(d):''))}
 }
 /* A pontuacao agora aceita qualquer lista de ingredientes, nao so a
    despensa: a lista do mes usa a mesma conta com outra lista. */
@@ -15400,7 +15401,7 @@ function alternaNaoGosto(tipo,v,nome){
  if(entrou){L.push(v);if(tipo==='rec'){const f=S.favs.indexOf(v);if(f>=0)S.favs.splice(f,1)}}
  else L.splice(i,1);
  refazSeNaoGosta();S.ui.refTudo=false;save('base');
- toast(entrou?nome+' não será mais sugerido':nome+' volta a ser sugerido',function(){
+ toast(T(entrou?'{0} não será mais sugerido':'{0} volta a ser sugerido',[nome]),function(){
   const j=S.naoGosto[tipo].indexOf(v);
   if(entrou){if(j>=0)S.naoGosto[tipo].splice(j,1)}else if(j<0)S.naoGosto[tipo].push(v);
   S.ui.cardapio=null;save('base');render();
@@ -23825,8 +23826,8 @@ function stPeso(){
     '<input type="number" step="0.1" inputmode="decimal" id="pesoIn" aria-label="Peso em quilos" '+
     'placeholder="kg" class="grow">'+
     '<button class="btn acc" data-a="add-peso">Registrar</button></div>'+
-   (ps.length?'<p class="tiny" style="margin-top:10px;color:var(--ok)">'+ps.length+
-     (ps.length===1?' pesagem registrada':' pesagens registradas')+'. A última foi em '+fmtData(ps[ps.length-1].d)+'.</p>':'')+
+   (ps.length?'<p class="tiny" style="margin-top:10px;color:var(--ok)">'+
+     T(ps.length===1?'{0} pesagem registrada. A última foi em {1}.':'{0} pesagens registradas. A última foi em {1}.',[ps.length,fmtData(ps[ps.length-1].d)])+'</p>':'')+
    avisoOculto('Dá para voltar a ver quando quiser.')+'</div>';
   return;
  }
@@ -23894,8 +23895,8 @@ function stMedidas(){
    '<div class="card hero">'+chTtl('ruler','Medidas')+
    '<p class="tiny muted" style="line-height:1.65">Você escolheu não ver esses números. '+
    'O registro continua valendo para as contas internas do app — a tela é que não devolve os valores.</p>'+
-   (ms.length?'<p class="tiny" style="margin-top:10px;color:var(--ok)">'+ms.length+
-     (ms.length===1?' medição registrada':' medições registradas')+'. A última foi em '+fmtData(ult.d)+'.</p>':'')+
+   (ms.length?'<p class="tiny" style="margin-top:10px;color:var(--ok)">'+
+     T(ms.length===1?'{0} medição registrada. A última foi em {1}.':'{0} medições registradas. A última foi em {1}.',[ms.length,fmtData(ult.d)])+'</p>':'')+
    avisoOculto('Dá para voltar a ver quando quiser.')+'</div>';
   return;
  }
@@ -24287,31 +24288,31 @@ function stResumo(){
 }
 function leitura(ades,k,p,m,ps,vozes){
  const t=[];
- if(!k)t.push('Ainda não há refeições registradas suficientes para uma análise. Registre pelo menos uma semana completa para os números fazerem sentido.');
+ if(!k)t.push(T('Ainda não há refeições registradas suficientes para uma análise. Registre pelo menos uma semana completa para os números fazerem sentido.'));
  else{
   /* quem escondeu os números não recebe a conta por escrito, e muito
      menos convertida em quilos de gordura por mês */
   if(oculto('kcal')){
-   if(k>m.kcal*1.08)t.push('Você tem comido acima da sua meta na média do mês. Sem número, para não atrapalhar: se quiser ver quanto, dá para voltar a mostrar no Perfil.');
-   else if(k<m.kcal*.85)t.push('Você tem comido bem abaixo da meta na média do mês. Comer pouco demais derruba o rendimento no treino e faz perder massa junto com a gordura — e isso vale mesmo sem olhar número.');
-   else t.push('Sua média do mês está dentro da faixa da meta.');
+   if(k>m.kcal*1.08)t.push(T('Você tem comido acima da sua meta na média do mês. Sem número, para não atrapalhar: se quiser ver quanto, dá para voltar a mostrar no Perfil.'));
+   else if(k<m.kcal*.85)t.push(T('Você tem comido bem abaixo da meta na média do mês. Comer pouco demais derruba o rendimento no treino e faz perder massa junto com a gordura — e isso vale mesmo sem olhar número.'));
+   else t.push(T('Sua média do mês está dentro da faixa da meta.'));
   }
-  else if(k>m.kcal*1.08)t.push('Sua média calórica está cerca de '+Math.round(k-m.kcal)+' kcal por dia acima da meta — o equivalente a aproximadamente '+n1((k-m.kcal)*30/7700)+' kg de gordura por mês.');
-  else if(k<m.kcal*.85)t.push('Sua média está bem abaixo da meta. Déficit grande demais derruba o rendimento no treino e faz perder massa muscular junto com a gordura.');
-  else t.push('Sua média calórica está dentro da faixa da meta, que é exatamente onde o resultado aparece de forma consistente.');
+  else if(k>m.kcal*1.08)t.push(T('Sua média calórica está cerca de {0} kcal por dia acima da meta — o equivalente a aproximadamente {1} kg de gordura por mês.',[Math.round(k-m.kcal),n1((k-m.kcal)*30/7700)]));
+  else if(k<m.kcal*.85)t.push(T('Sua média está bem abaixo da meta. Déficit grande demais derruba o rendimento no treino e faz perder massa muscular junto com a gordura.'));
+  else t.push(T('Sua média calórica está dentro da faixa da meta, que é exatamente onde o resultado aparece de forma consistente.'));
   if(oculto('kcal')){
-   if(p<m.prot*.85)t.push('A proteína está abaixo do alvo. Uma fonte proteica a mais no lanche da tarde costuma resolver.');
-   else t.push('A proteína está no alvo, que é o que mais protege a massa muscular.');
+   if(p<m.prot*.85)t.push(T('A proteína está abaixo do alvo. Uma fonte proteica a mais no lanche da tarde costuma resolver.'));
+   else t.push(T('A proteína está no alvo, que é o que mais protege a massa muscular.'));
   }
-  else if(p<m.prot*.85)t.push('A proteína está abaixo do alvo: faltam cerca de '+Math.round(m.prot-p)+' g por dia. Uma fonte proteica a mais no lanche da tarde resolve.');
-  else if(!oculto('kcal'))t.push('A proteína está no alvo, que é o fator que mais protege a massa muscular.');
+  else if(p<m.prot*.85)t.push(T('A proteína está abaixo do alvo: faltam cerca de {0} g por dia. Uma fonte proteica a mais no lanche da tarde resolve.',[Math.round(m.prot-p)]));
+  else if(!oculto('kcal'))t.push(T('A proteína está no alvo, que é o fator que mais protege a massa muscular.'));
  }
- if(ades>=80)t.push('A adesão ao treino está ótima — constância vale mais que intensidade.');
- else if(ades>0)t.push('A adesão ao treino está em '+ades+'%. Se a rotina apertou, troque a academia por casa ou calistenia: os três estão montados no app.');
- if(vozes>=20)t.push('O treino de voz está muito constante, e constância é justamente o que faz a voz mudar.');
- else if(vozes>0)t.push('Foram '+vozes+' dias de treino de voz no período. Dez minutos por dia rendem mais que uma hora no fim de semana.');
+ if(ades>=80)t.push(T('A adesão ao treino está ótima — constância vale mais que intensidade.'));
+ else if(ades>0)t.push(T('A adesão ao treino está em {0}%. Se a rotina apertou, troque a academia por casa ou calistenia: os três estão montados no app.',[ades]));
+ if(vozes>=20)t.push(T('O treino de voz está muito constante, e constância é justamente o que faz a voz mudar.'));
+ else if(vozes>0)t.push(T('Foram {0} dias de treino de voz no período. Dez minutos por dia rendem mais que uma hora no fim de semana.',[vozes]));
  if(ps&&ps.length>1){const d=n1(ps[ps.length-1].v-ps[0].v);
-  t.push('No período o peso variou '+(d>0?'+':'')+d+' kg.');}
+  t.push(T('No período o peso variou {0} kg.',[(d>0?'+':'')+d]));}
  return t.join(' ');
 }
 function conquistas(){
@@ -26350,7 +26351,7 @@ document.addEventListener('click',ev=>{
   /* "Nao tenho esse": mostra a troca do ingrediente sem sair da receita. */
   case 'ing-troca':{
    const alvo=SUBST.filter(function(z){return tokenBate(d.k,z.k)});
-   if(!alvo.length){toast('Sem troca registrada para '+(d.n||'esse ingrediente'));break}
+   if(!alvo.length){toast(T('Sem troca registrada para {0}',[d.n||T('esse ingrediente')]));break}
    sheet('Acabou ' + (d.n||'o ingrediente'),
     '<p class="tiny muted" style="line-height:1.65;margin-bottom:12px">O que dá para usar no '+
     'lugar, e o que isso faz com a proteína e com o preço.</p>'+
@@ -26398,7 +26399,7 @@ document.addEventListener('click',ev=>{
    toast('Pronto. Dá para mudar no Perfil quando quiser.');break;
   case 'disfarcar-agora':entrarNoDisfarce();break;
   case 'disfarce':S.perfil.disfarce=d.v||'';save('base');aplicaIdentidade();render();
-   toast(d.v?'O app agora aparece como '+d.v:'Nome normal de volta');break;
+   toast(d.v?T('O app agora aparece como {0}',[d.v]):T('Nome normal de volta'));break;
   case 'prato-abrir':sheetPratoPronto(d.m||'almoco');break;
   case 'prato-set':{S.ui.prato=S.ui.prato||{prot:1,carb:1,veg:1,gord:0};
    S.ui.prato[d.k]=Number(d.v);
@@ -26483,7 +26484,7 @@ document.addEventListener('click',ev=>{
    const fora=normalizaTudo();
    S.ui.cardapio=null;save('base');if(d.close)closeSheet();render();
    toast(nascRuim?'A data de nascimento é obrigatória: confira'
-    :fora.length?'Ajustei '+fora.join(', ')+' para um valor possível.':'Tudo recalculado');break}
+    :fora.length?T('Ajustei {0} para um valor possível.',[fora.map(function(x){return T(x)}).join(', ')]):'Tudo recalculado');break}
   case 'salvar-manual':{const m={};let ruim=false;
    Object.keys(FAIXA_MANUAL).some(function(k){
     const f=FAIXA_MANUAL[k],el=$('#mn_'+k);
@@ -26507,7 +26508,7 @@ document.addEventListener('click',ev=>{
   /* treino */
   case 'toggle-local':{const i2=LOCAIS.findIndex(l=>l[0]===S.perfil.local);
    S.perfil.local=LOCAIS[(i2+1)%LOCAIS.length][0];save('base');render();
-   toast('Treino: '+localInfo()[1].toLowerCase());break}
+   toast(T('Treino: {0}',[T(localInfo()[1]).toLowerCase()]));break}
   case 'set-local':S.perfil.local=d.v;save('base');render();break;
   case 'set':{const dd=S.ui.diaSel||hj,y=dia(dd),k=d.k+':'+d.i,alvo=Number(d.s);
    const atual=y.treino.sets[k]||0,novo=atual>=alvo?alvo-1:alvo;
@@ -26648,7 +26649,7 @@ document.addEventListener('click',ev=>{
    S.ui.tab='inicio';S.ui.cardapio=null;
    const fora2=normalizaTudo();
    save('base');fechaPrimeira();render();
-   toast(fora2.length?'Ajustei '+fora2.join(', ')+' para um valor possível.':'Pronto. Dá para mudar tudo no Perfil.');
+   toast(fora2.length?T('Ajustei {0} para um valor possível.',[fora2.map(function(x){return T(x)}).join(', ')]):T('Pronto. Dá para mudar tudo no Perfil.'));
    break}
 
   /* medidas caseiras, código de barras e refeições salvas */
@@ -26799,7 +26800,7 @@ document.addEventListener('click',ev=>{
   case 'ref-calc':{S.perfil.sexo=d.v;S.ui.cardapio=null;save('base');render();
    toast('Conta refeita: '+metas().kcal+' kcal por dia');break}
   case 'pronome':{S.perfil.pronome=(S.perfil.pronome===d.v?'':d.v);save('base');render();
-   toast(S.perfil.pronome?'Anotado: '+pronomeEscolhido().n:'Voltei a usar as duas formas');break}
+   toast(S.perfil.pronome?T('Anotado: {0}',[T(pronomeEscolhido().n)]):T('Voltei a usar as duas formas'));break}
   case 'identidade':{S.perfil.identidade=(S.perfil.identidade===d.v?'':d.v);save('base');render();break}
   case 'horm-andro':{S.perfil.hormAndro=(S.perfil.hormAndro===d.v?'':d.v);save('base');render();break}
   case 'corpo-meta':{S.perfil.corpoMeta=(S.perfil.corpoMeta===d.v?'':d.v);save('base');render();
@@ -27011,7 +27012,7 @@ document.addEventListener('click',ev=>{
     if(iU>=0)S.agendaUnica[iU]=novo;
     else{tiraVelho();S.agendaUnica=(S.agendaUnica||[]).concat([novo])}
     save('base');closeSheet();render();
-    toast((existe?'Mudado para ':'Marcado para ')+ROT_DIAS[parseYmd(data).getDay()].toLowerCase()+', '+fmtCurto(data));break;
+    toast(T(existe?'Mudado para {0}, {1}':'Marcado para {0}, {1}',[(idioma()==='en'?parseYmd(data).toLocaleDateString(LOC(),{weekday:'long'}):ROT_DIAS[parseYmd(data).getDay()]).toLowerCase(),fmtCurto(data)]));break;
    }
    if(iR>=0&&velhoW===w)S.agenda[w][iR]=novo;
    else{
@@ -27159,7 +27160,7 @@ document.addEventListener('click',ev=>{
    const q=S.skin.produtos.find(function(z){return z.id===d.id});if(!q)break;
    q.usando=false;q.acabou=hj;
    if(!S.compras.some(function(c){return nrm(c.t)===nrm(q.n)}))S.compras.push({t:q.n,ok:false});
-   save('base');closeSheet();render();toast(q.n+' foi para a lista de compras');break}
+   save('base');closeSheet();render();toast(T('{0} foi para a lista de compras',[q.n]));break}
   case 'pr-pausar':{
    const q=S.skin.produtos.find(function(z){return z.id===d.id});if(!q)break;
    q.usando=!q.usando;save('base');closeSheet();render();break}
@@ -27268,7 +27269,7 @@ document.addEventListener('click',ev=>{
     kcal:k||0,p:pr||0,c:cb||0,g:gd||0});closeSheet();break}
   case 'rm-item':{const i=Number(d.i),mk=d.m,dd=df,fora=(xf.ref[mk]||[]).splice(i,1)[0];save();
    if($('#sheetBox'))closeSheet();render();
-   if(fora)toast('Apagado: '+fora.n,function(){
+   if(fora)toast(T('Apagado: {0}',[fora.n]),function(){
     const x=dia(dd);x.ref[mk]=x.ref[mk]||[];x.ref[mk].splice(Math.min(i,x.ref[mk].length),0,fora)});
    break}
   case 'repetir':{const ont=((diaRO(addDias(df,-1)).ref||{})[d.m]||[]);
@@ -27502,7 +27503,7 @@ document.addEventListener('change',ev=>{
   const sono=dn.dataset.f==='sono',teto=sono?24:200000,txt=String(dn.value).trim(),num=Number(txt);
   if((txt&&(!isFinite(num)||num<0||num>teto))||(dn.validity&&dn.validity.badInput)){
    dn.setAttribute('aria-invalid','true');
-   toast((sono?'Sono':'Passos')+': use um número entre 0 e '+teto+'. Não salvei.');return;
+   toast(T('{0}: use um número entre 0 e {1}. Não salvei.',[T(sono?'Sono':'Passos'),teto]));return;
   }
   dn.removeAttribute('aria-invalid');
   const x=dia(hoje());x[dn.dataset.f]=num||0;
@@ -27713,7 +27714,7 @@ document.body.dataset.area=S.ui.tab;
    ativa de volta no campo de visão */
 (function(){const r=render;window.render=function(){r.apply(null,arguments);centralizaSubAba()}})();
 if(foraDaFaixa.length)setTimeout(function(){
- toast('Ajustei '+foraDaFaixa.join(', ')+' para um valor possível.');
+ toast(T('Ajustei {0} para um valor possível.',[foraDaFaixa.map(function(x){return T(x)}).join(', ')]));
 },900);
 setInterval(()=>{if(S.ui.tab==='inicio'&&$('#inicioBox')&&!$('#sheetBox'))renderInicio()},60000);
 /* O app instalado fica dias aberto. Quando o dia vira, a tela volta para

@@ -10,3 +10,10 @@ Thumbs.db
 desktop.ini
 *.swp
 *~
+
+# Imagens e PDFs soltos na pasta (receitas de redes sociais e livros). São obras
+# de outras pessoas: o conteúdo virou receita própria dentro do app, com a fonte
+# escrita na ficha, e os arquivos originais não vão para o repositório.
+/*.jpg
+/*.jpeg
+/*.pdf
