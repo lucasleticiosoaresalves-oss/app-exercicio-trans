@@ -103,3 +103,33 @@ Os vídeos de treino têm uma versão própria em inglês, que não passa pelo
 - Todo id novo deve ser conferido antes no oEmbed do YouTube
   (`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`):
   200 quer dizer que existe e pode tocar fora do site.
+
+## Frases montadas com um nome no meio
+
+Frases como "Marcar Vitamina de caju como favorita", "falta: Mamão, Cenoura" ou
+"Remover Panqueca de Jantar" juntam um molde com um nome que vem de outra
+tabela. A frase inteira nunca está no `en.csv`, e nem dá para listar todas as
+combinações. Por isso o tradutor de tela tem `TR_MODELOS` (no `index.html`, logo
+antes de `_trAplica`): cada molde traduz só a moldura e busca o nome no
+dicionário. Se algum nome não estiver traduzido, o molde não se aplica e a frase
+fica como estava (e entra em `TR_FALTA`), em vez de sair metade em cada idioma.
+
+- Para um molde novo, acrescente uma linha em `TR_MODELOS`. O modo `'cru'` deixa
+  o pedaço como está (título de vídeo, data) e `'lista'` traduz cada item de
+  "A, B e C".
+- Quando a frase em inglês já é montada com `T()` e leva um nome em português
+  (`T('Apagado: {0}',[nome])`), passe o nome por `T()` também: `T(nome)`.
+- Rótulos da semana ("Segunda, 28 de dezembro: Treino A, hoje, concluído") têm
+  uma linha por combinação de nome, "hoje" e "concluído". Se criar uma sessão de
+  treino nova, acrescente as quatro combinações.
+
+## Como achar o que falta
+
+`TR_FALTA` só lista o que apareceu na tela. Telas fundas (folhas de evidência,
+lista de compras, receitas, higiene, voz) só aparecem se alguém abrir. Para achar
+as lacunas sem depender de sorte: abra o app em inglês com dados de teste, clique
+em cada botão que não apague nada (cada tela e cada folha) e leia `TR_FALTA` no
+fim. Repita com perfis diferentes (trilha, objetivo, local de treino, fase) e com
+cada sessão do plano (`Object.keys(W)`), porque o texto muda com o perfil.
+Títulos de vídeo de receita, voz, pele e cabelo continuam em português de
+propósito e aparecem na lista; ignore-os.

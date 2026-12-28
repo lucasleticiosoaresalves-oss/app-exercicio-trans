@@ -8831,8 +8831,72 @@ function _trFalta(u,motivo){
  const f=TR_FALTA[u.chave]||(TR_FALTA[u.chave]={n:0,onde:window.__onde||'',motivo:motivo||''});
  f.n++;
 }
+/* Frases montadas com um nome no meio ("Marcar Vitamina de caju como favorita"):
+   o nome vem de outra tabela, então a frase inteira nunca está no dicionário. Aqui
+   só o molde é traduzido e o nome entra pelo dicionário. Se algum nome não tiver
+   tradução, o molde não se aplica e a frase fica como estava (e entra em TR_FALTA),
+   em vez de sair metade em cada idioma. O modo 'cru' deixa o pedaço como está
+   (títulos de vídeo e datas); 'lista' traduz cada item de "A, B e C". */
+const TR_MODELOS=[
+ [/^Marcar (.+) como favorita$/,'Mark {0} as a favorite'],
+ [/^Remover (.+) como favorita$/,'Remove {0} from favorites'],
+ [/^Desmarcar (.+)$/,'Unmark {0}'],
+ [/^Marcar (.+)$/,'Mark {0}'],
+ [/^falta: (.+)$/,'missing: {0}','lista'],
+ [/^Acabou (.+)$/,'Ran out of {0}'],
+ [/^Tirar: (.+)$/,'Remove: {0}'],
+ [/^Não gosto de (.+)$/,"I don't like {0}"],
+ [/^Voltar a sugerir (.+)$/,'Suggest {0} again'],
+ [/^Remover (.+) de (.+)$/,'Remove {0} from {1}'],
+ [/^Apagar a aplicação de (.+)$/,'Delete the application of {0}','cru'],
+ [/^Apagar “(.+)”$/,'Delete “{0}”','cru'],
+ [/^Apagar (.+)$/,'Delete {0}'],
+ [/^Trocar (lanche da manhã|almoço|lanche da tarde|jantar|ceia|café da manhã)$/,'Swap {0}'],
+ [/^Mudar horário — (.+)$/,'Change time — {0}'],
+ [/^Pôr em (.+)$/,'Move to {0}'],
+ [/^Toque para assistir · trabalha (.+)$/,'Tap to watch · works {0}'],
+ [/^Trabalha: (.+)$/,'Works: {0}'],
+ [/^Treino de voz — (.+)$/,'Voice training — {0}'],
+ [/^Voz de hoje — (.+)$/,"Today's voice — {0}"],
+ [/^Reproduzir: (.+)$/,'Play: {0}','cru'],
+ [/^(.+) · canal <0>(.+)<\/0>$/,'{0} · channel <0>{1}</0>','canal']
+];
+function _trNome(s){
+ const d=window.NORTE_EN,t=d[s];
+ if(typeof t==='string'&&t)return t;
+ const m=s.charAt(0).toUpperCase()+s.slice(1),t2=d[m];
+ return typeof t2==='string'&&t2?(s.charAt(0)===s.charAt(0).toLowerCase()?t2.charAt(0).toLowerCase()+t2.slice(1):t2):null;
+}
+function _trModelo(chave){
+ for(let i=0;i<TR_MODELOS.length;i++){
+  const mo=TR_MODELOS[i],m=chave.match(mo[0]);
+  if(!m)continue;
+  const modo=mo[2]||'',partes=[];
+  let ok=true;
+  for(let j=1;j<m.length&&ok;j++){
+   const p=m[j];
+   if(modo==='cru'||(modo==='canal'&&j===2)){partes.push(p);continue}
+   if(modo==='lista'){
+    const itens=p.split(/, /),out=[];
+    for(let k=0;k<itens.length&&ok;k++){
+     let t=_trNome(itens[k]);
+     if(t===null&&/ e /.test(itens[k])){
+      const sub=itens[k].split(' e ').map(_trNome);
+      if(sub.every(function(x){return x!==null}))t=sub.join(' and ');
+     }
+     if(t===null)ok=false;else out.push(t);
+    }
+    partes.push(out.join(', '));continue;
+   }
+   const t=_trNome(p);
+   if(t===null)ok=false;else partes.push(t);
+  }
+  if(ok)return mo[1].replace(/\{(\d)\}/g,function(x,n){return partes[+n]});
+ }
+ return '';
+}
 function _trAplica(u){
- const en=window.NORTE_EN[u.chave];
+ const en=window.NORTE_EN[u.chave]||_trModelo(u.chave);
  if(typeof en!=='string'||!en){_trFalta(u);return}
  if(u.tipo==='attr'){
   _trReg.push({el:u.el,attr:u.attr,velho:u.bruto});
@@ -15543,7 +15607,7 @@ function alternaNaoGosto(tipo,v,nome){
  if(entrou){L.push(v);if(tipo==='rec'){const f=S.favs.indexOf(v);if(f>=0)S.favs.splice(f,1)}}
  else L.splice(i,1);
  refazSeNaoGosta();S.ui.refTudo=false;save('base');
- toast(T(entrou?'{0} não será mais sugerido':'{0} volta a ser sugerido',[nome]),function(){
+ toast(T(entrou?'{0} não será mais sugerido':'{0} volta a ser sugerido',[T(nome)]),function(){
   const j=S.naoGosto[tipo].indexOf(v);
   if(entrou){if(j>=0)S.naoGosto[tipo].splice(j,1)}else if(j<0)S.naoGosto[tipo].push(v);
   S.ui.cardapio=null;save('base');render();
@@ -26504,7 +26568,7 @@ document.addEventListener('click',ev=>{
   /* "Nao tenho esse": mostra a troca do ingrediente sem sair da receita. */
   case 'ing-troca':{
    const alvo=SUBST.filter(function(z){return tokenBate(d.k,z.k)});
-   if(!alvo.length){toast(T('Sem troca registrada para {0}',[d.n||T('esse ingrediente')]));break}
+   if(!alvo.length){toast(T('Sem troca registrada para {0}',[d.n?T(d.n):T('esse ingrediente')]));break}
    sheet('Acabou ' + (d.n||'o ingrediente'),
     '<p class="tiny muted" style="line-height:1.65;margin-bottom:12px">O que dá para usar no '+
     'lugar, e o que isso faz com a proteína e com o preço.</p>'+
@@ -27435,7 +27499,7 @@ document.addEventListener('click',ev=>{
     kcal:k||0,p:pr||0,c:cb||0,g:gd||0});closeSheet();break}
   case 'rm-item':{const i=Number(d.i),mk=d.m,dd=df,fora=(xf.ref[mk]||[]).splice(i,1)[0];save();
    if($('#sheetBox'))closeSheet();render();
-   if(fora)toast(T('Apagado: {0}',[fora.n]),function(){
+   if(fora)toast(T('Apagado: {0}',[T(fora.n)]),function(){
     const x=dia(dd);x.ref[mk]=x.ref[mk]||[];x.ref[mk].splice(Math.min(i,x.ref[mk].length),0,fora)});
    break}
   case 'repetir':{const ont=((diaRO(addDias(df,-1)).ref||{})[d.m]||[]);
