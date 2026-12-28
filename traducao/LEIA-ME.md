@@ -84,3 +84,22 @@ Para ver tudo, inclusive o que ainda não foi revisado, só para testar:
 - Unidades ficam em kg e cm, que servem à maior parte do mundo. Libra e polegada
   seriam um recurso novo (escolha no Perfil e conversão nas contas), não só
   tradução.
+
+## Vídeos de treino em inglês
+
+Os vídeos de treino têm uma versão própria em inglês, que não passa pelo
+`en.csv`: fica no `index.html`, na constante `ENVID`, logo depois de
+`Object.assign(EXVID,EXVID_NOVOS)`. Em português nada dela é lida.
+
+- `ENVID.grupo` espelha `EXVID` (um vídeo por grupo de movimento, 29 grupos).
+- `ENVID.lista` espelha `VIDEOS` (musculação, calistenia, progressões, casa).
+- `ENVID.ex` liga o nome de um exercício a um vídeo dele, por expressão
+  regular sobre o nome sem acento e em minúsculas. Vale a primeira que casar.
+- Sem vídeo próprio do exercício, mostra o vídeo do grupo em inglês. Os bi-sets
+  continuam com os dois vídeos em português.
+- Receitas, voz, pele, cabelo e aparência continuam com os vídeos em português.
+- O texto em volta dos vídeos de `ENVID` é escrito direto em inglês e leva
+  `translate="no"`, para o tradutor de tela não contar como texto faltando.
+- Todo id novo deve ser conferido antes no oEmbed do YouTube
+  (`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`):
+  200 quer dizer que existe e pode tocar fora do site.

@@ -12947,6 +12947,129 @@ const EXVID={
    e nao antes: EXVID ainda nao existe la em cima */
 Object.assign(EXVID,EXVID_NOVOS);
 
+/* Versão em inglês dos vídeos de treino. Só vale com o idioma em inglês: em
+   português nada daqui é lido. Todo id foi conferido no oEmbed do YouTube
+   (existe e permite tocar fora do site). `grupo` espelha EXVID, `lista`
+   espelha VIDEOS e `ex` liga o nome de um exercício a um vídeo dele. */
+const ENVID={grupo:{
+ agachamento:[["Perfect Squat Form in 5 Steps (Beginner Guide)","OFu8yBi2-uI"],["How To Do SQUATS FOR BEGINNERS | Correct Form & Mechanics | STEP BY STEP GUIDE","otzWCWpuW-A"],["How to Do a Proper Squat (Step-by-Step Tutorial)","EXaq4VxQ28k"]],
+ afundo:[["The ULTIMATE Bulgarian Split Squat Tutorial","-4LVK1crLSw"],["Stop F*cking Up Bulgarian Split Squats (PROPER FORM!)","hiLF_pF3EJM"]],
+ flexao:[["How to do a Push-Up | Proper Form & Technique | NASM","WDIpL0pjun0"],["The Perfect Push Up | Do it right!","IODxDxX7oi4"],["How To Do The Perfect Push-Up | For Beginners","uXC_3Gs9Yr0"]],
+ supino:[["How to do a Barbell Bench Press | Proper Form & Technique | NASM","CayG6UYqL8g"],["Barbell Bench Press – Proper Form Tutorial (Beginner Friendly)","Pp8rHcFVIYg"],["Barbell Bench Press (Tutorial)","BkC7bIGqgjs"]],
+ puxada:[["Beginner’s Guide: Lat Pull-Down (Step-by-Step Exercise Tutorial)","rpkWBC1gCcE"],["How to Do Lat Pulldowns Correctly","RTNmVfnRitA"],["Beginner's Guide: Lat Pulldown","AOpi-p0cJkc"]],
+ remada:[["How To PROPERLY Barbell Row For A Bigger Back (Stop Making These Mistakes!)","kBWAon7ItDw"],["Barbell Bent-Over Row | Proper Form, Cues & Common Mistakes","Lf4LUL3FeUM"],["How to do the BENT-OVER BARBELL ROW! | 2 Minute Tutorial","FWJR5Ve8bnQ"]],
+ desenvolvimento:[["Dumbbell Shoulder Press | Exercise Guide","0JfYxMRsUCQ"],["How To Dumbbell Shoulder Press (Perfect Your Form in 3 Minutes)","0FuzhFsGgSI"],["How to Do a Dumbbell Shoulder Press Correctly | Shoulders Exercise Form Guide","s8RaTGasEY0"]],
+ elevacao:[["Dumbbell Lateral Raise: Proper Form, Common Mistakes & How to Do It Correctly","6a-sO62TN5E"],["Right/Wrong ❌ ✅ Dumbbell Lateral Raise | V SHRED","iK22GwXJji0"],["Why You're Failing Lateral Raises (And How to Fix It)","0rdqCnI4vkI"]],
+ rosca:[["STOP Doing Bicep Curls Like This (5 Mistakes Slowing Your Gains)","jjnJHhzZUUM"],["Biceps Curl: 4 Common Mistakes and How to Fix Them","u363v5S9UwQ"],["HOW TO: Bicep Curls DOs and DON'Ts. Common Bicep Curl Mistakes To Avoid. EASY FIX!","fPcQnxyeGOE"]],
+ triceps:[["HOW TO: Cable Triceps Pushdown || 3 Golden Rules (FOR GROWTH)","_w-HpW70nSQ"],["Cable Rope Triceps Pushdown - Proper Form","K--j4Qh9d2s"],["Cable Triceps Pushdown – Proper Form | Triceps Exercise","4aIY0A12wQc"]],
+ mergulho:[["How to do Parallel Bar Dips in Correct Form | Full Tutorial | Chest & Tricep Exercise | LockedIn","2_5ASQzoPB4"],["Chest Exercise: Triceps Parallel-Bar Dips","8hvV_vPhhvc"],["Tricep Dips on Parallel Bars","pVVp61tCPIs"]],
+ stiff:[["STIFF-LEG DEADLIFT or ROMANIAN DEADLIFT RDL INSTRUCTIONAL","YGUfZrRT2Zo"],["RDL vs Stiff Leg Deadlift: Ultimate Gym Guide!","W1CKD_WoFow"],["Romanian Deadlifts / RDLs / Stiff Leg Deadlift","_BeVsGmwixY"]],
+ ponte:[["How To Do A Barbell Hip Thrust The RIGHT Way! (FIX THIS!!!)","S_uZP4UH6J0"],["Barbell Hip Thrust - Proper Form & Technique [4K]","NDlzVV-UCHE"]],
+ panturrilha:[["Standing Calf Raise Tutorial for Beginners","KRJIKsY02nE"],["Standing Calf Raise - Proper Form & Technique [4K]","ndQc4mz4mBU"],["Standing Calf Raise: Stop Bouncing, Start Growing","4HQ8Am9IuME"]],
+ prancha:[["How to do a Plank | Proper Form & Technique | NASM","mwlp75MS6Rg"],["How to Do a Proper Plank","B296mZDhrP4"],["Planks for Beginners | Bowflex®","ASdvN_XEl_c"]],
+ abdominal:[["How To Do A Crunch - without neck pain!","2R93PU2IM-Y"],["Beginner's Guide to Pain-Free Crunches","CytCbGlf-QM"]],
+ cardio:[["Low Impact FULL BODY HIIT Workout (No Equipment + No Jumping)","JkVHrA5o23o"],["20 MIN NO JUMPING Full Body HIIT - Beginner Low Impact, Home Workout","J8EeluUr4ak"],["20 Min Beginner HIIT Workout at Home | No Equipment, Low Impact, No Jumping + Warm Up & Cool Down","GlfVQ_jhgEE"]],
+ along:[["10 Min FULL BODY DYNAMIC STRETCHING ROUTINE | Follow Along","fIyYMcSoRUU"],["10 min FULL BODY STRETCH + FLEXIBILITY ROUTINE // Beginner to Advanced","tQTS_gGZxro"],["Full Body Stretching with Wall Bars (10-Min Follow-Along)","zmUjdynNBFA"]],
+ abdutora:[["Hip Abductor Machine Seated Upright: How To","soaTR1UtEw0"],["Hip Abductor Machine - Leaning Forward: How To","afpCTlFdyl8"]],
+ extensora:[["How to do the LEG EXTENSION properly (in just 80 seconds)","xAUvXdHu1sI"],["Leg Extension: Get More Quad Growth From Every Rep","4zOky6-n78I"]],
+ flexora:[["How to do a Seated Leg Curl  | Proper Form & Technique | NASM","G5iP_YcDQdE"],["How to Use Leg Curl Machines (Prone & Seated) | Proper Setup & Form","S367qaHeYWU"],["Seated Leg Curl | Proper Form & Hamstring Exercise Demo","14OrOWlM5QU"]],
+ crucifixoinv:[["How to PROPERLY Dumbbell Rear Delt Fly | Reverse Dumbbell Fly Tutorial","buuYPLVXsJg"],["How to Perform the Standing Rear Delt Raise / Reverse Dumbbell Fly","rQhdsa5QdVU"]],
+ encolhimento:[["How To Perform Dumbbell Shrugs | Build Trap Size Exercise Tutorial","qvvJUKq7_sU"],["Dumbbell Shrug (Proper Form)","xiLT85G_GuU"]],
+ pallof:[["How to Perform the Pallof Press: Optimize Core Strength and Stability","SsQWYNxlYsQ"],["Banded Pallof press: train your core to resist rotation | technique and tips","P16SQlmWj1o"]],
+ rotador:[["Resistance Band External Rotation Tutorial | Rotator Cuff Exercise for Shoulder Stability","KRmT2td4uQA"],["Band External Rotation Exercise | Form Tutorial For Rotator Cuff","4HqMXMn3FBk"],["How to Perform Banded Shoulder External Rotation to Strengthen your Rotator Cuff","8UZT_SElGlc"]],
+ adutora:[["Hip Adduction Machine: Proper Form, Setup & Technique | Gym Basics","z78GJovUOLM"],["How to Use the Hip Adductor Machine","E0VGANa91HM"]],
+ lombar:[["Hyperextensions (Back Extensions) - Core / Back Exercise - Bodybuilding.com","qtjJUWCnDyE"],["How To Do Back Hyperextension Exercise Correctly","JzovzOGudfc"]],
+ serratil:[["Serratus pushup plus","ncLZVNm93pM"],["Upper Body - Scapular Push-Ups for Protraction and Retraction!","Qtv0bUqHaNs"],["How To “Sculpt” Your Serratus Anterior (STOP Neglecting This Muscle!)","CEiqDwif3b4"]],
+ legpress:[["How to PROPERLY Leg Press (FIX YOUR FORM NOW)","K5n2vg3oZa4"],["5 WORST Leg Press Mistakes (Fix These to Get Stronger Safely)","4eTMx8Epkks"],["6 Common Leg Press Mistakes — and How to Fix Them","NgsghfPG8h4"]]},
+lista:{
+ musculacao:[["CayG6UYqL8g","How to do a Barbell Bench Press | Proper Form & Technique | NASM","National Academy of Sports Medicine (NASM)","Grip, bar path and the mistakes that hurt the shoulder"],
+  ["OFu8yBi2-uI","Perfect Squat Form in 5 Steps (Beginner Guide)","First Rep","Depth, foot position and the knee that caves in"],
+  ["XxWcirHIwVo","How to PROPERLY Deadlift for Growth (5 Easy Steps)","Jeremy Ethier","The lift that demands the most technique: watch before trying it"],
+  ["fURsHPHgssI","Single-Arm Dumbbell Row on a Bench: Perfect Form Tutorial","The Healthy Habit","How to pull with the elbow and feel the lats, not the biceps"],
+  ["6a-sO62TN5E","Dumbbell Lateral Raise: Proper Form, Common Mistakes & How to Do It Correctly","Shelley Darlington","The exercise most often done wrong in the gym"],
+  ["XE5AGMVcMgQ","When Should You Add Weight? Progressive Overload Explained","FitnessExplained","When to add weight and when to hold"],
+  ["LKSC_KujZ4g","5 Minute Dynamic Warm Up for Strength Training","Kaleigh Cohen Strength","5 minutes that greatly lower the risk of injury"],
+  ["DG11dlRYS3A","First Time in the Gym? Do THIS.","Nona Bayat","How to build a first workout and use the machines without fear"]],
+ calistenia:[["kuUZYUBHryw","20 Min BEGINNER CALISTHENICS WORKOUT at Home | No Equipment","Tom Peto Training","What it is, where to start and the sequence of progressions"],
+  ["UKmuTnVWfF0","From 0 to 10 Pull-Ups (The Complete Beginner Plan)","FormLab","From the first dead hang to ten full pull-ups"],
+  ["79Yd5AdS0Xw","Incline Push-Ups for Beginners: Learn Correct Form in 8 Easy Steps","Nana & Resa","Your first push-up: from incline to the floor"],
+  ["QQpokQxyiDo","How To Handstand [Beginner Wall Progressions]","Unity Gym","Starts at the wall and takes months, which is normal"],
+  ["hHxm3VbuS-w","How To PISTOL SQUAT [Full Progressions] // School of Calisthenics","School of Calisthenics","Ankle mobility, support and single-leg strength"],
+  ["BwhZYpIdhro","Go From Zero to Tuck Front Lever | Full Guide | Front Lever Tutorial For Beginners (Calisthenics)","Ashton Fitness","The hold that builds the most lat strength in calisthenics"],
+  ["wKMy9FEpOhw","30 Min CALISTHENICS WORKOUT | No Equipment | DAY 1","Tom Peto Training","No bar, no parallettes, no excuses"],
+  ["2_5ASQzoPB4","How to do Parallel Bar Dips in Correct Form | Full Tutorial | Chest & Tricep Exercise | LockedIn","LockedIn","How to protect the shoulder and progress safely"]],
+ calistenia_prog:[["y7X-GuNZF_Y","Achieve Your First Strict Bar Muscle-Up: Complete Step-by-Step Guide","The Movement Athlete","The move that separates people who train on a bar from those who master it"],
+  ["M8h9g8JoN1s","Best CORE Exercise for Calisthenics [FULL PROGRESSIONS]","School of Calisthenics","The core work behind the L-sit and the dragon flag"],
+  ["5S3Wt8y6OpE","How to Australian Rows/Inverted Pull Ups! (Good for Beginners!) | Tutorial","Califorged","The row you can do before your first pull-up"],
+  ["KYwFHE5Ra_k","How to Do a Reverse Nordic Curl Correctly | Quads Exercise Form Guide","BACK2BASICS","Quads with zero weight, and it hurts more than it looks"],
+  ["HAfUt2Cco74","HOLLOW BODY HOLD Progressions (Beginner to Advanced)","Zack Henderson","The hollow position, the base of almost every hold"],
+  ["BeGUXwZmATQ","All Planche Progressions from 0 to Full","Vitaly Pavlenko","Planche from zero: the longest progression in calisthenics"],
+  ["0xwVQ2ce7po","How to Skin the Cat | Calisthenics Tutorial for Shoulder Mobility & Strength","GYM-22","Shoulder mobility on the bar, which prevents the most common injury"],
+  ["MxVbNel13Ek","Archer Push Ups Tutorial | With Progressions","Andrew Alinda","Archer push-up: the path to the one-arm push-up"],
+  ["el1Aa5jrlhg","How To Do Chin-Ups With Proper Form For Bicep Growth","MuscleHack","Overhand and underhand grips change which muscle works"],
+  ["mv9KUpHvIcM","Handstand Progression: Wrist Mobility","Nerd Fitness","Wrists are what gives out first when you bear weight on your hands"]],
+ casa:[["1chyAESn1kw","30 Min Full Body Dumbbell Workout - Build Muscle & Strength at Home","Oliver Sjostrom","Short full-body sessions"],
+  ["wPGjVCN9q98","20 Minute Full Body RESISTANCE BAND WORKOUT (Build Muscle)","Alex Crockford","The cheapest accessory that gives the most at home"],
+  ["JkVHrA5o23o","Low Impact FULL BODY HIIT Workout (No Equipment + No Jumping)","MadFit","Low-impact versions, so you do not bother the neighbors"],
+  ["fIyYMcSoRUU","10 Min FULL BODY DYNAMIC STRETCHING ROUTINE | Follow Along","Tom Peto Training","For active rest days"]]},
+ex:[
+ [/^rosca martelo/,["zC3nLlEvin4","How To: Dumbbell Hammer Curl","ScottHermanFitness"]],
+ [/^rosca concentrada/,["IX3d5lTPais","Dumbbell Concentration Curl | Biceps Isolation Exercise | Proper Form Guide | Tutorial","Lean Physique Lab"]],
+ [/^rosca scott/,["e7X6G07KnPI","EZ bar preacher curl: strict curls for your biceps | technique and tips","FIT.nl"]],
+ [/^triceps (testa|frances)/,["8ncEJDm7Cig","Dumbbell Skull Crusher Tutorial | Lying Triceps Exercise | Proper Step by Step Guide","Lean Physique Lab"]],
+ [/^flexao .*diamante/,["ZR5U3sb-KeE","How to Perform Diamond Push Ups | Bodyweight Exercise Tutorial","Buff Dudes Workouts"]],
+ [/^(flexao pike|pike push)/,["pHR5yG6xBps","Pike Push Up Tutorial For Beginners (With Progressions)","Gymless Fitness"]],
+ [/^retracao escapular na barra/,["-ZIpSoTRsuE","Scapular Pull Ups (Beginner to Advanced Progressions)","Zack Henderson"]],
+ [/^prancha lateral/,["zLAKh15sad4","Side Plank Tutorial | Correct vs Incorrect Form for Stronger Core & Obliques #SidePlank #CoreWorkout","Fitness Hub"]],
+ [/^desenvolvimento arnold/,["fFyrgCWTIaI","How to Do an Arnold Press With Lita Lewis | Strong + Solid","BODi"]],
+ [/^face pull/,["e31lOrX7PVs","Face Pull: Proper Form and the Most Common Mistake","B2 Muscle Lab"]],
+ [/^agachamento goblet/,["gCESNsDsbqk","Goblet Squats: Proper Form & Technique","BuiltLean®"]],
+ [/^afundo caminhando/,["_p_K5U9_mHs","How to Do a Walking Lunge","Your House Fitness"]],
+ [/^(ponte de gluteo|elevacao pelvica no chao)(?!.*(elastico|unilateral))/,["MD_-0I7LIiQ","Exercise Tutorial: Glute Bridge","Travis Tarrant"]],
+ [/^(stiff unilateral|levantamento terra romeno unilateral)/,["4tkQicREdUM","How To: Single Leg Romanian Deadlift","Shaina Kuhn"]],
+ [/^agachamento sumo/,["VQ5cCkebOE0","Sumo Squat Exercise Tutorial ","Lionstrong Athletics"]],
+ [/^agachamento na parede/,["JaZNYM3zAP0","How To Do a Wall Sit | The Right Way | Well+Good","Well+Good"]],
+ [/^flexao nordica inversa/,["KYwFHE5Ra_k","How to Do a Reverse Nordic Curl Correctly | Quads Exercise Form Guide","BACK2BASICS"]],
+ [/^(nordic curl|flexao nordica)/,["_e9vFU9-tkc","How to Set Up, Perform, & Program Nordic Hamstring Curls (Progressions | Regressions | Alternatives)","E3 Rehab"]],
+ [/^agachamento com salto$/,["tZSYZdtbONc","How to do a Squat Jump  | Proper Form & Technique | NASM","National Academy of Sports Medicine (NASM)"]],
+ [/^(mountain climber|escalador)/,["gW-q50V6Z_0","Mountain Climbers: How To (3 steps to proper form)","Born Fitness"]],
+ [/^burpee$/,["Au8-FTy1smY","How To Do A BEGINNER BURPEE | Exercise Demonstration Video and Guide","Live Lean TV Daily Exercises"]],
+ [/^(skater|salto lateral)/,["JQUqVHxbYEw","Skater Jumps","React Physical Therapy"]],
+ [/^polichinelo$/,["nGaXj3kkmrU","How to Do Jumping Jacks Properly [Exercise At Home]","Babylon"]],
+ [/^abdominal bicicleta/,["VaL7XWK3MVE","How to Do a Bicycle Crunch Exercise | 30 Seconds | MedBridge","Medbridge"]],
+ [/^elevacao de (pernas na barra|joelhos na paralela|pernas suspenso)/,["-LHetdLNhjI","Hanging Leg Raise, Proper Form","Testosterone Nation"]],
+ [/^superman/,["A_SAbySs-jU","How to Do a Superman Correctly | Lower Back Exercise Form Guide","BACK2BASICS"]],
+ [/^remada cavalinho/,["j3Igk5nyZE4","How To: T-Bar Row","ScottHermanFitness"]],
+ [/^abdominal na polia/,["0KEP6A1deBE","Exercise Tutorial: Kneeling Cable Crunch","Travis Tarrant"]],
+ [/^remada baixa(?!.*unilateral)/,["OeLb503NZHk","Seated Cable Row Tutorial: Build a Strong Back with Proper Form","The Healthy Habit"]],
+ [/^crucifixo na maquina/,["hZ0CGRaKwbQ","Pec Deck / Chest Fly: How To","Hammer Fitness"]],
+ [/^supino inclinado com halteres/,["sh5ZsRpEZCw","How to Do the Incline Dumbbell Bench Press | Perfect Form in 30 Seconds","All Strength Training"]],
+ [/^crucifixo (reto|inclinado) com halteres/,["jPTCYP4h9bA","Dumbbell Fly – Proper Form | Chest Exercise","Strenivus"]],
+ [/^triceps coice com halter/,["uZae55Pfw9s","Dumbbell Tricep Kickback Tutorial","TrainToSmileTV"]],
+ [/^(mergulho no banco|triceps no banco|triceps banco)/,["zcHaDdf4sEM","How to do a triceps dip on a bench","Rehab My Patient"]],
+ [/^agachamento (hack|na maquina ou hack)/,["fE5BWPy7uRc","How To PROPERLY Hack Squat With Proper Form","Colossus Fitness"]],
+ [/^panturrilha unilateral/,["0YHS_USj2uE","Single Leg Body Weight Calf Raise","FITASTIC"]],
+ [/^flexao inclinada/,["79Yd5AdS0Xw","Incline Push-Ups for Beginners: Learn Correct Form in 8 Easy Steps","Nana & Resa"]],
+ [/^puxada com elastico/,["i2v9v9KX4Lk","How to Do Lat Pulldowns with Resistance Bands! Single arm or Alternating Pull Apart Pulldowns","Scott Abel Coaching"]],
+ [/^(barra fixa supinada|chin-up)/,["el1Aa5jrlhg","How To Do Chin-Ups With Proper Form For Bicep Growth","MuscleHack"]],
+ [/^pullover( com halter)?$/,["xNLbJhrjNcQ","Dumbbell Pullover | Chest & Back Exercise | Proper Form Guide | Step by step Tutorial","Lean Physique Lab"]],
+ [/^remada (australiana|invertida)/,["5S3Wt8y6OpE","How to Australian Rows/Inverted Pull Ups! (Good for Beginners!) | Tutorial","Califorged"]]]};
+const ENIDS={};
+(function(){
+ Object.keys(ENVID.grupo).forEach(function(k){ENVID.grupo[k].forEach(function(x){ENIDS[x[1]]=1})});
+ Object.keys(ENVID.lista).forEach(function(k){ENVID.lista[k].forEach(function(x){ENIDS[x[0]]=1})});
+ ENVID.ex.forEach(function(r){ENIDS[r[1][0]]=1});
+})();
+function emIngles(){return idioma()==='en'}
+/* em inglês, o vídeo do movimento e as listas vêm de ENVID; faltando, cai no português */
+function EXV(k){return (emIngles()&&ENVID.grupo[k])||EXVID[k]||[]}
+function VIDS(c){return (emIngles()&&ENVID.lista[c])||VIDEOS[c]}
+function videoEN(nome){
+ const n=nrm(nome);
+ for(let i=0;i<ENVID.ex.length;i++)if(ENVID.ex[i][0].test(n))return ENVID.ex[i][1];
+ return null;
+}
+
 /* Em que segundo de cada vídeo aparece o exercício que tem esse nome.
    Tirado dos capítulos ou da fala do vídeo e conferido na imagem em
    dezembro de 2026. [id do vídeo, segundo, o que se vê ali]
@@ -13650,6 +13773,7 @@ const VIDEO_DO_EXERCICIO={
 function minSeg(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function tituloDoVideo(id){
  for(const k in EXVID){const v=EXVID[k].find(x=>x[1]===id);if(v)return v[0]}
+ for(const k in ENVID.grupo){const v=ENVID.grupo[k].find(x=>x[1]===id);if(v)return v[0]}
  return 'Demonstração';
 }
 
@@ -13694,6 +13818,15 @@ const VIDEO_CALISTENIA={
 };
 function naCalistenia(){return S.perfil.local==='cal'&&!((S.externo||{}).ativo)}
 function videoDoNome(nome){
+ /* em inglês, o vídeo é o de um exercício com este nome ou o do grupo; o vídeo
+    em português só continua nos bi-sets, que têm dois vídeos na ordem */
+ if(emIngles()&&nome&&!(naCalistenia()&&VIDEO_CALISTENIA[nome])){
+  const x=videoEN(nome);
+  if(x)return {id:x[0],t:x[1],ini:0,en:1,
+   nota:'Demo of this exercise, or its closest version, from the '+esc(x[2])+' channel'};
+  const q=VIDEO_DO_EXERCICIO[nome];
+  if(!(q&&q.partes))return null;
+ }
  const p=nome&&!(naCalistenia()&&VIDEO_CALISTENIA[nome])?VIDEO_NO_PONTO[nome]:null;
  if(p)return {id:p[0],t:tituloDoVideo(p[0]),ini:p[1],nota:'<b>Começa em '+minSeg(p[1])+':</b> '+esc(p[2])+'.'};
  const cal=nome&&naCalistenia()?VIDEO_CALISTENIA[nome]:null;
@@ -13713,10 +13846,13 @@ function demoPrincipal(mov,nome){
    '<p class="xtiny muted" style="text-align:center;margin:6px 0 14px">'+
    (x[4]?'<b>Começa em '+minSeg(x[4])+'.</b> ':'')+'Canal '+esc(x[3])+'</p>';
  }).join('');
- const v=u?[u.t,u.id]:(EXVID[mov.k]||[])[0];
+ const v=u?[u.t,u.id]:EXV(mov.k)[0];
  if(!v)return '<p class="tiny muted" style="margin-bottom:12px">Trabalha: '+esc(mov.m)+'</p>';
+ if(u&&u.en)return cardVideo(v[0],v[1],0)+
+  '<p class="xtiny muted" translate="no" style="text-align:center;margin:9px 0 15px">'+
+  u.nota+' · Works: '+esc(T(mov.m))+'</p>';
  const nota=u?u.nota
-  :nome&&VIDEO_DO_EXERCICIO[nome]===0?'<b>Não achei vídeo com este nome.</b> O de cima mostra um movimento parecido.'
+  :nome&&!emIngles()&&VIDEO_DO_EXERCICIO[nome]===0?'<b>Não achei vídeo com este nome.</b> O de cima mostra um movimento parecido.'
   :'Toque para assistir';
  return cardVideo(v[0],v[1],u?u.ini:0)+
   '<p class="xtiny muted" style="text-align:center;margin:9px 0 15px">'+
@@ -13739,7 +13875,7 @@ function videosDoMovimento(k,pular,usado){
  if(naCalistenia())return '';
  /* com um vídeo próprio no alto, o principal do grupo desce para a lista */
  const usados=usado?(usado.partes?usado.partes.map(p=>p[1]):[usado.id]):[];
- const v=usado?(EXVID[k]||[]).filter(x=>usados.indexOf(x[1])<0):(EXVID[k]||[]).slice(pular||0);
+ const v=usado?EXV(k).filter(x=>usados.indexOf(x[1])<0):EXV(k).slice(pular||0);
  if(!v.length)return '';
  return '<hr class="sep"><div class="lbl" style="margin-bottom:4px">'+(usado?'Outros vídeos do mesmo grupo':'Outros ângulos e explicações')+'</div>'+
   '<p class="xtiny muted" style="margin-bottom:10px">Tocam aqui mesmo, sem sair do app.</p>'+
@@ -13753,16 +13889,21 @@ function videosDoMovimento(k,pular,usado){
 function listaVideos(arr){
  return '<div class="stack" style="gap:12px">'+arr.map(function(v){
   if(!v[0])return vidLink(v[1],v[2],v[3]);
+  if(emIngles()&&ENIDS[v[0]])return '<div>'+cardVideo(v[1],v[0])+
+   '<p class="xtiny muted" translate="no" style="margin-top:5px;line-height:1.5">'+esc(v[3])+
+   ' · channel <b>'+esc(v[2])+'</b></p></div>';
   return '<div>'+cardVideo(v[1],v[0])+
    '<p class="xtiny muted" style="margin-top:5px;line-height:1.5">'+esc(v[3])+
    ' · canal <b>'+esc(v[2])+'</b></p></div>';
  }).join('')+'</div>';
 }
 function cardVideo(t,id,ini){
- return '<div class="vcard">'+
+ const en=emIngles()&&ENIDS[id]===1;
+ return '<div class="vcard"'+(en?' translate="no"':'')+'>'+
   '<button class="vthumb" data-a="play-video" data-id="'+esc(id)+'" data-t="'+esc(t)+'" '+
    (ini?'data-ini="'+ini+'" ':'')+
-   'aria-label="Reproduzir: '+esc(t)+(ini?', a partir de '+minSeg(ini):'')+'">'+
+   'aria-label="'+(en?'Play: ':'Reproduzir: ')+esc(t)+
+    (ini?(en?', from ':', a partir de ')+minSeg(ini):'')+'">'+
    '<img src="https://i.ytimg.com/vi/'+esc(id)+'/hqdefault.jpg" alt="" loading="lazy" '+
     'onerror="this.style.visibility=\'hidden\'">'+
    '<span class="vplay">'+ic('play')+'</span></button>'+
@@ -13940,7 +14081,7 @@ function bibliotecaMovimentos(){
  const L=S.perfil.local;
  const bloco=(t,icone,arr)=>'<div class="card">'+chTtl(icone,t)+listaVideos(arr)+'</div>';
  const mini=k=>{
-  const v=(EXVID[k]||[])[0];
+  const v=EXV(k)[0];
   return '<button class="movcard" data-a="mov-info" data-k="'+k+'">'+
    (v?'<span class="movthumb"><img src="https://i.ytimg.com/vi/'+esc(v[1])+'/mqdefault.jpg" alt="" loading="lazy" '+
      'onerror="this.style.visibility=\'hidden\'"><span class="vplay" style="width:36px;height:36px;font-size:16px">'+
@@ -13955,16 +14096,16 @@ function bibliotecaMovimentos(){
    Object.keys(MOV).length+' movimentos, com vídeo, passo a passo e erros comuns',()=>
    '<div class="card"><div class="g2">'+Object.keys(MOV).map(mini).join('')+'</div></div>')+
   (L==='cal'
-   ?dbloco('Calistenia: por onde começar','wave',VIDEOS.calistenia)+
-    dbloco('Calistenia: as progressões','target',VIDEOS.calistenia_prog)+
-    dbloco('Musculação','dumb',VIDEOS.musculacao)
+   ?dbloco('Calistenia: por onde começar','wave',VIDS('calistenia'))+
+    dbloco('Calistenia: as progressões','target',VIDS('calistenia_prog'))+
+    dbloco('Musculação','dumb',VIDS('musculacao'))
    :L==='casa'
-   ?dbloco('Treino em casa','home',VIDEOS.casa)+
-    dbloco('Calistenia: por onde começar','wave',VIDEOS.calistenia)+
-    dbloco('Calistenia: as progressões','target',VIDEOS.calistenia_prog)
-   :dbloco('Musculação','dumb',VIDEOS.musculacao)+
-    dbloco('Calistenia: por onde começar','wave',VIDEOS.calistenia)+
-    dbloco('Calistenia: as progressões','target',VIDEOS.calistenia_prog));
+   ?dbloco('Treino em casa','home',VIDS('casa'))+
+    dbloco('Calistenia: por onde começar','wave',VIDS('calistenia'))+
+    dbloco('Calistenia: as progressões','target',VIDS('calistenia_prog'))
+   :dbloco('Musculação','dumb',VIDS('musculacao'))+
+    dbloco('Calistenia: por onde começar','wave',VIDS('calistenia'))+
+    dbloco('Calistenia: as progressões','target',VIDS('calistenia_prog')));
 }
 /* O que realmente muda no treino de cada trilha. */
 function blocoEnfase(){
@@ -24834,9 +24975,9 @@ function pf_idioma(){
    const on=idioma()===x[0];
    return '<button class="'+(on?'on':'')+'" lang="'+x[2]+'" data-a="idioma" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>';
   }).join('')+'</div>'+
-  '<p class="xtiny muted" translate="no" lang="pt-BR" style="margin-top:10px;line-height:1.6">Os vídeos do YouTube continuam em português. '+
+  '<p class="xtiny muted" translate="no" lang="pt-BR" style="margin-top:10px;line-height:1.6">Os vídeos de treino passam para o inglês; receitas, voz e pele continuam em português. '+
    'Seus dados não mudam.</p>'+
-  '<p class="xtiny muted" translate="no" lang="en" style="margin-top:6px;line-height:1.6">YouTube videos stay in Portuguese. '+
+  '<p class="xtiny muted" translate="no" lang="en" style="margin-top:6px;line-height:1.6">Workout videos switch to English; recipe, voice and skin videos stay in Portuguese. '+
    'Your data does not change.</p></div>';
 }
 function pf_guardar(){
