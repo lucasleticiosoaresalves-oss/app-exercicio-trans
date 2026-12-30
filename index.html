@@ -8838,6 +8838,15 @@ function _trFalta(u,motivo){
    em vez de sair metade em cada idioma. O modo 'cru' deixa o pedaço como está
    (títulos de vídeo e datas); 'lista' traduz cada item de "A, B e C". */
 const TR_MODELOS=[
+ [/^(.+) ×\{0\}$/,'{0} ×{{0}}'],
+ [/^No lugar de <0>(.+)<\/0>, escolha outro de (.+)\. As séries e repetições continuam as mesmas, e a troca vale para os próximos treinos também\.?$/,'Instead of <0>{0}</0>, pick another exercise for {1}. The sets and reps stay the same, and the swap holds for the next workouts too.'],
+ [/^<0>Começa em \{0\}:\{1\}\.<\/0> Canal (.+)$/,'<0>Starts at {{0}}:{{1}}.</0> Channel {0}','cru'],
+ [/^Canal (.+)$/,'Channel {0}','cru'],
+ [/^(.+) <0>\{0\}¼× a receita<\/0>$/,'{0} <0>{{0}}¼× the recipe</0>'],
+ [/^Você tem \{0\} de \{1\} ingredientes\. Falta: (.+)$/,'You have {{0}} of {{1}} ingredients. Missing: {0}','lista'],
+ [/^Esta receita tem (.+), que você marcou que não come\. As trocas estão logo abaixo — mas se for alergia, trocar o ingrediente não basta: o rótulo do que você usar manda mais que esta tela\.$/,'This recipe has {0}, which you marked as not eating. The swaps are right below — but if it is an allergy, swapping the ingredient is not enough: the label of whatever you use outranks this screen.','lista'],
+ [/^(.+) → (.+) <0>está faltando<\/0>$/,'{0} → {1} <0>is missing</0>'],
+ [/^(.+) → (.+)$/,'{0} → {1}'],
  [/^Marcar (.+) como favorita$/,'Mark {0} as a favorite'],
  [/^Remover (.+) como favorita$/,'Remove {0} from favorites'],
  [/^Desmarcar (.+)$/,'Unmark {0}'],
@@ -8891,7 +8900,7 @@ function _trModelo(chave){
    const t=_trNome(p);
    if(t===null)ok=false;else partes.push(t);
   }
-  if(ok)return mo[1].replace(/\{(\d)\}/g,function(x,n){return partes[+n]});
+  if(ok)return mo[1].replace(/\{\{(\d)\}\}|\{(\d)\}/g,function(x,a,b){return a!==undefined?'{'+a+'}':partes[+b]});
  }
  return '';
 }
@@ -21770,6 +21779,38 @@ const GUIAS=[
   base:'',
   links:[]}
 ];
+/* Redes de apoio: organizações da sociedade civil e canais do governo, descritas
+   como os próprios sites se descrevem (lidos em dezembro de 2026). O app não avalia
+   nem indica nenhuma delas. Contato só entra quando o próprio site mostra, e é texto
+   puro (translate="no"), sem link de ligar. Cada link foi aberto e respondeu. */
+const REDES=[
+ {n:"ANTRA — Associação Nacional de Travestis e Transexuais",d:"Rede nacional. No site: como alterar o registro civil, como denunciar cartório, cartilhas e manuais, o Observatório de Cotas Trans e o mapa de assassinatos trans.",c:'',l:[["Site da ANTRA","https://antrabrasil.org/"],["Como alterar o registro civil","https://antrabrasil.org/alteracao-registro-civil/"],["Denunciar cartório","https://antrabrasil.org/denunciacartorios/"],["Cartilhas e manuais","https://antrabrasil.org/cartilhas/"]]},
+ {n:"Rede Trans Brasil",d:"Rede nacional de pessoas trans, com sede em Aracaju (SE). Publica cartilhas, censos e dossiês, mantém observatórios (empregabilidade, saúde, violações) e aceita filiação de pessoa física e jurídica. O site não lista atendimento direto.",c:"presidencia@redetransbrasil.org.br · (79) 3041-1303",l:[["Site da Rede Trans Brasil","https://redetransbrasil.org.br/"],["Cartilhas","https://redetransbrasil.org.br/cartilhas/"],["Filiar-se como pessoa física","https://redetransbrasil.org.br/cadastro/"]]},
+ {n:"TransEmpregos",d:"Portal de vagas e currículos para pessoas trans. Você cadastra o currículo e se candidata às vagas. O site não diz se o cadastro é gratuito: leia antes de enviar seus dados.",c:"transempregosbrasil@gmail.com",l:[["Site do TransEmpregos","https://www.transempregos.com.br/"],["Cadastrar currículo","https://www.transempregos.com.br/cadastro"],["Curso TransFormação","https://www.transempregos.com.br/transformacao"]]},
+ {n:"Transconvida",d:"Empregabilidade para pessoas trans, travestis e não-binárias. Segundo o site: cursos gratuitos (tecnologia, inglês, português, habilidades comportamentais), grupo de vagas no WhatsApp e apoio jurídico e psicológico. O cadastro é gratuito.",c:'',l:[["Site da Transconvida","https://transconvida.com.br/"]]},
+ {n:"Casarão Brasil (São Paulo)",d:"Associação LGBTI+ em São Paulo, desde 2008. Acolhimento (um centro para mulheres trans e travestis e outro para crianças e adolescentes), casas terapêuticas e cursos gratuitos. Para vaga no centro de acolhida, o site manda ligar 156 ou procurar um CREAS ou Centro Pop. A sede atende de segunda a sexta, das 10h às 17h.",c:"WhatsApp (11) 99463-0537",l:[["Quem somos","https://casaraobrasil.org.br/quem-somos/"],["Preciso de acolhimento","https://casaraobrasil.org.br/preciso-de-acolhimento/"],["O que fazemos","https://casaraobrasil.org.br/o-que-fazemos/"]]},
+ {n:"Casa 1",d:"República de acolhida, clínica social com psicoterapia e psiquiatria e centro cultural, para a comunidade LGBTQIAPN+. O site diz que já acolheu cerca de 380 jovens expulsos de casa pela família.",c:'',l:[["Site da Casa 1","https://www.casaum.org/"],["Moradia e acolhida","https://www.casaum.org/nossos-espacos/centro-de-acolhida/"],["Clínica social","https://www.casaum.org/nossos-espacos/clinica-social/"],["Contato","https://www.casaum.org/contato/"]]},
+ {n:"PoupaTrans",d:"Feito por pessoas trans. Tutoriais em vídeo e cartilhas ilustradas para retificar nome e gênero, e a cartilha \"Retifiquei e agora?\", sobre a burocracia depois da retificação. Apesar do nome, não é sobre poupança.",c:"info@poupatrans.org.br",l:[["Site do PoupaTrans","https://www.poupatrans.org.br/"],["Cartilhas","https://www.poupatrans.org.br/cartilhas"],["Cartilha \"Retifiquei e agora?\" (PDF)","https://www.poupatrans.org.br/s/RETIFIQUEI_E_AGORA__COM_FICHA.pdf"]]},
+ {n:"Minha Criança Trans",d:"ONG para crianças e adolescentes trans e suas famílias: acolhimento, orientação, diálogo com escolas e um canal de denúncia de violência política contra crianças e adolescentes trans.",c:'',l:[["Site da Minha Criança Trans","https://minhacriancatrans.org/"],["Denunciar","https://minhacriancatrans.org/denuncias/"],["Utilidade pública","https://minhacriancatrans.org/utilidade-publica"]]},
+ {n:"Política Nacional LGBTQIA+ — governo federal",d:"Política do Ministério dos Direitos Humanos e da Cidadania, de outubro de 2025. Prevê as Casas da Cidadania LGBTQIA+, com acolhimento, atendimento multidisciplinar e abrigamento em formato de república. Quando o site foi lido, a lista de casas que aderiram ainda estava vazia: pergunte na secretaria do seu estado ou município.",c:'',l:[["Política Nacional LGBTQIA+","https://lgbtqia.mdh.gov.br/politica-nacional-lgbtqia"],["Disque 100","https://lgbtqia.mdh.gov.br/disque-100/"],["SIMONA (dados e adesão)","https://simona.mdh.gov.br/"]]}
+];
+function blocoRedes(){
+ return dobra('guias:redes','Redes de apoio','heart',REDES.length+' organizações e canais do governo',function(){
+  return '<div class="card">'+chTtl('heart','Redes de apoio')+
+   '<p class="tiny muted" style="line-height:1.65;margin-bottom:6px">Organizações da sociedade civil e canais do governo, descritos como os próprios sites se descrevem. O app não avalia nem indica nenhuma delas.</p>'+
+   '<p class="xtiny muted" style="line-height:1.6;margin-bottom:11px">Lido nos sites em dezembro de 2026. Telefones, e-mails e serviços mudam: confira no site antes de ir. Os links abrem fora do app.</p>'+
+   '<div class="stack" style="gap:0">'+REDES.map(function(x){
+    return '<div class="li"><div class="grow"><div class="ttl">'+esc(x.n)+'</div>'+
+     '<div class="sub" style="line-height:1.55">'+esc(x.d)+'</div>'+
+     (x.c?'<div class="xtiny muted" style="margin-top:7px">Contato</div>'+
+      '<div class="tiny" translate="no" style="word-break:break-word">'+esc(x.c)+'</div>':'')+
+     '<div style="margin-top:6px">'+x.l.map(function(l){
+      return '<a class="fonte" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+
+       '<span class="grow">'+esc(l[0])+'</span>'+ic('right','color:var(--ink-3);flex:none')+'</a>';
+     }).join('')+'</div></div></div>';
+   }).join('')+'</div></div>';
+ });
+}
 const APOIO=[
  ['CVV — 188','Ligação gratuita, 24 horas, de qualquer lugar do país. Também atende por chat no site. Para quando o dia está insuportável, e não só em emergência.'],
  ['Disque 100','Denúncia de violação de direitos humanos, inclusive recusa de atendimento, discriminação em serviço público e violência. Funciona 24 horas e aceita denúncia anônima.'],
@@ -21871,6 +21912,7 @@ function stGuias(){
    }).join('')+'</div>'+
    '<p class="xtiny muted" style="margin-top:11px;line-height:1.6">Se você está pensando em se machucar agora, o 188 atende de graça, '+
    'a qualquer hora, e você não precisa estar em crise para ligar.</p></div>'+
+  blocoRedes()+
   blocoVideos('Ver alguém explicando o caminho',[
  ['M_yBJMUULkc','RETIFICAÇÃO DE NOME/GÊNERO - Como fazer? (Passo a Passo)','Vinícius Zangari','Relato de quem já fez, com a lista de documentos'],
  ['ZcuaoAQqD_4','“O Processo Transexualizador do SUS da Portaria n. 2.803/13 descreve e orienta uma série de providên','Excellence Educacional','Como foi a fila e o encaminhamento na prática'],
@@ -23091,7 +23133,8 @@ const SAI_DO_APARELHO=[
  ['Fonte das letras','Ao abrir, o navegador busca a tipografia no Google Fonts. Vai o seu IP, como em qualquer site.','sempre'],
  ['Miniatura e vídeo','Ao abrir uma tela com vídeo, a miniatura vem do YouTube. Se você tocar em play, o vídeo roda pelo youtube-nocookie, que é a versão que não cria perfil de anúncio.','ao ver vídeo'],
  ['Código de barras','Se você escanear um produto, o código vai para o Open Food Facts, que é base aberta e gratuita, e volta a informação nutricional. Vai o código do produto, não vai quem você é.','ao escanear'],
- ['Links de estudo','Se você tocar num selo de evidência e abrir a fonte, aí você está saindo do app para o site do estudo.','ao abrir fonte']
+ ['Links de estudo','Se você tocar num selo de evidência e abrir a fonte, aí você está saindo do app para o site do estudo.','ao abrir fonte'],
+ ['Links de apoio','Se você tocar num link de uma organização em Redes de apoio, o site dela abre fora do app. Ela vê o seu IP, como qualquer site vê, e o app não manda nada seu.','ao abrir link']
 ];
 const NAO_SAI=[
  'Seu nome, idade, altura, peso e medidas',
@@ -27390,7 +27433,7 @@ document.addEventListener('click',ev=>{
    const q=S.skin.produtos.find(function(z){return z.id===d.id});if(!q)break;
    q.usando=false;q.acabou=hj;
    if(!S.compras.some(function(c){return nrm(c.t)===nrm(q.n)}))S.compras.push({t:q.n,ok:false});
-   save('base');closeSheet();render();toast(T('{0} foi para a lista de compras',[q.n]));break}
+   save('base');closeSheet();render();toast(T('{0} foi para a lista de compras',[T(q.n)]));break}
   case 'pr-pausar':{
    const q=S.skin.produtos.find(function(z){return z.id===d.id});if(!q)break;
    q.usando=!q.usando;save('base');closeSheet();render();break}
